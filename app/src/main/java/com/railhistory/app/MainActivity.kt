@@ -180,8 +180,9 @@ class ArticleAdapter(private val onClick: (Article) -> Unit) : RecyclerView.Adap
 
     class TextVH(v: View) : RecyclerView.ViewHolder(v) {
         fun bind(t: String, small: Boolean) {
-            (itemView as TextView).text = t
-            itemView.textSize = if (small) 15f else 19f
+            val tv = itemView as TextView
+            tv.text = t
+            tv.textSize = if (small) 15f else 19f
         }
     }
 
