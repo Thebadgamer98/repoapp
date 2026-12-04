@@ -1,0 +1,214 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>British RA Locomotive Matrix</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f6f4ef;--fg:#1d2a33;--mut:#5d6a73;--card:#fffdf9;--line:#d9d4c8;--accent:#9b2d20;--ok:#2e6b4a;--okbg:#e1eee5;--est:#8a5a00;--bar:#c98a7f;--head:#ece8dd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13191d;--fg:#e6e9ea;--mut:#9aa6ac;--card:#1a2227;--line:#2c373d;--accent:#e2766a;--ok:#7cc79b;--okbg:#1e3329;--est:#e0b160;--bar:#8e4a42;--head:#202b31;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#13191d;--fg:#e6e9ea;--mut:#9aa6ac;--card:#1a2227;--line:#2c373d;--accent:#e2766a;--ok:#7cc79b;--okbg:#1e3329;--est:#e0b160;--bar:#8e4a42;--head:#202b31;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font:600 28px/1.2 "IBM Plex Serif",Georgia,serif;margin:0 0 8px;text-wrap:balance}
+h2{font:600 19px/1.3 "IBM Plex Serif",Georgia,serif;margin:0 0 6px;text-wrap:balance}
+p{margin:0 0 8px;max-width:70ch} .mut,small{color:var(--mut)} small{display:block;font-size:12px}
+.kick{text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--accent);font-weight:600}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--head);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+tbody th{font-weight:600;white-space:nowrap;position:sticky;left:0;background:var(--card)}
+.n{text-align:right;font-variant-numeric:tabular-nums} .rc{text-align:center;width:34px;padding-inline:4px}
+.ok{background:var(--okbg);color:var(--ok);font-weight:700} .no{color:var(--mut)} .est{color:var(--est)}
+.bar{position:relative;min-width:100px} .bar span{position:absolute;inset:6px auto 6px 8px;width:calc(var(--w) * .7);background:var(--bar);opacity:.55;border-radius:2px} .bar b{position:relative}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.notes li{margin-bottom:6px;max-width:80ch} ul{padding-left:20px;margin:0} a{color:var(--accent)}
+</style>
+<main>
+<header><div class="kick">British locomotives · Route Availability RA1–RA10</div>
+<h1>Which locomotive fits which route, and how much power each pound of running cost buys</h1>
+<p>A locomotive can run on any route whose RA number is equal to or higher than its own, so each ✓ run is cumulative. Cost is now a full year of running one locomotive: energy, driver labour and a maintenance share. The headline ratio is rated kW per £1,000 of annual running cost.</p>
+<div class="legend"><span>Black = reported or derived</span><span class="est">Amber = estimated</span><span>† mass recalled, unverified</span><span>n/p = not published</span></div></header>
+
+<section><h2>Coverage: RA9 and RA10 are empty for diesel and electric locomotives</h2>
+<p>Every diesel or electric locomotive I could verify tops out at RA8 (Classes 60, 67 and 92). The only RA9 entry I found is the BR 9F steam locomotive, whose Wikipedia infobox gives RA9 with a 15.7 t axle load. That does not fit the modern axle-load bands (RA9 is ≤24.1 t), so steam RA numbers come from an older scheme and are left out. No locomotive was found at exactly RA3 either. So the RA9 and RA10 rows below repeat RA8, and RA3 repeats RA2.</p></section>
+
+<section><h2>1. Matrix: class against route RA</h2>
+<p>kW is rated power: engine power for diesels, at-rail for electrics, so the two are not strictly like for like. Axle load = mass ÷ axles. kW per axle-t = kW ÷ axle load. The three cost columns are £ thousand per year: energy, maintenance share, and their total including driver labour (£181k for every class). The last-but-one column is kW per £1,000 of that annual total. VUC is the ORR variable track charge in pence per vehicle-mile (2009/10 prices), published only for some classes and not included in the annual figure.</p>
+<div class="wrap"><table style="min-width:1220px"><thead><tr><th>Class</th><th class="rc">RA1</th><th class="rc">RA2</th><th class="rc">RA3</th><th class="rc">RA4</th><th class="rc">RA5</th><th class="rc">RA6</th><th class="rc">RA7</th><th class="rc">RA8</th><th class="rc">RA9</th><th class="rc">RA10</th><th class="n">kW</th><th class="n">Max TE kN</th><th class="n">Axle t</th><th class="n">kW per axle-t</th><th class="n">Energy £k/yr</th><th class="n">Maint. £k/yr</th><th class="n">Annual total £k</th><th class="n">kW per £k/yr</th><th class="n">VUC p/mi</th></tr></thead><tbody>
+<tr><th scope="row">Class 03<small>Diesel · RA1</small></th><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">152</td><td class="n">68.1</td><td class="n">10.2</td>
+<td class="n bar"><span style="--w:6%"></span><b>15</b></td>
+<td class="n est">37</td><td class="n est">56</td><td class="n est">275</td><td class="n est"><b>0.55</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 04<small>Diesel · RA1</small></th><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">152</td><td class="n">69.6</td><td class="n">10.2</td>
+<td class="n bar"><span style="--w:6%"></span><b>15</b></td>
+<td class="n est">37</td><td class="n est">56</td><td class="n est">275</td><td class="n est"><b>0.55</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 01<small>Diesel · RA1</small></th><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">114</td><td class="n">56.7</td><td class="n">12.8</td>
+<td class="n bar"><span style="--w:4%"></span><b>9</b></td>
+<td class="n est">28</td><td class="n est">56</td><td class="n est">265</td><td class="n est"><b>0.43</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 05<small>Diesel · RA2</small></th><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">152</td><td class="n">64</td><td class="n">10.7</td>
+<td class="n bar"><span style="--w:6%"></span><b>14</b></td>
+<td class="n est">37</td><td class="n est">56</td><td class="n est">275</td><td class="n est"><b>0.55</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 02<small>Diesel · RA2</small></th><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">130</td><td class="n">66.7</td><td class="n">14.6</td>
+<td class="n bar"><span style="--w:4%"></span><b>9</b></td>
+<td class="n est">32</td><td class="n est">56</td><td class="n est">269</td><td class="n est"><b>0.48</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 14<small>Diesel · RA4</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">485</td><td class="n">137.5</td><td class="n">16.4</td>
+<td class="n bar"><span style="--w:12%"></span><b>30</b></td>
+<td class="n est">118</td><td class="n est">56</td><td class="n est">356</td><td class="n est"><b>1.36</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 37<small>Diesel · RA5</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">1,305</td><td class="n">247</td><td class="n">17.5</td>
+<td class="n bar"><span style="--w:31%"></span><b>75</b></td>
+<td class="n est">263</td><td class="n est">94</td><td class="n est">538</td><td class="n est"><b>2.43</b></td><td class="n">32.8</td></tr>
+<tr><th scope="row">Class 20<small>Diesel · RA5</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">746</td><td class="n">187</td><td class="n">18.2†</td>
+<td class="n bar"><span style="--w:17%"></span><b>41</b></td>
+<td class="n est">150</td><td class="n est">75</td><td class="n est">407</td><td class="n est"><b>1.83</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 11<small>Diesel · RA5</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">261</td><td class="n">155.2</td><td class="n">16.1</td>
+<td class="n bar"><span style="--w:7%"></span><b>16</b></td>
+<td class="n est">64</td><td class="n est">56</td><td class="n est">301</td><td class="n est"><b>0.87</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 12<small>Diesel · RA5</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">261</td><td class="n">109.4</td><td class="n">16.3</td>
+<td class="n bar"><span style="--w:7%"></span><b>16</b></td>
+<td class="n est">64</td><td class="n est">56</td><td class="n est">301</td><td class="n est"><b>0.87</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 10<small>Diesel · RA5</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">261</td><td class="n">155.7</td><td class="n">16.5</td>
+<td class="n bar"><span style="--w:7%"></span><b>16</b></td>
+<td class="n est">64</td><td class="n est">56</td><td class="n est">301</td><td class="n est"><b>0.87</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 09<small>Diesel · RA5</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">261</td><td class="n">111.2</td><td class="n">16.6</td>
+<td class="n bar"><span style="--w:7%"></span><b>16</b></td>
+<td class="n est">64</td><td class="n est">56</td><td class="n est">301</td><td class="n est"><b>0.87</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 08<small>Diesel · RA5</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">261</td><td class="n">160</td><td class="n">16.8</td>
+<td class="n bar"><span style="--w:6%"></span><b>16</b></td>
+<td class="n est">64</td><td class="n est">56</td><td class="n est">301</td><td class="n est"><b>0.87</b></td><td class="n">9.2</td></tr>
+<tr><th scope="row">Class 06<small>Diesel · RA5</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">152</td><td class="n">88.1</td><td class="n">18.9</td>
+<td class="n bar"><span style="--w:3%"></span><b>8</b></td>
+<td class="n est">37</td><td class="n est">56</td><td class="n est">275</td><td class="n est"><b>0.55</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 87<small>Electric · RA6</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">3,730</td><td class="n">191</td><td class="n">20.4†</td>
+<td class="n bar"><span style="--w:76%"></span><b>183</b></td>
+<td class="n est">737</td><td class="n est">70</td><td class="n est">989</td><td class="n est"><b>3.77</b></td><td class="n">38.2</td></tr>
+<tr><th scope="row">Class 86<small>Electric · RA6</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">3,013</td><td class="n">267</td><td class="n">21.0†</td>
+<td class="n bar"><span style="--w:60%"></span><b>143</b></td>
+<td class="n est">595</td><td class="n est">70</td><td class="n est">847</td><td class="n est"><b>3.56</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 57<small>Diesel · RA6</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">2,050</td><td class="n">245</td><td class="n">19.5†</td>
+<td class="n bar"><span style="--w:44%"></span><b>105</b></td>
+<td class="n est">413</td><td class="n est">94</td><td class="n est">688</td><td class="n est"><b>2.98</b></td><td class="n">46.7</td></tr>
+<tr><th scope="row">Class 47<small>Diesel · RA6</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">1,920</td><td class="n">245</td><td class="n">19.2†</td>
+<td class="n bar"><span style="--w:42%"></span><b>100</b></td>
+<td class="n est">387</td><td class="n est">94</td><td class="n est">662</td><td class="n est"><b>2.90</b></td><td class="n">46.7</td></tr>
+<tr><th scope="row">Class 07<small>Diesel · RA6</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">205</td><td class="n">125.6</td><td class="n">14.5</td>
+<td class="n bar"><span style="--w:6%"></span><b>14</b></td>
+<td class="n est">50</td><td class="n est">56</td><td class="n est">288</td><td class="n est"><b>0.71</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 91<small>Electric · RA7</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">4,540</td><td class="n">190</td><td class="n">21.3</td>
+<td class="n bar"><span style="--w:89%"></span><b>213</b></td>
+<td class="n est">897</td><td class="n est">70</td><td class="n est">1,149</td><td class="n est"><b>3.95</b></td><td class="n">40.6</td></tr>
+<tr><th scope="row">Class 88<small>Bi-mode · RA7</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">4,000 <small>(700 diesel)</small></td><td class="n">317</td><td class="n">21.5</td>
+<td class="n bar"><span style="--w:78%"></span><b>186</b></td>
+<td class="n est">790</td><td class="n est">94</td><td class="n est">1,065</td><td class="n est"><b>3.75</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 93<small>Bi-mode · RA7</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">4,000 <small>(900 diesel)</small></td><td class="n">290</td><td class="n">21.5</td>
+<td class="n bar"><span style="--w:78%"></span><b>186</b></td>
+<td class="n est">790</td><td class="n est">94</td><td class="n est">1,065</td><td class="n est"><b>3.75</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 90<small>Electric · RA7</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">3,730</td><td class="n">258</td><td class="n">21.1</td>
+<td class="n bar"><span style="--w:74%"></span><b>177</b></td>
+<td class="n est">737</td><td class="n est">70</td><td class="n est">989</td><td class="n est"><b>3.77</b></td><td class="n">40.7</td></tr>
+<tr><th scope="row">Class 68<small>Diesel · RA7</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">2,800</td><td class="n">317</td><td class="n">21.2</td>
+<td class="n bar"><span style="--w:55%"></span><b>132</b></td>
+<td class="n est">564</td><td class="n est">94</td><td class="n est">839</td><td class="n est"><b>3.34</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 70<small>Diesel · RA7</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">2,750</td><td class="n">534</td><td class="n">21.5</td>
+<td class="n bar"><span style="--w:53%"></span><b>128</b></td>
+<td class="n est">554</td><td class="n est">94</td><td class="n est">829</td><td class="n est"><b>3.32</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 59<small>Diesel · RA7</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">2,500</td><td class="n">506</td><td class="n">21.0</td>
+<td class="n bar"><span style="--w:50%"></span><b>119</b></td>
+<td class="n est">504</td><td class="n est">94</td><td class="n est">779</td><td class="n est"><b>3.21</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 56<small>Diesel · RA7</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">2,424</td><td class="n">275</td><td class="n">20.8</td>
+<td class="n bar"><span style="--w:48%"></span><b>116</b></td>
+<td class="n est">489</td><td class="n est">94</td><td class="n est">764</td><td class="n est"><b>3.17</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 69<small>Diesel · RA7</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">2,390</td><td class="n">n/p</td><td class="n">21.0†</td>
+<td class="n bar"><span style="--w:47%"></span><b>114</b></td>
+<td class="n est">482</td><td class="n est">94</td><td class="n est">757</td><td class="n est"><b>3.16</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 58<small>Diesel · RA7</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">2,460</td><td class="n">267</td><td class="n">21.7†</td>
+<td class="n bar"><span style="--w:47%"></span><b>114</b></td>
+<td class="n est">496</td><td class="n est">94</td><td class="n est">771</td><td class="n est"><b>3.19</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 66<small>Diesel · RA7</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">2,400</td><td class="n">409</td><td class="n">21.6</td>
+<td class="n bar"><span style="--w:46%"></span><b>111</b></td>
+<td class="n est">452</td><td class="n est">94</td><td class="n est">727</td><td class="n est"><b>3.30</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 92<small>Electric · RA8</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">5,040</td><td class="n">360</td><td class="n">21.0</td>
+<td class="n bar"><span style="--w:100%"></span><b>240</b></td>
+<td class="n est">996</td><td class="n est">70</td><td class="n est">1,248</td><td class="n est"><b>4.04</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 60<small>Diesel · RA8</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">2,300</td><td class="n">474</td><td class="n">21.7</td>
+<td class="n bar"><span style="--w:44%"></span><b>106</b></td>
+<td class="n est">399</td><td class="n est">94</td><td class="n est">674</td><td class="n est"><b>3.41</b></td><td class="n">–</td></tr>
+<tr><th scope="row">Class 67<small>Diesel · RA8</small></th><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc no">–</td><td class="rc ok">✓</td><td class="rc ok">✓</td><td class="rc ok">✓</td>
+<td class="n">2,385</td><td class="n">141</td><td class="n">22.5</td>
+<td class="n bar"><span style="--w:44%"></span><b>106</b></td>
+<td class="n est">481</td><td class="n est">94</td><td class="n est">756</td><td class="n est"><b>3.16</b></td><td class="n">43.7</td></tr>
+</tbody></table></div></section>
+
+<section><h2>2. Leaders on each route RA</h2>
+<p>Electrified rows use electric power for electric and bi-mode classes; non-electrified rows use diesel power only. Where the two give the same answer there is one row. The last column is the most rated kW per £1,000 of annual running cost among eligible classes.</p>
+<div class="wrap"><table style="min-width:820px"><thead><tr><th>Route</th><th>Classes first eligible here</th><th>Highest power</th><th>Highest tractive effort</th><th>Best kW per axle-t</th><th>Most kW per £k/yr</th></tr></thead><tbody>
+<tr><th scope='row'>RA1<small>Any route</small></th><td class='mut'>01, 03, 04</td><td><b>Class 03</b> <span class='mut'>152 kW</span></td><td><b>Class 04</b> <span class='mut'>69.6 kN</span></td><td><b>Class 03</b> <span class='mut'>14.9 kW/t</span></td><td class='est'><b>Class 03</b> <span class='mut'>0.55 kW/£k</span></td></tr>
+<tr><th scope='row'>RA2<small>Any route</small></th><td class='mut'>02, 05</td><td><b>Class 03</b> <span class='mut'>152 kW</span></td><td><b>Class 04</b> <span class='mut'>69.6 kN</span></td><td><b>Class 03</b> <span class='mut'>14.9 kW/t</span></td><td class='est'><b>Class 03</b> <span class='mut'>0.55 kW/£k</span></td></tr>
+<tr><th scope='row'>RA3<small>Any route</small></th><td class='mut'>none found</td><td><b>Class 03</b> <span class='mut'>152 kW</span></td><td><b>Class 04</b> <span class='mut'>69.6 kN</span></td><td><b>Class 03</b> <span class='mut'>14.9 kW/t</span></td><td class='est'><b>Class 03</b> <span class='mut'>0.55 kW/£k</span></td></tr>
+<tr><th scope='row'>RA4<small>Any route</small></th><td class='mut'>14</td><td><b>Class 14</b> <span class='mut'>485 kW</span></td><td><b>Class 14</b> <span class='mut'>137.5 kN</span></td><td><b>Class 14</b> <span class='mut'>29.5 kW/t</span></td><td class='est'><b>Class 14</b> <span class='mut'>1.36 kW/£k</span></td></tr>
+<tr><th scope='row'>RA5<small>Any route</small></th><td class='mut'>06, 08, 09, 10, 11, 12, 20, 37</td><td><b>Class 37</b> <span class='mut'>1,305 kW</span></td><td><b>Class 37</b> <span class='mut'>247 kN</span></td><td><b>Class 37</b> <span class='mut'>74.6 kW/t</span></td><td class='est'><b>Class 37</b> <span class='mut'>2.43 kW/£k</span></td></tr>
+<tr><th scope='row'>RA6<small>Electrified route</small></th><td class='mut'>07, 47, 57, 86, 87</td><td><b>Class 87</b> <span class='mut'>3,730 kW</span></td><td><b>Class 86</b> <span class='mut'>267 kN</span></td><td><b>Class 87</b> <span class='mut'>183.1 kW/t</span></td><td class='est'><b>Class 87</b> <span class='mut'>3.77 kW/£k</span></td></tr>
+<tr><th scope='row'>RA6<small>Non-electrified</small></th><td class='mut'></td><td><b>Class 57</b> <span class='mut'>2,050 kW</span></td><td><b>Class 37</b> <span class='mut'>247 kN</span></td><td><b>Class 57</b> <span class='mut'>105.1 kW/t</span></td><td class='est'><b>Class 57</b> <span class='mut'>2.98 kW/£k</span></td></tr>
+<tr><th scope='row'>RA7<small>Electrified route</small></th><td class='mut'>56, 58, 59, 66, 68, 69, 70, 88, 90, 91, 93</td><td><b>Class 91</b> <span class='mut'>4,540 kW</span></td><td><b>Class 70</b> <span class='mut'>534 kN</span></td><td><b>Class 91</b> <span class='mut'>213.0 kW/t</span></td><td class='est'><b>Class 91</b> <span class='mut'>3.95 kW/£k</span></td></tr>
+<tr><th scope='row'>RA7<small>Non-electrified</small></th><td class='mut'></td><td><b>Class 68</b> <span class='mut'>2,800 kW</span></td><td><b>Class 70</b> <span class='mut'>534 kN</span></td><td><b>Class 68</b> <span class='mut'>131.8 kW/t</span></td><td class='est'><b>Class 68</b> <span class='mut'>3.34 kW/£k</span></td></tr>
+<tr><th scope='row'>RA8<small>Electrified route</small></th><td class='mut'>60, 67, 92</td><td><b>Class 92</b> <span class='mut'>5,040 kW</span></td><td><b>Class 70</b> <span class='mut'>534 kN</span></td><td><b>Class 92</b> <span class='mut'>240.0 kW/t</span></td><td class='est'><b>Class 92</b> <span class='mut'>4.04 kW/£k</span></td></tr>
+<tr><th scope='row'>RA8<small>Non-electrified</small></th><td class='mut'></td><td><b>Class 68</b> <span class='mut'>2,800 kW</span></td><td><b>Class 70</b> <span class='mut'>534 kN</span></td><td><b>Class 68</b> <span class='mut'>131.8 kW/t</span></td><td class='est'><b>Class 60</b> <span class='mut'>3.41 kW/£k</span></td></tr>
+<tr><th scope='row'>RA9<small>Electrified route</small></th><td class='mut'>none found</td><td><b>Class 92</b> <span class='mut'>5,040 kW</span></td><td><b>Class 70</b> <span class='mut'>534 kN</span></td><td><b>Class 92</b> <span class='mut'>240.0 kW/t</span></td><td class='est'><b>Class 92</b> <span class='mut'>4.04 kW/£k</span></td></tr>
+<tr><th scope='row'>RA9<small>Non-electrified</small></th><td class='mut'></td><td><b>Class 68</b> <span class='mut'>2,800 kW</span></td><td><b>Class 70</b> <span class='mut'>534 kN</span></td><td><b>Class 68</b> <span class='mut'>131.8 kW/t</span></td><td class='est'><b>Class 60</b> <span class='mut'>3.41 kW/£k</span></td></tr>
+<tr><th scope='row'>RA10<small>Electrified route</small></th><td class='mut'>none found</td><td><b>Class 92</b> <span class='mut'>5,040 kW</span></td><td><b>Class 70</b> <span class='mut'>534 kN</span></td><td><b>Class 92</b> <span class='mut'>240.0 kW/t</span></td><td class='est'><b>Class 92</b> <span class='mut'>4.04 kW/£k</span></td></tr>
+<tr><th scope='row'>RA10<small>Non-electrified</small></th><td class='mut'></td><td><b>Class 68</b> <span class='mut'>2,800 kW</span></td><td><b>Class 70</b> <span class='mut'>534 kN</span></td><td><b>Class 68</b> <span class='mut'>131.8 kW/t</span></td><td class='est'><b>Class 60</b> <span class='mut'>3.41 kW/£k</span></td></tr>
+</tbody></table></div></section>
+
+<section><h2>3. Most power per pound of annual running cost</h2>
+<div class="wrap"><table style="min-width:640px"><thead><tr><th>Class</th><th class="n">kW</th><th class="n">Energy £k</th><th class="n">Labour £k</th><th class="n">Maint. £k</th><th class="n">Total £k/yr</th><th class="n">kW per £k/yr</th></tr></thead><tbody><tr><th scope='row'>1. Class 92<small>RA8 · Electric</small></th><td class='n'>5,040</td><td class='n'>996</td><td class='n'>181</td><td class='n'>70</td><td class='n'>1,248</td><td class='n'><b>4.04</b></td></tr><tr><th scope='row'>2. Class 91<small>RA7 · Electric</small></th><td class='n'>4,540</td><td class='n'>897</td><td class='n'>181</td><td class='n'>70</td><td class='n'>1,149</td><td class='n'><b>3.95</b></td></tr><tr><th scope='row'>3. Class 87<small>RA6 · Electric</small></th><td class='n'>3,730</td><td class='n'>737</td><td class='n'>181</td><td class='n'>70</td><td class='n'>989</td><td class='n'><b>3.77</b></td></tr><tr><th scope='row'>4. Class 90<small>RA7 · Electric</small></th><td class='n'>3,730</td><td class='n'>737</td><td class='n'>181</td><td class='n'>70</td><td class='n'>989</td><td class='n'><b>3.77</b></td></tr><tr><th scope='row'>5. Class 88<small>RA7 · Bi-mode</small></th><td class='n'>4,000</td><td class='n'>790</td><td class='n'>181</td><td class='n'>94</td><td class='n'>1,065</td><td class='n'><b>3.75</b></td></tr><tr><th scope='row'>6. Class 93<small>RA7 · Bi-mode</small></th><td class='n'>4,000</td><td class='n'>790</td><td class='n'>181</td><td class='n'>94</td><td class='n'>1,065</td><td class='n'><b>3.75</b></td></tr><tr><th scope='row'>7. Class 86<small>RA6 · Electric</small></th><td class='n'>3,013</td><td class='n'>595</td><td class='n'>181</td><td class='n'>70</td><td class='n'>847</td><td class='n'><b>3.56</b></td></tr><tr><th scope='row'>8. Class 60<small>RA8 · Diesel</small></th><td class='n'>2,300</td><td class='n'>399</td><td class='n'>181</td><td class='n'>94</td><td class='n'>674</td><td class='n'><b>3.41</b></td></tr><tr><th scope='row'>9. Class 68<small>RA7 · Diesel</small></th><td class='n'>2,800</td><td class='n'>564</td><td class='n'>181</td><td class='n'>94</td><td class='n'>839</td><td class='n'><b>3.34</b></td></tr><tr><th scope='row'>10. Class 70<small>RA7 · Diesel</small></th><td class='n'>2,750</td><td class='n'>554</td><td class='n'>181</td><td class='n'>94</td><td class='n'>829</td><td class='n'><b>3.32</b></td></tr><tr><th scope='row'>11. Class 66<small>RA7 · Diesel</small></th><td class='n'>2,400</td><td class='n'>452</td><td class='n'>181</td><td class='n'>94</td><td class='n'>727</td><td class='n'><b>3.30</b></td></tr><tr><th scope='row'>12. Class 59<small>RA7 · Diesel</small></th><td class='n'>2,500</td><td class='n'>504</td><td class='n'>181</td><td class='n'>94</td><td class='n'>779</td><td class='n'><b>3.21</b></td></tr><tr><th scope='row'>13. Class 58<small>RA7 · Diesel</small></th><td class='n'>2,460</td><td class='n'>496</td><td class='n'>181</td><td class='n'>94</td><td class='n'>771</td><td class='n'><b>3.19</b></td></tr><tr><th scope='row'>14. Class 56<small>RA7 · Diesel</small></th><td class='n'>2,424</td><td class='n'>489</td><td class='n'>181</td><td class='n'>94</td><td class='n'>764</td><td class='n'><b>3.17</b></td></tr></tbody></table></div>
+<p class="mut" style="margin-top:8px">Labour and most maintenance are fixed per locomotive, so a bigger locomotive spreads them over more kW. That is why the 3,000–5,000 kW electrics lead and the small shunters trail. All classes get the same hours and load factor, so the ranking depends on the assumed labour and maintenance figures, and the bi-modes (Classes 88 and 93) carry the diesel-class maintenance figure.</p></section>
+
+<section class="notes"><h2>Inputs, assumptions and gaps</h2><ul>
+<li><b>Operating pattern (assumed):</b> every locomotive runs 3,000 hours a year at an average 35% of rated power. Real duty cycles differ by class, and shunters would run different hours.</li>
+<li><b>Energy:</b> electricity 16.561 p/kWh, Network Rail's 2026/27 freight tariff (reported; energy and pass-through levies only, so delivery charges are missing), with 88% pantograph-to-rail efficiency (assumed). Diesel at £0.75 per litre excluding VAT (assumed; no current price found), 0.84 kg/L, and 215 g/kWh for most large diesels, 260 g/kWh under 500 kW (assumed). Classes 60 and 66 use 185 and 201 g/kWh from forum posts (low confidence).</li>
+<li><b>Labour:</b> one driver per locomotive. £74,376 is the ONS median for all UK train and tram drivers (2026 provisional, via salarytax.uk; reported), not a freight figure. I added 30% employer on-costs (assumed) and assumed 1,600 productive hours per driver, so 3,000 hours needs 1.9 drivers, £181k a year. No guard or second crew member is included.</li>
+<li><b>Maintenance share:</b> a US figure of $125,000 a year for a freight diesel locomotive and $75,000 for a yard switcher (California Air Resources Board figures on a US Department of Energy slide), converted at $1 = £0.75 (assumed). Mainline diesels and bi-modes use £94k, Class 20 uses £75k (assumed interpolation), shunters and Class 14 use £56k, and electrics 75% of the mainline diesel figure (£70k, assumed). These are US figures, not UK ones.</li>
+<li><b>Left out:</b> crew beyond one driver, lease or depreciation, insurance, overheads, and track access charges. VUC is shown separately where published.</li>
+<li>Class 04 is shown at its RA1 batch; Class 06 is RA5 and Class 07 RA6 since 1969. Class 08 mass is the midpoint of 49.8–51.8 t.</li>
+<li>RA depends on axle spacing and hammer blow as well as axle load. I took RA numbers from Wikipedia infoboxes and did not check them against Network Rail's route tables.</li>
+<li>Not covered: Classes 31, 33, 43 (HST) and 73, the one-off Class 89, Class 99 (RA unconfirmed), multiple units, and steam.</li></ul></section>
+
+<section class="notes"><h2>Sources</h2><ul>
+<li><a href="https://en.wikipedia.org/wiki/Route_availability">Wikipedia, Route availability</a>, and the Wikipedia pages for British Rail Classes 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 14, 20, 37, 47, 56, 57, 58, 59, 60, 66, 67, 68, 69, 70, 86, 87, 88, 90, 91, 92 and 93, and <a href="https://en.wikipedia.org/wiki/BR_Standard_Class_9F">BR Standard Class 9F</a>.</li>
+<li><a href="https://www.networkrail.co.uk/wp-content/uploads/2025/03/EC4T-Freight-tariff-letter-2026-27.pdf">Network Rail, EC4T freight tariff letter 2026/27</a>.</li>
+<li><a href="https://www.gov.uk/government/publications/fuel-duty-rates-for-2026-to-2027/fuel-duty-rates-2026-to-2027">GOV.UK, Fuel duty rates 2026 to 2027</a> (marked gas oil duty; not used in the cost because the diesel price is assumed all-in).</li>
+<li><a href="https://salarytax.uk/professions/train-driver">salarytax.uk, UK train driver salary 2026/27</a> (ONS ASHE provisional median).</li>
+<li><a href="https://www.energy.gov/sites/prod/files/2019/04/f62/fcto-h2-at-rail-workshop-2019-ahluwalia.pdf">US Department of Energy, hydrogen at rail workshop slides, 2019</a> (locomotive maintenance per year).</li>
+<li><a href="https://www.orr.gov.uk/media/19748/download">ORR, variable track usage charges for locomotives</a> (2009/10 prices).</li>
+<li><a href="https://www.rmweb.co.uk/forums/topic/92513-fuel-consumption/">RMweb forum thread on fuel consumption</a> (Classes 60 and 66, low confidence).</li></ul></section>
+</main>
+</body></html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cornwall c. 1860 – Pixel Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e4eaed;--ink:#1c2a33;--mut:#4d5f6b;--line:#b5c3cc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121c24;--ink:#e3ecf1;--mut:#9db0bc;--line:#2c3e4a}}
+:root[data-theme="dark"]{--bg:#121c24;--ink:#e3ecf1;--mut:#9db0bc;--line:#2c3e4a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:980px;margin:0 auto;padding:16px 14px 40px}
+h1{font:400 clamp(15px,3.6vw,22px)/1.5 "Press Start 2P",monospace;margin:8px 0 4px}
+.sub{color:var(--mut);margin:0 0 14px}
+.scroll{overflow-x:auto;border:4px solid #2b1d0e;background:#2b1d0e;box-shadow:0 0 0 2px #c9a64e}
+.map{position:relative;min-width:720px;container-type:inline-size}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.lb{position:absolute;white-space:nowrap;font-family:"Press Start 2P",monospace;color:#fff7dc;line-height:1;pointer-events:none}
+.p1,.p2{text-shadow:1px 0 #2b1d0e,-1px 0 #2b1d0e,0 1px #2b1d0e,0 -1px #2b1d0e,1px 1px #2b1d0e,-1px -1px #2b1d0e,1px -1px #2b1d0e,-1px 1px #2b1d0e}
+.p1{font-size:1.5cqw}.p2{font-size:1.1cqw}
+.ft{font-size:1cqw;color:#f1e7c0;text-shadow:1px 1px #2b1d0e}
+.sea{font-size:1.25cqw;letter-spacing:.2em;color:#d6ecf7;opacity:.85;text-shadow:1px 1px #1d3b57}
+.cty{font-size:2.2cqw;letter-spacing:.25em;color:#f7efc8;opacity:.8;text-shadow:2px 2px #2f4a22}
+h2{font:700 17px/1.3 Georgia,serif;margin:28px 0 8px}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+.leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 18px;font-size:14px}
+.sw{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:8px;border:1px solid var(--ink)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+sup{font-size:.75em}
+ol.fn{font-size:13px;color:var(--mut);padding-left:20px}
+</style></head>
+<body><main>
+<h1>Cornwall, c. 1860</h1>
+<p class="sub">A pixel map of the county after the Cornwall Railway reached Truro and Penzance, at the height of the copper and tin boom. Plymouth sits just across the Tamar in Devon.</p>
+<div class="scroll"><div class="map" id="map"><canvas id="cv" width="200" height="168" aria-label="Pixel art map of Cornwall around 1860 showing Penzance, St Ives, Camborne, St Austell and Plymouth"></canvas></div></div>
+<p class="hint">On a phone, swipe the map sideways.</p>
+
+<h2>Legend</h2>
+<div class="leg">
+<div><span class="sw" style="background:repeating-linear-gradient(90deg,#222 0 5px,#e8e0c8 5px 7px);height:5px;vertical-align:2px"></span>Railway open by 1859</div>
+<div><span class="sw" style="background:#b5533c;border-color:#2b1d0e"></span>Town or port</div>
+<div><span class="sw" style="background:#7a6552"></span>Mine engine house</div>
+<div><span class="sw" style="background:#9a7550"></span>Mining district</div>
+<div><span class="sw" style="background:#d6d1ba"></span>China clay country</div>
+<div><span class="sw" style="background:#7c7a4a"></span>Moor and granite upland</div>
+<div><span class="sw" style="background:#78a14b"></span>Farmland and valley woods</div>
+</div>
+
+<h2>The five places</h2>
+<div class="tw"><table>
+<thead><tr><th>Place</th><th>In c. 1860</th><th>Railway</th></tr></thead>
+<tbody>
+<tr><td>Penzance</td><td>Western terminus and market town on Mount's Bay</td><td>West Cornwall Railway, Truro to Penzance, 1852<sup>1</sup></td></tr>
+<tr><td>St Ives</td><td>Pilchard fishing port beside the Penwith mines</td><td>None until the branch of 1877<sup>2</sup></td></tr>
+<tr><td>Camborne</td><td>Centre of the Camborne–Redruth mining district, home of Dolcoath</td><td>On the West Cornwall line; earlier Hayle Railway ore line, 1837<sup>1</sup></td></tr>
+<tr><td>St Austell</td><td>Hub of the Hensbarrow china clay trade; Par and Charlestown ship the clay</td><td>Cornwall Railway, opened to Truro 1859<sup>3</sup></td></tr>
+<tr><td>Plymouth</td><td>In Devon. Naval port with the Devonport dockyard, and the starting point of the Cornwall Railway</td><td>Brunel's Royal Albert Bridge over the Tamar, 1859<sup>3</sup></td></tr>
+</tbody></table></div>
+
+<h2>Notes and sources</h2>
+<ol class="fn">
+<li>West Cornwall Railway (Truro to Penzance, 1852) and the Hayle Railway (1837): standard Cornish railway histories; check dates against Kresen Kernow (Cornwall archive) material.</li>
+<li>The St Ives branch from St Erth opened in 1877, after this map's date, so St Ives is shown without rail.</li>
+<li>Cornwall Railway opened Plymouth to Truro in 1859 and crosses the Tamar on the Royal Albert Bridge at Saltash (Historic England listing).</li>
+<li>Mining landscape: the Cornwall and West Devon Mining Landscape World Heritage Site (UNESCO, 2006) covers the Camborne–Redruth, St Just, St Agnes, Caradon and Tamar Valley areas shown here.</li>
+<li>Accuracy: the coastline is hand-plotted from latitude and longitude at roughly 0.7 km per pixel and simplified. It is a faithful layout of places, rivers and railways, not a survey. Check fine detail against Ordnance Survey maps of the period.</li>
+</ol>
+</main>
+<script>
+(function(){
+const W=200,H=168,LON0=-5.85,LAT0=50.95,SX=100,SY=156.3;
+const P=(lo,la)=>[(lo-LON0)*SX,(LAT0-la)*SY];
+const coast=[[-3.85,50.95],[-4.55,50.95],[-4.555,50.90],[-4.55,50.83],[-4.63,50.75],[-4.69,50.69],[-4.76,50.665],[-4.83,50.595],[-4.93,50.585],[-4.945,50.565],[-4.97,50.575],[-5.03,50.555],[-5.03,50.49],[-5.07,50.43],[-5.12,50.405],[-5.17,50.345],[-5.23,50.32],[-5.30,50.265],[-5.40,50.245],[-5.42,50.215],[-5.46,50.225],[-5.485,50.215],[-5.58,50.19],[-5.67,50.17],[-5.71,50.13],[-5.70,50.08],[-5.715,50.07],[-5.67,50.04],[-5.60,50.045],[-5.55,50.07],[-5.545,50.11],[-5.50,50.125],[-5.41,50.10],[-5.32,50.08],[-5.265,50.02],[-5.205,49.96],[-5.175,49.99],[-5.095,50.025],[-5.04,50.045],[-5.02,50.08],[-5.07,50.10],[-5.06,50.12],[-5.04,50.145],[-4.95,50.14],[-4.88,50.19],[-4.82,50.22],[-4.79,50.27],[-4.76,50.30],[-4.70,50.345],[-4.69,50.31],[-4.64,50.33],[-4.52,50.325],[-4.45,50.35],[-4.35,50.34],[-4.225,50.315],[-4.19,50.335],[-4.175,50.355],[-4.165,50.365],[-4.14,50.362],[-4.12,50.355],[-4.09,50.315],[-4.0,50.31],[-3.9,50.275],[-3.85,50.265]];
+const oc=document.createElement('canvas');oc.width=W;oc.height=H;const o=oc.getContext('2d');
+o.fillStyle='#000';o.beginPath();coast.forEach(([a,b],i)=>{const[x,y]=P(a,b);i?o.lineTo(x,y):o.moveTo(x,y)});o.closePath();o.fill();
+const od=o.getImageData(0,0,W,H).data,G=new Uint8Array(W*H);
+for(let i=0;i<W*H;i++)G[i]=od[i*4+3]>110?1:0;
+function bres(x0,y0,x1,y1,f){x0=Math.round(x0);y0=Math.round(y0);x1=Math.round(x1);y1=Math.round(y1);let dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1,e=dx+dy;for(;;){f(x0,y0);if(x0===x1&&y0===y1)break;const e2=2*e;if(e2>=dy){e+=dy;x0+=sx}if(e2<=dx){e+=dx;y0+=sy}}}
+function river(pts,r){const q=pts.map(p=>P(p[0],p[1]));for(let i=0;i<q.length-1;i++)bres(q[i][0],q[i][1],q[i+1][0],q[i+1][1],(x,y)=>{for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){if(a*a+b*b<=r*r+.5){const X=x+a,Y=y+b;if(X>=0&&Y>=0&&X<W&&Y<H&&G[Y*W+X]===1)G[Y*W+X]=2}}})}
+river([[-4.17,50.36],[-4.19,50.385],[-4.215,50.41]],1.5);
+river([[-4.215,50.41],[-4.205,50.45],[-4.20,50.50],[-4.22,50.525]],1);
+river([[-4.22,50.525],[-4.28,50.58],[-4.35,50.64],[-4.38,50.72],[-4.44,50.80],[-4.52,50.87]],0);
+river([[-5.00,50.14],[-5.02,50.17],[-5.03,50.20]],1.5);
+river([[-5.03,50.20],[-5.045,50.23],[-5.05,50.265]],1);
+river([[-5.04,50.15],[-5.09,50.17]],0);
+river([[-5.09,50.09],[-5.17,50.09]],1);
+river([[-4.64,50.325],[-4.64,50.37],[-4.665,50.405]],1);
+river([[-4.935,50.56],[-4.92,50.53],[-4.84,50.515]],1.5);
+river([[-5.43,50.215],[-5.43,50.19]],1);
+river([[-4.16,50.36],[-4.10,50.39]],0);
+const D=new Int16Array(W*H).fill(-1),q=[];
+for(let i=0;i<W*H;i++)if(G[i]===1){D[i]=0;q.push(i)}
+for(let h=0;h<q.length;h++){const i=q[h],x=i%W,y=(i/W)|0;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const X=x+a,Y=y+b;if(X<0||Y<0||X>=W||Y>=H)continue;const j=Y*W+X;if(D[j]<0){D[j]=D[i]+1;q.push(j)}}}
+const hx={};function C(h){return hx[h]||(hx[h]=[parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)])}
+const img=new ImageData(W,H),B=img.data;
+function px(x,y,h){x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=W||y>=H)return;const c=C(h),i=(y*W+x)*4;B[i]=c[0];B[i+1]=c[1];B[i+2]=c[2];B[i+3]=255}
+function hs(x,y){let h=Math.imul(x,374761393)^Math.imul(y,668265263);h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)%1000/1000}
+function vn(x,y){const x0=Math.floor(x),y0=Math.floor(y),fx=x-x0,fy=y-y0,s=t=>t*t*(3-2*t),a=hs(x0,y0),b=hs(x0+1,y0),c=hs(x0,y0+1),d=hs(x0+1,y0+1);return(a+(b-a)*s(fx))*(1-s(fy))+(c+(d-c)*s(fx))*s(fy)}
+const ell=(lo,la,rx,ry)=>{const c=P(lo,la);return(x,y)=>((x-c[0])/rx)**2+((y-c[1])/ry)**2};
+const moor=[ell(-4.58,50.55,15,12),ell(-3.95,50.58,24,18),ell(-5.18,50.17,7,6),ell(-5.60,50.165,13,4.5),ell(-5.2,50.0,7,5)];
+const mine=[ell(-5.24,50.225,11,5),ell(-5.69,50.125,3,6),ell(-5.21,50.305,5,3),ell(-4.42,50.515,3,3),ell(-4.21,50.565,3,3),ell(-4.70,50.37,3,3)];
+const clay=[ell(-4.82,50.395,7,6)];
+const inZ=(L,x,y)=>L.some(f=>f(x,y)+(vn(x/3,y/3)-.5)*.7<1);
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,g=G[i],n=hs(x,y);let c;
+if(g===0){const d=D[i];c=d<=1?(n<.55?'#c4e3ec':'#8ec3d9'):d<=3?(n<.12?'#7fb5d2':'#5f9cc4'):d<=8?'#4b86b4':'#3b719f';if(d>3&&(x+((y>>1)*3))%9===0&&n<.5)c=d<=8?'#5d97c0':'#4d84b2'}
+else if(g===2)c=n<.2?'#7fb5d2':'#5a97c0';
+else{const nb=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>{const X=x+a,Y=y+b;return X>=0&&Y>=0&&X<W&&Y<H&&G[Y*W+X]===0});
+if(nb)c=n<.6?'#dcc98f':'#a08862';
+else if(inZ(mine,x,y))c=n<.5?'#9a7550':n<.8?'#7d6248':'#b08b5f';
+else if(inZ(clay,x,y))c=n<.6?'#d6d1ba':'#b6b78a';
+else if(inZ(moor,x,y))c=n<.45?'#8b8a52':n<.8?'#7c7a4a':'#85705f';
+else{const f=hs((x>>2)+11,(y>>2)+7);c=f<.33?'#78a14b':f<.66?'#86ac55':'#6e9a47';if((x%4===0||y%4===0)&&n<.3)c='#5e8a3e';if(vn(x/5+3,y/5)>.68&&n<.85)c=n<.4?'#44703a':'#4f7b3c'}}
+px(x,y,c)}
+function path(pts,f){const q=pts.map(p=>P(p[0],p[1]));let k=0;for(let i=0;i<q.length-1;i++)bres(q[i][0],q[i][1],q[i+1][0],q[i+1][1],(x,y)=>{f(x,y,k++)})}
+const rail=[[-4.13,50.375],[-4.185,50.395],[-4.215,50.408],[-4.40,50.43],[-4.465,50.455],[-4.55,50.44],[-4.66,50.435],[-4.665,50.405],[-4.70,50.355],[-4.79,50.338],[-4.95,50.30],[-5.05,50.265],[-5.16,50.25],[-5.225,50.235],[-5.30,50.213],[-5.42,50.186],[-5.45,50.17],[-5.47,50.135],[-5.535,50.12]];
+const railE=[[-4.13,50.375],[-4.05,50.385],[-3.92,50.395],[-3.85,50.40]];
+[rail,railE].forEach(r=>path(r,(x,y,k)=>px(x,y,k%4===0?'#e8e0c8':'#222222')));
+function spr(rows,m,cx,cy,bottom){const h=rows.length,w=rows[0].length,t=bottom?cy-h+1:cy-(h>>1);rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(m[ch])px(cx-(w>>1)+i,t+j,m[ch])}))}
+const tw={w:'#ece8d8',s:'#b6b78a'};
+[[-4.84,50.39],[-4.80,50.40],[-4.87,50.385],[-4.82,50.37]].forEach(([a,b])=>{const p=P(a,b);spr(['.w.','www'],tw,p[0],p[1],1)});
+const mm={h:'#7a6552',c:'#2e221a'};
+[[-5.265,50.205],[-5.24,50.225],[-5.28,50.245],[-5.17,50.255],[-5.17,50.22],[-5.20,50.20],[-5.69,50.13],[-5.69,50.15],[-5.20,50.31],[-5.225,50.295],[-4.42,50.515],[-4.69,50.375],[-4.21,50.565],[-5.31,50.235]].forEach(([a,b])=>{const p=P(a,b);spr(['..c.','..c.','hhc.','hhh.','hhh.'],mm,p[0],p[1],1)});
+const T=[["Penzance",-5.535,50.119,1,'b'],["St Ives",-5.48,50.211,1,'t'],["Camborne",-5.31,50.213,1,'b'],["St Austell",-4.79,50.337,1,'l'],["Plymouth",-4.13,50.375,1,'r'],["Truro",-5.05,50.265,2,'t'],["Falmouth",-5.07,50.152,2,'l'],["Redruth",-5.225,50.235,2,'t'],["Hayle",-5.42,50.186,2,'b'],["Bodmin",-4.72,50.47,2,'r'],["Liskeard",-4.465,50.455,2,'t'],["Launceston",-4.36,50.635,2,'r'],["Bude",-4.555,50.83,2,'l'],["Padstow",-4.94,50.545,2,'l'],["Newquay",-5.075,50.415,2,'l'],["Fowey",-4.64,50.335,2,'r'],["Saltash",-4.21,50.41,2,'l']];
+const tm={d:'#2b1d0e',r:'#b5533c',w:'#f0d9a8'};
+T.forEach(t=>{const p=P(t[1],t[2]);t.p=p;spr(t[3]===1?['ddddd','drrrd','drwrd','drrrd','ddddd']:['ddd','drd','ddd'],tm,p[0],p[1])});
+const sm={m:'#2b1d0e',w:'#f4efe0',b:'#6b4a2a'};
+[[-4.17,50.325],[-5.50,50.08],[-4.98,50.10],[-5.46,50.27],[-5.15,50.45],[-4.75,50.05],[-4.4,50.2]].forEach(([a,b])=>{const p=P(a,b);spr(['..m..','.wmw.','wwmww','..m..','bbbbb'],sm,p[0],p[1])});
+const cx=182,cy=146;
+for(let j=-7;j<=7;j++)px(cx,cy+j,'#f2e6c4');for(let i=-5;i<=5;i++)px(cx+i,cy,'#f2e6c4');
+px(cx,cy-9,'#c0392b');for(let i=-1;i<=1;i++)px(cx+i,cy-8,'#c0392b');for(let i=-2;i<=2;i++)px(cx+i,cy-7,'#c0392b');
+[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>px(cx+a,cy+b,'#f2e6c4'));
+for(let k=0;k<4;k++)for(let j=0;j<2;j++)for(let i=0;i<11;i++)px(126+k*11+i,159+j,k%2?'#f2e6c4':'#2b1d0e');
+ctxDraw();
+function ctxDraw(){document.getElementById('cv').getContext('2d').putImageData(img,0,0)}
+const M=document.getElementById('map'),A={r:[0,-50,4,0],l:[-100,-50,-4,0],t:[-50,-100,0,-4],b:[-50,0,0,4],c:[-50,-50,0,0]};
+function lab(t,x,y,cls,s){const e=document.createElement('span'),a=A[s||'c'];e.className='lb '+cls;e.textContent=t;e.style.left=((x+a[2])/W*100)+'%';e.style.top=((y+a[3])/H*100)+'%';e.style.transform='translate('+a[0]+'%,'+a[1]+'%)';M.appendChild(e)}
+T.forEach(t=>lab(t[0],t.p[0],t.p[1],'p'+t[3],t[4]));
+let p=P(-4.95,50.455);lab('CORNWALL',p[0],p[1],'cty');
+p=P(-5.82,50.46);lab('Atlantic Ocean',p[0],p[1],'sea','r');
+p=P(-4.55,50.12);lab('English Channel',p[0],p[1],'sea');
+p=P(-3.95,50.58);lab('Dartmoor',p[0],p[1],'ft','l');
+p=P(-4.58,50.555);lab('Bodmin Moor',p[0],p[1],'ft');
+p=P(-4.83,50.43);lab('China Clay',p[0],p[1],'ft');
+p=P(-5.715,50.07);lab("Land's End",p[0],p[1],'ft','b');
+p=P(-5.2,49.97);lab('The Lizard',p[0],p[1],'ft','r');
+lab('N',cx,cy-12,'p2');lab('20 miles',148.5,157,'p2','t');
+})();
+</script></body></html>

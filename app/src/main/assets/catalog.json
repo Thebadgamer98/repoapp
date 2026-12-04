@@ -1,0 +1,447 @@
+[
+ {
+  "id": "jamaica-railway",
+  "title": "Jamaica Railway",
+  "blurb": "Wikipedia-style reference on Jamaica's railways, built chiefly on Due (1985): construction, finances, traffic and decline.",
+  "region": "Caribbean",
+  "era": "1845–present",
+  "kind": "Reference",
+  "tags": [
+   "jamaica",
+   "colonial",
+   "bauxite"
+  ],
+  "sizeKb": 137,
+  "source": "038823a7-c79d-4b1e-868c-8a8a689250eb"
+ },
+ {
+  "id": "plymouth-railways",
+  "title": "Plymouth's Railways, 1823–1971",
+  "blurb": "Two railway camps, one harbour: how GWR and LSWR rivalry built Plymouth's lines, the branches and the liner race, in six stage maps.",
+  "region": "United Kingdom",
+  "era": "1823–1971",
+  "kind": "Report",
+  "tags": [
+   "devon",
+   "gwr",
+   "lswr",
+   "maps"
+  ],
+  "sizeKb": 264,
+  "source": "f6c0ee57-8b9c-4403-ad53-1bfb0e4a0567"
+ },
+ {
+  "id": "cornwall-first-railways",
+  "title": "Cornwall's First Railways, 1809–1863",
+  "blurb": "Tramroads built to haul copper, a steam railway nobody could afford to finish, and a main line the 1840s mania almost killed.",
+  "region": "United Kingdom",
+  "era": "1809–1863",
+  "kind": "Report",
+  "tags": [
+   "cornwall",
+   "tramroads",
+   "mining",
+   "maps"
+  ],
+  "sizeKb": 548,
+  "source": "5f19c6dc-ad6b-4122-bab9-72f04ca7aa6b"
+ },
+ {
+  "id": "tacoma-rail",
+  "title": "Tacoma Rail: a city-owned railroad",
+  "blurb": "From a trolley over the 11th Street Bridge to Port of Tacoma container switching, and a 131-mile rural line the city bought and sold.",
+  "region": "Pacific Northwest",
+  "era": "1914–2024",
+  "kind": "Report",
+  "tags": [
+   "washington",
+   "municipal",
+   "port"
+  ],
+  "sizeKb": 38,
+  "source": "e47f1496-f972-4929-b325-36c5d3f5d1af"
+ },
+ {
+  "id": "bay-area-terrain-map",
+  "title": "Bay Area Railways at Their Peak: Terrain Map",
+  "blurb": "Zoomable terrain-shaded pixel map of every major Bay Area railway at its peak.",
+  "region": "San Francisco Bay Area",
+  "era": "1860–1950",
+  "kind": "Map",
+  "tags": [
+   "map",
+   "terrain",
+   "zoomable"
+  ],
+  "sizeKb": 1104,
+  "source": "e9e29b53-c619-4d88-8e3b-82cbe6f7c194"
+ },
+ {
+  "id": "astoria-corridor-map",
+  "title": "Astoria Rail Corridor Map",
+  "blurb": "Track from OpenHistoricalMap over an OpenStreetMap base, with town circles sized by census population.",
+  "region": "Pacific Northwest",
+  "era": "1890s–present",
+  "kind": "Map",
+  "tags": [
+   "oregon",
+   "osm",
+   "ohm",
+   "map"
+  ],
+  "sizeKb": 1458,
+  "source": "305339fe-5e5d-4731-b089-88c877bfdff5"
+ },
+ {
+  "id": "loco-stat-blocks",
+  "title": "Locomotive and Railcar Stat Blocks",
+  "blurb": "Steam, diesel, EMU, light rail and tram: specifications, modelled acceleration and stop spacing, and capital costs.",
+  "region": "Reference",
+  "era": "1830–present",
+  "kind": "Reference",
+  "tags": [
+   "locomotives",
+   "specs",
+   "costs"
+  ],
+  "sizeKb": 39,
+  "source": "ef76fa94-3a94-4b0a-8a09-b81429475f8d"
+ },
+ {
+  "id": "astoria-oregon",
+  "title": "Astoria, Oregon: Rise and Fall at the River's Mouth",
+  "blurb": "A fur post, a salmon capital and a railroad terminus, told through its transport and the statistics that recorded it.",
+  "region": "Pacific Northwest",
+  "era": "1811–present",
+  "kind": "Report",
+  "tags": [
+   "oregon",
+   "salmon",
+   "columbia river"
+  ],
+  "sizeKb": 164,
+  "source": "fc556187-95f9-4f89-b150-f8395ec1dfc7"
+ },
+ {
+  "id": "bay-area-freight",
+  "title": "Bay Area Freight History",
+  "blurb": "Goods by mode, 1769 to today: what the Bay grew, made and shipped, and where the handoffs happened.",
+  "region": "San Francisco Bay Area",
+  "era": "1769–present",
+  "kind": "Report",
+  "tags": [
+   "freight",
+   "ports",
+   "intermodal"
+  ],
+  "sizeKb": 59,
+  "source": "81216df1-2452-4525-acab-e18b62090ffb"
+ },
+ {
+  "id": "bay-area-pixel-map",
+  "title": "Bay Area Railways at Their Peak: Pixel Map",
+  "blurb": "Schematic pixel map of the Bay Area's railways at their peak, system by system.",
+  "region": "San Francisco Bay Area",
+  "era": "1860–1950",
+  "kind": "Map",
+  "tags": [
+   "map",
+   "schematic"
+  ],
+  "sizeKb": 79,
+  "source": "480a6673-9b54-4862-9453-1a1c0312287d"
+ },
+ {
+  "id": "san-jose-streetcars",
+  "title": "San Jose's Street Railways, 1868–1938",
+  "blurb": "From Bishop's horsecars to the last electric car on April 10, 1938, with depots, Greyhound and the feeding interurbans.",
+  "region": "San Francisco Bay Area",
+  "era": "1868–1938",
+  "kind": "Report",
+  "tags": [
+   "streetcars",
+   "santa clara valley"
+  ],
+  "sizeKb": 124,
+  "source": "8d3a42a6-8d06-4732-96e7-273e24e6d705"
+ },
+ {
+  "id": "cornwall-pixel-map",
+  "title": "Cornwall c. 1860: Pixel Map",
+  "blurb": "Pixel map of the county after the Cornwall Railway reached Truro and Penzance, at the height of the copper and tin boom.",
+  "region": "United Kingdom",
+  "era": "c. 1860",
+  "kind": "Map",
+  "tags": [
+   "cornwall",
+   "map"
+  ],
+  "sizeKb": 13,
+  "source": "781c9aec-e764-4dc7-8505-b58b229e8225"
+ },
+ {
+  "id": "tirisfal-glades",
+  "title": "Tirisfal Glades Railways, 1783–1899",
+  "blurb": "What if the Undercity's home zone were a late-Victorian English industrial county? Rail, light rail, tramways and navigations, with the money worked out.",
+  "region": "Alt-history",
+  "era": "1783–1899",
+  "kind": "Report",
+  "tags": [
+   "warcraft",
+   "what-if",
+   "finance"
+  ],
+  "sizeKb": 145,
+  "source": "b31fb3cd-8ad0-4251-bf58-767dff70aa7f"
+ },
+ {
+  "id": "petaluma-santa-rosa",
+  "title": "Petaluma & Santa Rosa Railway, 1903–1932",
+  "blurb": "An electric interurban, an egg-and-apple freight economy, and seven years of falling ridership against stubborn costs.",
+  "region": "San Francisco Bay Area",
+  "era": "1903–1932",
+  "kind": "Report",
+  "tags": [
+   "interurban",
+   "sonoma",
+   "freight"
+  ],
+  "sizeKb": 55,
+  "source": "44a66bcf-df69-4e10-805b-c66f6caf696d"
+ },
+ {
+  "id": "metropolitan-railway",
+  "title": "The Metropolitan Railway",
+  "blurb": "An underground passenger line that was also a country main line: finance, freight, suburbs and the long retreat.",
+  "region": "United Kingdom",
+  "era": "1863–1933",
+  "kind": "Report",
+  "tags": [
+   "london",
+   "underground",
+   "metroland"
+  ],
+  "sizeKb": 91,
+  "source": "e602d1c1-07e6-4a65-951e-f1b4fe012227"
+ },
+ {
+  "id": "us-military-railroads",
+  "title": "United States Military Railroads",
+  "blurb": "How a seven-mile line grew into a $42 million, 2,105-mile railroad run by 25,000 men, from McCallum's 1866 report.",
+  "region": "United States",
+  "era": "1861–1866",
+  "kind": "Report",
+  "tags": [
+   "civil war",
+   "mccallum",
+   "finance"
+  ],
+  "sizeKb": 389,
+  "source": "e3efb043-7cfa-488f-98a4-aa6cb8da33d1"
+ },
+ {
+  "id": "waverley-route",
+  "title": "The Waverley Route and the Borders Railway",
+  "blurb": "A 98-mile main line built to beat a rival, closed in 1969 amid competing loss figures, and half-reopened in 2015 for £294 million.",
+  "region": "United Kingdom",
+  "era": "1862–2015",
+  "kind": "Report",
+  "tags": [
+   "scotland",
+   "closure",
+   "reopening"
+  ],
+  "sizeKb": 79,
+  "source": "9da8e095-004a-4b5c-9955-2ff4f70b6f18"
+ },
+ {
+  "id": "iowa-traction",
+  "title": "Iowa Traction Railway",
+  "blurb": "The last working interurban freight railroad in North America, and why it still runs on 600-volt overhead wire.",
+  "region": "Midwest USA",
+  "era": "1904–present",
+  "kind": "Report",
+  "tags": [
+   "iowa",
+   "electric",
+   "freight"
+  ],
+  "sizeKb": 47,
+  "source": "b9b4d687-37a6-44ce-b7ed-fa41633e44c4"
+ },
+ {
+  "id": "class-leader-histories",
+  "title": "Class Leader Histories",
+  "blurb": "Short service histories of the British locomotive classes that lead each route-availability row, each with one real line story.",
+  "region": "United Kingdom",
+  "era": "1900s–present",
+  "kind": "Reference",
+  "tags": [
+   "locomotives",
+   "route availability"
+  ],
+  "sizeKb": 33,
+  "source": "5886dcb6-bbcf-4c13-8872-af31ac72ff15"
+ },
+ {
+  "id": "british-ra-matrix",
+  "title": "British RA Locomotive Matrix",
+  "blurb": "Locomotive classes against Route Availability RA1–RA10, with per-route leaders and rated kW per £ of annual running cost.",
+  "region": "United Kingdom",
+  "era": "present",
+  "kind": "Reference",
+  "tags": [
+   "locomotives",
+   "costs",
+   "route availability"
+  ],
+  "sizeKb": 37,
+  "source": "c33600d7-6271-4d3a-91a0-d68639987e49"
+ },
+ {
+  "id": "humboldt-bay-rails",
+  "title": "Humboldt Bay Rails",
+  "blurb": "Streetcars, intercity passenger service and freight around Eureka, 1855 to 1998, with the money and traffic behind them.",
+  "region": "Pacific Northwest",
+  "era": "1855–1998",
+  "kind": "Report",
+  "tags": [
+   "california",
+   "eureka",
+   "redwood"
+  ],
+  "sizeKb": 84,
+  "source": "5d096945-906e-428a-888a-1461e2f6e3ff"
+ },
+ {
+  "id": "humboldt-bay-map",
+  "title": "Humboldt Bay Rail Map",
+  "blurb": "Six-panel schematic map of railroads around Eureka and Humboldt Bay, 1885 to 2026, with segment dates and source conflicts.",
+  "region": "Pacific Northwest",
+  "era": "1885–2026",
+  "kind": "Map",
+  "tags": [
+   "california",
+   "map"
+  ],
+  "sizeKb": 46,
+  "source": "7104d3e0-ae19-470a-a070-839cbd30e7fe"
+ },
+ {
+  "id": "cuban-railroads",
+  "title": "Cuban Railroads, 1901",
+  "blurb": "Carlson's 1901 report: 124 railroads, their history, traffic, finances and recommended outcomes.",
+  "region": "Caribbean",
+  "era": "1837–1901",
+  "kind": "Report",
+  "tags": [
+   "cuba",
+   "carlson",
+   "finance"
+  ],
+  "sizeKb": 71,
+  "source": "45e417d1-d7fd-4ad0-beb5-e5879d9e231e"
+ },
+ {
+  "id": "flint-corunna",
+  "title": "Flint–Corunna Interurban",
+  "blurb": "Route choice, survey method, grades and a recomputed right-of-way land table from a 1916 thesis.",
+  "region": "Midwest USA",
+  "era": "1916",
+  "kind": "Report",
+  "tags": [
+   "michigan",
+   "survey",
+   "interurban"
+  ],
+  "sizeKb": 22,
+  "source": "2355e321-980b-4ea2-adc9-526fe186154f"
+ },
+ {
+  "id": "sf-street-railway",
+  "title": "San Francisco's Street Railway Problem",
+  "blurb": "In 1927 the city weighed 233 miles of private streetcar track, 28 staggered franchise expirations and a 5-cent fare.",
+  "region": "San Francisco Bay Area",
+  "era": "1927",
+  "kind": "Report",
+  "tags": [
+   "muni",
+   "wilcox",
+   "franchises"
+  ],
+  "sizeKb": 54,
+  "source": "b74f6e75-235f-459b-855e-04da6c4e03e7"
+ },
+ {
+  "id": "john-stanley-of-mann",
+  "title": "Sir John Stanley of Mann",
+  "blurb": "Offices, income, expenses and benefits of the first Stanley lord of the Isle of Man, c. 1350–1414.",
+  "region": "United Kingdom",
+  "era": "c. 1350–1414",
+  "kind": "Reference",
+  "tags": [
+   "medieval",
+   "isle of man",
+   "finance"
+  ],
+  "sizeKb": 36,
+  "source": "19fa25b2-5e32-4047-819c-a615b4ecd170"
+ },
+ {
+  "id": "light-railways-cost",
+  "title": "Light Railways: Cost, Stories, Impact",
+  "blurb": "Animated explainer on what light railways cost, the stories behind them and what they did for their districts.",
+  "region": "United Kingdom",
+  "era": "1890s–1930s",
+  "kind": "Explainer",
+  "tags": [
+   "light railways",
+   "animated"
+  ],
+  "sizeKb": 21,
+  "source": "b03b5b95-5693-494b-9a50-07f83d5cb286"
+ },
+ {
+  "id": "light-railways-england",
+  "title": "Light Railways in England and Cornwall",
+  "blurb": "Late-Victorian rural depression and the 1896 Light Railways Act: how cheap lines were meant to rescue the countryside.",
+  "region": "United Kingdom",
+  "era": "1890s–1930s",
+  "kind": "Report",
+  "tags": [
+   "light railways",
+   "cornwall"
+  ],
+  "sizeKb": 13,
+  "source": "7cdea0f6-5a68-4600-a353-2e06d7b4a065"
+ },
+ {
+  "id": "peninsula-railroad",
+  "title": "The Railroad That Built the Peninsula",
+  "blurb": "How a single line from San Francisco to San Jose shaped the towns of the Peninsula.",
+  "region": "San Francisco Bay Area",
+  "era": "1860–1900",
+  "kind": "Explainer",
+  "tags": [
+   "peninsula",
+   "towns"
+  ],
+  "sizeKb": 13,
+  "source": "7e26b7d6-1c66-4129-9baa-0466abb6675a"
+ },
+ {
+  "id": "sf-sj-railroad",
+  "title": "San Francisco & San Jose Railroad, 1860–1870",
+  "blurb": "An explainer in motion: how the Peninsula's first railroad was financed, built, absorbed, and what it did for the region.",
+  "region": "San Francisco Bay Area",
+  "era": "1860–1870",
+  "kind": "Explainer",
+  "tags": [
+   "peninsula",
+   "finance",
+   "animated"
+  ],
+  "sizeKb": 10,
+  "source": "b3983288-23d0-4ce8-a5d6-ed97fc86adc7"
+ }
+]
