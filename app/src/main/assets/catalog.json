@@ -1698,18 +1698,93 @@
  },
  {
   "id": "sf-street-railway",
-  "title": "San Francisco's Street Railway Problem",
-  "blurb": "In 1927 the city weighed 233 miles of private streetcar track, 28 staggered franchise expirations and a 5-cent fare.",
+  "title": "San Francisco street railways, 1927 (Wilcox report)",
+  "blurb": "233 miles of private streetcar track, 28 franchise expiry dates and a 5-cent fare: the Wilcox survey's findings on what the city could buy, run and afford.",
   "region": "San Francisco Bay Area",
-  "era": "1927",
-  "kind": "Report",
+  "era": "1912–1947",
+  "kind": "Source report",
   "tags": [
-   "muni",
-   "wilcox",
-   "franchises"
+   "san francisco",
+   "streetcars",
+   "franchises",
+   "municipal railway",
+   "market street railway",
+   "cable cars",
+   "valuation"
   ],
-  "sizeKb": 54,
-  "source": "b74f6e75-235f-459b-855e-04da6c4e03e7"
+  "sizeKb": 88,
+  "source": "b74f6e75-235f-459b-855e-04da6c4e03e7",
+  "shortDesc": "1927 survey of San Francisco's expiring streetcar franchises",
+  "coords": {
+   "lat": 37.785,
+   "lon": -122.42
+  },
+  "places": [
+   {
+    "name": "Market Street",
+    "lat": 37.787,
+    "lon": -122.404,
+    "section": "franchise-expirations"
+   },
+   {
+    "name": "Ferry Building",
+    "lat": 37.795,
+    "lon": -122.393,
+    "section": "case-study-route-economics"
+   },
+   {
+    "name": "California Street (cable)",
+    "lat": 37.792,
+    "lon": -122.408,
+    "section": "recommendations"
+   },
+   {
+    "name": "Mission Street",
+    "lat": 37.76,
+    "lon": -122.419,
+    "section": "network"
+   },
+   {
+    "name": "Haight Street",
+    "lat": 37.77,
+    "lon": -122.445,
+    "section": "network"
+   },
+   {
+    "name": "Valencia Street",
+    "lat": 37.759,
+    "lon": -122.421,
+    "section": "case-study-route-economics"
+   },
+   {
+    "name": "Lincoln Way",
+    "lat": 37.765,
+    "lon": -122.47,
+    "section": "disputed-dates"
+   }
+  ],
+  "related": [
+   "san-jose-streetcars",
+   "sf-sj-railroad",
+   "cuban-railroads",
+   "bay-area-freight"
+  ],
+  "categories": [
+   "Streetcars in San Francisco",
+   "San Francisco Municipal Railway",
+   "Primary sources",
+   "Municipal ownership of transit"
+  ],
+  "converted": true,
+  "leadImage": {
+   "file": "lead/sf-street-railway.svg",
+   "caption": "Single-track miles of Market Street Railway whose franchises expired each year: 105 miles, 45% of the network, in 1929 alone. From the report's franchise table (p. 106).",
+   "alt": "Bar chart of single-track miles of franchise expiring by year from 1929 to 1947. The 1929 bar, in red, reaches 105 miles; later years are much smaller, the next largest being 39 miles in 1940.",
+   "thumb": "lead/sf-street-railway.png",
+   "thumbDark": "lead/sf-street-railway-dark.png",
+   "hero": "lead/sf-street-railway-hero.jpg",
+   "heroDark": "lead/sf-street-railway-hero-dark.jpg"
+  }
  },
  {
   "id": "john-stanley-of-mann",

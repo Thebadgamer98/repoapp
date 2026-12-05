@@ -1,0 +1,4 @@
+svg .tt{fill:var(--ink)}
+svg .mono{font-family:var(--mono);font-size:11px}
+:root{--grid:#e3e8eb;--pos:#2a78d6;--neg:#eb6834;--r1:#0d366b;--r2:#1c5cab;--r3:#3987e5;--r4:#86b6ef;--r5:#b7d3f6;--r6:var(--muted)}
+@media (prefers-color-scheme:dark){:root{--grid:#232f38;--pos:#3987e5;--neg:#d95926;--r1:#cde2fb;--r2:#9ec5f4;--r3:#5598e7;--r4:#2a78d6;--r5:#1c5cab}}
