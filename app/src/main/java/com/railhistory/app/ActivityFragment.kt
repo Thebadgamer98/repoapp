@@ -63,7 +63,7 @@ class ActivityFragment : Fragment(R.layout.fragment_activity) {
         rows.add(Row.Custom(R.layout.item_stat_month) { v ->
             v.findViewById<TextView>(R.id.statRead).text = readIds.size.toString()
             v.findViewById<TextView>(R.id.statSaved).text = savedThisMonth.toString()
-            v.findViewById<BarChartView>(R.id.statBars).values = buckets.take(weeksSoFar)
+            v.findViewById<BarChartView>(R.id.statBars).values = buckets.toList()
         })
         rows.add(Row.Custom(R.layout.item_stat_cats) { v ->
             val box = v.findViewById<LinearLayout>(R.id.statCats)

@@ -26,8 +26,9 @@ for mode in light dark; do
 
   start --ez rh.seed true;                                   shot "$mode-01-home" 5
   adb shell input swipe 540 1700 540 700 300;                shot "$mode-02-home-scrolled" 2
-  start --es rh.tab home;  adb shell input tap 810 250;      shot "$mode-03-home-foryou" 3
+  start --es rh.tab home;  adb shell input tap 810 340;      shot "$mode-03-home-foryou" 3
   start --es rh.tab saved;                                   shot "$mode-04-saved" 3
+  adb shell input tap 810 340;                               shot "$mode-04b-saved-lists" 2
   start --es rh.tab search;                                  shot "$mode-05-search-history" 3
   adb shell input tap 540 160; adb shell input text "tram";  shot "$mode-06-search-results" 5
   adb shell input keyevent KEYCODE_BACK

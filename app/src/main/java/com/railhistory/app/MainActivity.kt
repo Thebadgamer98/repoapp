@@ -132,7 +132,14 @@ class MainActivity : AppCompatActivity() {
      * history to an empty log so the Activity tab has something to show in the pictures.
      */
     private fun screenshotHooks(i: Intent) {
-        if (i.getBooleanExtra("rh.seed", false)) Visits.get(this).seedSample(Catalog.load(this).filter { it.leadCaption != null }.map { it.id })
+        if (i.getBooleanExtra("rh.seed", false)) {
+            val ids = Catalog.load(this).filter { it.leadCaption != null }.map { it.id }
+            if (store.bookmarks().isEmpty() && ids.size >= 3) {
+                ids.take(3).forEach { store.toggleBookmark(it) }
+                Lists(this).apply { create("Plymouth trip"); add("Plymouth trip", ids[0]); add("Plymouth trip", ids[1]) }
+            }
+            Visits.get(this).seedSample(ids)
+        }
         i.getStringExtra("rh.tab")?.let { t ->
             nav.selectedItemId = when (t) {
                 "places" -> R.id.tab_places; "saved" -> R.id.tab_saved; "search" -> R.id.tab_search
