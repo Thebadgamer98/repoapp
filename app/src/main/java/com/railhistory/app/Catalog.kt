@@ -27,12 +27,17 @@ data class Article(
     val lon: Double? = null,
     /** Named places inside the article (stations, towns), each with the section it is discussed in. */
     val places: List<Place> = emptyList(),
+    /** 720x540 hero images (assets paths) for the Home hero card; null for legacy pages. */
+    val hero: String? = null,
+    val heroDark: String? = null,
+    val leadCaption: String? = null,
+    val categories: List<String> = emptyList(),
 ) {
     val url get() = "file:///android_asset/articles/$id.html"
     /** The grey line under a title: shortDesc, or for pages without one, kind and region. */
     val subtitle: String get() = shortDesc ?: listOf(kind, region).joinToString(" · ")
     val haystack: String =
-        (listOf(title, shortDesc ?: "", blurb, region, era, kind) + tags).joinToString(" ").lowercase()
+        (listOf(title, shortDesc ?: "", blurb, region, era, kind) + tags + categories).joinToString(" ").lowercase()
 }
 
 object Catalog {
@@ -57,6 +62,9 @@ object Catalog {
                 if (p.has("lat") && p.has("lon"))
                     places.add(Place(p.getString("name"), p.getDouble("lat"), p.getDouble("lon"), p.optString("section").takeIf { it.isNotEmpty() }))
             }
+            val cg = o.optJSONArray("categories")
+            val cats = ArrayList<String>()
+            if (cg != null) for (j in 0 until cg.length()) cats.add(cg.getString(j))
             out.add(
                 Article(
                     id = o.getString("id"),
@@ -74,6 +82,10 @@ object Catalog {
                     lat = co?.optDouble("lat")?.takeIf { !it.isNaN() },
                     lon = co?.optDouble("lon")?.takeIf { !it.isNaN() },
                     places = places,
+                    hero = lead?.optString("hero")?.takeIf { it.isNotEmpty() },
+                    heroDark = lead?.optString("heroDark")?.takeIf { it.isNotEmpty() },
+                    leadCaption = lead?.optString("caption")?.takeIf { it.isNotEmpty() },
+                    categories = cats,
                 )
             )
         }

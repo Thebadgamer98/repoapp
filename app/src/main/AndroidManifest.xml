@@ -41,6 +41,10 @@
             android:exported="true" />
 
         <activity
+            android:name=".CategoryActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".FeedbackActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

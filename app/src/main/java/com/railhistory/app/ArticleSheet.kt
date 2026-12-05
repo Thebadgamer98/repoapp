@@ -77,12 +77,8 @@ object ArticleSheet {
             dlg.dismiss()
             ReaderActivity.open(act, a.id, via, detail, anchor)
         }
-        v.findViewById<TextView>(R.id.sheetShare).setOnClickListener {
-            val text = "${a.title}: ${a.subtitle}\n\n$lead\n\nFrom the Railway History app."
-            val send = Intent(Intent.ACTION_SEND).setType("text/plain")
-                .putExtra(Intent.EXTRA_SUBJECT, a.title).putExtra(Intent.EXTRA_TEXT, text)
-            act.startActivity(Intent.createChooser(send, "Share article"))
-        }
+        v.findViewById<TextView>(R.id.sheetList).setOnClickListener { pickLists(act, a.id) { onChange() } }
+        v.findViewById<TextView>(R.id.sheetShare).setOnClickListener { shareArticle(act, a) }
 
         dlg.behavior.peekHeight = (act.resources.displayMetrics.heightPixels * 0.55).toInt()
         dlg.behavior.addBottomSheetCallback(object : BottomSheetBehavior.BottomSheetCallback() {

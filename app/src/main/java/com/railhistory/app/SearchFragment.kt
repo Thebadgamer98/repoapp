@@ -1,0 +1,153 @@
+package com.railhistory.app
+
+import android.content.Context
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.text.Editable
+import android.text.SpannableStringBuilder
+import android.text.TextWatcher
+import android.text.Spanned
+import android.text.style.StyleSpan
+import android.graphics.Typeface
+import android.view.View
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
+import android.widget.EditText
+import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
+import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import java.time.Instant
+import java.time.ZoneId
+
+/**
+ * Search: type to find articles by title and description, then by words inside the articles
+ * (offline full-text index). With nothing typed it shows recent searches and the reading
+ * history grouped by day, each article with its thumbnail and description.
+ */
+class SearchFragment : Fragment(R.layout.fragment_search) {
+    private val act get() = requireActivity() as MainActivity
+    private lateinit var adapter: RowAdapter
+    private lateinit var input: EditText
+    private lateinit var clear: View
+    private var query = ""
+    private val handler = Handler(Looper.getMainLooper())
+    private val run = Runnable { refresh() }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        adapter = RowAdapter(
+            onClick = { a, via -> remember(); act.openArticle(a, via, if (via == "search") query else null) },
+            onLongClick = { a, via -> act.showSheet(a, via, if (via == "search") query else null) { refresh() } },
+        )
+        view.findViewById<RecyclerView>(R.id.list).apply { layoutManager = LinearLayoutManager(context); adapter = this@SearchFragment.adapter }
+        input = view.findViewById(R.id.search)
+        clear = view.findViewById(R.id.btnClear)
+        input.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, st: Int, c: Int, a: Int) {}
+            override fun onTextChanged(s: CharSequence?, st: Int, b: Int, c: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                query = s?.toString()?.trim() ?: ""
+                clear.visibility = if (query.isEmpty()) View.GONE else View.VISIBLE
+                handler.removeCallbacks(run); handler.postDelayed(run, 120)
+            }
+        })
+        input.setOnEditorActionListener { _, id, _ ->
+            if (id == EditorInfo.IME_ACTION_SEARCH) {
+                remember()
+                (requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).hideSoftInputFromWindow(input.windowToken, 0)
+                true
+            } else false
+        }
+        clear.setOnClickListener { input.setText("") }
+        SearchIndex.ensure(requireContext()) { if (view.isAttachedToWindow) refresh() }
+    }
+
+    override fun onResume() { super.onResume(); refresh() }
+    override fun onDestroyView() { handler.removeCallbacks(run); super.onDestroyView() }
+
+    private fun remember() { if (query.isNotEmpty()) act.store.addSearch(query) }
+
+    private fun refresh() {
+        if (view == null) return
+        val rows = ArrayList<Row>()
+        if (query.isEmpty()) history(rows) else results(rows)
+        adapter.submit(rows)
+    }
+
+    private fun history(rows: MutableList<Row>) {
+        val ctx = requireContext()
+        val store = act.store
+        val byId = Catalog.load(ctx).associateBy { it.id }
+        val recent = store.recentSearches()
+        if (recent.isNotEmpty()) {
+            rows.add(Row.Header("Recent searches"))
+            for (q in recent.take(6)) rows.add(Row.Custom(R.layout.item_query) { v ->
+                v.findViewById<TextView>(R.id.queryText).text = q
+                v.setOnClickListener { input.setText(q); input.setSelection(q.length) }
+            })
+        }
+        val since = maxOf(store.historyClearedAt, System.currentTimeMillis() - 90L * 24 * 3600 * 1000)
+        val visits = Visits.get(ctx).since(since)
+        rows.add(Row.Custom(R.layout.item_hist_head) { v ->
+            v.findViewById<TextView>(R.id.histTitle).text = "History"
+            v.findViewById<View>(R.id.histClear).setOnClickListener {
+                AlertDialog.Builder(requireContext()).setMessage("Clear your search history? Your reading statistics are kept.")
+                    .setPositiveButton("Clear") { _, _ -> store.historyClearedAt = System.currentTimeMillis(); store.clearSearches(); refresh() }
+                    .setNegativeButton("Cancel", null).show()
+            }
+        })
+        if (visits.isEmpty()) { rows.add(Row.Empty("Articles you open will appear here.")); return }
+        val zone = ZoneId.systemDefault()
+        val seen = HashSet<Pair<java.time.LocalDate, String>>()
+        var lastDay: java.time.LocalDate? = null
+        for (v in visits) {
+            val a = byId[v.article] ?: continue
+            val d = Instant.ofEpochMilli(v.openedAt).atZone(zone).toLocalDate()
+            if (!seen.add(d to a.id)) continue
+            if (d != lastDay) { rows.add(Row.Header(dayLabel(d), small = true)); lastDay = d }
+            rows.add(Row.Item(a, "feed"))
+        }
+    }
+
+    private fun results(rows: MutableList<Row>) {
+        val ctx = requireContext()
+        val all = Catalog.load(ctx)
+        val words = query.lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
+        fun score(a: Article): Int {
+            if (!words.all { a.haystack.contains(it) }) return 0
+            val t = a.title.lowercase(); val d = (a.shortDesc ?: "").lowercase()
+            return 1 + (if (words.all { t.contains(it) }) 6 else 0) + (if (words.all { d.contains(it) }) 2 else 0)
+        }
+        val title = all.map { it to score(it) }.filter { it.second > 0 }.sortedWith(compareByDescending<Pair<Article, Int>> { it.second }.thenBy { it.first.title })
+        val shown = HashSet<String>()
+        if (title.isNotEmpty()) {
+            rows.add(Row.Header("${title.size} matching article" + if (title.size == 1) "" else "s"))
+            title.forEach { rows.add(Row.Item(it.first, "search")); shown.add(it.first.id) }
+        }
+        if (!SearchIndex.ready) {
+            rows.add(Row.Empty("Indexing article text for full-text search…"))
+        } else {
+            val byId = all.associateBy { it.id }
+            val hits = SearchIndex.search(query).filter { it.id !in shown && byId.containsKey(it.id) }
+            if (hits.isNotEmpty()) {
+                rows.add(Row.Header("Found in article text"))
+                hits.forEach { rows.add(Row.Item(byId[it.id]!!, "search", extra = highlight(it.snippet))) }
+            }
+        }
+        if (rows.isEmpty()) rows.add(Row.Empty("No articles match \"$query\"."))
+    }
+
+    /** Turns the \u0001 and \u0002 markers the index puts round matches into bold text. */
+    private fun highlight(s: String): CharSequence {
+        val b = SpannableStringBuilder()
+        var start = -1
+        for (ch in s) when (ch) {
+            '\u0001' -> start = b.length
+            '\u0002' -> { if (start >= 0) b.setSpan(StyleSpan(Typeface.BOLD), start, b.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE); start = -1 }
+            else -> b.append(ch)
+        }
+        return b
+    }
+}

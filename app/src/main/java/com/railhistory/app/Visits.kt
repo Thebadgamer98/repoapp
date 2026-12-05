@@ -56,6 +56,45 @@ class Visits private constructor(ctx: Context) :
         return out
     }
 
+    /** Every visit since the given time (epoch ms), newest first. */
+    fun since(since: Long): List<Visit> {
+        val out = ArrayList<Visit>()
+        readableDatabase.rawQuery(
+            "SELECT article, openedAt, seconds, via, detail FROM visits WHERE openedAt >= ? ORDER BY openedAt DESC",
+            arrayOf(since.toString())
+        ).use { c ->
+            while (c.moveToNext()) out.add(Visit(c.getString(0), c.getLong(1), c.getLong(2), c.getString(3), c.getString(4)))
+        }
+        return out
+    }
+
+    /** Most-read articles (by seconds, then visits) over all time. */
+    fun mostRead(limit: Int): List<String> {
+        val out = ArrayList<String>()
+        readableDatabase.rawQuery(
+            "SELECT article FROM visits GROUP BY article ORDER BY SUM(seconds) DESC, COUNT(*) DESC LIMIT ?",
+            arrayOf(limit.toString())
+        ).use { c -> while (c.moveToNext()) out.add(c.getString(0)) }
+        return out
+    }
+
+    /** Sample visits for emulator screenshots only (rh.seed hook); skipped if a log already exists. */
+    fun seedSample(ids: List<String>) {
+        if (ids.isEmpty() || recent(5).size > 3) return
+        val now = System.currentTimeMillis()
+        val day = 24L * 3600 * 1000
+        val vias = listOf("feed", "search", "link", "saved", "random")
+        for (i in 0 until 14) {
+            val v = ContentValues()
+            v.put("article", ids[i % ids.size])
+            v.put("openedAt", now - (i * 2L + (i % 3)) * day / 2 - i * 3600_000L)
+            v.put("seconds", 120L + (i * 97L) % 900)
+            v.put("via", vias[i % vias.size])
+            if (vias[i % vias.size] == "search") v.put("detail", "tramway")
+            writableDatabase.insert("visits", null, v)
+        }
+    }
+
     /** Total reading seconds since the given time (epoch ms). */
     fun secondsSince(since: Long): Long =
         readableDatabase.rawQuery("SELECT COALESCE(SUM(seconds), 0) FROM visits WHERE openedAt >= ?", arrayOf(since.toString()))

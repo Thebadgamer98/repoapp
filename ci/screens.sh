@@ -24,14 +24,21 @@ for mode in light dark; do
   if [ $mode = dark ]; then adb shell cmd uimode night yes; else adb shell cmd uimode night no; fi
   sleep 2
 
-  start;                                                     shot "$mode-01-feed" 4
-  adb shell input swipe 540 1700 540 700 300;                shot "$mode-02-feed-scrolled" 2
-  start --es rh.sheet waverley-route;                        shot "$mode-03-sheet-longpress" 4
+  start --ez rh.seed true;                                   shot "$mode-01-home" 5
+  adb shell input swipe 540 1700 540 700 300;                shot "$mode-02-home-scrolled" 2
+  start --es rh.tab home;  adb shell input tap 810 250;      shot "$mode-03-home-foryou" 3
+  start --es rh.tab saved;                                   shot "$mode-04-saved" 3
+  start --es rh.tab search;                                  shot "$mode-05-search-history" 3
+  adb shell input tap 540 160; adb shell input text "tram";  shot "$mode-06-search-results" 5
+  adb shell input keyevent KEYCODE_BACK
+  start --es rh.tab activity;                                shot "$mode-07-activity" 3
+  adb shell input swipe 540 1700 540 700 300;                shot "$mode-08-activity-scrolled" 2
+  start --es rh.tab places;                                  shot "$mode-09-places" 3
+  start --es rh.sheet waverley-route;                        shot "$mode-10-sheet" 4
   start --es rh.open waverley-route --ez rh.tapLink true --es rh.via search
-  shot "$mode-04-link-preview" 7
-  adb shell input swipe 540 1500 540 300 400;                shot "$mode-05-link-preview-expanded" 2
-  start --es rh.open plymouth-railways --ez rh.contents true; shot "$mode-06-contents" 7
-  start --es rh.open tacoma-rail;                            shot "$mode-07-reader" 6
+  shot "$mode-11-link-preview" 7
+  start --es rh.open plymouth-railways --ez rh.contents true; shot "$mode-12-contents" 7
+  start --es rh.open tacoma-rail;                            shot "$mode-13-reader" 6
   adb shell input swipe 540 1700 540 900 600; sleep 20      # a little reading time for the log
   places;                                                    shot "$mode-10-places-map" 6
   places --es focus waverley-route;                          shot "$mode-11-places-focus" 6
