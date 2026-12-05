@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""Render content/<id>/ (article.json + body.html + fragments) into app assets.
+
+Usage: python3 tools/render.py [id ...]     (no ids = every folder in content/)
+
+Authoring DSL used in body.html
+  {{r:2,4}}            footnote marker(s)
+  {{R}} {{D}} {{S}} {{I}} {{E}}   source tags (reported, derived, secondary, inferred, estimated)
+  [[id|text]]  [[id#section|text]]   link to another article
+  {{figure:fig1}} {{table:t1}}      fragments from content/<id>/figures|tables
+  <h2>/<h3> without ids; ids and the contents box are generated
+"""
+import html, json, re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CONTENT = ROOT / "content"
+ASSETS = ROOT / "app/src/main/assets"
+TAG = {"R": ("reported", "Reported in the source"), "D": ("derived", "Derived: arithmetic on reported figures"),
+       "S": ("sec", "Secondary source"), "I": ("inf", "Inferred: not stated by the source"),
+       "E": ("est", "Estimated by a stated method")}
+
+
+def known_ids():
+    ids = {p.stem for p in (ASSETS / "articles").glob("*.html")}
+    ids |= {p.name for p in CONTENT.iterdir() if p.is_dir()}
+    return ids
+
+
+def slug(t):
+    t = re.sub(r"<[^>]+>", "", html.unescape(t)).lower()
+    t = re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+    return t or "section"
+
+
+def render(id_):
+    d = CONTENT / id_
+    a = json.loads((d / "article.json").read_text(encoding="utf-8"))
+    body = (d / "body.html").read_text(encoding="utf-8")
+    refs = {r["n"]: r["html"] for r in json.loads((d / "refs.json").read_text(encoding="utf-8"))}
+    ids = known_ids()
+    warnings = []
+
+    # fragments
+    def frag(m):
+        kind, name = m.group(1), m.group(2)
+        p = d / ("figures" if kind == "figure" else "tables") / f"{name}.html"
+        t = p.read_text(encoding="utf-8")
+        if kind == "table":
+            first_row = re.search(r"<tr.*?</tr>", t, flags=re.S)
+            cols = len(re.findall(r"<t[dh]", first_row.group(0))) if first_row else 0
+            cells = [re.sub(r"<[^>]+>", "", c) for c in re.findall(r"<td.*?</td>", t, flags=re.S)]
+            avg = sum(len(c) for c in cells) / max(1, len(cells))
+            cls = "wikitable txt" if (cols <= 3 or (cols <= 4 and avg > 20)) else "wikitable"
+            t = re.sub(r"<table(?![^>]*wikitable)([^>]*)>", r'<table class="%s"\1>' % cls, t, count=1)
+            t = f'<div class="tbl">{t}</div>'
+        return t
+    body = re.sub(r"\{\{(figure|table):([\w-]+)\}\}", frag, body)
+
+    # headings -> ids + toc
+    toc, used, h2n, h3n = [], set(), 0, 0
+
+    def head(m):
+        nonlocal h2n, h3n
+        lvl, inner = m.group(1), m.group(2)
+        sid = slug(inner)
+        base, k = sid, 2
+        while sid in used:
+            sid = f"{base}-{k}"; k += 1
+        used.add(sid)
+        if lvl == "2":
+            h2n += 1; h3n = 0
+        else:
+            h3n += 1
+        toc.append((int(lvl), sid, inner))
+        return f'<h{lvl} id="{sid}">{inner}</h{lvl}>'
+    # split lead (before first h2) from the rest
+    first = re.search(r"<h2", body)
+    lead, rest = (body[:first.start()], body[first.start():]) if first else (body, "")
+    rest = re.sub(r"<h([23])>(.*?)</h\1>", head, rest, flags=re.S)
+
+    # extra standard sections
+    extra = ""
+    if a.get("see_also"):
+        items = "".join(f"<li>[[{s['id']}|{s.get('title') or s['id']}]]{(' — ' + s['note']) if s.get('note') else ''}</li>"
+                        for s in a["see_also"])
+        sid = "see-also"; toc.append((2, sid, "See also"))
+        extra += f'<h2 id="{sid}">See also</h2><ul>{items}</ul>'
+
+    cited = sorted({int(n) for n in re.findall(r"\{\{r:([\d,]+)\}\}", lead + rest + extra) for n in n.split(",")})
+    toc.append((2, "references", "References"))
+    further = [n for n in sorted(refs) if n not in cited]
+    if further:
+        toc.append((2, "further-reading", "Further reading"))
+
+    # footnotes
+    occ = {}
+
+    def refmark(m):
+        out = []
+        for n in m.group(1).split(","):
+            n = int(n)
+            if n not in refs:
+                warnings.append(f"ref {n} not in refs.json")
+            occ[n] = occ.get(n, 0) + 1
+            out.append(f'<a id="r{n}-{occ[n]}" href="#n{n}">[{n}]</a>')
+        return '<sup class="ref">' + "".join(out) + "</sup>"
+    lead = re.sub(r"\{\{r:([\d,]+)\}\}", refmark, lead)
+    rest = re.sub(r"\{\{r:([\d,]+)\}\}", refmark, rest)
+    extra = re.sub(r"\{\{r:([\d,]+)\}\}", refmark, extra)
+
+    def note(n):
+        k = occ.get(n, 0)
+        if k == 1:
+            back = f'<span class="backrefs"><a href="#r{n}-1" title="Back to text">↑</a></span>'
+        else:
+            back = '<span class="backrefs">↑ ' + " ".join(
+                f'<a href="#r{n}-{i}">{chr(96 + i)}</a>' for i in range(1, k + 1)) + "</span>"
+        return f'<li id="n{n}" value="{n}">{refs[n]}{back}</li>'
+    notes = '<h2 id="references">References</h2><ol class="notes">' + "".join(note(n) for n in cited if n in refs) + "</ol>"
+    if further:
+        notes += ('<h2 id="further-reading">Further reading</h2><ul class="notes">' +
+                  "".join(f"<li>{refs[n]}</li>" for n in further) + "</ul>")
+
+    full = lead + rest + extra
+
+    # tags
+    def tag(m):
+        cls, title = TAG[m.group(1)]
+        return f'<span class="tag tag-{"reported" if cls=="reported" else cls}" title="{title}">{m.group(1)}</span>'
+    full = re.sub(r"\{\{([RDSIE])\}\}", tag, full)
+    lead_html = re.sub(r"\{\{([RDSIE])\}\}", tag, lead)
+    rest_html = full[len(lead):] if False else None  # placeholder (kept simple below)
+
+    # links
+    def link(m):
+        tid, anchor, text = m.group(1), m.group(2) or "", m.group(3)
+        if tid not in ids:
+            warnings.append(f"unresolved link [[{tid}]]")
+            return text
+        return f'<a class="rh" data-id="{tid}" href="{tid}.html{anchor}">{text}</a>'
+    link_re = re.compile(r"\[\[([\w-]+)(#[\w-]+)?\|([^\]]+)\]\]")
+    full = link_re.sub(link, full)
+
+    # split again after substitutions: lead is everything before the first <h2
+    fm = re.search(r"<h2", full)
+    lead_html, rest_html = (full[:fm.start()], full[fm.start():]) if fm else (full, "")
+
+    # contents box
+    out, depth = [], 0
+    n2 = n3 = 0
+    items = ""
+    for lvl, sid, inner in toc:
+        text = re.sub(r"<[^>]+>", "", inner)
+        if lvl == 2:
+            if depth == 2:
+                items += "</ol></li>"; depth = 1
+            elif depth == 1:
+                items += "</li>"
+            items += f'<li><a href="#{sid}">{text}</a>'; depth = 1
+        else:
+            if depth == 1:
+                items += "<ol>"; depth = 2
+            else:
+                items += "</li>"
+            items += f'<li><a href="#{sid}">{text}</a>'
+    if depth == 2:
+        items += "</li></ol></li>"
+    elif depth == 1:
+        items += "</li>"
+    toc_html = f'<div class="toc"><b>Contents</b><ol>{items}</ol></div>'
+
+    # infobox
+    ib = a.get("infobox")
+    ib_html = ""
+    if ib:
+        rows = ""
+        for label, val in ib["rows"]:
+            if label == "#":
+                rows += f'<tr><td colspan="2" class="ib-h">{val}</td></tr>'
+            else:
+                rows += f"<tr><th>{label}</th><td>{val}</td></tr>"
+        sub = f'<div class="ib-sub">{ib["sub"]}</div>' if ib.get("sub") else ""
+        ib_html = f'<div class="infobox"><div class="ib-title">{ib["title"]}</div>{sub}<table>{rows}</table></div>'
+        ib_html = re.sub(r"\{\{([RDSIE])\}\}", tag, ib_html)
+        ib_html = link_re.sub(link, ib_html)
+
+    amb = ""
+    for b in a.get("ambox", []):
+        b_html = link_re.sub(link, re.sub(r"\{\{([RDSIE])\}\}", tag, b["html"]))
+        amb += f'<div class="ambox {b.get("class", "")}"><b>{b["title"]}</b>{b_html}</div>'
+    hat = f'<div class="hatnote">{link_re.sub(link, a["hatnote"])}</div>' if a.get("hatnote") else ""
+
+    tagkey = ('<p class="tagkey">Source tags: <span class="tag tag-reported">R</span> reported in the source · '
+              '<span class="tag tag-derived">D</span> derived by arithmetic · <span class="tag tag-sec">S</span> secondary source · '
+              '<span class="tag tag-inf">I</span> inferred · <span class="tag tag-est">E</span> estimated.</p>')
+    footer = f'<footer>{a.get("footer", "")}</footer>' if a.get("footer") else ""
+    kicker = a.get("kicker", "Railway History")
+
+    page = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(a['title'])}</title>
+<link rel="stylesheet" href="../wiki/wiki.css">
+</head><body><div class="wrap">
+<div class="kicker">{kicker}</div>
+<h1>{a['title']}</h1>
+<div class="leadwrap">{hat}{amb}{ib_html}{lead_html}</div>{toc_html}
+{rest_html}{notes}{tagkey}{footer}
+</div><div id="tip" role="status"></div><script src="../wiki/wiki.js"></script></body></html>
+"""
+    (ASSETS / "articles" / f"{id_}.html").write_text(page, encoding="utf-8")
+
+    # catalog entry
+    cpath = ASSETS / "catalog.json"
+    cat = json.loads(cpath.read_text(encoding="utf-8"))
+    entry = next((c for c in cat if c["id"] == id_), None)
+    if entry is None:
+        entry = {"id": id_}; cat.append(entry)
+    entry.update({k: a[k] for k in ("title", "blurb", "region", "era", "kind", "tags", "coords", "related", "categories") if k in a})
+    entry["sizeKb"] = len(page.encode()) // 1024
+    entry["converted"] = True
+    cpath.write_text(json.dumps(cat, indent=1, ensure_ascii=False), encoding="utf-8")
+    for w in warnings:
+        print(f"  WARN {id_}: {w}")
+    print(f"rendered {id_}: {len(page)//1024} KB, {len(cited)} cited refs, {len(toc)} toc entries")
+
+
+if __name__ == "__main__":
+    targets = sys.argv[1:] or sorted(p.name for p in CONTENT.iterdir() if p.is_dir())
+    for t in targets:
+        render(t)

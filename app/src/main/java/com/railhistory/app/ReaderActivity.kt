@@ -59,7 +59,16 @@ class ReaderActivity : AppCompatActivity() {
         web.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val u = request.url
-                if (u.scheme == "file") return false
+                if (u.scheme == "file") {
+                    // Link to another article: open it in its own reader screen so back returns here.
+                    val m = Regex("/android_asset/articles/([\\w-]+)\\.html$").find(u.path ?: "")
+                    val target = m?.groupValues?.get(1)
+                    if (target != null && target != article.id && Catalog.byId(this@ReaderActivity, target) != null) {
+                        startActivity(Intent(this@ReaderActivity, ReaderActivity::class.java).putExtra("id", target))
+                        return true
+                    }
+                    return false
+                }
                 try { startActivity(Intent(Intent.ACTION_VIEW, u)) } catch (_: Exception) {}
                 return true
             }

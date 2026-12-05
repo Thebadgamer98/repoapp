@@ -1,0 +1,575 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>San Francisco's Street Railway Problem</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column with wide figure blocks; a chapter rail, tables and footnoted sources, built like a consultant's technical memo. */
+:root{
+  --bg:#f2f4f5; --panel:#fbfcfc; --ink:#13202a; --ink2:#46555f; --muted:#74818a; --rule:#d5dbdf; --grid:#e3e8eb;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4;
+  --pos:#2a78d6; --neg:#eb6834; --accent:#184f95;
+  --r1:#0d366b; --r2:#1c5cab; --r3:#3987e5; --r4:#86b6ef; --r5:#b7d3f6; --r6:#cfd6db;
+  --serif:"Libre Caslon Text",Georgia,"Times New Roman",serif; --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f161b; --panel:#162028; --ink:#e8edf0; --ink2:#b5c0c7; --muted:#8a979f; --rule:#2a3741; --grid:#232f38;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --pos:#3987e5; --neg:#d95926; --accent:#86b6ef;
+  --r1:#cde2fb; --r2:#9ec5f4; --r3:#5598e7; --r4:#2a78d6; --r5:#1c5cab; --r6:#3a4953; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f161b; --panel:#162028; --ink:#e8edf0; --ink2:#b5c0c7; --muted:#8a979f; --rule:#2a3741; --grid:#232f38;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --pos:#3987e5; --neg:#d95926; --accent:#86b6ef;
+  --r1:#cde2fb; --r2:#9ec5f4; --r3:#5598e7; --r4:#2a78d6; --r5:#1c5cab; --r6:#3a4953; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.wrap{max-width:1040px;margin:0 auto}
+header.top{padding:56px 0 28px;border-bottom:2px solid var(--ink)}
+.kicker{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font:700 clamp(30px,5.2vw,52px)/1.08 var(--serif);margin:14px 0 14px;text-wrap:balance;letter-spacing:-.01em}
+.dek{font-size:18px;color:var(--ink2);max-width:68ch;margin:0}
+.byline{margin-top:18px;font:400 13px/1.5 var(--mono);color:var(--muted)}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 18px;padding:14px 0;border-bottom:1px solid var(--rule);font:500 13px var(--sans)}
+nav.toc a{color:var(--ink2);text-decoration:none}nav.toc a:hover,nav.toc a:focus-visible{color:var(--accent);text-decoration:underline}
+section{padding:44px 0 8px}
+h2{font:700 clamp(22px,3vw,30px)/1.2 var(--serif);margin:0 0 6px;text-wrap:balance}
+h2 .n{font:500 12px var(--mono);color:var(--muted);display:block;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+h3{font:600 15px/1.3 var(--sans);margin:28px 0 8px}
+p{max-width:72ch;margin:0 0 14px}
+.lede{color:var(--ink2);max-width:72ch}
+sup.fn{font:500 11px var(--mono);color:var(--accent);padding-left:1px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;margin:26px 0 8px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.stat{padding:16px 16px 14px 0;min-width:0}
+.stat+.stat{padding-left:16px;border-left:1px solid var(--rule)}
+.stat b{display:block;font:700 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.35}
+@media(max-width:620px){.stat+.stat{border-left:0;padding-left:0}.stat{border-bottom:1px solid var(--rule)}}
+figure{margin:20px 0 26px;background:var(--panel);border:1px solid var(--rule);padding:18px 18px 12px}
+figcaption{font-size:13px;color:var(--ink2);margin-bottom:10px}
+figcaption b{display:block;font:600 15px var(--sans);color:var(--ink);margin-bottom:2px}
+.fsrc{font:400 12px/1.4 var(--mono);color:var(--muted);margin-top:8px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:var(--sans);fill:var(--ink2);font-size:12px}
+svg .tt{fill:var(--ink)}svg .mono{font-family:var(--mono);font-size:11px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink2);margin:0 0 8px}
+.legend i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+.tbl{overflow-x:auto;margin:14px 0 22px;border-top:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 12px 8px 0;text-align:right;border-bottom:1px solid var(--rule);vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:transparent}
+td.l,th.l{text-align:left}
+tr.tot td{font-weight:600;border-top:1px solid var(--ink)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.grid2>*{min-width:0}
+details{margin:6px 0 4px;font-size:13px}summary{cursor:pointer;color:var(--accent);font-weight:500}
+.callout{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:18px 0;max-width:72ch;color:var(--ink2)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0;max-width:78ch}
+.steps li{counter-increment:s;position:relative;padding:10px 0 10px 44px;border-bottom:1px solid var(--rule)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:10px;font:600 13px var(--mono);width:28px;height:28px;border:1.5px solid var(--accent);color:var(--accent);display:grid;place-items:center;border-radius:50%}
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);font:12.5px/1.4 var(--sans);padding:7px 10px;max-width:260px;opacity:0;transition:opacity .08s;border-radius:2px}
+.fnlist{font-size:13px;color:var(--ink2);padding-left:22px;max-width:80ch}.fnlist li{margin-bottom:6px}
+footer{padding:36px 0 56px;border-top:2px solid var(--ink);margin-top:40px;font-size:13px;color:var(--ink2)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Data briefing · Report to the City Attorney, November 1, 1927</div>
+  <h1>San Francisco's Street Railway Problem</h1>
+  <p class="dek">In 1927 the city had to decide what to do about 233 miles of privately owned streetcar track, 28 staggered franchise expiration dates, and a 5-cent fare. This briefing reworks the findings of Delos F. Wilcox's 273-page survey into charts, a corridor map and source-tagged tables.</p>
+  <div class="byline">Source: Delos F. Wilcox, Ph.D., <i>San Francisco's Street Railway Problem: Preliminary Survey of Franchise Expirations…</i> (Pernau-Walsh, 1927). Bracketed numbers like [p. 107] are the report's own page numbers.</div>
+</header>
+<nav class="toc" aria-label="Sections">
+  <a href="#story">The story</a><a href="#systems">Three systems</a><a href="#franchises">Franchise cliff</a><a href="#map">Map</a><a href="#ridership">Ridership &amp; income</a><a href="#routes">Route economics</a><a href="#value">Valuation</a><a href="#fare">Wages &amp; the nickel</a><a href="#plan">The plan</a><a href="#notes">Sources &amp; limits</a>
+</nav>
+
+<section id="story">
+  <h2><span class="n">The short version</span>Franchises that expire on a schedule the city does not control</h2>
+  <p class="lede">The Board of Supervisors resolved on August 8, 1927 that every streetcar line should be municipally owned. Many private franchises would expire in 1929, and the city had asked its Attorney to find out what that would mean<sup class="fn">1</sup>. Wilcox, hired as an expert, delivered his preliminary answer in under three months.</p>
+  <div class="stats">
+    <div class="stat"><b>233.2 mi</b><span>Market Street Railway track inside the city, single-track basis [p. 107]</span></div>
+    <div class="stat"><b>45%</b><span>of that track loses its franchise during 1929 [p. 106]</span></div>
+    <div class="stat"><b>198 M</b><span>revenue passengers on Market Street Railway in 1926, versus 68 M on Muni [pp. 214, 211]</span></div>
+    <div class="stat"><b>$650,723</b><span>annual shortfall below a 7% return on about $26 M of value [p. 177]</span></div>
+    <div class="stat"><b>$20 M</b><span>price Wilcox suggests the city offer Market Street Railway [p. 235]</span></div>
+  </div>
+  <h3>How the argument runs</h3>
+  <ol class="steps">
+    <li><b>Expiry is clean.</b> When a franchise ends, the company has no right or duty to operate there, the city owes nothing, and the city may demand removal of tracks. Track and fixtures in the street pass to the city under the charter [pp. 5–12].</li>
+    <li><b>But it is piecemeal.</b> Market Street Railway's franchises end on 28 dates from 1929 to 1947. The charter bars renewal until a year before expiry, so no single "resettlement" deal is possible, and charter changes need the Legislature, which does not meet until 1929 [pp. 12–13, 233].</li>
+    <li><b>The 1929 losses gut the network.</b> The September 20 and November 28, 1929 expirations take Market, Mission and the Haight, McAllister, Hayes and Valencia lines. Later franchises on outer streets become stranded fragments that cannot run by themselves [pp. 178–203].</li>
+    <li><b>So the company's bargaining position is weak.</b> Its own value is mostly physical plant, since the earning power that once supported "franchise value" has gone [p. 155].</li>
+    <li><b>The hard part is money, not law.</b> Unifying under the Municipal Railway at a 5-cent fare and Muni wage rates leaves only about $349,000 a year to pay interest on roughly $7.8 M of purchase bonds [pp. 217–218].</li>
+  </ol>
+</section>
+
+<section id="systems">
+  <h2><span class="n">Who runs what</span>Three systems, very different in size and cost structure</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Measure</th><th>Municipal Railway</th><th>Market Street Railway</th><th>California Street Cable</th></tr></thead>
+    <tbody>
+      <tr><td>Track</td><td>64.55 mi sole + 5.15 mi joint (74.12 mi with spurs)</td><td>≈266 mi total; 233 in city</td><td>11 mi single-track equivalent, 3 cable routes</td></tr>
+      <tr><td>Vehicles</td><td>224 cars, 19 buses</td><td>773 cars, 3 buses</td><td>48 cars</td></tr>
+      <tr><td>Annual riders</td><td>≈68 M</td><td>198.0 M (1926)</td><td>10.6 M (1926)</td></tr>
+      <tr><td>Revenue per car-mile</td><td>37.8¢</td><td>37.6¢</td><td>38.2¢</td></tr>
+      <tr><td>Revenue per car-hour</td><td>$3.65</td><td>$3.34</td><td>$2.74</td></tr>
+      <tr><td>Trainmen's wages per car-hour</td><td>$1.63</td><td>$1.085–$1.10</td><td>$1.12</td></tr>
+      <tr><td>Capital in the books</td><td>$8.97 M cost; $3.295 M bonds outstanding</td><td>$43.6 M securities outstanding ($11.7 M bonds)</td><td>$1.67 M road &amp; equipment; no debt</td></tr>
+      <tr><td>Taxes paid, 1926</td><td>none (notional $318,271 set up for comparison, FY1927)</td><td>$723,837 (of which $82,716 to the city)</td><td>$49,858 (of which $6,562 to the city)</td></tr>
+      <tr><td>Franchise status</td><td>city-owned</td><td>28 expiry dates, 1929–1947</td><td>all end Feb 17, 1929</td></tr>
+    </tbody></table></div>
+  <div class="fsrc">Sources: pp. 17, 133–137, 210–215, 230–231. Muni per-car-hour revenue is for the year to June 30, 1927; private companies are calendar 1926.</div>
+  <p>Muni has been unusually conservative. Starting December 28, 1912, it has carried "upwards of 700,000,000" passengers at a nickel, built a surplus of $2.83 M, and financed most of its plant from earnings, so it pays interest on only about 37% of its cost [pp. 210–212, 229]. Wilcox warns that this is over: new lines, bus routes and the "M" line into sparse territory already strain the nickel [p. 212].</p>
+  <figure>
+    <figcaption><b>Annual revenue passengers, millions</b>Market Street Railway carries nearly three times Muni's load</figcaption>
+    <div id="c-riders"></div>
+    <div class="fsrc">pp. 211, 214, 135. Muni figure is approximate ("about 68,000,000").</div>
+  </figure>
+</section>
+
+<section id="franchises">
+  <h2><span class="n">Franchise expirations</span>Nearly half the network falls out in 1929</h2>
+  <p class="lede">Wilcox tabulates every Market Street Railway franchise by expiry date, reduced to single-track miles and excluding spurs and yard track [p. 106].</p>
+  <figure>
+    <figcaption><b>Single-track miles whose franchise expires, by year</b>Total 224.4 miles under term franchises, plus 8.8 miles with no term franchise (revocable permit, none, or private right of way)</figcaption>
+    <div class="legend"><span><i style="background:var(--r1)"></i>1929</span><span><i style="background:var(--r3)"></i>1930–1936</span><span><i style="background:var(--r4)"></i>1940–1947</span></div>
+    <div id="c-exp"></div>
+    <div class="fsrc">pp. 106–107. Percentages in the source: 1929 = 45.07%, 1940 = 16.68%, 1936 = 5.64%, 1931 = 5.55%, 1941 = 5.51%.</div>
+  </figure>
+  <div class="grid2">
+  <figure>
+    <figcaption><b>The 1929 cliff, by date</b>Miles of single track losing franchise</figcaption>
+    <div id="c-1929"></div>
+    <div class="fsrc">p. 106.</div>
+  </figure>
+  <figure>
+    <figcaption><b>Cumulative share of network under franchise</b>Share of 224.4 term-franchise miles still in force</figcaption>
+    <div id="c-cum"></div>
+    <div class="fsrc">Computed from the p. 106 table. Composite expiry date, mileage-weighted: October 6, 1934 [p. 108].</div>
+  </figure>
+  </div>
+  <h3>What the key dates take</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Date</th><th class="l">What expires</th><th>Miles</th></tr></thead>
+    <tbody>
+      <tr><td>Feb 17, 1929</td><td class="l">California Street Cable lines in full; California St (Maple–Arguello) used by Market St Route 1</td><td>11 / 0.44</td></tr>
+      <tr><td>Sep 20, 1929</td><td class="l">Market St (Ferries–17th), McAllister, Haight, Hayes, Valencia, Fifth St, parts of Fulton</td><td>25.28</td></tr>
+      <tr><td>Nov 14, 1929</td><td class="l">Sutter St and outer-track Market St lines; Eighth, Bryant, Folsom and others</td><td>26.90</td></tr>
+      <tr><td>Nov 28, 1929</td><td class="l">Mission St throughout the city; Lincoln Way, La Playa; Monterey Blvd; Page St</td><td>43.79</td></tr>
+      <tr><td>1931</td><td class="l">Powell cable (Jun 1); Jackson and Sacramento cables and others (Jul 14)</td><td>12.94</td></tr>
+      <tr><td>Dec 23, 1940</td><td class="l">Largest single outer-district block (14th, Guerrero, San Jose Ave and more)</td><td>35.57</td></tr>
+      <tr><td>Nov 18, 1941</td><td class="l">Includes Third Street</td><td>12.30</td></tr>
+      <tr><td>Jul 2, 1944</td><td class="l">Sutter/Presidio/Clement route out to the Sutro Baths (Route 2)</td><td>10.34</td></tr>
+    </tbody></table></div>
+  <div class="fsrc">pp. 24–97, 106–107, 185. Mileage for 1929 dates is from the single-track summary; the first row shows the Cable Co. system and the Market Street Railway segment.</div>
+  <h3>Disputed dates</h3>
+  <p>The company appears to claim later dates for 39.8 miles of track; Wilcox says there is "no reasonable doubt" that the earlier dates are right, but advises seeking a court ruling in advance. The roadway and allied property involved is appraised at $3.33 M reproduction cost new and $2.41 M depreciated [pp. 109–112, 162].</p>
+  <div class="tbl"><table>
+    <thead><tr><th class="l">Franchise (city's date)</th><th>Company-claimed alternate</th><th>Single-track mi</th><th>Cost new</th><th>Less depr.</th></tr></thead>
+    <tbody>
+      <tr><td class="l">Sep 20, 1929: Market, Fifth, McAllister, Haight, Hayes, Valencia, Fulton</td><td>Jun 5, 1932</td><td>25.280</td><td>$2,210,018</td><td>$1,542,563</td></tr>
+      <tr><td class="l">Nov 12, 1929: Taylor St</td><td>Dec 27, 1936</td><td>0.828</td><td>$61,285</td><td>$43,766</td></tr>
+      <tr><td class="l">Nov 14, 1929: Eighth, Bryant, Folsom, 26th, Kearny</td><td>Aug 2 – Oct 16, 1930</td><td>6.610</td><td>$531,038</td><td>$420,804</td></tr>
+      <tr><td class="l">Nov 28, 1929: Lincoln Way, Golden Gate Park right of way, La Playa</td><td>Oct 8, 1933</td><td>7.115</td><td>n/a*</td><td>n/a*</td></tr>
+      <tr class="tot"><td class="l">Total</td><td></td><td>39.833</td><td>$3,330,138</td><td>$2,408,105</td></tr>
+    </tbody></table></div>
+  <div class="fsrc">* Lincoln Way row values are cut off in the scan's text layer; the total is as printed [p. 162].</div>
+</section>
+
+<section id="map">
+  <h2><span class="n">Where it happens</span>A corridor map of the 1929 expirations</h2>
+  <p class="lede">The report's nine colored franchise maps (25″×31″) were filed separately and are not in this PDF [pp. 120–121]. This is a schematic redrawn from the route descriptions in the text: positions are approximate and lines are not to scale. Municipal Railway lines are not drawn.</p>
+  <figure>
+    <figcaption><b>Franchise expiry by corridor</b>Darker means earlier. Key dates are labeled on the lines.</figcaption>
+    <div class="legend">
+      <span><i style="background:var(--r1)"></i>Feb 17, 1929</span><span><i style="background:var(--r2)"></i>Sep 20, 1929</span><span><i style="background:var(--r3)"></i>Nov 14, 1929</span><span><i style="background:var(--s2)"></i>Nov 28, 1929</span><span><i style="background:var(--r4)"></i>1931</span><span><i style="background:var(--r5)"></i>1940–1944</span>
+    </div>
+    <svg viewBox="0 0 900 620" role="img" aria-label="Schematic map of San Francisco streetcar corridors colored by franchise expiration date" id="map-svg">
+      <rect x="0" y="0" width="900" height="620" fill="none"/>
+      <!-- Bay and ocean cues -->
+      <path d="M560 70 Q760 40 880 110 L880 20 L560 20Z" fill="var(--grid)"/>
+      <text x="720" y="62" text-anchor="middle" style="font-style:italic">San Francisco Bay</text>
+      <rect x="0" y="120" width="26" height="420" fill="var(--grid)"/>
+      <text transform="translate(14 330) rotate(-90)" text-anchor="middle" style="font-style:italic">Pacific Ocean</text>
+      <!-- Park -->
+      <rect x="40" y="340" width="285" height="32" fill="var(--grid)" stroke="var(--rule)"/>
+      <text x="182" y="360" text-anchor="middle">Golden Gate Park</text>
+      <!-- lines: id, d, color, width -->
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round" id="map-lines"></g>
+      <g id="map-labels"></g>
+      <g id="map-places"></g>
+    </svg>
+    <div class="fsrc">Dates per pp. 24–60, 62–68, 97. Streets drawn as straight corridors; the Sutro Baths route (1944) and Third Street (1941) shown for the continuing fragments.</div>
+  </figure>
+  <p>Read the map with this in mind: after September 20 the Haight, McAllister, Hayes and Valencia lines have no way downtown, and after November 28 Mission Street is closed to the San Mateo interurban, which then runs "illegally" in the city unless voters grant a new franchise [p. 223]. Outer fragments with later dates are "worthless for operating purposes" on their own, whatever year their franchise runs to [pp. 183–184].</p>
+</section>
+
+<section id="ridership">
+  <h2><span class="n">Ridership, operations, income</span>More passengers, more service, less money</h2>
+  <p class="lede">For Market Street Railway, 1922 to 1926, riders rose about 3%, revenue about 3%, but operating expenses rose 8% and operating income fell 18% [p. 147].</p>
+  <div class="grid2">
+    <figure>
+      <figcaption><b>Market Street Railway: revenue vs. expenses, $ millions</b>Expenses exclude taxes and surplus-funded depreciation</figcaption>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Operating revenue</span><span><i style="background:var(--s2)"></i>Operating expenses</span></div>
+      <div id="c-rev"></div>
+      <div class="fsrc">p. 147.</div>
+    </figure>
+    <figure>
+      <figcaption><b>Adjusted operating income, $ millions</b>Available for return on investment (after adding back renewal reserves, depreciation and income taxes)</figcaption>
+      <div id="c-oi"></div>
+      <div class="fsrc">p. 146. 1926 is $1,266,300, nearly $300,000 below 1922.</div>
+    </figure>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Year</th><th>Revenue passengers</th><th>Operating revenue</th><th>Operating expenses</th><th>Car-hours</th><th>Trainmen's wages</th><th>Revenue / car-hour</th></tr></thead>
+    <tbody>
+      <tr><td>1922</td><td>191,924,926</td><td>$9,583,437</td><td>$6,860,038</td><td>2,792,923</td><td>$2,856,416</td><td id="rch0"></td></tr>
+      <tr><td>1923</td><td>196,515,450</td><td>$9,809,392</td><td>$6,834,188</td><td>2,831,324</td><td>$2,938,364</td><td id="rch1"></td></tr>
+      <tr><td>1924</td><td>197,375,624</td><td>$9,852,360</td><td>$7,036,208</td><td>2,867,781</td><td>$3,018,247</td><td id="rch2"></td></tr>
+      <tr><td>1925</td><td>198,277,586</td><td>$9,902,768</td><td>$7,053,040</td><td>2,879,716</td><td>$3,036,591</td><td id="rch3"></td></tr>
+      <tr><td>1926</td><td>198,030,769</td><td>$9,891,668</td><td>$7,393,705</td><td>2,959,505</td><td>$3,210,973</td><td id="rch4"></td></tr>
+      <tr><td>Jan–Jun 1926</td><td>97,940,150</td><td>$4,882,502</td><td>$3,688,114</td><td>1,468,449</td><td>$1,583,926</td><td id="rch5"></td></tr>
+      <tr><td>Jan–Jun 1927</td><td>97,595,964</td><td>$4,866,349</td><td>$3,755,452</td><td>1,476,089</td><td>$1,617,879</td><td id="rch6"></td></tr>
+    </tbody></table></div>
+  <div class="fsrc">p. 147. Revenue per car-hour is computed here (revenue ÷ car-hours); it is not printed in the source.</div>
+  <p>Car-miles rose 764,764 in 1926 (to 26.57 M) while riders fell slightly, so revenue per car-mile slipped to 37.56¢. Wilcox suggests the company "may be giving too much service on its Market Street lines" under competition [pp. 214–215].</p>
+  <div class="grid2">
+    <figure>
+      <figcaption><b>California Street Cable: revenue passengers, millions</b></figcaption>
+      <div id="c-cc"></div>
+      <div class="fsrc">p. 136.</div>
+    </figure>
+    <figure>
+      <figcaption><b>California Street Cable: operating income, $ thousands</b>Then a $40,779 operating deficit in the first half of 1927</figcaption>
+      <div id="c-cci"></div>
+      <div class="fsrc">p. 136; deficit p. 135. Heavy accident payments drove the drop: $59,053 of injury and damage cost in 1926 versus $16,451 in 1922.</div>
+    </figure>
+  </div>
+  <p>The cable company's 1926 revenue was $532,537 (38.24¢ a car-mile) against $472,821 expenses before taxes. It averaged 7.18 mph, versus 6.37 mph on Market Street Railway's cable lines and 9.14 mph on its electric lines [pp. 135, 169, 214].</p>
+</section>
+
+<section id="routes">
+  <h2><span class="n">Route economics</span>The downtown lines pay for the rest, and they are the ones that die in 1929</h2>
+  <p class="lede">Wilcox charges each of the 47 routes the system's average cost per car-hour ($2.917 electric, $2.884 cable, including taxes and depreciation) and then adds a 7% return on its share of the city engineer's depreciated valuation, about $26 M [pp. 167, 170, 176].</p>
+  <figure>
+    <figcaption><b>Operating results, Market–Ferries group (Group A), year to June 30, 1927</b>Receipts above (right) or below (left) system cost per car-hour, before any return on capital</figcaption>
+    <div id="c-grpA"></div>
+    <div class="fsrc">p. 168 (read from the page image). Group A totals: 956,453 car-hours, $578,387 excess.</div>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th class="l">Group A route</th><th>Receipts / car-hour</th><th>Excess / car-hour</th><th>Speed (mph)</th><th>Car-hours</th><th>Total excess</th></tr></thead>
+    <tbody>
+      <tr><td class="l">4 Turk &amp; Eddy</td><td>$3.290</td><td>$0.37</td><td>9.35</td><td>93,119</td><td>$34,454</td></tr>
+      <tr><td class="l">5 McAllister St</td><td>$3.879</td><td>$0.96</td><td>9.53</td><td>188,777</td><td>$181,226</td></tr>
+      <tr><td class="l">6 Haight &amp; Masonic</td><td>$3.429</td><td>$0.51</td><td>8.63</td><td>114,177</td><td>$58,230</td></tr>
+      <tr><td class="l">7 Haight &amp; Ocean</td><td>$3.355</td><td>$0.44</td><td>9.91</td><td>119,449</td><td>$52,558</td></tr>
+      <tr><td class="l">8 Market St</td><td>$3.164</td><td>$0.25</td><td>8.37</td><td>92,088</td><td>$23,022</td></tr>
+      <tr><td class="l">9 Valencia St</td><td>$3.923</td><td>$1.01</td><td>8.90</td><td>141,030</td><td>$142,440</td></tr>
+      <tr><td class="l">17 Haight &amp; Ingleside</td><td>$3.185</td><td>$0.27</td><td>9.74</td><td>74,788</td><td>$20,193</td></tr>
+      <tr><td class="l">21 Hayes St</td><td>$3.707</td><td>$0.79</td><td>8.45</td><td>91,277</td><td>$72,109</td></tr>
+      <tr><td class="l">32 Hayes &amp; Oak</td><td>$2.782</td><td>−$0.14</td><td>8.27</td><td>41,748</td><td>−$5,845</td></tr>
+      <tr class="tot"><td class="l">All electric lines</td><td>$3.308</td><td>$0.39</td><td>9.14</td><td>2,770,689</td><td>$1,117,201</td></tr>
+      <tr class="tot"><td class="l">All cable lines</td><td>$3.197</td><td>$0.31</td><td>6.37</td><td>179,610</td><td>$56,141</td></tr>
+      <tr class="tot"><td class="l">System</td><td></td><td></td><td>8.97</td><td>2,950,299</td><td>$1,173,342</td></tr>
+    </tbody></table></div>
+  <div class="fsrc">p. 168. The page's other route groups (Sutter, Mission, South Side, Third St, Cross Town) are missing from the scanned table; their results appear below from Wilcox's narrative.</div>
+  <figure>
+    <figcaption><b>Surplus or shortfall against a 7% return, by route, $ thousands</b>Only routes whose figure is stated in the text of pp. 169–185 and 177–178</figcaption>
+    <div class="legend"><span><i style="background:var(--pos)"></i>Earns more than 7%</span><span><i style="background:var(--neg)"></i>Falls short of 7%</span></div>
+    <div id="c-ret"></div>
+    <div class="fsrc">pp. 180–191, 177. Figures are rounded as given by the author ("about"). Route 2 is the Sutter–Sutro Baths route.</div>
+  </figure>
+  <div class="grid2">
+  <figure>
+    <figcaption><b>Group results against a 7% return, $ thousands</b></figcaption>
+    <div id="c-grp"></div>
+    <div class="fsrc">pp. 177–178, 185. Sutter+Market groups (A and B) combined: +$220k; rest of the system: −$870k.</div>
+  </figure>
+  <div>
+    <h3>Reading the results</h3>
+    <p>Groups A and B (the routes into the Ferries) run about 45% of electric car-miles, earn 70% of the operating surplus and sit $220,000 above a 7% return. The rest of the system is $870,000 below it [p. 185].</p>
+    <p>The best lines, McAllister and Valencia, die with the Market Street franchise on September 20, 1929 and cannot reroute: Wilcox says none of the Market–Ferries lines "will be worth anything for operating purposes" afterwards [p. 184].</p>
+    <p>Only 16 of the 47 routes earn 7% or more on their share of capital, by the list on p. 177.</p>
+  </div>
+  </div>
+  <h3>Property the city would not need to buy</h3>
+  <div class="tbl"><table>
+    <thead><tr><th class="l">Item</th><th>Reproduction cost new</th><th>Cost new less depreciation</th></tr></thead>
+    <tbody>
+      <tr><td class="l">Tenth &amp; Montgomery line (exclusive tracks, Montgomery St already abandoned)</td><td>$280,113</td><td>$220,510</td></tr>
+      <tr><td class="l">Pacific Avenue Cable (tracks, power house, cars)</td><td>$367,864</td><td>$291,145</td></tr>
+      <tr><td class="l">Tracks now unused, various locations</td><td>$438,906</td><td>$317,874</td></tr>
+      <tr><td class="l">First &amp; Fifth Streets exclusive tracks</td><td>$102,504</td><td>$72,427</td></tr>
+      <tr><td class="l">Bosworth Street line</td><td>$47,099</td><td>$33,684</td></tr>
+      <tr><td class="l">Divisadero Hill (run only to protect a franchise)</td><td>$17,802</td><td>$12,020</td></tr>
+    </tbody></table></div>
+  <div class="fsrc">pp. 203–204. The Visitacion Valley line and others are also flagged but not priced in the lines read here.</div>
+</section>
+
+<section id="value">
+  <h2><span class="n">What is it worth?</span>Every method lands between $18 million and $31 million</h2>
+  <p class="lede">The Railroad Commission, the city engineer and the stock market were all in different places. Wilcox rejects the 1921 $40 M figure and the "franchise value" that went with it, since the franchises are expiring and the nickel fare gives no excess earnings to capitalize [pp. 154–155].</p>
+  <figure>
+    <figcaption><b>Market Street Railway: estimates of value, $ millions</b>Bars are different measures, not different forecasts of one number</figcaption>
+    <div id="c-val"></div>
+    <div class="fsrc">pp. 142–149, 155–157, 225–227, 235. The two rows at the bottom are not appraisals. The 1921 city-engineer $40 M "fair price" included franchise and future earnings.</div>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th class="l">Method</th><th>$</th><th class="l">Basis</th></tr></thead>
+    <tbody>
+      <tr><td class="l">Commission historical reproduction cost, brought to Dec 31, 1926</td><td>30,803,280</td><td class="l">June 1920 appraisal plus net additions ($1.59 M) and 1927 Stafford land value ($2.6 M); no depreciation</td></tr>
+      <tr><td class="l">Same, depreciated to 70% condition</td><td>21,562,296</td><td class="l">70% is the Cleveland-settlement standard; Los Angeles Railway was found about 72%</td></tr>
+      <tr><td class="l">Market value of all securities, 5-yr average</td><td>21,966,581</td><td class="l">Poor's 1927; 1926 average only: $19,622,834</td></tr>
+      <tr><td class="l">Earning power at 7%, 5-yr average income</td><td>21,960,343</td><td class="l">Average adjusted operating income $1,537,224; 1926 alone: $18,090,002</td></tr>
+      <tr><td class="l">City engineer 1921, cost new less depreciation</td><td>26,366,366</td><td class="l">75% condition; brought to 1926: $25,909,421</td></tr>
+      <tr><td class="l">Cost new less depreciation at present prices</td><td>31,329,332</td><td class="l">Applies the Los Angeles 45.7% uplift; $44.76 M new, depreciated 30%</td></tr>
+    </tbody></table></div>
+  <div class="fsrc">pp. 142–157. Paving of about $2.96 M (depreciated) will belong to the city on expiry, and is excluded from the suggested offer basis [p. 143, p. 235].</div>
+  <div class="grid2">
+  <figure>
+    <figcaption><b>Who gets paid first</b>A price at the bottom of the range leaves the junior stock with nothing</figcaption>
+    <div id="c-cap"></div>
+    <div class="fsrc">pp. 225–227. Bonds callable at 106½ ($12.51 M); Prior Preference stock at par ($11.62 M) before any other class. A $24,132,150 sale would give nothing to $20.3 M of junior stock.</div>
+  </figure>
+  <figure>
+    <figcaption><b>California Street Cable: value estimates, $ thousands</b></figcaption>
+    <div id="c-cabv"></div>
+    <div class="fsrc">pp. 133–137, 234. The city "could afford" about $520,000 at a nickel fare under municipal wages; the suggested offer is $1,000,000.</div>
+  </figure>
+  </div>
+</section>
+
+<section id="fare">
+  <h2><span class="n">Wages, fares and the nickel</span>Municipal wage rates are what break the 5-cent fare</h2>
+  <p class="lede">Private trainmen earn about a third less per hour than Muni's. Moving Market Street Railway to the Muni scale would have turned 1926's $1.27 M operating income into a $302,238 deficit before any interest [p. 147].</p>
+  <div class="grid2">
+  <figure>
+    <figcaption><b>Trainmen's wages per car-hour</b></figcaption>
+    <div id="c-wage"></div>
+    <div class="fsrc">pp. 137, 147. Market St: $1.02 (1922) to $1.10 (first half 1927). Cable: 1926. Muni: year to Jun 30, 1927.</div>
+  </figure>
+  <figure>
+    <figcaption><b>If the city bought both systems and kept the nickel</b>Annual operating income effect, $ thousands</figcaption>
+    <div id="c-wf"></div>
+    <div class="fsrc">pp. 217–218. Assumes no change in traffic, car-miles or other costs.</div>
+  </figure>
+  </div>
+  <p>The $349,158 left would pay 4.5% on about $7.76 M of purchase bonds, with nothing for redemption. Adding Muni's own $78,042 surplus gives $427,200 available for interest on $9.49 M [pp. 217–218].</p>
+  <h3>The levers Wilcox identifies</h3>
+  <div class="tbl"><table>
+    <thead><tr><th class="l">Lever</th><th>Annual effect</th><th class="l">Equivalent</th></tr></thead>
+    <tbody>
+      <tr><td class="l">Cut 10% of car-miles in the Market–Ferries group</td><td>≈ $240,000 saved</td><td class="l">interest on $5.3 M of bonds</td></tr>
+      <tr><td class="l">Cut 20% of car-miles on South Side and Cross Town groups</td><td>≈ $380,000 saved</td><td class="l">interest on $8.4 M</td></tr>
+      <tr><td class="l">Raise fare by ½ cent (≈276 M riders a year)</td><td>≈ $1,380,000 raised</td><td class="l">interest on $30 M</td></tr>
+      <tr><td class="l">Raise fare by 1 cent</td><td>≈ $2,760,000 raised</td><td class="l">—</td></tr>
+      <tr><td class="l">Cable lines alone: fare to break even under municipal wages</td><td>64¢</td><td class="l">on first-half-1927 results</td></tr>
+    </tbody></table></div>
+  <div class="fsrc">pp. 137–138, 219–220. The mileage cuts are marked by the author as "wholly illustrative and tentative."</div>
+  <p>Detroit is Wilcox's benchmark: a unified city system carrying about 370 M riders at 6¢ cash, nine tickets for 50¢ and a penny transfer, with $47.05 M invested. He puts a comparable San Francisco investment at about $35 M including Muni's $9 M [p. 221]. Fares set in the franchises, usually 5¢, stay in force until the Railroad Commission approves a change; 19 franchise orders had no fare cap at all [pp. 112–115].</p>
+</section>
+
+<section id="plan">
+  <h2><span class="n">The recommended procedure</span>Give notice, make an offer, be ready to run the lines</h2>
+  <ol class="steps">
+    <li><b>California Street Cable.</b> Notify the company now that its franchises end February 17, 1929 and cannot be renewed. Offer $1,000,000, or the Commission's depreciated historical cost of structures (excluding paving) plus market value of the Hyde and California land [p. 234].</li>
+    <li><b>Market Street Railway.</b> Notify the company that the city will not allow operation on expired lines after September 20, 1929. Offer $20,000,000 for its San Francisco operating property, or the Commission's depreciated historical cost (excluding paving on lines expiring in 1929) plus the market value of its land [pp. 234–235].</li>
+    <li><b>If refused in three months,</b> subject to a special election: lay out Municipal Railway extensions, get plans and cost estimates from Public Works, solicit offers as the charter requires, and require removal of tracks as franchises expire, replacing them with municipal construction where wanted [pp. 235–236].</li>
+    <li><b>Fallbacks.</b> Condemnation through the Railroad Commission (its price is binding on the company, not the city), joint use of tracks under Civil Code §499 at half of reproduction cost, and temporary jitneys and buses during any gap [pp. 14–16, 11, 224].</li>
+  </ol>
+  <div class="callout">Wilcox's judgment on the company's side: a sale under about $24.1 M would "not yield a penny" to the holders of $20.3 M of junior stock, and one investor held roughly 40% of the voting power, so a voluntary deal is hard. He argues the city can therefore be "the judge" of what it can afford to pay [pp. 226–227].</div>
+  <h3>What expiry does legally</h3>
+  <div class="tbl"><table>
+    <thead><tr><th class="l">Issue</th><th class="l">Position stated in the report</th></tr></thead>
+    <tbody>
+      <tr><td class="l">Company's duty to run</td><td class="l">Ends on expired streets; continues on streets with live franchises [pp. 5–7]</td></tr>
+      <tr><td class="l">Track and fixtures in the street</td><td class="l">Become city property under the charter, or the company may be required to remove them and restore the surface [pp. 9, 12–13]</td></tr>
+      <tr><td class="l">Cars, buildings, private right of way</td><td class="l">Remain the company's; the city can acquire only by condemnation [p. 7]</td></tr>
+      <tr><td class="l">Taxes and paving duties tied to franchises</td><td class="l">Lapse with the franchise; the 1921 Civil Code amendment already made paving non-mandatory [pp. 9–10]</td></tr>
+      <tr><td class="l">Renewal</td><td class="l">Not before one year prior to expiry; ¾ Supervisors' vote; public vote; 25-year cap; city owns track at end [p. 12]</td></tr>
+      <tr><td class="l">Revocable permits</td><td class="l">Binding terms on fare or rates cannot be attached [pp. 11–12, 103]</td></tr>
+      <tr><td class="l">San Mateo County lines</td><td class="l">Franchises run 1952–1965; city need not buy them, but the Mission St downtown terminal right ends Nov 28, 1929 [pp. 223–224]</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="notes">
+  <h2><span class="n">Sources and limits</span>Notes</h2>
+  <ol class="fnlist">
+    <li>Resolution No. 27,648 (new series), adopted August 8, 1927 and approved by the Mayor August 19; Wilcox's employment was authorized by Resolution 27,804, vetoed by the Mayor and re-passed after October 10 [pp. 1–3].</li>
+    <li>Market Street Railway and Muni figures in the charts are those printed in the report. Computed values are labeled as such (cumulative share, revenue per car-hour).</li>
+    <li>The scanned copy lacks part of the route-by-route operating table (p. 168 shows Group A and the cable and system totals only), so route-level 7% results are limited to figures stated in the narrative.</li>
+    <li>The nine official franchise maps are not part of this PDF. The map above is a schematic, not a reproduction.</li>
+    <li>Figures are 1926–27 dollars. This is a "preliminary" report; Wilcox says more detailed study of rerouting, car houses and operating economies is needed [pp. 218–219].</li>
+  </ol>
+</section>
+<footer>
+  Prepared from the text and page images of the HathiTrust/Google-digitized copy (University of Michigan; public domain). Report: D. F. Wilcox, Ph.D., submitted to Hon. John J. O'Toole, City Attorney, November 1, 1927.
+</footer>
+</div>
+<div class="tip" id="tip" role="status"></div>
+
+<script>
+(function(){
+var NS="http://www.w3.org/2000/svg",tip=document.getElementById("tip");
+function el(n,a,p,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;if(p)p.appendChild(e);return e}
+function fmt(n,d){return n.toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function hover(node,txt){
+  node.addEventListener("mousemove",function(e){tip.textContent=txt;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-270)+"px";tip.style.top=(e.clientY+14)+"px"});
+  node.addEventListener("mouseleave",function(){tip.style.opacity=0});
+  node.addEventListener("focus",function(){var r=node.getBoundingClientRect();tip.textContent=txt;tip.style.opacity=1;tip.style.left=Math.min(r.left,innerWidth-270)+"px";tip.style.top=(r.bottom+6)+"px"});
+  node.addEventListener("blur",function(){tip.style.opacity=0});
+  node.setAttribute("tabindex","0");
+}
+function mk(id,w,h){var c=document.getElementById(id);var s=el("svg",{viewBox:"0 0 "+w+" "+h,role:"img"},c);return s}
+function css(v){return "var(--"+v+")"}
+/* vertical bars. items [{l,v,c,note}] */
+function vbars(id,items,o){
+  o=o||{};var W=o.w||640,H=o.h||260,m={l:46,r:10,t:16,b:o.b||34};var s=mk(id,W,H);
+  var max=o.max||Math.max.apply(null,items.map(function(i){return i.v}));
+  var pw=W-m.l-m.r,ph=H-m.t-m.b,y=function(v){return m.t+ph-(v/max)*ph};
+  var ticks=o.ticks||4;
+  for(var i=0;i<=ticks;i++){var v=max*i/ticks;el("line",{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:css("grid")},s);el("text",{x:m.l-6,y:y(v)+4,"text-anchor":"end",class:"mono"},s,(o.tf?o.tf(v):fmt(v,o.dec||0)))}
+  var bw=pw/items.length,g=Math.min(bw*0.62,o.maxbw||56);
+  items.forEach(function(it,k){
+    var x=m.l+bw*k+(bw-g)/2,hh=ph-(y(it.v)-m.t);
+    var r=el("rect",{x:x,y:y(it.v),width:g,height:Math.max(hh,0),fill:css(it.c||"s1"),rx:2},s);hover(r,it.note||(it.l+": "+(o.tf?o.tf(it.v):fmt(it.v,o.dec||0))));
+    el("text",{x:x+g/2,y:y(it.v)-5,"text-anchor":"middle",class:"mono tt"},s,(o.vf?o.vf(it.v):fmt(it.v,o.dec||0)));
+    el("text",{x:x+g/2,y:H-m.b+16,"text-anchor":"middle"},s,it.l);
+  });
+  el("line",{x1:m.l,x2:W-m.r,y1:y(0),y2:y(0),stroke:css("ink2")},s);
+  return s;
+}
+/* grouped bars: series [{n,c,v:[]}], cats [] */
+function gbars(id,cats,series,o){
+  o=o||{};var W=o.w||640,H=o.h||260,m={l:46,r:10,t:16,b:34};var s=mk(id,W,H);
+  var max=o.max||Math.max.apply(null,[].concat.apply([],series.map(function(a){return a.v})));
+  var pw=W-m.l-m.r,ph=H-m.t-m.b,y=function(v){return m.t+ph-(v/max)*ph};
+  for(var i=0;i<=4;i++){var v=max*i/4;el("line",{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:css("grid")},s);el("text",{x:m.l-6,y:y(v)+4,"text-anchor":"end",class:"mono"},s,v.toFixed(o.dec||1))}
+  var bw=pw/cats.length,gw=bw*0.7,sw=gw/series.length-2;
+  cats.forEach(function(cat,k){
+    series.forEach(function(se,j){var x=m.l+bw*k+(bw-gw)/2+j*(sw+2),r=el("rect",{x:x,y:y(se.v[k]),width:sw,height:y(0)-y(se.v[k]),fill:css(se.c),rx:2},s);hover(r,se.n+" "+cat+": "+se.v[k].toFixed(o.dec||1)+(o.unit||""))});
+    el("text",{x:m.l+bw*k+bw/2,y:H-m.b+16,"text-anchor":"middle"},s,cat);
+  });
+  el("line",{x1:m.l,x2:W-m.r,y1:y(0),y2:y(0),stroke:css("ink2")},s);
+}
+/* horizontal bars (diverging aware) */
+function hbars(id,items,o){
+  o=o||{};var W=o.w||640,rh=o.rh||24,m={l:o.ml||190,r:o.mr||56,t:10,b:24};var H=m.t+m.b+items.length*rh;var s=mk(id,W,H);
+  var mn=Math.min(0,Math.min.apply(null,items.map(function(i){return i.v}))),mx=Math.max(0,Math.max.apply(null,items.map(function(i){return i.v})));
+  if(o.max)mx=o.max;
+  if(mn<0)mn*=1.3;
+  var pw=W-m.l-m.r,x=function(v){return m.l+(v-mn)/(mx-mn)*pw};
+  var steps=o.steps||4;for(var i=0;i<=steps;i++){var v=mn+(mx-mn)*i/steps;el("line",{x1:x(v),x2:x(v),y1:m.t,y2:H-m.b,stroke:css("grid")},s);el("text",{x:x(v),y:H-m.b+15,"text-anchor":"middle",class:"mono"},s,(o.af?o.af(v):fmt(v,o.dec||0)))}
+  items.forEach(function(it,k){
+    var y=m.t+k*rh,x0=x(0),x1=x(it.v),l=Math.min(x0,x1),w=Math.abs(x1-x0);
+    var r=el("rect",{x:l,y:y+3,width:Math.max(w,1),height:rh-7,fill:css(it.c||(it.v<0?"neg":"pos")),rx:2},s);hover(r,it.note||(it.l+": "+(o.vf?o.vf(it.v):fmt(it.v,o.dec||0))));
+    var lab=el("text",{x:m.l-8,y:y+rh/2+4,"text-anchor":"end",class:it.b?"tt":""},s,it.l);if(it.b)lab.setAttribute("style","font-weight:600");
+    var neg=it.v<0&&mn<0;
+    el("text",{x:(o.inside&&w>60)?(l+w-6):(it.v<0&&mn<0?l-5:l+w+5),y:y+rh/2+4,"text-anchor":(o.inside&&w>60)?"end":(it.v<0&&mn<0?"end":"start"),class:"mono tt",style:(o.inside&&w>60)?"fill:#fff":""},s,(o.vf?o.vf(it.v):fmt(it.v,o.dec||0)));
+  });
+  if(mn<0)el("line",{x1:x(0),x2:x(0),y1:m.t,y2:H-m.b,stroke:css("ink2")},s);
+}
+
+/* ---- charts ---- */
+hbars("c-riders",[{l:"Market Street Railway (1926)",v:198.03,c:"s1"},{l:"Municipal Railway (approx.)",v:68,c:"s2"},{l:"California Street Cable (1926)",v:10.65,c:"s3"}],{ml:200,dec:1,max:220,steps:4,vf:function(v){return v.toFixed(1)+" M"},af:function(v){return Math.round(v)}});
+
+var exp=[["1929",105.107,"r1"],["1930",3.484,"r3"],["1931",12.942,"r3"],["1932",5.729,"r3"],["1933",4.336,"r3"],["1935",0.966,"r3"],["1936",13.157,"r3"],["1940",38.897,"r4"],["1941",12.858,"r4"],["1942",16.134,"r4"],["1944",10.336,"r4"],["1947",0.479,"r4"]];
+vbars("c-exp",exp.map(function(e){return{l:e[0],v:e[1],c:e[2],note:e[0]+": "+e[1]+" single-track miles"}}),{dec:1,max:120,ticks:4,vf:function(v){return v.toFixed(v<10?1:0)}});
+
+hbars("c-1929",[["Feb 17",0.437],["Sep 20",25.28],["Oct 9",2.095],["Nov 12",4.022],["Nov 14",26.9],["Nov 28",43.786],["Nov 29",1.529],["Dec 27",1.058]].map(function(d){return{l:d[0]+", 1929",v:d[1],c:"r2",note:d[0]+", 1929: "+d[1]+" miles"}}),{ml:92,dec:1,max:50,vf:function(v){return v.toFixed(1)},w:520,steps:5});
+
+(function(){var tot=224.425,cum=[],run=0;var pts=[["Today",0]];
+ var order=[["Feb 1929",.437],["Sep 1929",25.28],["Oct 1929",2.095],["Nov 12",4.022],["Nov 14",26.9],["Nov 28",43.786],["Nov 29",1.529],["Dec 1929",1.058],["1930",3.484],["1931",12.942],["1932",5.729],["1933",4.336],["1935",.966],["1936",13.157],["1940",38.897],["1941",12.858],["1942",16.134],["1944",10.336],["1947",.479]];
+ var s=mk("c-cum",520,250),m={l:44,r:12,t:14,b:30},W=520,H=250,pw=W-m.l-m.r,ph=H-m.t-m.b;
+ var y=function(p){return m.t+ph-p*ph};
+ for(var i=0;i<=4;i++){var p=i/4;el("line",{x1:m.l,x2:W-m.r,y1:y(p),y2:y(p),stroke:css("grid")},s);el("text",{x:m.l-6,y:y(p)+4,"text-anchor":"end",class:"mono"},s,Math.round(p*100)+"%")}
+ var d="M"+m.l+" "+y(1),rem=1;
+ order.forEach(function(o,k){var x=m.l+(k+1)/order.length*pw;rem-=o[1]/tot;d+=" L"+x+" "+y(Math.max(rem,0));
+   if(k===7||k===13||k===18){el("circle",{cx:x,cy:y(Math.max(rem,0)),r:4,fill:css("s2")},s);el("text",{x:x,y:y(Math.max(rem,0))-9,"text-anchor":"middle",class:"mono tt"},s,Math.round(Math.max(rem,0)*100)+"%")}});
+ el("path",{d:d,fill:"none",stroke:css("s1"),"stroke-width":2.5,"stroke-linejoin":"round"},s);
+ el("text",{x:m.l+(8/19)*pw,y:H-10,"text-anchor":"middle"},s,"end 1929");el("text",{x:m.l+(14/19)*pw,y:H-10,"text-anchor":"middle"},s,"end 1936");el("text",{x:W-m.r-6,y:H-10,"text-anchor":"end"},s,"1947");
+})();
+
+var yrs=["1922","1923","1924","1925","1926"];
+gbars("c-rev",yrs,[{n:"Revenue",c:"s1",v:[9.583,9.809,9.852,9.903,9.892]},{n:"Expenses",c:"s2",v:[6.860,6.834,7.036,7.053,7.394]}],{max:12,dec:1,unit:" $M"});
+vbars("c-oi",[["1922",1.5515],["1923",1.6868],["1924",1.5444],["1925",1.6371],["1926",1.2663]].map(function(d){return{l:d[0],v:d[1],c:d[0]==="1926"?"s2":"s1",note:d[0]+": $"+(d[1]*1e6).toLocaleString("en-US",{maximumFractionDigits:0})}}),{max:2,dec:1,tf:function(v){return v.toFixed(1)},vf:function(v){return v.toFixed(2)},ticks:4});
+vbars("c-cc",[["1922",10.917],["1923",11.178],["1924",11.113],["1925",11.150],["1926",10.646]].map(function(d){return{l:d[0],v:d[1],c:"s3"}}),{max:14,dec:0,tf:function(v){return v.toFixed(0)},vf:function(v){return v.toFixed(1)},ticks:4});
+vbars("c-cci",[["1922",106.171],["1923",106.749],["1924",65.582],["1925",86.047],["1926",9.858]].map(function(d){return{l:d[0],v:d[1],c:d[0]==="1926"?"s2":"s3"}}),{max:120,dec:0,vf:function(v){return v.toFixed(0)},ticks:4});
+
+/* revenue per car-hour computed */
+var R=[[9583437,2792923],[9809392,2831324],[9852360,2867781],[9902768,2879716],[9891668,2959505],[4882502,1468449],[4866349,1476089]];
+R.forEach(function(r,i){document.getElementById("rch"+i).textContent="$"+(r[0]/r[1]).toFixed(2)});
+
+hbars("c-grpA",[["Turk & Eddy",34454],["McAllister",181226],["Haight & Masonic",58230],["Haight & Ocean",52558],["Market",23022],["Valencia",142440],["Haight & Ingleside",20193],["Hayes",72109],["Hayes & Oak",-5845]].map(function(d){return{l:d[0],v:d[1],note:d[0]+": "+(d[1]<0?"−":"+")+"$"+fmt(Math.abs(d[1]))}}),{ml:140,max:200000,dec:0,steps:4,af:function(v){return "$"+Math.round(v/1000)+"k"},vf:function(v){return (v<0?"−":"")+"$"+fmt(Math.abs(v))}});
+
+var ret=[["Route 5 McAllister",84.5],["Route 9 Valencia",83],["Route 1 Sutter & California",82],["Route 14 Mission",43],["Route 21 Hayes",30],["Route 11 Mission & 24th",25],["Route 3 Sutter & Jackson",20],["Route 40 San Mateo",17.5],["Powell St cable",17],["Jackson St cable",15],["Route 2 Sutter & Clement",4],["Route 18 Daly City–Cemeteries",3.7],["Route 6 Haight & Masonic",6.6],["Route 7 Haight & Ocean",-14],["Route 8 Market",-12],["Route 4 Turk & Eddy",-21],["Route 32 Hayes & Oak",-23],["Sacramento St cable",-25],["Route 39 Visitacion Valley",-31],["Castro St cable",-38.5],["Pacific Ave cable",-45],["Route 10 Sunnyside",-51],["Route 12 Ingleside & Ocean",-52],["Route 26 Guerrero",-69]].sort(function(a,b){return b[1]-a[1]});
+hbars("c-ret",ret.map(function(d){return{l:d[0],v:d[1],note:d[0]+": "+(d[1]<0?"−":"+")+"$"+Math.abs(d[1])+"k vs. 7% return"}}),{ml:190,w:680,rh:22,max:100,dec:0,steps:4,af:function(v){return Math.round(v)},vf:function(v){return (v>0?"+":"−")+Math.abs(v).toFixed(v%1?1:0)}});
+
+hbars("c-grp",[["Sutter + Market–Ferries (A+B)",220],["Mission group",-146.2],["South Side group",-330.4],["Cross Town group",-574.6],["Cable lines",-76.1],["Whole system",-650.7]].map(function(d,i){return{l:d[0],v:d[1],b:i===5}}),{ml:170,w:520,max:300,dec:0,steps:4,vf:function(v){return (v>0?"+":"−")+Math.abs(v).toFixed(0)}});
+
+hbars("c-val",[
+ ["Securities market value, 1926 avg",19.62,"s1"],["Securities market value, 5-yr avg",21.97,"s1"],["Earning power at 7%, 1926 income",18.09,"s3"],["Earning power at 7%, 5-yr avg",21.96,"s3"],["Historical cost less 30% depreciation",21.56,"s4"],["City engineer 1921, brought to 1926",25.91,"s4"],["Historical cost, undepreciated",30.80,"s4"],["Cost new less depr., present prices",31.33,"s4"],["SUGGESTED OFFER",20.00,"s2"],["Securities outstanding (par)",43.62,"r6"]
+ ].map(function(d){return{l:d[0],v:d[1],c:d[2],b:d[0]==="SUGGESTED OFFER"}}),{ml:240,w:700,rh:26,max:50,dec:1,steps:5,vf:function(v){return "$"+v.toFixed(2)+"M"},af:function(v){return Math.round(v)}});
+
+hbars("c-cap",[["Bonds at call price",12.514,"s2"],["Prior Preference at par",11.619,"s1"],["Preferred, 2nd Pref., Common (par)",20.308,"r6"]].map(function(d){return{l:d[0],v:d[1],c:d[2]}}),{ml:190,w:520,rh:30,max:25,dec:1,steps:5,vf:function(v){return "$"+v.toFixed(1)+"M"},af:function(v){return Math.round(v)}});
+
+hbars("c-cabv",[["Earning power, 1926",141],["Earning power, 5-yr avg",1070],["City could afford (at nickel)",520],["Suggested offer",1000],["Net book cost",1450],["Depreciated value (70%)",1357],["Reproduction cost new",1938]].map(function(d){return{l:d[0],v:d[1],c:d[0]==="Suggested offer"?"s2":"s3"}}),{ml:190,w:520,rh:26,max:2200,dec:0,steps:4,vf:function(v){return "$"+fmt(v)+"k"},af:function(v){return Math.round(v/100)/10+"M"}});
+
+vbars("c-wage",[["Cable Co.\n1926",1.12,"s3"],["Market St\n1926",1.085,"s1"],["Muni\nFY1927",1.63,"s2"]].map(function(d){return{l:d[0].split("\n")[0],v:d[1],c:d[2],note:d[0].replace("\n"," ")+": $"+d[1].toFixed(2)+" per car-hour"}}),{max:2,dec:2,tf:function(v){return "$"+v.toFixed(1)},vf:function(v){return "$"+v.toFixed(2)},ticks:4,w:520,h:240});
+
+/* waterfall */
+(function(){
+ var steps=[["Cable Co. operating income",9.858,"s3"],["Market St operating income",1266.3,"s1"],["Taxes no longer paid",773,"s1"],["Muni wage scale for trainmen",-1700,"s2"]];
+ var W=520,H=270,m={l:50,r:10,t:18,b:58},s=mk("c-wf",W,H),max=2200,ph=H-m.t-m.b,pw=W-m.l-m.r;
+ var y=function(v){return m.t+ph-(v/max)*ph};
+ for(var i=0;i<=4;i++){var v=max*i/4;el("line",{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:css("grid")},s);el("text",{x:m.l-6,y:y(v)+4,"text-anchor":"end",class:"mono"},s,fmt(v))}
+ var bw=pw/5,g=bw*0.66,run=0;
+ steps.forEach(function(st,k){var a=run,b=run+st[1];run=b;var top=Math.max(a,b),bot=Math.min(a,b);
+   var r=el("rect",{x:m.l+bw*k+(bw-g)/2,y:y(top),width:g,height:Math.max(y(bot)-y(top),1),fill:css(st[2]),rx:2},s);hover(r,st[0]+": "+(st[1]<0?"−":"+")+"$"+fmt(Math.abs(st[1]))+"k");
+   el("text",{x:m.l+bw*k+bw/2,y:y(top)-5,"text-anchor":"middle",class:"mono tt"},s,(st[1]<0?"−":"")+fmt(Math.abs(st[1])));
+   var lines=st[0].split(" ");var half=Math.ceil(lines.length/2);
+   el("text",{x:m.l+bw*k+bw/2,y:H-m.b+16,"text-anchor":"middle"},s,lines.slice(0,half).join(" "));el("text",{x:m.l+bw*k+bw/2,y:H-m.b+30,"text-anchor":"middle"},s,lines.slice(half).join(" "));
+ });
+ var k=4,r=el("rect",{x:m.l+bw*k+(bw-g)/2,y:y(run),width:g,height:y(0)-y(run),fill:css("accent"),rx:2},s);hover(r,"Income left for return: $"+fmt(run)+"k");
+ el("text",{x:m.l+bw*k+bw/2,y:y(run)-5,"text-anchor":"middle",class:"mono tt"},s,fmt(Math.round(run)));
+ el("text",{x:m.l+bw*k+bw/2,y:H-m.b+16,"text-anchor":"middle"},s,"Left for");el("text",{x:m.l+bw*k+bw/2,y:H-m.b+30,"text-anchor":"middle"},s,"interest");
+ el("line",{x1:m.l,x2:W-m.r,y1:y(0),y2:y(0),stroke:css("ink2")},s);
+})();
+
+/* ---- map ---- */
+(function(){
+ var L=document.getElementById("map-lines"),T=document.getElementById("map-labels"),P=document.getElementById("map-places");
+ function line(d,c,w,tip,dash){var halo=el("path",{d:d,stroke:css("panel"),"stroke-width":w+4},L);var p=el("path",{d:d,stroke:css(c),"stroke-width":w,"stroke-dasharray":dash||""},L);hover(p,tip);return p}
+ function lab(x,y,t,anchor,cls){el("text",{x:x,y:y,"text-anchor":anchor||"start",class:cls||"tt","style":"font-size:12px;font-weight:500"},T,t)}
+ // Feb 1929: California St
+ line("M735 178 L255 178","r1",5,"California Street: franchises expire Feb 17, 1929 (Cable Co. and Market St Route 1 outer blocks)");
+ lab(500,168,"California St cable · Feb 17, 1929","middle");
+ // Sep 1929 corridors
+ line("M770 140 L560 305 L440 395","r2",5,"Market Street, Ferries to 17th: Sep 20, 1929 (disputed: Jun 5, 1932 per company)");
+ lab(610,235,"Market St","start");lab(610,250,"Sep 20, 1929","start","mono");
+ line("M555 300 L338 300","r2",4,"McAllister Street (Market to Central Ave): Sep 20, 1929");lab(448,291,"McAllister","middle");
+ line("M545 322 L325 322","r2",4,"Hayes Street (Market to Stanyan): Sep 20, 1929");lab(448,316,"Hayes","middle");
+ line("M495 345 L325 345","r2",4,"Haight Street (Market to Stanyan): Sep 20, 1929");lab(430,360,"Haight","middle");
+ line("M545 305 L520 455","r2",4,"Valencia Street (Market to Mission): Sep 20, 1929");lab(528,420,"Valencia","start");
+ // Nov 14 1929: Sutter
+ line("M705 200 L350 200","r3",4,"Sutter Street and Market St outer tracks: Nov 14, 1929");lab(450,215,"Sutter · Nov 14, 1929","middle");
+ // Nov 28: Mission
+ line("M690 215 L590 400 L500 560","s2",5,"Mission Street, entire city length: Nov 28, 1929");lab(640,330,"Mission St","start");lab(640,345,"Nov 28, 1929","start","mono");
+ line("M325 378 L40 378","s2",4,"Lincoln Way (2nd Ave–48th Ave): Nov 28, 1929 (disputed: Oct 8, 1933)");lab(180,396,"Lincoln Way · Nov 28, 1929","middle");
+ line("M40 345 L40 410","s2",4,"La Playa Street and Chutes loops: Nov 28, 1929");
+ // 1931 cables
+ line("M690 178 L690 250","r4",4,"Powell Street cable: Jun 1, 1931");
+ line("M660 178 L660 250","r4",4,"Jackson/Sacramento cable streets: Jul 14, 1931");
+ lab(676,268,"Cable lines · 1931","middle");
+ // 1940s fragments
+ line("M335 200 L335 158 L45 158","r5",4,"Presidio/Clement/Geary to the Sutro Baths (Route 2): Jul 2, 1944");lab(190,148,"Route 2 to Sutro Baths · 1944","middle");
+ line("M470 400 L470 520","r5",4,"14th, Guerrero, San Jose Ave and other outer blocks: Dec 23, 1940");lab(462,470,"Guerrero · 1940","end");
+ line("M795 190 L830 340 L850 500","r5",4,"Third Street line: Nov 18, 1941");lab(838,455,"Third St · 1941","end");
+ // places
+ [[770,140,"Ferry Building"],[440,395,"17th & Castro"],[500,560,"Daly City line"],[330,300,"Stanyan"]].forEach(function(p){el("circle",{cx:p[0],cy:p[1],r:4,fill:css("ink"),stroke:css("panel"),"stroke-width":1.5},P);el("text",{x:p[0]+8,y:p[1]-8,style:"font-size:11px"},P,p[2])});
+ el("text",{x:40,y:600,style:"font-size:11px;font-style:italic"},P,"Schematic only. North is up. Street positions and curvature are approximate.");
+})();
+})();
+</script>
+
+</body></html>

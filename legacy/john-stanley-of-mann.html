@@ -1,0 +1,417 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sir John Stanley of Mann</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap">
+<style>
+/* Layout: single-column working paper, 880px measure. Stat strip first, then dated tables, two SVG maps and two charts, sources last. */
+:root{
+  --bg:#EDF0EF; --surface:#F8FAF9; --fg:#14201F; --muted:#51615F; --line:#CBD5D3; --soft:#E1E8E6;
+  --azure:#1D4A7A; --gules:#9E3A30; --gold:#8F6A12; --green:#1F6B5B;
+  --land:#DCE4E1; --sea:#F3F6F5;
+  --f-display:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-data:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A1D; --surface:#16252A; --fg:#E3ECEA; --muted:#9DB0AD; --line:#2B4047; --soft:#1C2F35;
+    --azure:#7FB2E5; --gules:#E58A7E; --gold:#E0B65A; --green:#6FCBB4;
+    --land:#223A41; --sea:#122025; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1A1D; --surface:#16252A; --fg:#E3ECEA; --muted:#9DB0AD; --line:#2B4047; --soft:#1C2F35;
+  --azure:#7FB2E5; --gules:#E58A7E; --gold:#E0B65A; --green:#6FCBB4;
+  --land:#223A41; --sea:#122025; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--f-body);margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+main{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+section{min-width:0}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(28px,6vw,42px);letter-spacing:-.01em}
+h2{font-size:22px;margin-bottom:12px;padding-top:14px;border-top:2px solid var(--fg)}
+h3{font-size:16px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--azure)}
+a:focus-visible{outline:2px solid var(--azure);outline-offset:2px}
+.eyebrow{font:500 12px var(--f-data);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.lede{font-size:17px;max-width:62ch;margin-top:14px}
+.note{font-size:13px;color:var(--muted);max-width:72ch}
+sup a{text-decoration:none;font:500 11px var(--f-data);padding:0 1px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:22px}
+.stat{background:var(--surface);border:1px solid var(--line);padding:14px 16px;min-width:0}
+.stat b{display:block;font:600 26px/1.1 var(--f-display);color:var(--azure);font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:13px;color:var(--muted);margin-top:6px}
+.tw{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font:500 11px var(--f-data);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:var(--soft);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-data);font-size:13px}
+td.y{font-family:var(--f-data);font-size:13px;white-space:nowrap;color:var(--muted)}
+.tag{display:inline-block;font:500 11px var(--f-data);padding:1px 7px;border:1px solid currentColor;white-space:nowrap}
+.t-ire{color:var(--azure)}.t-court{color:var(--gold)}.t-ches{color:var(--green)}.t-man{color:var(--gules)}
+.gap{color:var(--gules);font-style:italic}
+figure{margin:18px 0 0}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;max-width:72ch}
+.chart{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+.chart svg{display:block;width:100%;height:auto}
+.chart.wide svg{min-width:720px}
+svg text{font-family:var(--f-body);fill:var(--fg)}
+svg .mut{fill:var(--muted)}
+svg .mono{font-family:var(--f-data)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin:10px 0 0}
+.legend i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+.callout{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gules);padding:12px 16px;max-width:76ch;margin:14px 0}
+.callout p:last-child{margin:0}
+ol.src{padding-left:22px;font-size:13px;margin:0}
+ol.src li{margin-bottom:6px;word-break:break-word}
+ol.src li:target{background:var(--soft)}
+</style>
+
+<main>
+<header>
+  <div class="eyebrow">Biographical and financial profile · c. 1350 – 6 Jan 1414</div>
+  <h1>Sir John Stanley, first Stanley King of Mann</h1>
+  <p class="lede">A Cheshire forester's second son who became Ireland's chief governor three times, a household officer under Richard II, Henry IV and Henry V, and the first Stanley to hold the Isle of Man. His rise ran on marriage, royal patronage and well-timed changes of side. The Man grant was partly bought: 1,300 marks in 1406 made it hereditary.<sup><a href="#s2">2</a></sup></p>
+  <p class="note">No ledger of his total income or net worth appears in the sources I reached. Every figure below is one a source gives, converted at 1 mark = 13s 4d (two-thirds of a pound). Gaps are marked in red rather than estimated.</p>
+  <div class="stats">
+    <div class="stat"><b>£866.67</b><span>1,300 marks paid in 1406 to make the Man grant hereditary<sup><a href="#s2">2</a></sup></span></div>
+    <div class="stat"><b>≈ £400 / yr</b><span>Man royalties and rights, as valued by the Manx Note Book<sup><a href="#s2">2</a></sup></span></div>
+    <div class="stat"><b>£93.33 / yr</b><span>Two life annuities from the Crown, 140 marks in all<sup><a href="#s7">7</a></sup></span></div>
+    <div class="stat"><b>≈ 2.2 years</b><span>Payback of the 1406 fee at £400 a year (my arithmetic)</span></div>
+  </div>
+</header>
+
+<section id="life">
+  <h2>Life in dates</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Date</th><th>Event</th><th>Src</th></tr></thead>
+    <tbody>
+    <tr><td class="y">c. 1350</td><td>Born, second son of Sir William Stanley of Storeton (master forester of Wirral) and Alice Massey. Some sources give c. 1340.</td><td class="y"><a href="#s3">3</a> <a href="#s11">11</a></td></tr>
+    <tr><td class="y">1369, 1376</td><td>He and his brother William are charged in a forced entry (1369) and the killing of Thomas Clotton (1376).</td><td class="y"><a href="#s3">3</a></td></tr>
+    <tr><td class="y">1378</td><td>Pardoned for good service in Aquitaine.</td><td class="y"><a href="#s3">3</a></td></tr>
+    <tr><td class="y">1385</td><td>Marries Isabel, heiress of Sir Thomas Lathom. Lathom and Knowsley pass to the Stanleys. John of Gaunt opposed the match.</td><td class="y"><a href="#s3">3</a> <a href="#s8">8</a></td></tr>
+    <tr><td class="y">Jun 1386 – Nov 1387</td><td>Lieutenant in Ireland for Robert de Vere, marquess of Dublin. Defends Meath and Leinster.</td><td class="y"><a href="#s1">1</a></td></tr>
+    <tr><td class="y">1389 – Oct 1391</td><td>Justiciar of Ireland. Campaigns in Ulster, Meath and Munster; complaints reach England and he is replaced.</td><td class="y"><a href="#s1">1</a></td></tr>
+    <tr><td class="y">1394</td><td>Justice of Chester (28 Apr). Returns to Ireland ahead of Richard II's expedition to survey the king's castles.</td><td class="y"><a href="#s1">1</a> <a href="#s7">7</a></td></tr>
+    <tr><td class="y">1399</td><td>Controller of the Royal Household. Joins Richard's Irish expedition, then submits to Henry IV. Named Lieutenant of Ireland on 10 Dec.</td><td class="y"><a href="#s1">1</a> <a href="#s3">3</a></td></tr>
+    <tr><td class="y">1400</td><td>Receives Cheshire and Flintshire estates formerly held by the Earl of Salisbury.</td><td class="y"><a href="#s7">7</a></td></tr>
+    <tr><td class="y">May 1401</td><td>Leaves Ireland. His debts are respited until arrears of pay arrive.</td><td class="y"><a href="#s1">1</a></td></tr>
+    <tr><td class="y">1403</td><td>Steward of the Prince of Wales's household; governor of Chester city and county; life grant of the Macclesfield stewardship. Sides with the king against the Percys.</td><td class="y"><a href="#s1">1</a> <a href="#s7">7</a></td></tr>
+    <tr><td class="y">Oct 1405</td><td>Granted the Isle of Man for life after Percy's forfeiture. Also steward of the king's household and pardoned all debts. Garter about this time.</td><td class="y"><a href="#s1">1</a> <a href="#s4">4</a> <a href="#s7">7</a></td></tr>
+    <tr><td class="y">15 Jan 1406</td><td>Licence to crenellate his house in Liverpool, later called the Tower.</td><td class="y"><a href="#s5">5</a></td></tr>
+    <tr><td class="y">6 Apr 1406</td><td>Man re-granted to him and his heirs on payment of 1,300 marks, for two falcons to each king at coronation.</td><td class="y"><a href="#s2">2</a> <a href="#s4">4</a> <a href="#s7">7</a></td></tr>
+    <tr><td class="y">1408 – 1413</td><td>Constable of Windsor Castle.</td><td class="y"><a href="#s6">6</a></td></tr>
+    <tr><td class="y">Jun – Sep 1413</td><td>Henry V appoints him Lieutenant of Ireland. He arrives in September and holds a Dublin parliament in November.</td><td class="y"><a href="#s1">1</a> <a href="#s3">3</a></td></tr>
+    <tr><td class="y">6 Jan 1414</td><td>Dies at Ardee, Co. Louth, leaving large debts. Buried at Burscough Priory near Ormskirk. His son John succeeds to Man.</td><td class="y"><a href="#s1">1</a> <a href="#s11">11</a> <a href="#s21">21</a></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="rise">
+  <h2>How he got each position</h2>
+  <p>Three things carried him: a marriage that made a younger son rich, loyalty that was flexible but never idle, and Henry IV's need to reward supporters with land the Crown had just seized.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Position or gain</th><th>Route</th><th>Src</th></tr></thead>
+    <tbody>
+    <tr><td>Lathom and Knowsley</td><td>Marriage to Isabel Lathom in 1385. Closer heirs had died, so she inherited large estates in south-west Lancashire.</td><td class="y"><a href="#s2">2</a> <a href="#s3">3</a></td></tr>
+    <tr><td>Deputy in Ireland, 1386</td><td>Appointed by de Vere, Richard II's favourite, as his lieutenant.</td><td class="y"><a href="#s1">1</a></td></tr>
+    <tr><td>Justiciar, 1389</td><td>Made chief governor after de Vere's fall, on the record of the 1386–87 term.</td><td class="y"><a href="#s1">1</a> <a href="#s3">3</a></td></tr>
+    <tr><td>Lieutenant of Ireland, Dec 1399</td><td>Accommodated himself to Henry IV's usurpation within months of Henry taking the crown.</td><td class="y"><a href="#s1">1</a> <a href="#s3">3</a></td></tr>
+    <tr><td>Household, Chester and Macclesfield offices, 1403–05</td><td>Royal grants from Henry IV and the Prince of Wales. He backed the king in the Percy rebellion, unlike many Cheshire gentry.</td><td class="y"><a href="#s1">1</a> <a href="#s3">3</a> <a href="#s7">7</a></td></tr>
+    <tr><td>Isle of Man, 1405</td><td>Forfeited by the Earl of Northumberland. Rewarded for help against the Percy rising. Legally shaky, since Percy had not been attainted.</td><td class="y"><a href="#s2">2</a> <a href="#s4">4</a></td></tr>
+    <tr><td>Hereditary Man, 1406</td><td>Purchased for 1,300 marks.</td><td class="y"><a href="#s2">2</a></td></tr>
+    <tr><td>Garter, c. 1405</td><td>Chosen under Henry IV.</td><td class="y"><a href="#s3">3</a> <a href="#s5">5</a></td></tr>
+    <tr><td>Windsor, 1408</td><td>Crown appointment.</td><td class="y"><a href="#s6">6</a></td></tr>
+    <tr><td>Ireland again, 1413</td><td>Sent by Henry V. A 1409 plan to send him had been dropped.</td><td class="y"><a href="#s1">1</a></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="roles">
+  <h2>What the roles involved, and what they paid</h2>
+  <p class="note">Duties for the Irish offices come from the Dictionary of Irish Biography. Duties for the court and forest offices are the standard medieval functions of those posts, not details from a Stanley-specific source. Pay is shown only where a source gives it.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Role</th><th>Years</th><th>What it involved</th><th>Documented reward</th></tr></thead>
+    <tbody>
+    <tr><td><span class="tag t-ire">Ireland</span><br>Lieutenant, Justiciar, Lieutenant</td><td class="y">1386–87<br>1389–91<br>1399–1401<br>1413–14</td><td>The king's chief governor. Defence of Meath and Leinster, campaigns in Ulster and Munster, mediating between the earls of Ormond and Desmond, ratifying grants to Gaelic leaders, summoning parliament.<sup><a href="#s1">1</a></sup></td><td><span class="gap">Salary not found.</span> Manor of Blake Castle (1389).<sup><a href="#s12">12</a></sup> Pay ran in arrears; debts left at death.<sup><a href="#s1">1</a></sup></td></tr>
+    <tr><td><span class="tag t-ches">Cheshire</span><br>Justice of Chester</td><td class="y">from 1394</td><td>Senior judicial officer of the palatine county. End date not found.</td><td><span class="gap">Not found.</span></td></tr>
+    <tr><td><span class="tag t-ches">Cheshire</span><br>Steward of Macclesfield; surveyor of its forests; master forester and ranger; governor of Chester</td><td class="y">1403 (for life)</td><td>Running a royal lordship and enforcing forest law across Macclesfield, Mara and Mondrem. Governing the city and county of Chester.<sup><a href="#s7">7</a></sup></td><td>Held for life.<sup><a href="#s7">7</a></sup> <span class="gap">Fees not found.</span></td></tr>
+    <tr><td><span class="tag t-court">Border</span><br>Warden of the East March; captain of Roxburgh</td><td class="y">1388<br>1396–98</td><td>Defence of the Scottish border and the castle at Roxburgh.<sup><a href="#s7">7</a> <a href="#s11">11</a></sup></td><td><span class="gap">Not found.</span></td></tr>
+    <tr><td><span class="tag t-court">Court</span><br>Controller of the Household; steward to the Prince of Wales; steward of the king's household</td><td class="y">1399<br>by 1403<br>1405–08</td><td>Managing household finance, supply and staff for the king or prince.</td><td>Pardon of all debts (1405).<sup><a href="#s1">1</a></sup> <span class="gap">Salary not found.</span></td></tr>
+    <tr><td><span class="tag t-court">Court</span><br>Constable of Windsor Castle</td><td class="y">1408–13</td><td>Custody of the castle for the Crown.<sup><a href="#s6">6</a></sup></td><td><span class="gap">Not found.</span></td></tr>
+    <tr><td><span class="tag t-man">Man</span><br>Lord of Man</td><td class="y">1405–14</td><td>Held the island, castle, peel and lordship with royalties and regalities, captaincy of Castle Rushen, and patronage of the bishopric of Sodor and Man and its benefices. He seems never to have visited.<sup><a href="#s2">2</a> <a href="#s10">10</a></sup></td><td>≈ £400 a year (royalties).<sup><a href="#s2">2</a></sup> Cost: 1,300 marks.</td></tr>
+    <tr><td><span class="tag t-court">Court</span><br>Knight of the Garter</td><td class="y">c. 1405</td><td>An honour of the order, with no duties recorded in the sources.</td><td>None documented.</td></tr>
+    </tbody>
+  </table></div>
+
+  <figure>
+    <div class="chart wide"><svg id="gantt" viewBox="0 0 820 470" role="img" aria-label="Chart of Stanley's offices by year, 1385 to 1414"></svg></div>
+    <div class="legend">
+      <span><i style="background:var(--azure)"></i>Ireland</span>
+      <span><i style="background:var(--green)"></i>Cheshire</span>
+      <span><i style="background:var(--gold)"></i>Court and border</span>
+      <span><i style="background:var(--gules)"></i>Isle of Man</span>
+      <span>◆ date known, end not found</span>
+    </div>
+    <figcaption>Bars show years held where a source gives both ends. Diamonds mark offices with a start year only. Year-only dates are drawn across the whole year.</figcaption>
+  </figure>
+</section>
+
+<section id="money">
+  <h2>Wealth, revenue and expenses</h2>
+  <h3>Documented money figures</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Item</th><th>Date</th><th class="n">As recorded</th><th class="n">In £</th><th>Kind</th><th>Src</th></tr></thead>
+    <tbody>
+    <tr><td>Fee for a hereditary Man grant</td><td class="y">6 Apr 1406</td><td class="n">1,300 marks</td><td class="n">866.67</td><td>One-off expense</td><td class="y"><a href="#s2">2</a></td></tr>
+    <tr><td>Man royalties and rights</td><td class="y">1406 on</td><td class="n">≈ £400 / yr</td><td class="n">400.00</td><td>Annual income, gross estimate</td><td class="y"><a href="#s2">2</a></td></tr>
+    <tr><td>Annuity as king's knight</td><td class="y">20 Aug 1389</td><td class="n">100 marks / yr</td><td class="n">66.67</td><td>Annual income, for life</td><td class="y"><a href="#s7">7</a></td></tr>
+    <tr><td>Annuity from the king</td><td class="y">3 Oct 1397</td><td class="n">40 marks / yr</td><td class="n">26.67</td><td>Annual income, for life</td><td class="y"><a href="#s7">7</a></td></tr>
+    <tr><td><strong>Documented annual floor</strong></td><td class="y">after 1406</td><td class="n"></td><td class="n"><strong>493.33</strong></td><td>Sum of the three lines above</td><td class="y"></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:10px">The floor leaves out rents from Lathom, Knowsley and the Cheshire and Flintshire estates, and every office fee. It also assumes both annuities were still being paid. About 81% of the floor is the Man figure, which is a modern editor's valuation of gross royalties and not an audited receipt.</p>
+
+  <figure>
+    <div class="chart"><svg id="bars" viewBox="0 0 720 190" role="img" aria-label="Bar chart of documented annual income items in pounds"></svg></div>
+    <figcaption>Documented annual income items, in pounds, drawn to one scale.</figcaption>
+  </figure>
+
+  <h3>Land and property</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Holding</th><th>How acquired</th><th>When</th><th>Value</th><th>Src</th></tr></thead>
+    <tbody>
+    <tr><td>Lathom and Knowsley, Lancashire</td><td>Marriage to Isabel Lathom</td><td class="y">1385</td><td><span class="gap">Not found</span></td><td class="y"><a href="#s3">3</a> <a href="#s8">8</a></td></tr>
+    <tr><td>Cheshire estates (including Raby, Ledsham, Mollington, Claverton, Nether Bebington) and Flintshire lands</td><td>Royal grant, formerly the Earl of Salisbury's</td><td class="y">1400</td><td><span class="gap">Not found</span></td><td class="y"><a href="#s7">7</a></td></tr>
+    <tr><td>Lordships in the Welsh Marches</td><td>Grants from the Lancastrian kings</td><td class="y">after 1399</td><td><span class="gap">Not found</span></td><td class="y"><a href="#s3">3</a></td></tr>
+    <tr><td>Manor of Blake Castle, Ireland</td><td>Grant</td><td class="y">1389</td><td><span class="gap">Not found</span></td><td class="y"><a href="#s12">12</a></td></tr>
+    <tr><td>Fortified house in Liverpool ("the Tower")</td><td>Built by Stanley; royal licence to embattle it</td><td class="y">1406</td><td><span class="gap">Cost not found</span></td><td class="y"><a href="#s5">5</a></td></tr>
+    <tr><td>Isle of Man, Castle Rushen and the lordship</td><td>Forfeited Percy lordship; purchase</td><td class="y">1405–06</td><td>≈ £400 / yr</td><td class="y"><a href="#s2">2</a></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Expenses and liabilities</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Item</th><th>What the source says</th><th>Src</th></tr></thead>
+    <tbody>
+    <tr><td>Man hereditary fee</td><td>1,300 marks (£866.67), paid in 1406.</td><td class="y"><a href="#s2">2</a></td></tr>
+    <tr><td>Irish service, 1399–1401</td><td>Hampered by poor finances. On leaving in May 1401 his debts were respited for several months until arrears of pay arrived.</td><td class="y"><a href="#s1">1</a></td></tr>
+    <tr><td>Debts in 1405</td><td>Received a pardon for all debts.</td><td class="y"><a href="#s1">1</a></td></tr>
+    <tr><td>Debts at death, 1414</td><td>Left large debts that the Anglo-Irish were still pursuing in 1421. Amount not found.</td><td class="y"><a href="#s1">1</a></td></tr>
+    <tr><td>Feudal service for Man</td><td>Two falcons to each king of England at his coronation.</td><td class="y"><a href="#s2">2</a> <a href="#s7">7</a></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout">
+    <p><strong>What is still missing.</strong> Net worth, total annual income, office-by-office salaries and estate rent rolls. The most likely places are the Stanley chapter in Barry Coward's <em>Stanleys, Lords Stanley, and Earls of Derby, 1385–1672</em> (Chetham Society, 1983),<sup><a href="#s22">22</a></sup> the Stanley and Derby papers catalogued at the National Archives and Manx National Heritage,<sup><a href="#s9">9</a></sup> and the 2025 Boydell volume <em>The Isle of Man, 1405–1830</em>.<sup><a href="#s18">18</a></sup> Later Man accounts were kept as Books of Charge and Allowance.<sup><a href="#s17">17</a></sup></p>
+  </div>
+</section>
+
+<section id="benefits">
+  <h2>Benefits that came with the work</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Benefit</th><th>Basis</th><th>Src</th></tr></thead>
+    <tbody>
+    <tr><td>A hereditary lordship that let him style himself king</td><td>Letters patent of 1405, made inheritable on 6 Apr 1406</td><td class="y"><a href="#s4">4</a></td></tr>
+    <tr><td>Patronage of the bishopric of Sodor and Man and its benefices; captaincy of Castle Rushen</td><td>Included in the 1406 grant</td><td class="y"><a href="#s2">2</a></td></tr>
+    <tr><td>Life annuities of 100 marks and 40 marks</td><td>Grants of 1389 and 1397</td><td class="y"><a href="#s7">7</a></td></tr>
+    <tr><td>Lifetime stewardship and forest offices at Macclesfield</td><td>Grant before Sep 1403</td><td class="y"><a href="#s7">7</a></td></tr>
+    <tr><td>Cleared debts</td><td>Pardon of 1405</td><td class="y"><a href="#s1">1</a></td></tr>
+    <tr><td>Right to fortify his Liverpool house</td><td>Licence of 15 Jan 1406</td><td class="y"><a href="#s5">5</a></td></tr>
+    <tr><td>Cheshire, Flintshire and Marcher lands</td><td>Grants of 1400 and after</td><td class="y"><a href="#s3">3</a> <a href="#s7">7</a></td></tr>
+    <tr><td>Garter membership</td><td>Henry IV, c. 1405</td><td class="y"><a href="#s3">3</a></td></tr>
+    <tr><td>A dynasty: Barons Stanley (1456), Earls of Derby (1485), lords of Man until 1736 with gaps. The 1st Earl was the last to use the style "King of Mann"</td><td>Descent from his son John II (d. 1437)</td><td class="y"><a href="#s9">9</a> <a href="#s13">13</a> <a href="#s19">19</a> <a href="#s22">22</a></td></tr>
+    <tr><td>A saleable asset for his heirs: the Crown later bought the Man royalties for £70,000</td><td>After the lordship passed to the Dukes of Atholl; the source gives no year</td><td class="y"><a href="#s9">9</a> <a href="#s16">16</a></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="maps">
+  <h2>Maps</h2>
+  <p class="note">Both maps plot places from latitude and longitude. The coastline on the first is generalised from memory and is for orientation only.</p>
+  <figure>
+    <div class="chart"><svg id="map1" viewBox="0 0 520 630" role="img" aria-label="Map of Britain and Ireland showing places linked to Stanley"></svg></div>
+    <figcaption>Map 1. Where he worked: Roxburgh on the Scottish border, Windsor, the Irish capital and Ardee where he died, the Isle of Man, and the north-west England heartland.</figcaption>
+  </figure>
+  <figure>
+    <div class="chart"><svg id="map2" viewBox="0 0 640 500" role="img" aria-label="Map of Stanley's north-west England base"></svg></div>
+    <figcaption>Map 2. The north-west England base. Numbers match the table.</figcaption>
+  </figure>
+  <div class="tw" style="margin-top:14px"><table>
+    <thead><tr><th>#</th><th>Place</th><th>Link to Stanley</th><th>Src</th></tr></thead>
+    <tbody>
+    <tr><td class="n">1</td><td>Storeton, Wirral</td><td>Family seat; his father was master forester of Wirral</td><td class="y"><a href="#s3">3</a></td></tr>
+    <tr><td class="n">2</td><td>Liverpool</td><td>The Tower, licensed 1406</td><td class="y"><a href="#s5">5</a></td></tr>
+    <tr><td class="n">3</td><td>Knowsley</td><td>Came with Isabel Lathom, 1385</td><td class="y"><a href="#s8">8</a></td></tr>
+    <tr><td class="n">4</td><td>Lathom</td><td>Lathom estates through marriage</td><td class="y"><a href="#s3">3</a></td></tr>
+    <tr><td class="n">5</td><td>Burscough Priory</td><td>Burial place</td><td class="y"><a href="#s11">11</a></td></tr>
+    <tr><td class="n">6</td><td>Chester</td><td>Justice of Chester 1394; governor 1403</td><td class="y"><a href="#s7">7</a></td></tr>
+    <tr><td class="n">7</td><td>Macclesfield</td><td>Lifetime steward and forester</td><td class="y"><a href="#s7">7</a></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="conflicts">
+  <h2>Where the sources disagree</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Point</th><th>Versions found</th><th>Used here</th></tr></thead>
+    <tbody>
+    <tr><td>Birth</td><td>c. 1340 in some genealogies; c. 1350 in the Dictionary of Irish Biography and Wikipedia</td><td>c. 1350</td></tr>
+    <tr><td>Marriage</td><td>1385 (Wikipedia, Knowsley archives); c. 1390 (National Archives creator note)</td><td>1385</td></tr>
+    <tr><td>Death</td><td>6 Jan 1413/14 (Laidman, Wikipedia); 18 Jan 1414 (Dictionary of Irish Biography); one site says 6 June</td><td>6 Jan 1414 (the year ran from March in 1413/14 dating)</td></tr>
+    <tr><td>Man grant date</td><td>4 Oct (World Statesmen), 14 Oct (Wikidata) or 19 Oct 1405</td><td>Oct 1405</td></tr>
+    <tr><td>Windsor</td><td>1408–13 (Wikipedia list); 1409 elsewhere</td><td>1408–13</td></tr>
+    <tr><td>Legal footing of Man</td><td>Percy had not been attainted in 1405. A 1609 judgment voided the Stanley patent and a new grant followed on 7 July 1609</td><td>Treated as granted, with the defect noted</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:10px">The sources are <a href="#s20">Wikidata</a>, <a href="#s21">Laidman</a>, <a href="#s15">World Statesmen</a>, <a href="#s9">National Archives</a> and <a href="#s14">Wikipedia, Lord of Mann</a>.</p>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ol class="src">
+    <li id="s1"><a href="https://www.dib.ie/biography/stanley-sir-john-a8251">Dictionary of Irish Biography, "Stanley, Sir John"</a></li>
+    <li id="s2"><a href="https://www.isle-of-man.com/manxnotebook/people/lords/john1.htm">Manx Note Book (F. Coakley), "Sir John Stanley c. 1340–1414"</a></li>
+    <li id="s3"><a href="https://en.wikipedia.org/wiki/John_Stanley_(KG)">Wikipedia, John Stanley (KG)</a></li>
+    <li id="s4"><a href="https://en.wikipedia.org/wiki/King_of_Mann">Wikipedia, King of Mann</a></li>
+    <li id="s5"><a href="https://www.gatehouse-gazetteer.info/LOC/14060115.html">Gatehouse Gazetteer, licence to crenellate, Liverpool, 15 Jan 1406</a></li>
+    <li id="s6"><a href="https://en.wikipedia.org/wiki/Constables_and_Governors_of_Windsor_Castle">Wikipedia, Constables and Governors of Windsor Castle</a></li>
+    <li id="s7"><a href="https://cybergata.com/roots/480.htm">Cybergata, "Sir John Stanley, Knight of the Garter" (annuities, offices, 1400 estates)</a></li>
+    <li id="s8"><a href="https://archives.knowsley.gov.uk/knowsley-village/history-of-the-knowsley-estate">Knowsley Archives, history of the Knowsley estate</a></li>
+    <li id="s9"><a href="https://discovery-cdn.nationalarchives.gov.uk/details/c/F19077">National Archives Discovery, Stanley family, Earls of Derby</a></li>
+    <li id="s10"><a href="https://www.isle-of-man.com/manxnotebook/manxnb/v09p001.htm">Manx Note Book vol. 9, pp. 1–4</a></li>
+    <li id="s11"><a href="https://www.wikitree.com/wiki/01961150">WikiTree, Sir John Stanley</a></li>
+    <li id="s12"><a href="https://hillfamilymd.org/Family/ps24/ps24_350.html">Hill family pedigree, Sir John Stanley (Blake Castle grant)</a></li>
+    <li id="s13"><a href="https://en.wikipedia.org/wiki/Stanley_family">Wikipedia, Stanley family</a></li>
+    <li id="s14"><a href="https://en.wikipedia.org/wiki/Lord_of_Mann">Wikipedia, Lord of Mann</a></li>
+    <li id="s15"><a href="https://worldstatesmen.org/Isle_of_Man.htm">World Statesmen, Isle of Man</a></li>
+    <li id="s16"><a href="https://isle-of-man.com/manxnotebook/manxsoc/msvol12/chron.htm">Manx Society vol. 12, chronology (later Crown purchase of Man royalties for £70,000)</a></li>
+    <li id="s17"><a href="https://www.manxmanorialroll.com/refs/glossary.html">Manx Manorial Roll, glossary (Books of Charge and Allowance)</a></li>
+    <li id="s18"><a href="https://boydellandbrewer.com/book/the-isle-of-man-1405-1830-social-and-economic-history/">Boydell &amp; Brewer, <em>The Isle of Man, 1405–1830</em> (2025)</a></li>
+    <li id="s19"><a href="https://en.wikipedia.org/wiki/Thomas_Stanley,_1st_Earl_of_Derby">Wikipedia, Thomas Stanley, 1st Earl of Derby</a></li>
+    <li id="s20"><a href="https://www.wikidata.org/wiki/Q3181800">Wikidata, John I Stanley of the Isle of Man</a></li>
+    <li id="s21"><a href="https://laidman.one-name.net/getperson.php?personID=I30750&amp;tree=Laidman&amp;sitever=mobile">Laidman families worldwide, Stanley, John, Lord of Man</a></li>
+    <li id="s22"><a href="https://library2.utm.utoronto.ca/otra/reed/node/315872">REED Patrons and Performances, Stanley entries (cites Coward, 1983)</a></li>
+  </ol>
+  <p class="note" style="margin-top:12px">Genealogy sites in this list repeat Wikipedia and the Oxford DNB. Treat any figure that appears only on one of them as unconfirmed.</p>
+</section>
+</main>
+
+<script>
+(function(){
+  var C={ire:"var(--azure)",ches:"var(--green)",court:"var(--gold)",man:"var(--gules)"};
+  function el(id){return document.getElementById(id)}
+
+  /* Gantt of offices, 1385-1415 */
+  var rows=[
+    ["Lieutenant of Ireland for de Vere, 1386–87","ire",1386.45,1387.85],
+    ["Warden of the East March, 1388","court",1388,1389],
+    ["Justiciar of Ireland, 1389–91","ire",1389.58,1391.8],
+    ["Justice of Chester, from 1394","ches",1394.32,null],
+    ["Captain of Roxburgh, 1396–98","court",1396,1399],
+    ["Controller of the Household, 1399","court",1399,1400],
+    ["Lieutenant of Ireland, 1399–1401","ire",1399.94,1401.4],
+    ["Steward to the Prince of Wales, by 1403","court",1403,null],
+    ["Macclesfield offices and Chester, 1403","ches",1403,null],
+    ["Steward of the King's Household, 1405–08","court",1405,1408],
+    ["Lord of Man, Oct 1405–1414","man",1405.79,1414.02],
+    ["Knight of the Garter, c. 1405","court",1405,null],
+    ["Constable of Windsor, 1408–13","court",1408,1413],
+    ["Lieutenant of Ireland, 1413–14","ire",1413.45,1414.02]
+  ];
+  var x0=330,x1=800,y0=1385,y1=1415,rh=28,top=34;
+  function X(y){return x0+(y-y0)/(y1-y0)*(x1-x0)}
+  var s="";
+  for(var yr=y0;yr<=y1;yr+=5){
+    s+='<line x1="'+X(yr)+'" x2="'+X(yr)+'" y1="'+(top-6)+'" y2="'+(top+rows.length*rh)+'" stroke="var(--line)"/>';
+    s+='<text class="mono mut" x="'+X(yr)+'" y="18" font-size="12" text-anchor="middle">'+yr+'</text>';
+  }
+  rows.forEach(function(r,i){
+    var y=top+i*rh, cy=y+rh/2;
+    if(i%2===0) s+='<rect x="0" y="'+y+'" width="820" height="'+rh+'" fill="var(--soft)" opacity=".45"/>';
+    s+='<text x="8" y="'+(cy+4)+'" font-size="12.5">'+r[0]+'</text>';
+    if(r[3]!==null){
+      var a=X(r[2]),b=X(r[3]);
+      s+='<rect x="'+a+'" y="'+(cy-7)+'" width="'+Math.max(b-a,4)+'" height="14" fill="'+C[r[1]]+'"/>';
+    }else{
+      var c=X(r[2]+0.5);
+      s+='<path d="M'+c+' '+(cy-8)+' L'+(c+8)+' '+cy+' L'+c+' '+(cy+8)+' L'+(c-8)+' '+cy+' Z" fill="'+C[r[1]]+'"/>';
+    }
+  });
+  el("gantt").innerHTML=s;
+
+  /* Bar chart of annual income items, GBP */
+  var items=[["Man royalties (est.)",400],["Annuity, 100 marks",66.67],["Annuity, 40 marks",26.67]];
+  var bx0=190,bx1=620,max=450,b="";
+  [0,100,200,300,400].forEach(function(t){
+    var x=bx0+t/max*(bx1-bx0);
+    b+='<line x1="'+x+'" x2="'+x+'" y1="14" y2="140" stroke="var(--line)"/><text class="mono mut" x="'+x+'" y="160" font-size="12" text-anchor="middle">£'+t+'</text>';
+  });
+  items.forEach(function(it,i){
+    var y=24+i*38, w=it[1]/max*(bx1-bx0);
+    b+='<text x="8" y="'+(y+16)+'" font-size="13">'+it[0]+'</text>';
+    b+='<rect x="'+bx0+'" y="'+y+'" width="'+w+'" height="22" fill="'+(i===0?C.man:C.court)+'"/>';
+    b+='<text class="mono" x="'+(bx0+w+8)+'" y="'+(y+16)+'" font-size="12.5">£'+it[1].toFixed(2)+'</text>';
+  });
+  el("bars").innerHTML=b;
+
+  /* Map 1: Britain and Ireland, generalised coastline */
+  var k=0.588,sc=70,lonMin=-10.6,latMax=58.8;
+  function P1(lo,la){return [((lo-lonMin)*k*sc).toFixed(1),((latMax-la)*sc).toFixed(1)]}
+  function poly(pts){return pts.map(function(p){return P1(p[0],p[1]).join(",")}).join(" ")}
+  var GB=[[-5.7,50.1],[-3.5,50.2],[-1.5,50.7],[0.3,50.8],[1.4,51.15],[0.9,51.5],[1.7,52.5],[1.3,52.9],[0.3,52.95],[0.1,53.6],[-0.2,54.1],[-0.6,54.5],[-1.4,55.0],[-1.6,55.6],[-2.0,55.8],[-2.7,56.0],[-2.5,56.5],[-1.8,57.0],[-2.0,57.6],[-3.5,57.7],[-3.0,58.6],[-5.0,58.6],[-5.2,57.9],[-5.8,57.3],[-5.6,56.6],[-5.7,56.0],[-4.9,55.4],[-5.0,54.9],[-4.9,54.7],[-3.4,54.95],[-3.4,54.5],[-3.2,54.2],[-3.0,53.9],[-3.05,53.6],[-3.1,53.4],[-3.4,53.3],[-4.6,53.3],[-4.5,53.0],[-4.7,52.8],[-4.1,52.55],[-4.1,52.1],[-5.2,51.9],[-4.4,51.65],[-3.2,51.4],[-3.0,51.2],[-4.2,51.2],[-5.0,50.6]];
+  var IE=[[-6.3,52.2],[-6.1,53.0],[-6.1,53.4],[-6.2,54.0],[-5.6,54.2],[-5.5,54.5],[-6.0,55.2],[-7.3,55.4],[-8.3,55.1],[-8.7,54.3],[-10.0,54.3],[-9.9,53.8],[-10.2,53.5],[-9.5,53.2],[-9.3,53.0],[-9.9,52.2],[-10.4,52.1],[-10.3,51.8],[-9.8,51.5],[-8.3,51.8],[-7.5,52.1],[-6.9,52.2]];
+  var IM=[[-4.37,54.42],[-4.30,54.30],[-4.55,54.05],[-4.8,54.05],[-4.75,54.2],[-4.55,54.4]];
+  var m='<rect width="520" height="630" fill="var(--sea)"/>';
+  [GB,IE,IM].forEach(function(p){m+='<polygon points="'+poly(p)+'" fill="var(--land)" stroke="var(--line)" stroke-width="1.2"/>'});
+  var pins=[
+    ["Roxburgh",-2.47,55.60,"ches",10,-10,"start"],
+    ["NW England (Map 2)",-2.9,53.45,"ches",-14,-6,"end"],
+    ["Shrewsbury",-2.75,52.71,"court",12,4,"start"],
+    ["Windsor",-0.60,51.48,"court",-12,4,"end"],
+    ["Dublin",-6.26,53.35,"ire",-12,16,"end"],
+    ["Ardee",-6.54,53.86,"ire",-12,4,"end"],
+    ["Isle of Man",-4.65,54.07,"man",-12,-8,"end"]
+  ];
+  pins.forEach(function(p){
+    var q=P1(p[1],p[2]);
+    m+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="6.5" fill="'+C[p[3]]+'" stroke="var(--surface)" stroke-width="2"/>';
+    m+='<text x="'+(+q[0]+p[4])+'" y="'+(+q[1]+p[5])+'" font-size="14" font-weight="500" text-anchor="'+p[6]+'">'+p[0]+'</text>';
+  });
+  m+='<text class="mut" x="14" y="618" font-size="12">Coastline generalised. Pins plotted from latitude and longitude.</text>';
+  m+='<text class="mut" x="500" y="40" font-size="12" text-anchor="end">N ↑</text>';
+  el("map1").innerHTML=m;
+
+  /* Map 2: north-west England, 0.6 deg latitude tall */
+  var lo0=-3.3,la1=53.7,kk=0.5962,ss=800;
+  function P2(lo,la){return [(lo-lo0)*kk*ss,(la1-la)*ss]}
+  var g='<rect width="640" height="500" fill="var(--sea)"/>';
+  for(var lo=-3.3;lo<=-1.99;lo+=0.1){var x=P2(lo,0)[0];g+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="0" y2="440" stroke="var(--line)" stroke-width=".7"/>';}
+  for(var la=53.1;la<=53.71;la+=0.1){var y=P2(0,la)[1];g+='<line x1="0" x2="640" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="var(--line)" stroke-width=".7"/><text class="mono mut" x="6" y="'+(y-3).toFixed(1)+'" font-size="11">'+la.toFixed(1)+'°N</text>';}
+  var places=[
+    [1,"Storeton",53.33,-3.04,"ches",-14,4,"end"],
+    [2,"Liverpool",53.406,-2.994,"ches",-14,4,"end"],
+    [3,"Knowsley",53.43,-2.86,"ches",14,5,"start"],
+    [4,"Lathom",53.565,-2.87,"ches",-14,4,"end"],
+    [5,"Burscough Priory",53.60,-2.84,"man",14,5,"start"],
+    [6,"Chester",53.19,-2.89,"ches",14,5,"start"],
+    [7,"Macclesfield",53.26,-2.13,"ches",-14,4,"end"]
+  ];
+  places.forEach(function(p){
+    var q=P2(p[3],p[2]);
+    g+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="9" fill="'+C[p[4]]+'" stroke="var(--surface)" stroke-width="2"/>';
+    g+='<text x="'+q[0].toFixed(1)+'" y="'+(q[1]+4).toFixed(1)+'" font-size="11" font-weight="600" text-anchor="middle" style="fill:var(--surface)" class="mono">'+p[0]+'</text>';
+    g+='<text x="'+(q[0]+p[5]*1.0+(p[7]==="start"?4:-4)).toFixed(1)+'" y="'+(q[1]+p[6]).toFixed(1)+'" font-size="13.5" font-weight="500" text-anchor="'+p[7]+'">'+p[1]+'</text>';
+  });
+  /* scale bar: 10 km = 0.0901 deg latitude = 72 px */
+  g+='<g transform="translate(24 466)"><rect width="72" height="6" fill="var(--fg)"/><text x="0" y="-5" font-size="12">10 km</text></g>';
+  g+='<text class="mut" x="616" y="474" font-size="12" text-anchor="end">No coastline drawn. Grid every 0.1°.</text>';
+  el("map2").innerHTML=g;
+})();
+</script>
+
+</body></html>

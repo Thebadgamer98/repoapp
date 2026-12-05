@@ -21,3 +21,14 @@ export an artifact's `index.html`, add an entry to the catalog metadata, copy it
 `app/src/main/assets/articles/<id>.html` and push.
 
 Not yet included: the Satellite Edition Bay Area map (over 4 MB).
+
+## Wikipedia-style articles (in progress)
+Converted articles live in `content/<id>/` (`article.json`, `body.html`, `figures/`, `tables/`, `refs.json`)
+and are rendered into `app/src/main/assets/articles/` with shared `wiki/wiki.css` and `wiki/wiki.js`:
+
+    python3 tools/render.py <id>     # build the page and update catalog.json
+    python3 tools/check.py           # QA gates (numbers kept, footnotes, links, metadata)
+    python3 tools/shot.py <id>       # phone screenshots, light and dark
+
+Original pages are kept in `legacy/` for comparison. Converted so far: Tacoma Rail, Petaluma and Santa Rosa Railway.
+See `docs/` for the full gameplans.

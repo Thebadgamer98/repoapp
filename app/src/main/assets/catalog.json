@@ -48,18 +48,34 @@
  },
  {
   "id": "tacoma-rail",
-  "title": "Tacoma Rail: a city-owned railroad",
+  "title": "Tacoma Rail",
   "blurb": "From a trolley over the 11th Street Bridge to Port of Tacoma container switching, and a 131-mile rural line the city bought and sold.",
   "region": "Pacific Northwest",
   "era": "1914–2024",
-  "kind": "Report",
+  "kind": "Line history",
   "tags": [
    "washington",
    "municipal",
-   "port"
+   "port",
+   "trolley",
+   "switching"
   ],
-  "sizeKb": 38,
-  "source": "e47f1496-f972-4929-b325-36c5d3f5d1af"
+  "sizeKb": 41,
+  "source": "e47f1496-f972-4929-b325-36c5d3f5d1af",
+  "coords": {
+   "lat": 47.25,
+   "lon": -122.44
+  },
+  "related": [
+   "petaluma-santa-rosa",
+   "san-jose-streetcars"
+  ],
+  "categories": [
+   "Municipal railways",
+   "Switching and terminal railroads",
+   "Railways in Washington"
+  ],
+  "converted": true
  },
  {
   "id": "bay-area-terrain-map",
@@ -196,18 +212,35 @@
  },
  {
   "id": "petaluma-santa-rosa",
-  "title": "Petaluma & Santa Rosa Railway, 1903–1932",
+  "title": "Petaluma and Santa Rosa Railway",
   "blurb": "An electric interurban, an egg-and-apple freight economy, and seven years of falling ridership against stubborn costs.",
   "region": "San Francisco Bay Area",
   "era": "1903–1932",
-  "kind": "Report",
+  "kind": "Line history",
   "tags": [
-   "interurban",
    "sonoma",
-   "freight"
+   "interurban",
+   "freight",
+   "electric",
+   "steamers"
   ],
-  "sizeKb": 55,
-  "source": "44a66bcf-df69-4e10-805b-c66f6caf696d"
+  "sizeKb": 56,
+  "source": "44a66bcf-df69-4e10-805b-c66f6caf696d",
+  "coords": {
+   "lat": 38.35,
+   "lon": -122.65
+  },
+  "related": [
+   "tacoma-rail",
+   "iowa-traction",
+   "san-jose-streetcars"
+  ],
+  "categories": [
+   "Interurban railways",
+   "Defunct railways in California",
+   "600 V DC railway electrification"
+  ],
+  "converted": true
  },
  {
   "id": "metropolitan-railway",
