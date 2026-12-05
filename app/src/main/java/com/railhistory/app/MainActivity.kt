@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -17,6 +18,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -43,6 +45,12 @@ class MainActivity : AppCompatActivity() {
     private var query = ""
     private var region: String? = null
     private var savedOnly = false
+    private lateinit var banner: TextView
+    private var newerBuild = 0
+    private var installing = false
+    private var resumeInstall = false
+    private var awaitingInstaller = false
+    private var leftForInstaller = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -72,6 +80,15 @@ class MainActivity : AppCompatActivity() {
             open(pool.random())
         }
         findViewById<TextView>(R.id.btnFeedback).setOnClickListener { FeedbackActivity.open(this) }
+        banner = findViewById(R.id.updateBanner)
+        banner.setOnClickListener { startUpdate() }
+        findViewById<TextView>(R.id.appTitle).setOnLongClickListener {
+            Toast.makeText(this, "Checking for updates…", Toast.LENGTH_SHORT).show()
+            Updater.check(this, force = true, onLatest = {
+                Toast.makeText(this, "You have build ${Updater.installed}. No newer build found.", Toast.LENGTH_SHORT).show()
+            }) { showUpdate(it) }
+            true
+        }
         findViewById<TextView>(R.id.btnSaved).setOnClickListener {
             savedOnly = !savedOnly
             (it as TextView).text = if (savedOnly) "★" else "☆"
@@ -82,6 +99,48 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         refresh()
+        if (leftForInstaller) {
+            // Back from the system prompt without updating (cancelled or failed): allow a retry.
+            leftForInstaller = false; awaitingInstaller = false; installing = false
+            if (newerBuild > 0) showUpdate(newerBuild)
+        }
+        Updater.check(this) { showUpdate(it) }
+        if (resumeInstall && (Build.VERSION.SDK_INT < 26 || packageManager.canRequestPackageInstalls())) {
+            resumeInstall = false
+            startUpdate()
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        if (awaitingInstaller) leftForInstaller = true
+    }
+
+    private fun showUpdate(build: Int) {
+        if (installing) return
+        newerBuild = build
+        banner.text = "Update available: build $build (you have ${Updater.installed}). Tap to install."
+        banner.visibility = View.VISIBLE
+    }
+
+    private fun startUpdate() {
+        if (installing || newerBuild == 0) return
+        installing = true
+        banner.text = "Downloading update…"
+        val started = Updater.install(this,
+            onProgress = { pct ->
+                banner.text = if (pct >= 100) "Opening installer…" else "Downloading update… $pct%"
+                if (pct >= 100) awaitingInstaller = true
+            },
+            onError = { msg ->
+                installing = false
+                banner.text = "Update failed ($msg). Tap to retry."
+            })
+        if (!started) {
+            installing = false
+            resumeInstall = true
+            showUpdate(newerBuild)
+        }
     }
 
     private fun open(a: Article) {
