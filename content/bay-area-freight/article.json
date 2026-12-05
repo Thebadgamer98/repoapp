@@ -1,0 +1,166 @@
+{
+ "id": "bay-area-freight",
+ "title": "Freight in the Bay Area",
+ "shortDesc": "Goods movement around San Francisco Bay, 1769 to today",
+ "kicker": "Railway History · San Francisco Bay Area, California",
+ "blurb": "What the Bay grew, made and shipped, how it moved, and where the handoffs happened, from Spanish Monterey to container ships and air freight.",
+ "region": "San Francisco Bay Area",
+ "era": "1769–present",
+ "kind": "Regional history",
+ "tags": [
+  "freight",
+  "ports",
+  "intermodal",
+  "wheat",
+  "containers",
+  "air cargo",
+  "train ferries"
+ ],
+ "categories": [
+  "Freight transport in California",
+  "Economic history of the San Francisco Bay Area",
+  "Ports and harbors of California",
+  "Intermodal transport"
+ ],
+ "coords": {
+  "lat": 37.8,
+  "lon": -122.3
+ },
+ "places": [
+  {
+   "name": "Port of Oakland",
+   "lat": 37.796,
+   "lon": -122.3,
+   "section": "case-study-containers-near-dock-rail-and-air-freight-1962-to-today"
+  },
+  {
+   "name": "Port Costa",
+   "lat": 38.046,
+   "lon": -122.185,
+   "section": "case-study-rail-the-wheat-boom-and-port-costa-1869-1900"
+  },
+  {
+   "name": "Richmond",
+   "lat": 37.93,
+   "lon": -122.385,
+   "section": "case-study-oil-canning-and-steam-schooners-1900-1941"
+  },
+  {
+   "name": "San Francisco waterfront",
+   "lat": 37.796,
+   "lon": -122.393,
+   "section": "1846-1869-gold-rush-port"
+  },
+  {
+   "name": "SFO",
+   "lat": 37.621,
+   "lon": -122.379,
+   "section": "traffic"
+  },
+  {
+   "name": "Oakland airport",
+   "lat": 37.712,
+   "lon": -122.212,
+   "section": "traffic"
+  },
+  {
+   "name": "San Jose",
+   "lat": 37.336,
+   "lon": -121.89,
+   "section": "case-study-oil-canning-and-steam-schooners-1900-1941"
+  },
+  {
+   "name": "Monterey",
+   "lat": 36.6,
+   "lon": -121.894,
+   "section": "1821-1846-hides-and-tallow"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "Bay Area freight handoff points, coloured by the era they mattered most: Port Costa and San Jose in the wheat and Gold Rush era, Richmond for oil, Oakland and the airports for containers and air cargo. Schematic.",
+  "alt": "Schematic map of San Francisco Bay with coloured dots: orange at Port Costa, San Francisco and San Jose; purple at Richmond; blue at the Oakland port, Oakland airport and SFO."
+ },
+ "related": [
+  "sf-sj-railroad",
+  "petaluma-santa-rosa",
+  "tacoma-rail",
+  "san-jose-streetcars"
+ ],
+ "see_also": [
+  {
+   "id": "sf-sj-railroad",
+   "title": "San Francisco and San Jose Railroad",
+   "note": "the 1864 rail link down the Peninsula"
+  },
+  {
+   "id": "petaluma-santa-rosa",
+   "title": "Petaluma and Santa Rosa Railway",
+   "note": "farm freight by rail and steamer"
+  },
+  {
+   "id": "tacoma-rail",
+   "title": "Tacoma Rail",
+   "note": "a port railroad in the container era"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "Secondary sources",
+   "html": "Figures come from secondary web sources and no tonnage by mode was found for any era. See <a href='#conflicts-and-open-points'>Conflicts and open points</a>."
+  }
+ ],
+ "infobox": {
+  "title": "Freight in the Bay Area",
+  "sub": "Goods movement, San Francisco Bay",
+  "rows": [
+   [
+    "Period",
+    "1769 to today"
+   ],
+   [
+    "Main exports by era",
+    "Hides, lumber, wheat, fruit, oil, containers"
+   ],
+   [
+    "#",
+    "Scale"
+   ],
+   [
+    "SF port, 1900–22",
+    "6 to 14.5M t {{R}}"
+   ],
+   [
+    "Oakland, 2025",
+    "2,253,976 TEU {{R}}"
+   ],
+   [
+    "SFO air cargo, 2025",
+    "537,115 t {{R}}"
+   ],
+   [
+    "All freight, 2011",
+    "436M t {{D}}; 810M t forecast for 2040"
+   ],
+   [
+    "#",
+    "Key handoffs"
+   ],
+   [
+    "Train ferries",
+    "Port Costa, 1879–1930"
+   ],
+   [
+    "Near-dock rail",
+    "Oakland International Gateway, 2002"
+   ]
+  ]
+ },
+ "footer": "Compiled Nov 8, 2026 from web pages, secondary sources; check before client use. Converted to encyclopedia format Dec 5, 2026.",
+ "drop_ok": [
+  "11",
+  "16",
+  "19",
+  "10"
+ ]
+}

@@ -631,18 +631,99 @@
  },
  {
   "id": "bay-area-freight",
-  "title": "Bay Area Freight History",
-  "blurb": "Goods by mode, 1769 to today: what the Bay grew, made and shipped, and where the handoffs happened.",
+  "title": "Freight in the Bay Area",
+  "blurb": "What the Bay grew, made and shipped, how it moved, and where the handoffs happened, from Spanish Monterey to container ships and air freight.",
   "region": "San Francisco Bay Area",
   "era": "1769–present",
-  "kind": "Report",
+  "kind": "Regional history",
   "tags": [
    "freight",
    "ports",
-   "intermodal"
+   "intermodal",
+   "wheat",
+   "containers",
+   "air cargo",
+   "train ferries"
   ],
-  "sizeKb": 59,
-  "source": "81216df1-2452-4525-acab-e18b62090ffb"
+  "sizeKb": 76,
+  "source": "81216df1-2452-4525-acab-e18b62090ffb",
+  "shortDesc": "Goods movement around San Francisco Bay, 1769 to today",
+  "coords": {
+   "lat": 37.8,
+   "lon": -122.3
+  },
+  "places": [
+   {
+    "name": "Port of Oakland",
+    "lat": 37.796,
+    "lon": -122.3,
+    "section": "case-study-containers-near-dock-rail-and-air-freight-1962-to-today"
+   },
+   {
+    "name": "Port Costa",
+    "lat": 38.046,
+    "lon": -122.185,
+    "section": "case-study-rail-the-wheat-boom-and-port-costa-1869-1900"
+   },
+   {
+    "name": "Richmond",
+    "lat": 37.93,
+    "lon": -122.385,
+    "section": "case-study-oil-canning-and-steam-schooners-1900-1941"
+   },
+   {
+    "name": "San Francisco waterfront",
+    "lat": 37.796,
+    "lon": -122.393,
+    "section": "1846-1869-gold-rush-port"
+   },
+   {
+    "name": "SFO",
+    "lat": 37.621,
+    "lon": -122.379,
+    "section": "traffic"
+   },
+   {
+    "name": "Oakland airport",
+    "lat": 37.712,
+    "lon": -122.212,
+    "section": "traffic"
+   },
+   {
+    "name": "San Jose",
+    "lat": 37.336,
+    "lon": -121.89,
+    "section": "case-study-oil-canning-and-steam-schooners-1900-1941"
+   },
+   {
+    "name": "Monterey",
+    "lat": 36.6,
+    "lon": -121.894,
+    "section": "1821-1846-hides-and-tallow"
+   }
+  ],
+  "related": [
+   "sf-sj-railroad",
+   "petaluma-santa-rosa",
+   "tacoma-rail",
+   "san-jose-streetcars"
+  ],
+  "categories": [
+   "Freight transport in California",
+   "Economic history of the San Francisco Bay Area",
+   "Ports and harbors of California",
+   "Intermodal transport"
+  ],
+  "converted": true,
+  "leadImage": {
+   "file": "lead/bay-area-freight.svg",
+   "caption": "Bay Area freight handoff points, coloured by the era they mattered most: Port Costa and San Jose in the wheat and Gold Rush era, Richmond for oil, Oakland and the airports for containers and air cargo. Schematic.",
+   "alt": "Schematic map of San Francisco Bay with coloured dots: orange at Port Costa, San Francisco and San Jose; purple at Richmond; blue at the Oakland port, Oakland airport and SFO.",
+   "thumb": "lead/bay-area-freight.png",
+   "thumbDark": "lead/bay-area-freight-dark.png",
+   "hero": "lead/bay-area-freight-hero.jpg",
+   "heroDark": "lead/bay-area-freight-hero-dark.jpg"
+  }
  },
  {
   "id": "san-jose-streetcars",
