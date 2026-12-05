@@ -1,0 +1,5 @@
+svg.chart.sized{max-width:600px}
+@media(max-width:620px){svg.chart.sized text.lbl,svg.chart.sized text.val,svg.chart.sized text.axis{font-size:14px}svg.sc-diagram text{font-size:19px}}
+.hc{stroke:var(--s2);stroke-width:7;stroke-linecap:round}
+.el{stroke:var(--s1);stroke-width:4;stroke-linecap:round}
+.pl{stroke:var(--muted);stroke-width:3;stroke-dasharray:6 6}

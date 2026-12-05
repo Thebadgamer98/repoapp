@@ -1,0 +1,59 @@
+{
+ "id": "astoria-oregon",
+ "title": "Astoria, Oregon (railways)",
+ "shortDesc": "Port city at the Columbia River mouth and its railroad",
+ "kicker": "Railway History · Astoria, Oregon",
+ "blurb": "A fur post, a salmon capital and a railroad terminus: the transport that carried Astoria and the statistics that recorded its rise and decline.",
+ "region": "Pacific Northwest",
+ "era": "1811–2020",
+ "kind": "Town history",
+ "tags": ["astoria", "salmon canning", "lumber", "astoria and columbia river railroad", "columbia river", "oregon"],
+ "categories": ["History of Astoria, Oregon", "Defunct Oregon railroads", "Spokane, Portland and Seattle Railway", "Salmon canning"],
+ "coords": {"lat": 46.188, "lon": -123.831},
+ "places": [
+  {"name": "Astoria", "lat": 46.188, "lon": -123.831, "section": "history"},
+  {"name": "Fort Astoria", "lat": 46.189, "lon": -123.828, "section": "a-fort-that-was-sold-1811-1813"},
+  {"name": "Hammond (Flavel)", "lat": 46.200, "lon": -123.951, "section": "case-study-hammond-s-railroad-and-its-books"},
+  {"name": "Seaside", "lat": 45.993, "lon": -123.922, "section": "case-study-hammond-s-railroad-and-its-books"},
+  {"name": "Clatskanie", "lat": 46.101, "lon": -123.207, "section": "case-study-hammond-s-railroad-and-its-books"},
+  {"name": "Goble", "lat": 46.016, "lon": -122.876, "section": "network"},
+  {"name": "Astoria–Megler Bridge", "lat": 46.220, "lon": -123.866, "section": "case-study-fire-ferry-and-bridge"},
+  {"name": "Eagle Cliff", "lat": 46.162, "lon": -123.240, "section": "case-study-the-salmon-pack"}
+ ],
+ "companions": [
+  {"id": "astoria-corridor-map", "title": "Astoria corridor map (interactive)", "blurb": "Full-screen interactive map of the Portland–Astoria–Seaside rail corridor, companion to Astoria, Oregon (railways).", "kind": "Interactive map"}
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The Astoria and Columbia River Railroad in 1898, when the Portland link was completed: Portland to Goble on the Northern Pacific, then west through Clatskanie to Astoria and south to Seaside. Schematic.",
+  "alt": "Schematic map of north-west Oregon. A blue line runs north from Portland along the Columbia through St. Helens to Goble, then west through Clatskanie to Astoria at the river mouth, and south through Warrenton and Gearhart to Seaside."
+ },
+ "related": ["humboldt-bay-rails", "tacoma-rail", "bay-area-freight", "petaluma-santa-rosa"],
+ "see_also": [
+  {"id": "humboldt-bay-rails", "title": "Railways of Humboldt Bay", "note": "another Pacific lumber and fishing port"},
+  {"id": "tacoma-rail", "title": "Tacoma Rail", "note": "a Pacific Northwest port railroad today"},
+  {"id": "petaluma-santa-rosa", "title": "Petaluma and Santa Rosa Railway", "note": "a short line that also lost to roads"}
+ ],
+ "ambox": [
+  {"title": "Secondary sources and OCR", "html": "Most sources are secondary, and the 1905 railroad accounts are read from OCR newspaper text. See <a href='#conflicts-and-open-points'>Conflicts and open points</a>."}
+ ],
+ "infobox": {
+  "title": "Astoria, Oregon",
+  "sub": "Port city and railroad terminus",
+  "rows": [
+   ["Founded", "1811 (Fort Astoria)"],
+   ["Population peak", "14,027 (1920) {{R}}"],
+   ["Population, 2020", "10,181"],
+   ["#", "Astoria and Columbia River Railroad"],
+   ["Opened", "May 16, 1898"],
+   ["Main line", "60.15 mi Astoria–Goble {{R}}"],
+   ["Passengers", "834,907 (FY to June 30, 1905) {{R}}"],
+   ["Sold", "Dec 1907, $5.0M to the SP&amp;S interests"],
+   ["Passenger service ended", "1952"],
+   ["#", "Salmon"],
+   ["Peak pack", "629,400 cases (1883) {{R}}"],
+   ["Last major cannery", "closed 1980"]
+  ]
+ },
+ "footer": "Compiled Nov 15, 2026 from web sources, mostly secondary; rail alignments schematic; 1905 financials read from OCR newspaper text. Converted to encyclopedia format Dec 5, 2026."
+}

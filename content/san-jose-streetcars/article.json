@@ -1,0 +1,58 @@
+{
+ "id": "san-jose-streetcars",
+ "title": "Street railways of San Jose",
+ "shortDesc": "Horsecar, streetcar and interurban lines, 1868–1938",
+ "kicker": "Railway History · San Jose, Santa Clara Valley, California",
+ "blurb": "From the first horsecar to the last electric car on April 10, 1938, with the Market Street and Cahill depots and the Peninsular interurbans that fed them.",
+ "region": "San Francisco Bay Area",
+ "era": "1868–1938",
+ "kind": "Street railway",
+ "tags": ["streetcars", "interurban", "peninsular railway", "southern pacific", "san jose", "bus substitution"],
+ "categories": ["Streetcars in California", "Interurban railways in California", "Rail transport in the San Francisco Bay Area", "History of San Jose, California"],
+ "coords": {"lat": 37.336, "lon": -121.89},
+ "places": [
+  {"name": "Market Street Depot", "lat": 37.344, "lon": -121.898, "section": "the-depots"},
+  {"name": "Cahill Depot (Diridon)", "lat": 37.330, "lon": -121.903, "section": "case-study-market-street-to-cahill-street"},
+  {"name": "Santa Clara", "lat": 37.352, "lon": -121.955, "section": "impact-on-towns-and-industries"},
+  {"name": "Willow Glen", "lat": 37.309, "lon": -121.895, "section": "impact-on-towns-and-industries"},
+  {"name": "Alum Rock Park", "lat": 37.397, "lon": -121.800, "section": "case-study-alum-rock-park-a-pleasure-line-that-outlived-its-own-flood"},
+  {"name": "Berryessa", "lat": 37.386, "lon": -121.860, "section": "the-end-in-the-ledgers"},
+  {"name": "Campbell", "lat": 37.287, "lon": -121.950, "section": "case-study-the-peninsular-railway"},
+  {"name": "Los Gatos", "lat": 37.227, "lon": -121.975, "section": "case-study-the-peninsular-railway"},
+  {"name": "Saratoga", "lat": 37.264, "lon": -122.023, "section": "case-study-the-peninsular-railway"},
+  {"name": "Palo Alto", "lat": 37.443, "lon": -122.165, "section": "impact-on-towns-and-industries"}
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "Rail around San Jose in 1925, near the interurbans' peak: Peninsular Railway lines to Palo Alto, Los Gatos and Saratoga, city electric cars, and the Southern Pacific. Schematic.",
+  "alt": "Schematic map of the Santa Clara Valley. Red interurban lines loop from San Jose west through Cupertino, Saratoga, Los Gatos and Campbell and north-west to Los Altos and Palo Alto. Blue city streetcar lines radiate from San Jose to Santa Clara, Willow Glen and Alum Rock Park. A dark line marks the steam railroad."
+ },
+ "related": ["sf-sj-railroad", "sf-street-railway", "bay-area-freight", "iowa-traction"],
+ "see_also": [
+  {"id": "sf-sj-railroad", "title": "San Francisco and San Jose Railroad", "note": "the 1864 line that brought SP to San Jose"},
+  {"id": "sf-street-railway", "title": "San Francisco street railways, 1927", "note": "the big-city system in the same era"},
+  {"id": "iowa-traction", "title": "Iowa Traction Railway", "note": "the one electric interurban that survived"}
+ ],
+ "hatnote": "For the 1864 Peninsula railroad, see [[sf-sj-railroad|San Francisco and San Jose Railroad]].",
+ "ambox": [
+  {"title": "Schematic maps and OCR sources", "html": "Route lines are hand-placed and Commission decisions were read through OCR. See <a href='#conflicts-and-open-points'>Conflicts and open points</a>."}
+ ],
+ "infobox": {
+  "title": "Street railways of San Jose",
+  "sub": "Horse, steam dummy, electric and interurban lines",
+  "rows": [
+   ["First horsecar", "Nov 1, 1868, to Santa Clara (4.5 mi)"],
+   ["Last electric car", "Apr 10, 1938 {{R}}"],
+   ["Technologies", "Horse, steam dummy, electric, bus"],
+   ["Final owner", "Southern Pacific"],
+   ["#", "Peninsular Railway"],
+   ["Opened", "Mar 19, 1904"],
+   ["Peak", "91.1 mi, 34 cars (1931) {{R}}"],
+   ["Last car", "Sep 30, 1934 {{R}}"],
+   ["#", "Abandonment"],
+   ["Rail abandoned", "15.75 mi, Mar 1938 {{R}}"],
+   ["Replaced by", "14 Twin Coach buses, $106,148 {{R}}"]
+  ]
+ },
+ "footer": "Prepared Nov 14, 2026 with the Railway History toolkit; maps are schematic. Converted to encyclopedia format Dec 5, 2026."
+}

@@ -32,7 +32,9 @@ def check(id_):
     errs, warns = [], []
     a = json.loads((CONTENT / id_ / "article.json").read_text(encoding="utf-8"))
     new = (ASSETS / "articles" / f"{id_}.html").read_text(encoding="utf-8")
-    sources = [ROOT / "legacy" / f"{s}.html" for s in [id_] + a.get("merged_from", []) + [c.get("legacy", c["id"]) for c in a.get("companions", [])]]
+    # companions shipped unchanged under their own id (interactive maps) are not part of the article text
+    comp_src = [c["legacy"] for c in a.get("companions", []) if c.get("legacy", c["id"]) != c["id"]]
+    sources = [ROOT / "legacy" / f"{s}.html" for s in [id_] + a.get("merged_from", []) + comp_src]
     sources = [p for p in sources if p.exists()]
 
     # 1. no figure lost (every legacy page folded into this article, companions included)

@@ -339,11 +339,11 @@
  },
  {
   "id": "astoria-corridor-map",
-  "title": "Astoria Rail Corridor Map",
-  "blurb": "Track from OpenHistoricalMap over an OpenStreetMap base, with town circles sized by census population.",
+  "title": "Astoria corridor map (interactive)",
+  "blurb": "Full-screen interactive map of the Portland–Astoria–Seaside rail corridor, companion to Astoria, Oregon (railways).",
   "region": "Pacific Northwest",
   "era": "1890s–present",
-  "kind": "Map",
+  "kind": "Interactive map",
   "tags": [
    "oregon",
    "osm",
@@ -351,7 +351,8 @@
    "map"
   ],
   "sizeKb": 1458,
-  "source": "305339fe-5e5d-4731-b089-88c877bfdff5"
+  "source": "305339fe-5e5d-4731-b089-88c877bfdff5",
+  "companionOf": "astoria-oregon"
  },
  {
   "id": "loco-stat-blocks",
@@ -393,18 +394,98 @@
  },
  {
   "id": "astoria-oregon",
-  "title": "Astoria, Oregon: Rise and Fall at the River's Mouth",
-  "blurb": "A fur post, a salmon capital and a railroad terminus, told through its transport and the statistics that recorded it.",
+  "title": "Astoria, Oregon (railways)",
+  "blurb": "A fur post, a salmon capital and a railroad terminus: the transport that carried Astoria and the statistics that recorded its rise and decline.",
   "region": "Pacific Northwest",
-  "era": "1811–present",
-  "kind": "Report",
+  "era": "1811–2020",
+  "kind": "Town history",
   "tags": [
-   "oregon",
-   "salmon",
-   "columbia river"
+   "astoria",
+   "salmon canning",
+   "lumber",
+   "astoria and columbia river railroad",
+   "columbia river",
+   "oregon"
   ],
-  "sizeKb": 164,
-  "source": "fc556187-95f9-4f89-b150-f8395ec1dfc7"
+  "sizeKb": 197,
+  "source": "fc556187-95f9-4f89-b150-f8395ec1dfc7",
+  "shortDesc": "Port city at the Columbia River mouth and its railroad",
+  "coords": {
+   "lat": 46.188,
+   "lon": -123.831
+  },
+  "places": [
+   {
+    "name": "Astoria",
+    "lat": 46.188,
+    "lon": -123.831,
+    "section": "history"
+   },
+   {
+    "name": "Fort Astoria",
+    "lat": 46.189,
+    "lon": -123.828,
+    "section": "a-fort-that-was-sold-1811-1813"
+   },
+   {
+    "name": "Hammond (Flavel)",
+    "lat": 46.2,
+    "lon": -123.951,
+    "section": "case-study-hammond-s-railroad-and-its-books"
+   },
+   {
+    "name": "Seaside",
+    "lat": 45.993,
+    "lon": -123.922,
+    "section": "case-study-hammond-s-railroad-and-its-books"
+   },
+   {
+    "name": "Clatskanie",
+    "lat": 46.101,
+    "lon": -123.207,
+    "section": "case-study-hammond-s-railroad-and-its-books"
+   },
+   {
+    "name": "Goble",
+    "lat": 46.016,
+    "lon": -122.876,
+    "section": "network"
+   },
+   {
+    "name": "Astoria–Megler Bridge",
+    "lat": 46.22,
+    "lon": -123.866,
+    "section": "case-study-fire-ferry-and-bridge"
+   },
+   {
+    "name": "Eagle Cliff",
+    "lat": 46.162,
+    "lon": -123.24,
+    "section": "case-study-the-salmon-pack"
+   }
+  ],
+  "related": [
+   "humboldt-bay-rails",
+   "tacoma-rail",
+   "bay-area-freight",
+   "petaluma-santa-rosa"
+  ],
+  "categories": [
+   "History of Astoria, Oregon",
+   "Defunct Oregon railroads",
+   "Spokane, Portland and Seattle Railway",
+   "Salmon canning"
+  ],
+  "converted": true,
+  "leadImage": {
+   "file": "lead/astoria-oregon.svg",
+   "caption": "The Astoria and Columbia River Railroad in 1898, when the Portland link was completed: Portland to Goble on the Northern Pacific, then west through Clatskanie to Astoria and south to Seaside. Schematic.",
+   "alt": "Schematic map of north-west Oregon. A blue line runs north from Portland along the Columbia through St. Helens to Goble, then west through Clatskanie to Astoria at the river mouth, and south through Warrenton and Gearhart to Seaside.",
+   "thumb": "lead/astoria-oregon.png",
+   "thumbDark": "lead/astoria-oregon-dark.png",
+   "hero": "lead/astoria-oregon-hero.jpg",
+   "heroDark": "lead/astoria-oregon-hero-dark.jpg"
+  }
  },
  {
   "id": "bay-area-peak",
@@ -565,17 +646,110 @@
  },
  {
   "id": "san-jose-streetcars",
-  "title": "San Jose's Street Railways, 1868–1938",
-  "blurb": "From Bishop's horsecars to the last electric car on April 10, 1938, with depots, Greyhound and the feeding interurbans.",
+  "title": "Street railways of San Jose",
+  "blurb": "From the first horsecar to the last electric car on April 10, 1938, with the Market Street and Cahill depots and the Peninsular interurbans that fed them.",
   "region": "San Francisco Bay Area",
   "era": "1868–1938",
-  "kind": "Report",
+  "kind": "Street railway",
   "tags": [
    "streetcars",
-   "santa clara valley"
+   "interurban",
+   "peninsular railway",
+   "southern pacific",
+   "san jose",
+   "bus substitution"
   ],
-  "sizeKb": 124,
-  "source": "8d3a42a6-8d06-4732-96e7-273e24e6d705"
+  "sizeKb": 144,
+  "source": "8d3a42a6-8d06-4732-96e7-273e24e6d705",
+  "shortDesc": "Horsecar, streetcar and interurban lines, 1868–1938",
+  "coords": {
+   "lat": 37.336,
+   "lon": -121.89
+  },
+  "places": [
+   {
+    "name": "Market Street Depot",
+    "lat": 37.344,
+    "lon": -121.898,
+    "section": "the-depots"
+   },
+   {
+    "name": "Cahill Depot (Diridon)",
+    "lat": 37.33,
+    "lon": -121.903,
+    "section": "case-study-market-street-to-cahill-street"
+   },
+   {
+    "name": "Santa Clara",
+    "lat": 37.352,
+    "lon": -121.955,
+    "section": "impact-on-towns-and-industries"
+   },
+   {
+    "name": "Willow Glen",
+    "lat": 37.309,
+    "lon": -121.895,
+    "section": "impact-on-towns-and-industries"
+   },
+   {
+    "name": "Alum Rock Park",
+    "lat": 37.397,
+    "lon": -121.8,
+    "section": "case-study-alum-rock-park-a-pleasure-line-that-outlived-its-own-flood"
+   },
+   {
+    "name": "Berryessa",
+    "lat": 37.386,
+    "lon": -121.86,
+    "section": "the-end-in-the-ledgers"
+   },
+   {
+    "name": "Campbell",
+    "lat": 37.287,
+    "lon": -121.95,
+    "section": "case-study-the-peninsular-railway"
+   },
+   {
+    "name": "Los Gatos",
+    "lat": 37.227,
+    "lon": -121.975,
+    "section": "case-study-the-peninsular-railway"
+   },
+   {
+    "name": "Saratoga",
+    "lat": 37.264,
+    "lon": -122.023,
+    "section": "case-study-the-peninsular-railway"
+   },
+   {
+    "name": "Palo Alto",
+    "lat": 37.443,
+    "lon": -122.165,
+    "section": "impact-on-towns-and-industries"
+   }
+  ],
+  "related": [
+   "sf-sj-railroad",
+   "sf-street-railway",
+   "bay-area-freight",
+   "iowa-traction"
+  ],
+  "categories": [
+   "Streetcars in California",
+   "Interurban railways in California",
+   "Rail transport in the San Francisco Bay Area",
+   "History of San Jose, California"
+  ],
+  "converted": true,
+  "leadImage": {
+   "file": "lead/san-jose-streetcars.svg",
+   "caption": "Rail around San Jose in 1925, near the interurbans' peak: Peninsular Railway lines to Palo Alto, Los Gatos and Saratoga, city electric cars, and the Southern Pacific. Schematic.",
+   "alt": "Schematic map of the Santa Clara Valley. Red interurban lines loop from San Jose west through Cupertino, Saratoga, Los Gatos and Campbell and north-west to Los Altos and Palo Alto. Blue city streetcar lines radiate from San Jose to Santa Clara, Willow Glen and Alum Rock Park. A dark line marks the steam railroad.",
+   "thumb": "lead/san-jose-streetcars.png",
+   "thumbDark": "lead/san-jose-streetcars-dark.png",
+   "hero": "lead/san-jose-streetcars-hero.jpg",
+   "heroDark": "lead/san-jose-streetcars-hero-dark.jpg"
+  }
  },
  {
   "id": "tirisfal-glades",
@@ -1140,32 +1314,125 @@
  },
  {
   "id": "humboldt-bay-rails",
-  "title": "Humboldt Bay Rails",
-  "blurb": "Streetcars, intercity passenger service and freight around Eureka, 1855 to 1998, with the money and traffic behind them.",
-  "region": "Pacific Northwest",
+  "title": "Railways of Humboldt Bay",
+  "blurb": "Local streetcars, intercity passenger service and freight on the lines around Eureka, 1855 to 1998, with the money and the traffic behind them.",
+  "region": "North Coast, California",
   "era": "1855–1998",
-  "kind": "Report",
+  "kind": "Line history",
   "tags": [
-   "california",
    "eureka",
-   "redwood"
+   "northwestern pacific",
+   "streetcars",
+   "lumber",
+   "dairy",
+   "mail"
   ],
-  "sizeKb": 84,
-  "source": "5d096945-906e-428a-888a-1461e2f6e3ff"
+  "sizeKb": 93,
+  "source": "5d096945-906e-428a-888a-1461e2f6e3ff",
+  "shortDesc": "Streetcars, trains and lumber freight around Eureka",
+  "coords": {
+   "lat": 40.8,
+   "lon": -124.16
+  },
+  "places": [
+   {
+    "name": "Eureka",
+    "lat": 40.802,
+    "lon": -124.164,
+    "section": "case-study-eureka-s-streetcars-1888-to-1940"
+   },
+   {
+    "name": "Arcata",
+    "lat": 40.867,
+    "lon": -124.083,
+    "section": "case-study-the-1896-freight-ledger"
+   },
+   {
+    "name": "Samoa",
+    "lat": 40.818,
+    "lon": -124.186,
+    "section": "impact-on-eureka-and-its-industries"
+   },
+   {
+    "name": "Blue Lake",
+    "lat": 40.883,
+    "lon": -123.984,
+    "section": "what-moved"
+   },
+   {
+    "name": "Korbel",
+    "lat": 40.871,
+    "lon": -123.963,
+    "section": "network"
+   },
+   {
+    "name": "Trinidad",
+    "lat": 41.059,
+    "lon": -124.143,
+    "section": "intercity-and-regional-passenger-service"
+   },
+   {
+    "name": "Fortuna",
+    "lat": 40.598,
+    "lon": -124.157,
+    "section": "intercity-and-regional-passenger-service"
+   },
+   {
+    "name": "Fernbridge",
+    "lat": 40.616,
+    "lon": -124.205,
+    "section": "what-moved"
+   },
+   {
+    "name": "Scotia",
+    "lat": 40.483,
+    "lon": -124.101,
+    "section": "impact-on-eureka-and-its-industries"
+   },
+   {
+    "name": "Willits",
+    "lat": 39.41,
+    "lon": -123.355,
+    "section": "case-study-trains-3-and-4-1955-to-1971"
+   }
+  ],
+  "related": [
+   "astoria-oregon",
+   "petaluma-santa-rosa",
+   "bay-area-freight",
+   "san-jose-streetcars"
+  ],
+  "categories": [
+   "Rail transport in Humboldt County, California",
+   "Northwestern Pacific Railroad",
+   "Streetcars in California",
+   "Logging railroads in the United States"
+  ],
+  "converted": true,
+  "leadImage": {
+   "file": "lead/humboldt-bay-rails.svg",
+   "caption": "Humboldt Bay railroads in 1940: the NWP main line south from Eureka through Fortuna and Scotia, and lines to Samoa, Arcata, Blue Lake and Korbel; the Trinidad line had closed in 1933. Schematic.",
+   "alt": "Schematic map of Humboldt Bay. A blue line runs south from Eureka through Fields Landing, Loleta, Fortuna and Alton to Scotia, and north around the bay to Arcata, Manila and Samoa, with a branch east to Blue Lake and Korbel. A dashed grey line runs north from Arcata to Trinidad.",
+   "thumb": "lead/humboldt-bay-rails.png",
+   "thumbDark": "lead/humboldt-bay-rails-dark.png",
+   "hero": "lead/humboldt-bay-rails-hero.jpg",
+   "heroDark": "lead/humboldt-bay-rails-hero-dark.jpg"
+  }
  },
  {
   "id": "humboldt-bay-map",
-  "title": "Humboldt Bay Rail Map",
-  "blurb": "Six-panel schematic map of railroads around Eureka and Humboldt Bay, 1885 to 2026, with segment dates and source conflicts.",
+  "title": "Humboldt Bay rail map (interactive)",
+  "blurb": "Full-screen interactive map of the Humboldt Bay railroads, companion to Railways of Humboldt Bay.",
   "region": "Pacific Northwest",
   "era": "1885–2026",
-  "kind": "Map",
+  "kind": "Interactive map",
   "tags": [
    "california",
    "map"
   ],
   "sizeKb": 46,
-  "source": "7104d3e0-ae19-470a-a070-839cbd30e7fe"
+  "source": "7104d3e0-ae19-470a-a070-839cbd30e7fe",
+  "companionOf": "humboldt-bay-rails"
  },
  {
   "id": "cuban-railroads",
