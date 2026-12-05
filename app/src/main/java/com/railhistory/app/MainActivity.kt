@@ -71,6 +71,7 @@ class MainActivity : AppCompatActivity() {
             val pool = all.filter { it.id != store.last() }.ifEmpty { all }
             open(pool.random())
         }
+        findViewById<TextView>(R.id.btnFeedback).setOnClickListener { FeedbackActivity.open(this) }
         findViewById<TextView>(R.id.btnSaved).setOnClickListener {
             savedOnly = !savedOnly
             (it as TextView).text = if (savedOnly) "★" else "☆"
