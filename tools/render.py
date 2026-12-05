@@ -16,6 +16,8 @@ article.json "coords" {"lat","lon"} and "places" [{"name","lat","lon","section"}
 article.json "merged_from": ["legacy-id", ...]: legacy pages folded into this article. check.py
   checks their numbers too, and tools/merge.py drops them from catalog.json (their page becomes a redirect).
 
+content/<id>/extra.css (optional): page-specific figure styles from the legacy page, inlined in <head>.
+
 article.json "leadImage": {"file": "lead.svg", "caption": "...", "alt": "..."}
   Required for every converted article (tools/check.py fails without it).
   file is relative to content/<id>/. An .svg is inlined at the top of the infobox
@@ -251,11 +253,14 @@ def render(id_):
               '<span class="tag tag-inf">I</span> inferred · <span class="tag tag-est">E</span> estimated.</p>')
     footer = f'<footer>{a.get("footer", "")}</footer>' if a.get("footer") else ""
     kicker = a.get("kicker", "Railway History")
+    # page-specific figure styles carried over from the legacy page (company colours, chart marks)
+    xp = d / "extra.css"
+    extra_css = f"\n<style>{xp.read_text(encoding='utf-8')}</style>" if xp.exists() else ""
 
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(a['title'])}</title>
-<link rel="stylesheet" href="../wiki/wiki.css">
+<link rel="stylesheet" href="../wiki/wiki.css">{extra_css}
 </head><body><div class="wrap">
 <div class="kicker">{kicker}</div>
 <h1>{a['title']}</h1>

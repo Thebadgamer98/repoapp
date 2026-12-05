@@ -1,0 +1,16 @@
+figure svg.sm-svg,.sm-grid svg{overflow:hidden}
+.sm-built,.sm-new,.sm-goods,.sm-closed{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sm-built.co-gwr{stroke:var(--s1);stroke-width:2.4}
+.sm-built.co-lswr{stroke:var(--s2);stroke-width:2.4}
+.sm-goods{stroke:var(--ink2);stroke-width:1.6;stroke-dasharray:7 3 1 3}
+.sm-goods.co-gwr{stroke:var(--s1)}
+.sm-goods.co-lswr{stroke:var(--s2)}
+.m-tram.sm-built,.m-tram.sm-new,.m-tram.sm-closed{stroke-width:2.2;stroke-dasharray:2 4}
+.m-tram.sm-built{stroke:var(--ink2)}
+.sm-mark{fill:var(--accent);stroke:var(--panel);stroke-width:1.2}
+/* gantt */
+.g-pax{fill:var(--s1)}
+.g-pax.l{fill:var(--s2)}
+.g-goods{fill:var(--s1);opacity:.35}
+.g-goods.l{fill:var(--s2);opacity:.35}
+.g-tram{fill:var(--ink2);opacity:.55}

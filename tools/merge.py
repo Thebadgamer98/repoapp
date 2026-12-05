@@ -29,7 +29,7 @@ REDIRECT = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 
 cpath = ASSETS / "catalog.json"
 cat = json.loads(cpath.read_text(encoding="utf-8"))
-for d in sorted(p for p in CONTENT.iterdir() if p.is_dir()):
+for d in sorted(p for p in CONTENT.iterdir() if p.is_dir() and (p / "article.json").exists()):
     a = json.loads((d / "article.json").read_text(encoding="utf-8"))
     for old in a.get("merged_from", []):
         if old == d.name or any(c["id"] == old for c in a.get("companions", [])):

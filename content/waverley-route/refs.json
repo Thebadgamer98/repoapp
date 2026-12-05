@@ -1,0 +1,50 @@
+[
+ {
+  "n": 1,
+  "html": "<b>S</b> Wikipedia, Waverley Route (secondary; cites Beeching 1963, Thomas, Spaven 2015 and others, which were not checked). <a href=\"https://en.wikipedia.org/wiki/Waverley_Route\">link</a>"
+ },
+ {
+  "n": 2,
+  "html": "<b>P</b> HL Deb 14 November 1968, vol 297, cc581-634, \"Scottish Railways: future of Waverley line\" (peers and ministers speaking in debate; not audited accounts). <a href=\"https://api.parliament.uk/historic-hansard/lords/1968/nov/14/scottish-railways-future-of-waverley-line\">Hansard</a>"
+ },
+ {
+  "n": 3,
+  "html": "<b>P</b> Transport Scotland news release, \"Borders Railway 22% ahead of target for first 6 months\", 31 May 2016 (cost, forecast and actual passengers by station). <a href=\"https://www.transport.gov.scot/news/borders-railway-22-ahead-of-target-for-first-6-months\">transport.gov.scot</a>"
+ },
+ {
+  "n": 4,
+  "html": "<b>P</b> Transport Scotland, Borders Railway Year 1 Evaluation, ch. 2 \"Background\" (route, dates, year-1 forecast v actual, STEAM tourism results). <a href=\"https://www.transport.gov.scot/publication/borders-railway-year-1-evaluation/2background/\">transport.gov.scot</a>"
+ },
+ {
+  "n": 5,
+  "html": "<b>S</b> Waverley Route Heritage Association, \"The Waverley Route: history\" (heritage group; dates and structures, no traffic figures). <a href=\"https://wrha.org.uk/the-waverley-route/history/\">link</a>"
+ },
+ {
+  "n": 6,
+  "html": "<b>P</b> HC Deb 27 April 1970, written answers, \"Railway passenger services closures\": publication, hearing, report and decision dates for a closure proposal that the page extraction listed as Edinburgh-Hawick-Carlisle; decision (15 Jul 1968) and withdrawal (6 Jan 1969) dates agree with two other sources. <a href=\"https://api.parliament.uk/historic-hansard/written_answers/1970/apr/27/railway-passenger-services-closures\">Hansard</a>"
+ },
+ {
+  "n": 7,
+  "html": "<b>P</b> Transport Scotland, Borders Railway Final Business Case, Nov 2012 (cost tables removed as commercially sensitive; BCR, forecast, funders). <a href=\"https://www.transport.gov.scot/media/10321/ts_borders_fbc_final_version_issued.pdf\">PDF</a>"
+ },
+ {
+  "n": 8,
+  "html": "<b>S</b> Wikipedia, Borders Railway (secondary; cites Scottish Parliament research briefing RN 00-39, Network Rail, Spaven 2015 and others, not checked). <a href=\"https://en.wikipedia.org/wiki/Borders_Railway\">link</a>"
+ },
+ {
+  "n": 9,
+  "html": "<b>P</b> Transport Scotland, Borders Railway project page (cost stated as 2012 prices; opened 9 Sept 2015; \"delivered on time and within budget\", no outturn figure). <a href=\"https://www.transport.gov.scot/projects/borders-railway/borders-railway/\">transport.gov.scot</a>"
+ },
+ {
+  "n": 10,
+  "html": "<b>S</b> railstats.co.uk, Tweedbank station page (annual passenger counts; the page names no source, assumed to be ORR estimates of station usage, unverified). <a href=\"https://railstats.co.uk/TWB\">link</a>"
+ },
+ {
+  "n": 11,
+  "html": "<b>S</b> Border Telegraph, \"Festive boost for Borders Railway extension hopes as passenger figures released\" (news report of station-usage estimates, 2023/24 v 2022/23; ORR tables themselves not opened). <a href=\"https://www.bordertelegraph.com/news/24831917.figures-provide-festive-boost-borders-railway-extension\">link</a>"
+ },
+ {
+  "n": 12,
+  "html": "<b>P</b> HC Deb 4 December 1968, vol 774, c1515, Edinburgh-Hawick-Carlisle railway line (exchange between Mr Steel, Mr Monro and Mr Ross; no figures). <a href=\"https://api.parliament.uk/historic-hansard/commons/1968/dec/04/edinburgh-hawick-carlisle-railway-line\">Hansard</a>"
+ }
+]

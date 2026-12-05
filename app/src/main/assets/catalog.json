@@ -16,19 +16,110 @@
  },
  {
   "id": "plymouth-railways",
-  "title": "Plymouth's Railways, 1823–1971",
-  "blurb": "Two railway camps, one harbour: how GWR and LSWR rivalry built Plymouth's lines, the branches and the liner race, in six stage maps.",
-  "region": "United Kingdom",
+  "title": "Railways of Plymouth",
+  "blurb": "How the GWR and LSWR rivalry built Plymouth's lines, the Turnchapel and Yealmpton branches, and the ocean-liner race, in six map stages.",
+  "region": "South West England",
   "era": "1823–1971",
-  "kind": "Report",
+  "kind": "Line history",
   "tags": [
-   "devon",
+   "plymouth",
    "gwr",
    "lswr",
-   "maps"
+   "granite",
+   "ocean liners",
+   "branch lines"
   ],
-  "sizeKb": 264,
-  "source": "f6c0ee57-8b9c-4403-ad53-1bfb0e4a0567"
+  "sizeKb": 289,
+  "source": "f6c0ee57-8b9c-4403-ad53-1bfb0e4a0567",
+  "shortDesc": "Rail network of Plymouth, Devon, 1823–1971",
+  "coords": {
+   "lat": 50.371,
+   "lon": -4.143
+  },
+  "places": [
+   {
+    "name": "Plymouth North Road",
+    "lat": 50.378,
+    "lon": -4.143,
+    "section": "impact-on-towns-and-traffic"
+   },
+   {
+    "name": "Plymouth Friary",
+    "lat": 50.374,
+    "lon": -4.126,
+    "section": "case-study-turnchapel-and-yealmpton-the-cost-of-rivalry"
+   },
+   {
+    "name": "Millbay Docks",
+    "lat": 50.366,
+    "lon": -4.151,
+    "section": "case-study-the-liner-race-millbay-against-stonehouse-pool"
+   },
+   {
+    "name": "Stonehouse Pool",
+    "lat": 50.366,
+    "lon": -4.162,
+    "section": "case-study-the-liner-race-millbay-against-stonehouse-pool"
+   },
+   {
+    "name": "Devonport",
+    "lat": 50.375,
+    "lon": -4.171,
+    "section": "history"
+   },
+   {
+    "name": "Turnchapel",
+    "lat": 50.359,
+    "lon": -4.118,
+    "section": "case-study-turnchapel-and-yealmpton-the-cost-of-rivalry"
+   },
+   {
+    "name": "Plymstock",
+    "lat": 50.361,
+    "lon": -4.103,
+    "section": "impact-on-towns-and-traffic"
+   },
+   {
+    "name": "Yealmpton",
+    "lat": 50.349,
+    "lon": -4.003,
+    "section": "case-study-turnchapel-and-yealmpton-the-cost-of-rivalry"
+   },
+   {
+    "name": "Princetown",
+    "lat": 50.544,
+    "lon": -3.991,
+    "section": "case-study-the-granite-road-and-the-firm-that-owned-it"
+   },
+   {
+    "name": "Lee Moor",
+    "lat": 50.43,
+    "lon": -4.003,
+    "section": "case-study-the-granite-road-and-the-firm-that-owned-it"
+   }
+  ],
+  "related": [
+   "metropolitan-railway",
+   "waverley-route",
+   "light-railways-england",
+   "british-ra-matrix"
+  ],
+  "categories": [
+   "Rail transport in Devon",
+   "History of Plymouth",
+   "Great Western Railway",
+   "London and South Western Railway"
+  ],
+  "converted": true,
+  "leadImage": {
+   "file": "lead/plymouth-railways.svg",
+   "caption": "Plymouth's railways in 1898, after the Turnchapel and Yealmpton branches opened: GWR lines in blue, LSWR and PDSWJR lines in orange, the Dartmoor tramroad dotted. Schematic.",
+   "alt": "Schematic map of Plymouth and the Plym estuary. Blue GWR lines run from Devonport through North Road to Plympton and east through Plymstock and Elburton Cross to Yealmpton. Orange LSWR lines loop through Friary to Turnchapel and north towards Dartmoor. Diamonds mark the docks at Millbay and Sutton Harbour.",
+   "thumb": "lead/plymouth-railways.png",
+   "thumbDark": "lead/plymouth-railways-dark.png",
+   "hero": "lead/plymouth-railways-hero.jpg",
+   "heroDark": "lead/plymouth-railways-hero-dark.jpg"
+  }
  },
  {
   "id": "cornwall-first-railways",
@@ -387,18 +478,104 @@
  },
  {
   "id": "waverley-route",
-  "title": "The Waverley Route and the Borders Railway",
-  "blurb": "A 98-mile main line built to beat a rival, closed in 1969 amid competing loss figures, and half-reopened in 2015 for £294 million.",
-  "region": "United Kingdom",
-  "era": "1862–2015",
-  "kind": "Report",
+  "title": "Waverley Route",
+  "blurb": "A 98-mile main line built to beat a rival, closed in 1969 amid competing loss figures, and half-reopened in 2015 as the Borders Railway for £294 million.",
+  "region": "Scotland",
+  "era": "1849–1969, 2015–",
+  "kind": "Line history",
   "tags": [
    "scotland",
+   "north british railway",
+   "beeching",
    "closure",
-   "reopening"
+   "reopening",
+   "borders railway"
   ],
-  "sizeKb": 79,
-  "source": "9da8e095-004a-4b5c-9955-2ff4f70b6f18"
+  "sizeKb": 88,
+  "source": "9da8e095-004a-4b5c-9955-2ff4f70b6f18",
+  "shortDesc": "Edinburgh–Carlisle main line, 1849–1969, part reopened 2015",
+  "coords": {
+   "lat": 55.6,
+   "lon": -2.85
+  },
+  "places": [
+   {
+    "name": "Edinburgh Waverley",
+    "lat": 55.952,
+    "lon": -3.189,
+    "section": "case-study-the-borders-railway-forecast-against-outturn"
+   },
+   {
+    "name": "Newtongrange",
+    "lat": 55.867,
+    "lon": -3.069,
+    "section": "impact-on-towns-and-industries"
+   },
+   {
+    "name": "Galashiels",
+    "lat": 55.617,
+    "lon": -2.806,
+    "section": "ridership"
+   },
+   {
+    "name": "Tweedbank",
+    "lat": 55.606,
+    "lon": -2.756,
+    "section": "ridership"
+   },
+   {
+    "name": "Hawick",
+    "lat": 55.423,
+    "lon": -2.787,
+    "section": "case-study-building-the-border-union-railway-1859-62"
+   },
+   {
+    "name": "Whitrope summit",
+    "lat": 55.317,
+    "lon": -2.706,
+    "section": "case-study-building-the-border-union-railway-1859-62"
+   },
+   {
+    "name": "Riccarton Junction",
+    "lat": 55.278,
+    "lon": -2.715,
+    "section": "route"
+   },
+   {
+    "name": "Newcastleton",
+    "lat": 55.183,
+    "lon": -2.811,
+    "section": "route"
+   },
+   {
+    "name": "Carlisle",
+    "lat": 54.891,
+    "lon": -2.933,
+    "section": "case-study-building-the-border-union-railway-1859-62"
+   }
+  ],
+  "related": [
+   "plymouth-railways",
+   "metropolitan-railway",
+   "light-railways-england",
+   "british-ra-matrix"
+  ],
+  "categories": [
+   "Closed railway lines in Scotland",
+   "North British Railway",
+   "Railway lines reopened in the United Kingdom",
+   "Rail transport in the Scottish Borders"
+  ],
+  "converted": true,
+  "leadImage": {
+   "file": "lead/waverley-route.svg",
+   "caption": "The Waverley Route from Edinburgh to Carlisle after 2015: the line closed in 1969 (dashed) and the 30-mile Borders Railway reopened to Tweedbank (red). Schematic.",
+   "alt": "Schematic map of south-east Scotland. A red line runs south from Edinburgh through Eskbank, Newtongrange, Gorebridge, Stow and Galashiels to Tweedbank. A grey dashed line continues south through St Boswells, Hawick, Riccarton Junction and Newcastleton to Carlisle.",
+   "thumb": "lead/waverley-route.png",
+   "thumbDark": "lead/waverley-route-dark.png",
+   "hero": "lead/waverley-route-hero.jpg",
+   "heroDark": "lead/waverley-route-hero-dark.jpg"
+  }
  },
  {
   "id": "iowa-traction",

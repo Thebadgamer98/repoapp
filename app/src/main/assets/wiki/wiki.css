@@ -131,3 +131,4 @@ table.wikitable.txt td{text-align:left}
 .infobox .ib-cap{font-size:12.5px;line-height:1.4;color:var(--ink2);text-align:center;padding:6px 2px 0}
 svg .lead-thick{stroke-width:2.6}
 svg .sm-key{font-size:11px;fill:var(--ink)}
+.notes li{overflow-wrap:anywhere}

@@ -1,0 +1,57 @@
+{
+ "id": "plymouth-railways",
+ "title": "Railways of Plymouth",
+ "shortDesc": "Rail network of Plymouth, Devon, 1823–1971",
+ "kicker": "Railway History · Plymouth, Devon, England",
+ "blurb": "How the GWR and LSWR rivalry built Plymouth's lines, the Turnchapel and Yealmpton branches, and the ocean-liner race, in six map stages.",
+ "region": "South West England",
+ "era": "1823–1971",
+ "kind": "Line history",
+ "tags": ["plymouth", "gwr", "lswr", "granite", "ocean liners", "branch lines"],
+ "categories": ["Rail transport in Devon", "History of Plymouth", "Great Western Railway", "London and South Western Railway"],
+ "coords": {"lat": 50.371, "lon": -4.143},
+ "places": [
+  {"name": "Plymouth North Road", "lat": 50.378, "lon": -4.143, "section": "impact-on-towns-and-traffic"},
+  {"name": "Plymouth Friary", "lat": 50.374, "lon": -4.126, "section": "case-study-turnchapel-and-yealmpton-the-cost-of-rivalry"},
+  {"name": "Millbay Docks", "lat": 50.366, "lon": -4.151, "section": "case-study-the-liner-race-millbay-against-stonehouse-pool"},
+  {"name": "Stonehouse Pool", "lat": 50.366, "lon": -4.162, "section": "case-study-the-liner-race-millbay-against-stonehouse-pool"},
+  {"name": "Devonport", "lat": 50.375, "lon": -4.171, "section": "history"},
+  {"name": "Turnchapel", "lat": 50.359, "lon": -4.118, "section": "case-study-turnchapel-and-yealmpton-the-cost-of-rivalry"},
+  {"name": "Plymstock", "lat": 50.361, "lon": -4.103, "section": "impact-on-towns-and-traffic"},
+  {"name": "Yealmpton", "lat": 50.349, "lon": -4.003, "section": "case-study-turnchapel-and-yealmpton-the-cost-of-rivalry"},
+  {"name": "Princetown", "lat": 50.544, "lon": -3.991, "section": "case-study-the-granite-road-and-the-firm-that-owned-it"},
+  {"name": "Lee Moor", "lat": 50.430, "lon": -4.003, "section": "case-study-the-granite-road-and-the-firm-that-owned-it"}
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "Plymouth's railways in 1898, after the Turnchapel and Yealmpton branches opened: GWR lines in blue, LSWR and PDSWJR lines in orange, the Dartmoor tramroad dotted. Schematic.",
+  "alt": "Schematic map of Plymouth and the Plym estuary. Blue GWR lines run from Devonport through North Road to Plympton and east through Plymstock and Elburton Cross to Yealmpton. Orange LSWR lines loop through Friary to Turnchapel and north towards Dartmoor. Diamonds mark the docks at Millbay and Sutton Harbour."
+ },
+ "related": ["metropolitan-railway", "waverley-route", "light-railways-england", "british-ra-matrix"],
+ "see_also": [
+  {"id": "light-railways-england", "title": "Light railways in England and Cornwall", "note": "including the Bere Alston and Calstock line"},
+  {"id": "waverley-route", "title": "Waverley Route", "note": "another line shaped by rival companies"},
+  {"id": "metropolitan-railway", "title": "Metropolitan Railway", "note": "a contemporary British railway"}
+ ],
+ "ambox": [
+  {"title": "Missing data", "html": "No full-year operating statistics were found for any Plymouth line, and most sources are secondary. See <a href='#conflicts-and-open-points'>Conflicts and open points</a>."}
+ ],
+ "infobox": {
+  "title": "Railways of Plymouth",
+  "sub": "Rail network, Plymouth, Devon",
+  "rows": [
+   ["First line", "Plymouth and Dartmoor Railway, opened 26 Sep 1823"],
+   ["Gauges", "4 ft 6 in (tramroad), 7 ft (GWR to 1892), 4 ft 8.5 in"],
+   ["Main companies", "GWR, SDR, Cornwall Rly; LSWR, PDSWJR"],
+   ["#", "Scale"],
+   ["Stations", "28 once open, 6 today {{R}}"],
+   ["Largest project", "PDSWJR, £793,000 for 22 miles {{R}}"],
+   ["Liner passengers", "38,472 landed (1930) {{R}}"],
+   ["#", "Decline"],
+   ["Branch closures", "Turnchapel and Yealmpton closed by 1961"],
+   ["Millbay goods", "ended 1971"],
+   ["Busiest today", "North Road, 2,416,376 (2018–19) {{R}}"]
+  ]
+ },
+ "footer": "Originally compiled 2 Dec 2026 from secondary sources; routes are schematic. Converted to encyclopedia format Dec 5, 2026."
+}
