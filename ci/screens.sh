@@ -33,12 +33,12 @@ for mode in light dark; do
   adb shell input keyevent KEYCODE_BACK
   start --es rh.tab activity;                                shot "$mode-07-activity" 3
   adb shell input swipe 540 1700 540 700 300;                shot "$mode-08-activity-scrolled" 2
-  start --es rh.tab places;                                  shot "$mode-09-places" 3
-  start --es rh.sheet waverley-route;                        shot "$mode-10-sheet" 4
+  start --es rh.tab places;                                  shot "$mode-09-places" 6
+  start --es rh.sheet waverley-route;                        shot "$mode-20-sheet" 4
   start --es rh.open waverley-route --ez rh.tapLink true --es rh.via search
-  shot "$mode-11-link-preview" 7
-  start --es rh.open plymouth-railways --ez rh.contents true; shot "$mode-12-contents" 7
-  start --es rh.open tacoma-rail;                            shot "$mode-13-reader" 6
+  shot "$mode-21-link-preview" 7
+  start --es rh.open plymouth-railways --ez rh.contents true; shot "$mode-22-contents" 7
+  start --es rh.open tacoma-rail;                            shot "$mode-23-reader" 6
   adb shell input swipe 540 1700 540 900 600; sleep 20      # a little reading time for the log
   places;                                                    shot "$mode-10-places-map" 6
   places --es focus waverley-route;                          shot "$mode-11-places-focus" 6

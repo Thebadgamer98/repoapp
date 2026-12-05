@@ -1,13 +1,9 @@
 package com.railhistory.app
 
+import android.os.Bundle
 import androidx.fragment.app.Fragment
 
-/**
- * The Places tab. Until the map lands this shows a placeholder; the Places work replaces
- * create() with the real map fragment and nothing else in the shell changes.
- */
+/** The Places tab: the map fragment, without its back arrow (the bottom bar is the way out). */
 object PlacesTab {
-    fun create(): Fragment = PlacesPlaceholderFragment()
+    fun create(): Fragment = PlacesFragment().apply { arguments = Bundle().apply { putBoolean("showBack", false) } }
 }
-
-class PlacesPlaceholderFragment : Fragment(R.layout.fragment_placeholder)
