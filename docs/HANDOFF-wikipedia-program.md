@@ -44,7 +44,9 @@ Repo: `Thebadgamer98/repoapp`, branch `main`. Working copy used so far: `/home/c
 
 **Wikipedia components in the template.** Hatnote, source-quality ambox, infobox, auto contents box, slug heading ids, References with back-links, Further reading, See also, tag key. Footnote popovers are done in `wiki.js`. Mobile CSS order is lead, then ambox, then infobox.
 
-**Converted so far:** `tacoma-rail`, `petaluma-santa-rosa` (both with lead images, backfilled 2026-12-05). The other 28 are legacy pages.
+**Converted so far:** `tacoma-rail`, `petaluma-santa-rosa` (pilots), and Batch 1 (2026-12-05): `flint-corunna`, `john-stanley-of-mann` (Biographies), `loco-stat-blocks`, `british-ra-matrix` (absorbs `class-leader-histories`), `light-railways-england` (absorbs the text of `light-railways-cost`, which stays as the animated companion), `sf-sj-railroad` (absorbs `peninsula-railroad`; the old animated page moved to companion id `sf-sj-railroad-animated`). Catalog: 29 entries.
+
+**Batch 1 tooling (2026-12-05):** `article.json` now carries `shortDesc` (<= 60 chars), `places[]` ({name, lat, lon, section}), `coords` (or `"spatial": false, "coords": null` for lists), `merged_from`, `companions`, `drop_ok` (legacy numbers that were only citation labels or URL ids). `tools/merge.py` (run after render) drops merged ids from the catalog, leaves a redirect page, and adds companion entries with `companionOf`. `thumbs.py` also writes `<id>-hero.jpg` / `-hero-dark.jpg` (720x540). `check.py` checks numbers from every merged/companion legacy page and gates shortDesc, places and hero thumbnails. Run order: thumbs, render, merge, check, shot. Legacy charts drawn at 720-900 px wide are unreadable on phones; Batch 1 redrew them at a 360 px viewBox.
 
 **Docs:** `docs/GAMEPLAN-1-wikipedia-conversion.md` and `docs/GAMEPLAN-2-app-wikipedia-features.md`. Both are also in the Railway History project docs (`claude/gameplan-wikipedia-conversion.md`, `claude/gameplan-app-wikipedia-features.md`).
 

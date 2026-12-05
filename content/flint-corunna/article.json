@@ -1,0 +1,150 @@
+{
+ "id": "flint-corunna",
+ "title": "Flint–Corunna interurban survey (1916)",
+ "shortDesc": "1916 survey for an unbuilt Michigan electric railway",
+ "kicker": "Railway History · Genesee and Shiawassee counties, Michigan",
+ "blurb": "Route choice, survey method, grades and a recomputed right-of-way land table from a 1916 thesis.",
+ "region": "Midwest USA",
+ "era": "1916",
+ "kind": "Source report",
+ "tags": [
+  "michigan",
+  "survey",
+  "interurban",
+  "thesis"
+ ],
+ "categories": [
+  "Source reports",
+  "Interurban railways",
+  "Railway surveys",
+  "Railways in Michigan"
+ ],
+ "coords": {
+  "lat": 43.0,
+  "lon": -83.9
+ },
+ "places": [
+  {
+   "name": "Flint",
+   "lat": 43.0125,
+   "lon": -83.6875,
+   "section": "route-selection"
+  },
+  {
+   "name": "Flushing",
+   "lat": 43.0631,
+   "lon": -83.8508,
+   "section": "alignment-within-the-flushing-route"
+  },
+  {
+   "name": "Corunna",
+   "lat": 42.9819,
+   "lon": -84.1175,
+   "section": "route-selection"
+  },
+  {
+   "name": "New Lothrop",
+   "lat": 43.1156,
+   "lon": -83.9697,
+   "section": "places-the-line-would-serve"
+  },
+  {
+   "name": "Swartz Creek",
+   "lat": 42.9572,
+   "lon": -83.8305,
+   "section": "places-the-line-would-serve"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The two corridors the 1916 survey weighed between Flint and Corunna: the chosen route north-west through Flushing, and the rejected straight route south through Swartz Creek. Schematic; the survey's own maps were not scanned.",
+  "alt": "Schematic map of the country between Flint and Corunna, Michigan. A solid red line runs from Flint north-west along the Flint River to Flushing, then south-west to Corunna. A dashed grey line runs almost straight west from Flint through Swartz Creek to Corunna, and a short dashed spur heads north to New Lothrop."
+ },
+ "related": [
+  "iowa-traction",
+  "petaluma-santa-rosa",
+  "cuban-railroads"
+ ],
+ "see_also": [
+  {
+   "id": "iowa-traction",
+   "title": "Iowa Traction Railway",
+   "note": "a Midwestern electric interurban that was built and still runs"
+  },
+  {
+   "id": "petaluma-santa-rosa",
+   "title": "Petaluma and Santa Rosa Railway",
+   "note": "an electric interurban of the same era, with its operating figures"
+  },
+  {
+   "id": "cuban-railroads",
+   "title": "Cuban railroads, 1901",
+   "note": "another article built on a single primary report"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "Scope of the source",
+   "html": "This article summarizes one source, a 1916 student thesis read from a typed and partly blurred scan. The thesis contains no ridership, revenue, cost or operating figures; see <a href=\"#conflicts-and-open-points\">Conflicts and open points</a>."
+  }
+ ],
+ "infobox": {
+  "title": "The Flint–Corunna Interurban R.R.",
+  "sub": "Bachelor of Science thesis, Michigan Agricultural College",
+  "rows": [
+   [
+    "Authors",
+    "Glen G. Holihan and R. A. Ulbright"
+   ],
+   [
+    "Date",
+    "June 1916"
+   ],
+   [
+    "Pages",
+    "27 (scan)"
+   ],
+   [
+    "Scope",
+    "Preliminary location survey for an electric line from Flint to Corunna, Michigan"
+   ],
+   [
+    "#",
+    "The proposed line"
+   ],
+   [
+    "Route",
+    "Flint – Flushing – Corunna (the Flushing route)"
+   ],
+   [
+    "Length",
+    "about 23.1 mi (121,797 ft to the last land-table station) {{D}}"
+   ],
+   [
+    "Steepest grade",
+    "3.5%, against a 4% design cap"
+   ],
+   [
+    "Right of way",
+    "60 ft wide; about 36.9 acres to buy, recomputed (thesis total 38.3) {{D}}"
+   ],
+   [
+    "Survey party",
+    "2 men and one automobile"
+   ],
+   [
+    "#",
+    "What it lacks"
+   ],
+   [
+    "Not in the source",
+    "Ridership, fares, revenue, construction and land prices, operating costs, schedules, equipment, earthwork volumes, financing"
+   ]
+  ]
+ },
+ "footer": "Originally prepared from the HathiTrust scan; converted to encyclopedia format Dec 5, 2026. Figures are tagged reported or derived.",
+ "drop_ok": [
+  "2027",
+  "31293031781952"
+ ]
+}

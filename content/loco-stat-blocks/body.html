@@ -1,0 +1,68 @@
+<p>This <b>comparison of locomotive and railcar types</b> sets out specifications, modelled performance and capital costs for eleven rail vehicles, from steam to light rail: two steam locomotives, two diesel freight and two diesel passenger locomotives, three electric multiple units, a light-rail vehicle and a tram.{{r:1,2,3,4,5,6,7,8,9,10,11}} Performance is modelled where the sources give power and mass, and costs are shown only where an order value was found; anything not found is left blank rather than estimated.</p>
+<p>The model reproduces the N700 Shinkansen's run to 270 km/h in 182 s against a reported figure of about 180 s {{D}}.{{r:5}} The Siemens S200 light-rail vehicle in the SFMTA's 2014 order cost $5.04 million in 2025 dollars {{D}}.{{r:8}} For a Stadler KISS bilevel to run at 70% of its top speed on average, stops need to be at least 10.2 km apart {{D}}.{{r:7}} "Supertram" is read as the Sheffield Supertram.</p>
+
+<h2>Scope and method</h2>
+<p>Each vehicle has a stat block with dimensions and mass, performance and cost. Figures tagged {{R}} are reported on the cited page; {{D}} are derived by arithmetic or by the model from reported inputs; {{E}} rely on a stated assumption; {{I}} mark a reading of an ambiguous source line. The model and every assumption are set out under <a href="#methodology">Methodology</a>.</p>
+
+<h2>Vehicles</h2>
+<h3>Steam</h3>
+<h4>Union Pacific Big Boy (4000 class)</h4>
+<p class="tnote">4-8-8-4 articulated, ALCO; 25 built, 1941 and 1944.{{r:1}}</p>
+{{table:t1}}
+<h4>Norfolk &amp; Western Class J 611</h4>
+<p class="tnote">4-8-4 passenger steam.{{r:10}}</p>
+{{table:t2}}
+<h3>Diesel freight</h3>
+<h4>EMD SD40-2</h4>
+<p class="tnote">Six-axle, 16-cylinder 645; 4,036 built 1972–89 (spec table says 4,031).{{r:2}}</p>
+{{table:t3}}
+<h4>GE ES44AC</h4>
+<p class="tnote">Six-axle AC-traction Evolution Series.{{r:11}}</p>
+{{table:t4}}
+<h3>Diesel passenger</h3>
+<h4>EMD F40PH</h4>
+<p class="tnote">B-B, 475 built 1975–92 (body text says 449); remanufactures to 2007.{{r:3}}</p>
+{{table:t5}}
+<h4>Siemens Charger SC-44</h4>
+<p class="tnote">B-B, 467 Charger-family units built or on order (per-model counts do not reconcile).{{r:4}}</p>
+{{table:t6}}
+<h3>Electric multiple unit</h3>
+<h4>JR Central N700 series (16-car Shinkansen)</h4>
+<p class="tnote">172 sixteen-car sets and 30 eight-car sets built.{{r:5}}</p>
+{{table:t7}}
+<h4>JR East E235 series (Yamanote Line)</h4>
+<p class="tnote">1,265 vehicles in 143 sets as of Dec 2024.{{r:6}}</p>
+{{table:t8}}
+<h4>Stadler KISS (6-car bilevel)</h4>
+<p class="tnote">Caltrain order: 23 seven-car sets plus one four-car battery EMU, 161 cars as of Aug 2023.{{r:7}}</p>
+{{table:t9}}
+<h3>Light rail and tram</h3>
+<h4>Siemens S200 LRV (SFMTA, Calgary, Cleveland, St. Louis)</h4>
+<p class="tnote">405 built or on order; SFMTA fleet counted as 219 on the page.{{r:8}}</p>
+{{table:t10}}
+<h4>Sheffield Supertram (Siemens-Duewag)</h4>
+<p class="tnote">25 vehicles (101–125), built 1992, in service 1994.{{r:9}}</p>
+{{table:t11}}
+
+<h2>Cost and speed comparisons</h2>
+<h3>Capital cost</h3>
+{{figure:fig1}}
+<h3>Acceleration</h3>
+{{figure:fig2}}
+<h3>Optimal stop spacing</h3>
+{{figure:fig3}}
+{{table:x1}}
+<p>The 70% criterion is this article's own, not an industry standard. The right spacing for a real line also depends on station catchments, which is outside this model.</p>
+
+<h2>Methodology</h2>
+<p><b>Loco-hauled acceleration.</b> Tractive force = min(start TE, P/v), with rail power = 85% of rated engine hp (assumed). Resistance uses a Davis-type form: weight × (1.5 + 0.02 v mph) lbf plus 0.0025 × 100 ft² × v², with 5% rotating mass. If the source gives no start TE, 0.30 × locomotive weight is used (assumed adhesion). Reference train for passenger locomotives: 6 cars × 60 short tons (assumed). Freight: one unit hauling 3,000 short tons.</p>
+<p><b>EMUs and LRV.</b> Constant reported initial acceleration up to the speed where power runs out (power × 90% efficiency), then constant power, minus rolling and aero drag. Validated once: N700 to 270 km/h modelled at 182 s vs. about 180 s reported.</p>
+<p><b>Grade tonnage.</b> (TE − loco tons × 22 lb/ton) ÷ 22 lb/ton, using 2 lb/ton train resistance plus 20 lb/ton per 1% grade.</p>
+<p><b>Energy cost.</b> Diesel: hp × 0.35 lb/hp-h ÷ 7.1 lb/gal × $3.75/gal. Electric: kW × $0.12/kWh. All prices are assumptions. These are full-power ceilings, not operating costs.</p>
+<p><b>Inflation.</b> CPI-U annual average: 2014 = 236.736; 2025 ≈ 322.0 (an estimate {{E}}, used as the "2026 dollars" proxy). Costs in other currencies are not converted.</p>
+
+<h2>Conflicts and open points</h2>
+<h3>Not found</h3>
+{{table:x2}}
+<h3>Source conflicts</h3>
+{{table:x3}}

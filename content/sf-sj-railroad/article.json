@@ -1,0 +1,209 @@
+{
+ "id": "sf-sj-railroad",
+ "title": "San Francisco and San Jose Railroad",
+ "shortDesc": "First railroad on the San Francisco Peninsula (1864)",
+ "kicker": "Railway History · San Francisco Peninsula, California",
+ "blurb": "How the Peninsula's first railroad was financed, built and absorbed by the Southern Pacific, and what it did for the towns along its 49.5 miles.",
+ "region": "San Francisco Bay Area",
+ "era": "1860–1870",
+ "kind": "Line history",
+ "tags": [
+  "peninsula",
+  "finance",
+  "southern pacific",
+  "caltrain"
+ ],
+ "categories": [
+  "Predecessors of the Southern Pacific",
+  "Defunct railroads in California",
+  "Rail transport in the San Francisco Bay Area"
+ ],
+ "coords": {
+  "lat": 37.5,
+  "lon": -122.3
+ },
+ "places": [
+  {
+   "name": "San Francisco",
+   "lat": 37.776,
+   "lon": -122.395,
+   "section": "history"
+  },
+  {
+   "name": "Bernal Cut",
+   "lat": 37.735,
+   "lon": -122.425,
+   "section": "case-study-the-bernal-cut-and-the-workforce"
+  },
+  {
+   "name": "San Mateo",
+   "lat": 37.568,
+   "lon": -122.324,
+   "section": "impact-on-towns-and-industry"
+  },
+  {
+   "name": "Belmont",
+   "lat": 37.52,
+   "lon": -122.276,
+   "section": "operations"
+  },
+  {
+   "name": "Redwood City",
+   "lat": 37.486,
+   "lon": -122.232,
+   "section": "operations"
+  },
+  {
+   "name": "Menlo Park",
+   "lat": 37.454,
+   "lon": -122.182,
+   "section": "impact-on-towns-and-industry"
+  },
+  {
+   "name": "Mayfield (Palo Alto)",
+   "lat": 37.428,
+   "lon": -122.142,
+   "section": "timeline"
+  },
+  {
+   "name": "Mountain View",
+   "lat": 37.394,
+   "lon": -122.076,
+   "section": "operations"
+  },
+  {
+   "name": "Santa Clara",
+   "lat": 37.353,
+   "lon": -121.937,
+   "section": "operations"
+  },
+  {
+   "name": "San Jose",
+   "lat": 37.33,
+   "lon": -121.902,
+   "section": "history"
+  }
+ ],
+ "merged_from": [
+  "peninsula-railroad"
+ ],
+ "companions": [
+  {
+   "id": "sf-sj-railroad-animated",
+   "legacy": "sf-sj-railroad",
+   "title": "The San Francisco & San Jose Railroad, 1860–1870 (animated)",
+   "blurb": "Animated companion to the San Francisco and San Jose Railroad article.",
+   "kind": "Explainer"
+  }
+ ],
+ "drop_ok": [
+  "1",
+  "20",
+  "29",
+  "30",
+  "32",
+  "35",
+  "40",
+  "44",
+  "46",
+  "50",
+  "52",
+  "2013",
+  "2026",
+  "20923",
+  "9020",
+  "7",
+  "8",
+  "80"
+ ],
+ "hatnote": "This article includes the former <i>The Railroad That Built the Peninsula, 1860–1880</i> page; the animated explainer is kept as a companion.",
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The San Francisco and San Jose Railroad as opened in January 1864, inland through the Bernal Cut and down the Peninsula to San Jose, with the Southern Pacific's 1907 Bayshore Cutoff. Schematic.",
+  "alt": "Schematic map of the San Francisco Peninsula. A red line runs from San Francisco south-west through the Bernal Cut, then south-east along the west side of the Bay through San Mateo, Redwood City, Menlo Park, Mayfield, Mountain View and Santa Clara to San Jose. A dashed grey line hugs the bay shore south of San Francisco."
+ },
+ "related": [
+  "san-jose-streetcars",
+  "sf-street-railway",
+  "bay-area-freight",
+  "light-railways-england"
+ ],
+ "see_also": [
+  {
+   "id": "san-jose-streetcars",
+   "title": "Street railways of San Jose",
+   "note": "the city at the line's southern end"
+  },
+  {
+   "id": "petaluma-santa-rosa",
+   "title": "Petaluma and Santa Rosa Railway",
+   "note": "a later Bay Area line, also built for farm traffic"
+  },
+  {
+   "id": "light-railways-england",
+   "title": "Light railways in England and Cornwall",
+   "note": "British lines built for a tenth of the cost per mile"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "Source quality",
+   "html": "Many sources are Wikipedia or web pages, and the sale date conflicts (1868 or 1870). See <a href='#conflicts-and-open-points'>Conflicts and open points</a>."
+  }
+ ],
+ "infobox": {
+  "title": "San Francisco and San Jose Railroad",
+  "sub": "Steam railroad, San Francisco – San Jose",
+  "rows": [
+   [
+    "Incorporated",
+    "August 18, 1860"
+   ],
+   [
+    "Opened",
+    "January 16, 1864"
+   ],
+   [
+    "Length",
+    "about 49.5 mi"
+   ],
+   [
+    "Gauge",
+    "Standard"
+   ],
+   [
+    "Founders",
+    "Peter Donahue, Timothy Dame, Henry Newhall"
+   ],
+   [
+    "Cost",
+    "above $2 million, about $40,000 a mile {{D}}"
+   ],
+   [
+    "#",
+    "Service"
+   ],
+   [
+    "Journey time",
+    "2 h 20 min (stagecoach: up to 9 h)"
+   ],
+   [
+    "Fare",
+    "about $5 (stagecoach: $32)"
+   ],
+   [
+    "#",
+    "Fate"
+   ],
+   [
+    "Successor",
+    "Southern Pacific, 1868–70"
+   ],
+   [
+    "Today",
+    "Caltrain corridor; 51.4 mi bought for $202M in 1991"
+   ]
+  ]
+ },
+ "footer": "Originally prepared as two pages (a report and an animated explainer); merged and converted to encyclopedia format Dec 5, 2026."
+}

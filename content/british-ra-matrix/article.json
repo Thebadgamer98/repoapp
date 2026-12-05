@@ -1,0 +1,102 @@
+{
+ "id": "british-ra-matrix",
+ "title": "British locomotive route availability",
+ "shortDesc": "British locomotive classes by route availability and cost",
+ "kicker": "Railway History · British locomotives",
+ "blurb": "33 British locomotive classes against Route Availability RA1–RA10: who leads each route on power, tractive effort and kW per pound of running cost, with the twelve leaders' service histories.",
+ "region": "United Kingdom",
+ "era": "1952–present",
+ "kind": "Comparison",
+ "tags": [
+  "locomotives",
+  "costs",
+  "route availability",
+  "class histories"
+ ],
+ "categories": [
+  "Lists and comparisons",
+  "Locomotives",
+  "Rail transport in Great Britain"
+ ],
+ "spatial": false,
+ "coords": null,
+ "merged_from": [
+  "class-leader-histories"
+ ],
+ "hatnote": "This article includes the former <i>Class Leader Histories</i> page. For vehicles outside Britain, see [[loco-stat-blocks|Comparison of locomotive and railcar types]].",
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "Rated power of 33 British locomotive classes against their route availability. Electrics (blue) dominate the RA6–RA8 bands; no diesel or electric class was found at RA9 or RA10.",
+  "alt": "Scatter chart. Dots for locomotive classes sit in columns RA1 to RA8. Small diesel shunters cluster below 500 kW at RA1 to RA6. Electric classes 87, 91 and 92 rise to between 3,730 and 5,040 kW at RA6 to RA8. The RA9 and RA10 columns are shaded and empty."
+ },
+ "related": [
+  "loco-stat-blocks",
+  "plymouth-railways",
+  "waverley-route"
+ ],
+ "see_also": [
+  {
+   "id": "loco-stat-blocks",
+   "title": "Comparison of locomotive and railcar types",
+   "note": "steam, diesel, EMU and light-rail vehicles from the US, Japan and Britain"
+  },
+  {
+   "id": "light-railways-england",
+   "title": "Light railways in England and Cornwall",
+   "note": "the Wisbech and Upwell Tramway helped bring about the 1896 Act"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "Estimated costs",
+   "html": "Running costs are estimates built from assumed hours, prices and US maintenance figures; they rank classes but are not real operating costs. See <a href='#methodology'>Methodology</a>."
+  }
+ ],
+ "infobox": {
+  "title": "Route availability",
+  "sub": "British locomotive classes, RA1–RA10",
+  "rows": [
+   [
+    "Classes compared",
+    "33 diesel, electric and bi-mode"
+   ],
+   [
+    "Bands with a class",
+    "RA1–RA8 (none at RA3, RA9, RA10)"
+   ],
+   [
+    "#",
+    "Leaders"
+   ],
+   [
+    "Most power",
+    "Class 92, 5,040 kW (RA8, electric)"
+   ],
+   [
+    "Most tractive effort",
+    "Class 70, 534 kN (RA7)"
+   ],
+   [
+    "Most kW per £k/yr",
+    "Class 92, 4.04 {{E}}"
+   ],
+   [
+    "Best diesel, RA7+",
+    "Class 68, 2,800 kW"
+   ],
+   [
+    "#",
+    "Running-cost basis"
+   ],
+   [
+    "Hours",
+    "3,000 a year at 35% of rated power (assumed)"
+   ],
+   [
+    "Driver labour",
+    "£181k a year per locomotive {{E}}"
+   ]
+  ]
+ },
+ "footer": "Originally prepared Nov 8, 2026 (two pages: matrix and class leader histories); merged and converted to encyclopedia format Dec 5, 2026."
+}

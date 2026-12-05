@@ -32,16 +32,17 @@ def check(id_):
     errs, warns = [], []
     a = json.loads((CONTENT / id_ / "article.json").read_text(encoding="utf-8"))
     new = (ASSETS / "articles" / f"{id_}.html").read_text(encoding="utf-8")
-    old_p = ROOT / "legacy" / f"{id_}.html"
+    sources = [ROOT / "legacy" / f"{s}.html" for s in [id_] + a.get("merged_from", []) + [c.get("legacy", c["id"]) for c in a.get("companions", [])]]
+    sources = [p for p in sources if p.exists()]
 
-    # 1. no figure lost
-    if old_p.exists():
+    # 1. no figure lost (every legacy page folded into this article, companions included)
+    cur = text_tokens(new)
+    allow = set(a.get("drop_ok", []))
+    for old_p in sources:
         old = text_tokens(old_p.read_text(encoding="utf-8"))
-        cur = text_tokens(new)
-        allow = set(a.get("drop_ok", []))
         missing = sorted(t for t in old if t not in cur and t not in allow)
         if missing:
-            errs.append(f"numbers in the original but not in the new page ({len(missing)}): {', '.join(missing[:40])}")
+            errs.append(f"numbers in {old_p.stem} but not in the new page ({len(missing)}): {', '.join(missing[:40])}")
 
     # 2. footnotes
     refs = {r["n"] for r in json.loads((CONTENT / id_ / "refs.json").read_text(encoding="utf-8"))}
@@ -71,17 +72,34 @@ def check(id_):
         errs.append("unrendered {{...}} directive left in page")
 
     # 5. tags preserved
-    if old_p.exists():
-        o = old_p.read_text(encoding="utf-8")
-        old_tags = len(re.findall(r'class="tag tag-', o))
+    if sources:
+        old_tags = sum(len(re.findall(r'class="tag tag-', p.read_text(encoding="utf-8"))) for p in sources)
         new_tags = len(re.findall(r'class="tag tag-', new)) - 5  # legend
         if new_tags < old_tags:
             errs.append(f"source tags dropped: {old_tags} -> {new_tags}")
 
     # 6. metadata
-    for k in ("title", "blurb", "region", "era", "kind", "coords", "infobox", "related", "categories"):
+    spatial = a.get("spatial", True)
+    for k in ("title", "shortDesc", "blurb", "region", "era", "kind", "infobox", "related", "categories") + (("coords", "places") if spatial else ()):
         if not a.get(k):
             errs.append(f"metadata missing: {k}")
+    sd = a.get("shortDesc") or ""
+    if len(sd) > 60 or sd.endswith("."):
+        errs.append(f"shortDesc must be 60 characters or fewer with no full stop ({len(sd)}): {sd}")
+    if not spatial and a.get("coords"):
+        errs.append("spatial is false but coords are set")
+    for pl in a.get("places") or []:
+        if not all(k in pl for k in ("name", "lat", "lon")):
+            errs.append(f"place needs name, lat, lon: {pl}")
+        elif not (-90 <= pl["lat"] <= 90 and -180 <= pl["lon"] <= 180):
+            errs.append(f"place out of range: {pl}")
+        sec = pl.get("section")
+        if sec and f'id="{sec}"' not in new:
+            errs.append(f"place {pl['name']} points at missing section #{sec}")
+    cat_all = json.loads((ASSETS / "catalog.json").read_text(encoding="utf-8"))
+    for m in a.get("merged_from", []):
+        if any(c["id"] == m for c in cat_all):
+            errs.append(f"merged page {m} is still listed in catalog.json (run tools/merge.py)")
     if not re.search(r'class="infobox"', new):
         errs.append("no infobox rendered")
     if re.search(r"\bI (found|could not|did not|read|retrieved|recomputed|kept|flagged)\b|\bmy reading\b", re.sub(r"<[^>]+>", " ", new)):
@@ -103,7 +121,7 @@ def check(id_):
         ce = next((c for c in cat if c["id"] == id_), {}).get("leadImage") or {}
         if not ce.get("file") or not (ASSETS / ce["file"]).exists():
             errs.append("leadImage not copied into catalog.json / assets/lead")
-        for k in ("thumb", "thumbDark"):
+        for k in ("thumb", "thumbDark", "hero", "heroDark"):
             if not ce.get(k) or not (ASSETS / ce[k]).exists():
                 errs.append(f"feed thumbnail {k} missing (run tools/thumbs.py, then tools/render.py)")
 

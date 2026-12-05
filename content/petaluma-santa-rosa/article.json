@@ -1,54 +1,179 @@
 {
  "id": "petaluma-santa-rosa",
  "title": "Petaluma and Santa Rosa Railway",
+ "shortDesc": "Former electric interurban in Sonoma County, California",
  "kicker": "Railway History · Sonoma County, California",
  "blurb": "An electric interurban, an egg-and-apple freight economy, and seven years of falling ridership against stubborn costs.",
  "region": "San Francisco Bay Area",
  "era": "1903–1932",
  "kind": "Line history",
- "tags": ["sonoma", "interurban", "freight", "electric", "steamers"],
- "categories": ["Interurban railways", "Defunct railways in California", "600 V DC railway electrification"],
- "coords": {"lat": 38.35, "lon": -122.65},
+ "tags": [
+  "sonoma",
+  "interurban",
+  "freight",
+  "electric",
+  "steamers"
+ ],
+ "categories": [
+  "Interurban railways",
+  "Defunct railways in California",
+  "600 V DC railway electrification"
+ ],
+ "coords": {
+  "lat": 38.35,
+  "lon": -122.65
+ },
+ "places": [
+  {
+   "name": "Petaluma",
+   "lat": 38.233,
+   "lon": -122.639,
+   "section": "construction-and-stages"
+  },
+  {
+   "name": "Santa Rosa",
+   "lat": 38.44,
+   "lon": -122.714,
+   "section": "construction-and-stages"
+  },
+  {
+   "name": "Sebastopol",
+   "lat": 38.402,
+   "lon": -122.824,
+   "section": "construction-and-stages"
+  },
+  {
+   "name": "Forestville",
+   "lat": 38.474,
+   "lon": -122.89,
+   "section": "construction-and-stages"
+  },
+  {
+   "name": "Two Rock",
+   "lat": 38.271,
+   "lon": -122.786,
+   "section": "construction-and-stages"
+  },
+  {
+   "name": "Graton",
+   "lat": 38.436,
+   "lon": -122.869,
+   "section": "construction-and-stages"
+  }
+ ],
  "leadImage": {
   "file": "lead.svg",
   "caption": "The Petaluma &amp; Santa Rosa Railway at its greatest extent, after the Two Rock branch opened in 1913: the main line from Petaluma to Sebastopol and Santa Rosa, the Forestville and Two Rock branches, and the company's steamers down Petaluma Creek. Schematic.",
   "alt": "Schematic map of southern Sonoma County. Red lines run north-west from Petaluma through Liberty to Sebastopol, then east to Santa Rosa and north-west to Forestville, with a short branch from Liberty to Two Rock. A dotted blue line follows Petaluma Creek south-east to San Pablo Bay."
  },
- "related": ["tacoma-rail", "iowa-traction", "san-jose-streetcars"],
+ "related": [
+  "tacoma-rail",
+  "iowa-traction",
+  "san-jose-streetcars"
+ ],
  "hatnote": "For another electric-traction freight railroad, see [[iowa-traction|Iowa Traction Railway]].",
  "see_also": [
-  {"id": "iowa-traction", "title": "Iowa Traction Railway", "note": "an electric interurban that still runs on overhead wire"},
-  {"id": "san-jose-streetcars", "title": "Street railways of San Jose", "note": "Bay Area street and interurban railways, 1868–1938"},
-  {"id": "tacoma-rail", "title": "Tacoma Rail", "note": "a municipal trolley system that became a freight railroad"}
+  {
+   "id": "iowa-traction",
+   "title": "Iowa Traction Railway",
+   "note": "an electric interurban that still runs on overhead wire"
+  },
+  {
+   "id": "san-jose-streetcars",
+   "title": "Street railways of San Jose",
+   "note": "Bay Area street and interurban railways, 1868–1938"
+  },
+  {
+   "id": "tacoma-rail",
+   "title": "Tacoma Rail",
+   "note": "a municipal trolley system that became a freight railroad"
+  }
  ],
  "ambox": [
-  {"title": "Source quality", "html": "The Railroad Commission decisions that supply most figures are scanned text (OCR) with dropped minus signs and misread digits. Doubtful digits are flagged, net figures were recomputed, and no freight series exists after 1917. See <a href=\"#conflicts-and-open-points\">Conflicts and open points</a>."}
+  {
+   "title": "Source quality",
+   "html": "The Railroad Commission decisions that supply most figures are scanned text (OCR) with dropped minus signs and misread digits. Doubtful digits are flagged, net figures were recomputed, and no freight series exists after 1917. See <a href=\"#conflicts-and-open-points\">Conflicts and open points</a>."
+  }
  ],
  "infobox": {
   "title": "Petaluma and Santa Rosa Railway",
   "sub": "Electric interurban, Sonoma County",
   "rows": [
-   ["Locale", "Sonoma County, California"],
-   ["Formed", "June 20, 1903, from four street railways"],
-   ["First line opened", "December 1, 1904"],
-   ["Electrification", "600 V DC"],
-   ["Route", "Petaluma–Sebastopol–Santa Rosa; Forestville branch; Two Rock branch; steamers to San Francisco"],
-   ["Route length", "30.5 miles (Railroad Commission, 1916)"],
-   ["Passenger service ended", "July 1, 1932"],
-   ["#", "Traffic and money"],
-   ["Passengers", "652,540 (1920) to 273,789 (1926), −58.0% {{D}}"],
-   ["Operating ratio, passengers", "74% (1920) to 178% (1926) {{D}}"],
-   ["Freight share of revenue", "66.4% (year to June 1914) {{D}}"],
-   ["Commission valuation", "$1,315,382 at June 30, 1912 {{R}}"]
+   [
+    "Locale",
+    "Sonoma County, California"
+   ],
+   [
+    "Formed",
+    "June 20, 1903, from four street railways"
+   ],
+   [
+    "First line opened",
+    "December 1, 1904"
+   ],
+   [
+    "Electrification",
+    "600 V DC"
+   ],
+   [
+    "Route",
+    "Petaluma–Sebastopol–Santa Rosa; Forestville branch; Two Rock branch; steamers to San Francisco"
+   ],
+   [
+    "Route length",
+    "30.5 miles (Railroad Commission, 1916)"
+   ],
+   [
+    "Passenger service ended",
+    "July 1, 1932"
+   ],
+   [
+    "#",
+    "Traffic and money"
+   ],
+   [
+    "Passengers",
+    "652,540 (1920) to 273,789 (1926), −58.0% {{D}}"
+   ],
+   [
+    "Operating ratio, passengers",
+    "74% (1920) to 178% (1926) {{D}}"
+   ],
+   [
+    "Freight share of revenue",
+    "66.4% (year to June 1914) {{D}}"
+   ],
+   [
+    "Commission valuation",
+    "$1,315,382 at June 30, 1912 {{R}}"
+   ]
   ]
  },
  "events": [
-  {"date": "1903-06-20", "text": "Petaluma and Santa Rosa Railway formed from four street railways."},
-  {"date": "1904-12-01", "text": "First line opens."},
-  {"date": "1905-07-15", "text": "Forestville branch opens."},
-  {"date": "1913-07-28", "text": "Two Rock branch opens."},
-  {"date": "1925-09-30", "text": "Two Rock branch loses its passenger trains."},
-  {"date": "1932-07-01", "text": "Trolley passenger service ends."}
+  {
+   "date": "1903-06-20",
+   "text": "Petaluma and Santa Rosa Railway formed from four street railways."
+  },
+  {
+   "date": "1904-12-01",
+   "text": "First line opens."
+  },
+  {
+   "date": "1905-07-15",
+   "text": "Forestville branch opens."
+  },
+  {
+   "date": "1913-07-28",
+   "text": "Two Rock branch opens."
+  },
+  {
+   "date": "1925-09-30",
+   "text": "Two Rock branch loses its passenger trains."
+  },
+  {
+   "date": "1932-07-01",
+   "text": "Trolley passenger service ends."
+  }
  ],
  "footer": "Originally built Nov 17, 2026; converted to encyclopedia format Dec 5, 2026. Every figure is tagged reported, derived, estimated or inferred. Decision scans are OCR, with digits flagged where doubtful. Maps are schematic."
 }

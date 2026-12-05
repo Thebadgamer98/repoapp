@@ -2,8 +2,9 @@
 """Rasterise lead images into square feed thumbnails (light and dark).
 
 Usage: python3 tools/thumbs.py [id ...]   (no ids = every content/<id> with a leadImage)
-Writes app/src/main/assets/lead/<id>.png and <id>-dark.png (192 x 192 px), then
-re-run tools/render.py so catalog.json picks up the thumb paths.
+Writes app/src/main/assets/lead/<id>.png and <id>-dark.png (192 x 192 px square, rows and
+map pins) and <id>-hero.jpg / <id>-hero-dark.jpg (720 x 540, Featured article card), then
+re-run tools/render.py so catalog.json picks up the paths.
 """
 import json, sys
 from pathlib import Path
@@ -13,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 ASSETS = ROOT / "app/src/main/assets"
 SIZE = 192
+SHAPES = [("", 192, 192, "png"), ("-hero", 720, 540, "jpeg")]
 
 targets = sys.argv[1:] or sorted(p.name for p in CONTENT.iterdir()
                                  if p.is_dir() and json.loads((p / "article.json").read_text()).get("leadImage"))
@@ -27,15 +29,17 @@ with sync_playwright() as p:
             media = media.replace("<svg ", '<svg preserveAspectRatio="xMidYMid slice" ', 1)
         else:
             media = f'<img src="{src.as_uri()}" style="width:100%;height:100%;object-fit:cover">'
-        page = (f'<!doctype html><html><head><link rel="stylesheet" href="{css}"><style>'
-                f'html,body{{margin:0;background:var(--land)}}#t{{width:{SIZE}px;height:{SIZE}px;overflow:hidden}}'
-                f'#t svg{{width:100%;height:100%}}</style></head><body><div id="t">{media}</div></body></html>')
-        tmp = Path("/tmp") / f"thumb-{id_}.html"; tmp.write_text(page, encoding="utf-8")
-        for scheme, suffix in (("light", ""), ("dark", "-dark")):
-            ctx = b.new_context(viewport={"width": SIZE, "height": SIZE}, device_scale_factor=1, color_scheme=scheme)
-            pg = ctx.new_page(); pg.goto(tmp.as_uri()); pg.wait_for_timeout(200)
-            out = ASSETS / "lead" / f"{id_}{suffix}.png"
-            pg.locator("#t").screenshot(path=str(out))
-            print(f"thumb {out.relative_to(ROOT)} {out.stat().st_size // 1024} KB")
-            ctx.close()
+        for shape, w, h, fmt in SHAPES:
+            page = (f'<!doctype html><html><head><link rel="stylesheet" href="{css}"><style>'
+                    f'html,body{{margin:0;background:var(--land)}}#t{{width:{w}px;height:{h}px;overflow:hidden}}'
+                    f'#t svg{{width:100%;height:100%}}</style></head><body><div id="t">{media}</div></body></html>')
+            tmp = Path("/tmp") / f"thumb-{id_}{shape}.html"; tmp.write_text(page, encoding="utf-8")
+            for scheme, dark in (("light", ""), ("dark", "-dark")):
+                ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, color_scheme=scheme)
+                pg = ctx.new_page(); pg.goto(tmp.as_uri()); pg.wait_for_timeout(200)
+                out = ASSETS / "lead" / f"{id_}{shape}{dark}.{'jpg' if fmt == 'jpeg' else 'png'}"
+                kw = {"type": "jpeg", "quality": 82} if fmt == "jpeg" else {}
+                pg.locator("#t").screenshot(path=str(out), **kw)
+                print(f"thumb {out.relative_to(ROOT)} {out.stat().st_size // 1024} KB")
+                ctx.close()
     b.close()

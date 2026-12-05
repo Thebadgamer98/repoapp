@@ -1,0 +1,183 @@
+{
+ "id": "john-stanley-of-mann",
+ "title": "Sir John Stanley (died 1414)",
+ "shortDesc": "English knight and first Stanley lord of Man",
+ "kicker": "Railway History · Biographies",
+ "blurb": "Offices, income, expenses and benefits of the first Stanley lord of the Isle of Man, c. 1350–1414.",
+ "region": "United Kingdom",
+ "era": "c. 1350–1414",
+ "kind": "Biography",
+ "tags": [
+  "medieval",
+  "isle of man",
+  "finance",
+  "biography"
+ ],
+ "categories": [
+  "Biographies",
+  "Lords of Mann",
+  "Lords Lieutenant of Ireland",
+  "Knights of the Garter"
+ ],
+ "coords": {
+  "lat": 54.2,
+  "lon": -4.5
+ },
+ "places": [
+  {
+   "name": "Castle Rushen, Isle of Man",
+   "lat": 54.074,
+   "lon": -4.653,
+   "section": "lord-of-man"
+  },
+  {
+   "name": "Lathom",
+   "lat": 53.565,
+   "lon": -2.87,
+   "section": "marriage-and-the-lathom-inheritance"
+  },
+  {
+   "name": "Knowsley",
+   "lat": 53.43,
+   "lon": -2.86,
+   "section": "marriage-and-the-lathom-inheritance"
+  },
+  {
+   "name": "Liverpool (the Tower)",
+   "lat": 53.406,
+   "lon": -2.994,
+   "section": "land-and-property"
+  },
+  {
+   "name": "Chester",
+   "lat": 53.19,
+   "lon": -2.89,
+   "section": "offices"
+  },
+  {
+   "name": "Macclesfield",
+   "lat": 53.26,
+   "lon": -2.13,
+   "section": "offices"
+  },
+  {
+   "name": "Storeton",
+   "lat": 53.33,
+   "lon": -3.04,
+   "section": "early-life"
+  },
+  {
+   "name": "Burscough Priory",
+   "lat": 53.6,
+   "lon": -2.84,
+   "section": "death"
+  },
+  {
+   "name": "Windsor Castle",
+   "lat": 51.48,
+   "lon": -0.6,
+   "section": "offices"
+  },
+  {
+   "name": "Dublin",
+   "lat": 53.35,
+   "lon": -6.26,
+   "section": "ireland"
+  },
+  {
+   "name": "Ardee",
+   "lat": 53.86,
+   "lon": -6.54,
+   "section": "death"
+  },
+  {
+   "name": "Roxburgh",
+   "lat": 55.6,
+   "lon": -2.47,
+   "section": "offices"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "Where Stanley held office: Ireland (Dublin, and Ardee where he died), the Isle of Man, his north-west England base, Shrewsbury, Windsor and Roxburgh on the Scottish border. Coastline generalised.",
+  "alt": "Generalised map of Britain and Ireland. Coloured dots mark Dublin and Ardee in Ireland, the Isle of Man, a north-west England cluster near Liverpool, Shrewsbury, Windsor west of London, and Roxburgh near the Scottish border."
+ },
+ "related": [
+  "cornwall-first-railways",
+  "plymouth-railways"
+ ],
+ "ambox": [
+  {
+   "title": "Off-theme article",
+   "html": "This is a biography, not a railway history. It is kept in the collection under <i>Biographies</i>. No ledger of Stanley's total income or net worth was found; gaps are marked rather than estimated."
+  }
+ ],
+ "infobox": {
+  "title": "Sir John Stanley",
+  "sub": "First Stanley King (Lord) of Mann",
+  "rows": [
+   [
+    "Born",
+    "c. 1350 (some sources c. 1340)"
+   ],
+   [
+    "Died",
+    "6 January 1414, Ardee, County Louth"
+   ],
+   [
+    "Resting place",
+    "Burscough Priory, near Ormskirk"
+   ],
+   [
+    "Spouse",
+    "Isabel Lathom (m. 1385)"
+   ],
+   [
+    "Successor",
+    "His son John, in Man"
+   ],
+   [
+    "#",
+    "Offices"
+   ],
+   [
+    "Ireland",
+    "Lieutenant 1386–87, Justiciar 1389–91, Lieutenant 1399–1401 and 1413–14"
+   ],
+   [
+    "Court",
+    "Controller of the Household 1399; steward of the king's household 1405–08; Constable of Windsor 1408–13"
+   ],
+   [
+    "Isle of Man",
+    "Lord from Oct 1405; hereditary from 6 Apr 1406"
+   ],
+   [
+    "Honours",
+    "Knight of the Garter, c. 1405"
+   ],
+   [
+    "#",
+    "Money"
+   ],
+   [
+    "Man fee (1406)",
+    "1,300 marks = £866.67 {{D}}"
+   ],
+   [
+    "Documented income",
+    "about £493.33 a year after 1406, a floor {{D}}"
+   ]
+  ]
+ },
+ "footer": "Originally prepared from web sources; converted to encyclopedia format Dec 5, 2026. Money converted at 1 mark = 13s 4d.",
+ "drop_ok": [
+  "8",
+  "9",
+  "11",
+  "12",
+  "16",
+  "21",
+  "22"
+ ]
+}

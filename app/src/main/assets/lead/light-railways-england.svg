@@ -1,0 +1,29 @@
+<svg class="lead-svg" viewBox="0 0 330 330" role="img" aria-label="Generalised map of England and Wales. Red dots mark Kent and East Sussex in the south-east, Mid-Suffolk and Southwold in East Anglia, and Helston and the Lizard at the tip of Cornwall. Blue dots mark Selsey, Ashover, Shropshire and Montgomeryshire, and Wisbech and Upwell. A black square marks Tonbridge." xmlns="http://www.w3.org/2000/svg"><style>:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1c1b19; --ink2:#46433d; --muted:#6b675f; --rule:#dcd8cf; --wiki:#f3f1ea;
+  --accent:#8a3b12; --hot:#b3261e; --link:#1d4f91;
+  --s1:#2f5f8a; --s2:#b5651d; --s3:#4d7c4f; --s4:#7a4f8a; --s5:#8c8c3a;
+  --land:#ece6d3; --water:#cfe0e6; --river:#7fa8bd;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --serif:Georgia,"Times New Roman","DejaVu Serif",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#161614; --panel:#1f1e1b; --ink:#f0ede6; --ink2:#c9c5bb; --muted:#9c978c; --rule:#3a3832; --wiki:#23221e;
+  --accent:#e0905a; --hot:#ff8a80; --link:#8fb8ee;
+  --s1:#6ea3d1; --s2:#e0a15a; --s3:#86b988; --s4:#b98fcb; --s5:#c2c26a;
+  --land:#2a2820; --water:#1b2a30; --river:#4f7a90;}}
+svg text{font-family:var(--sans);fill:var(--ink2);font-size:12px}
+svg .lbl{fill:var(--ink)} svg .val,svg .axis{font-family:var(--mono);font-size:11px}
+svg .t-disp{font:700 15px var(--serif);fill:var(--ink)} svg .t-soft{fill:var(--muted);font-size:12px}
+svg .t-acc{fill:var(--accent);font-weight:700;font-size:12px;letter-spacing:.04em}
+.sm-water{fill:var(--water)} .sm-land{fill:var(--land);stroke:var(--rule);stroke-width:.6}
+.sm-lake{fill:var(--water);stroke:var(--river);stroke-width:.5} .sm-river{fill:none;stroke:var(--river);stroke-width:1}
+.sm-built{fill:none;stroke:var(--ink2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sm-new{fill:none;stroke:var(--hot);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.sm-closed{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:5 4;stroke-linecap:round}
+.sm-town{fill:var(--panel);stroke:var(--ink);stroke-width:1.6} .sm-name{font-size:11px;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.sm-title{font:700 14px var(--serif);fill:var(--ink)} .sm-sub{font-size:11px;fill:var(--muted)}
+.sm-edge{font-size:10px;fill:var(--muted);font-style:italic}
+.m-canal.sm-built,.m-canal.sm-new{stroke:var(--s1);stroke-dasharray:1 5;stroke-width:3}
+svg .lead-thick{stroke-width:2.6}
+svg .sm-key{font-size:11px;fill:var(--ink)}
+svg text{font-family:sans-serif}</style><rect width="330" height="330" class="sm-water"/><polygon class="sm-land" points="12.1,297.0 100.9,290.4 181.6,257.4 254.3,250.8 298.7,227.7 278.5,204.6 310.8,138.6 294.6,112.2 254.3,108.9 246.2,66.0 234.1,33.0 217.9,6.6 185.7,-26.4 177.6,-66.0 161.4,-79.2 133.2,-92.4 141.3,-125.4 169.5,-158.4 161.4,-198.0 100.9,-204.6 121.1,-264.0 40.4,-264.0 32.3,-217.8 8.1,-178.2 16.1,-132.0 12.1,-92.4 44.4,-52.8 40.4,-19.8 44.4,-6.6 104.9,-23.1 104.9,6.6 113.0,26.4 121.1,46.2 119.1,66.0 117.0,79.2 104.9,85.8 56.5,85.8 60.5,105.6 52.5,118.8 76.7,135.3 76.7,165.0 32.3,178.2 64.6,194.7 113.0,211.2 121.1,224.4 72.6,224.4 40.4,264.0"/><circle cx="270.0" cy="233.0" r="5" fill="var(--hot)" stroke="var(--panel)" stroke-width="1.5"/><text x="262.0" y="237.0" text-anchor="end" class="sm-name">Kent &amp; East Sussex</text><circle cx="297.1" cy="151.8" r="5" fill="var(--hot)" stroke="var(--panel)" stroke-width="1.5"/><text x="289.1" y="155.8" text-anchor="end" class="sm-name">Mid-Suffolk</text><circle cx="310.0" cy="149.8" r="5" fill="var(--hot)" stroke="var(--panel)" stroke-width="1.5"/><text x="308.0" y="140.8" text-anchor="end" class="sm-name">Southwold</text><circle cx="30.7" cy="301.6" r="5" fill="var(--hot)" stroke="var(--panel)" stroke-width="1.5"/><text x="38.7" y="295.6" text-anchor="start" class="sm-name">Helston &amp; Lizard</text><circle cx="210.3" cy="255.4" r="5" fill="var(--s1)" stroke="var(--panel)" stroke-width="1.5"/><text x="210.3" y="271.4" text-anchor="middle" class="sm-name">Selsey</text><circle cx="182.4" cy="95.0" r="5" fill="var(--s1)" stroke="var(--panel)" stroke-width="1.5"/><text x="190.4" y="99.0" text-anchor="start" class="sm-name">Ashover</text><circle cx="131.2" cy="124.7" r="5" fill="var(--s1)" stroke="var(--panel)" stroke-width="1.5"/><text x="123.19999999999999" y="122.7" text-anchor="end" class="sm-name"><tspan>Shropshire &amp;</tspan><tspan x="123.19999999999999" dy="13">Montgomeryshire</tspan></text><circle cx="248.6" cy="128.0" r="5" fill="var(--s1)" stroke="var(--panel)" stroke-width="1.5"/><text x="248.6" y="119.0" text-anchor="middle" class="sm-name">Wisbech &amp; Upwell</text><rect x="249.1" y="220.7" width="8" height="8" fill="var(--ink)"/><g transform="translate(14,16)"><rect x="-6" y="-9" width="176" height="66" fill="var(--panel)" stroke="var(--rule)" opacity=".92"/><circle cx="6" cy="3" r="5" fill="var(--hot)"/><text x="16" y="7" class="sm-key">Case studies in this article</text><circle cx="6" cy="23" r="5" fill="var(--s1)"/><text x="16" y="27" class="sm-key">Other lines named</text><rect x="2" y="39" width="8" height="8" fill="var(--ink)"/><text x="16" y="47" class="sm-key">Stephens' office, Tonbridge</text></g><text x="320" y="322" text-anchor="end" class="sm-sub">Coastline generalised</text></svg>

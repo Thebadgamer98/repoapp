@@ -81,8 +81,43 @@
    "caption": "Tacoma Rail's network: the Tideflats belt line and the Lakewood line (added November 2004) that it runs today, and the Mountain Division it assembled in 1990–95 and sold in 2016 and 2023. Schematic.",
    "alt": "Schematic map of southern Puget Sound. Short red lines mark Tacoma Rail's Tideflats belt line at the Port of Tacoma and its Lakewood line. Dashed grey lines run south from Frederickson to Morton and south-west to Chehalis, marking the former Mountain Division.",
    "thumb": "lead/tacoma-rail.png",
-   "thumbDark": "lead/tacoma-rail-dark.png"
-  }
+   "thumbDark": "lead/tacoma-rail-dark.png",
+   "hero": "lead/tacoma-rail-hero.jpg",
+   "heroDark": "lead/tacoma-rail-hero-dark.jpg"
+  },
+  "shortDesc": "City-owned freight railroad in Tacoma, Washington",
+  "places": [
+   {
+    "name": "Tacoma tideflats and Port of Tacoma",
+    "lat": 47.265,
+    "lon": -122.405,
+    "section": "tideflats"
+   },
+   {
+    "name": "Lakewood",
+    "lat": 47.172,
+    "lon": -122.518,
+    "section": "history"
+   },
+   {
+    "name": "Frederickson",
+    "lat": 47.085,
+    "lon": -122.36,
+    "section": "frederickson-and-the-mountain-division"
+   },
+   {
+    "name": "Morton",
+    "lat": 46.558,
+    "lon": -122.275,
+    "section": "case-study-3-the-mountain-division"
+   },
+   {
+    "name": "Chehalis",
+    "lat": 46.662,
+    "lon": -122.964,
+    "section": "case-study-3-the-mountain-division"
+   }
+  ]
  },
  {
   "id": "bay-area-terrain-map",
@@ -117,18 +152,41 @@
  },
  {
   "id": "loco-stat-blocks",
-  "title": "Locomotive and Railcar Stat Blocks",
+  "title": "Comparison of locomotive and railcar types",
   "blurb": "Steam, diesel, EMU, light rail and tram: specifications, modelled acceleration and stop spacing, and capital costs.",
   "region": "Reference",
-  "era": "1830–present",
-  "kind": "Reference",
+  "era": "1941–present",
+  "kind": "Comparison",
   "tags": [
    "locomotives",
    "specs",
-   "costs"
+   "costs",
+   "stop spacing"
   ],
-  "sizeKb": 39,
-  "source": "ef76fa94-3a94-4b0a-8a09-b81429475f8d"
+  "sizeKb": 46,
+  "source": "ef76fa94-3a94-4b0a-8a09-b81429475f8d",
+  "shortDesc": "Specs, modelled speed and costs of 11 rail vehicles",
+  "related": [
+   "british-ra-matrix",
+   "iowa-traction",
+   "sf-street-railway"
+  ],
+  "categories": [
+   "Lists and comparisons",
+   "Locomotives",
+   "Multiple units",
+   "Light rail vehicles"
+  ],
+  "converted": true,
+  "leadImage": {
+   "file": "lead/loco-stat-blocks.svg",
+   "caption": "Modelled schedule speed against distance between stops for four electric vehicles. The N700 Shinkansen keeps gaining speed out to 64 km spacing; the S200 light-rail vehicle levels off by about 8 km.",
+   "alt": "Line chart with four rising curves. The N700 line climbs steeply to about 217 km/h at 64 km stop spacing. The KISS line levels near 150 km/h, the E235 near 116 km/h and the S200 near 95 km/h.",
+   "thumb": "lead/loco-stat-blocks.png",
+   "thumbDark": "lead/loco-stat-blocks-dark.png",
+   "hero": "lead/loco-stat-blocks-hero.jpg",
+   "heroDark": "lead/loco-stat-blocks-hero-dark.jpg"
+  }
  },
  {
   "id": "astoria-oregon",
@@ -253,8 +311,49 @@
    "caption": "The Petaluma & Santa Rosa Railway at its greatest extent, after the Two Rock branch opened in 1913: the main line from Petaluma to Sebastopol and Santa Rosa, the Forestville and Two Rock branches, and the company's steamers down Petaluma Creek. Schematic.",
    "alt": "Schematic map of southern Sonoma County. Red lines run north-west from Petaluma through Liberty to Sebastopol, then east to Santa Rosa and north-west to Forestville, with a short branch from Liberty to Two Rock. A dotted blue line follows Petaluma Creek south-east to San Pablo Bay.",
    "thumb": "lead/petaluma-santa-rosa.png",
-   "thumbDark": "lead/petaluma-santa-rosa-dark.png"
-  }
+   "thumbDark": "lead/petaluma-santa-rosa-dark.png",
+   "hero": "lead/petaluma-santa-rosa-hero.jpg",
+   "heroDark": "lead/petaluma-santa-rosa-hero-dark.jpg"
+  },
+  "shortDesc": "Former electric interurban in Sonoma County, California",
+  "places": [
+   {
+    "name": "Petaluma",
+    "lat": 38.233,
+    "lon": -122.639,
+    "section": "construction-and-stages"
+   },
+   {
+    "name": "Santa Rosa",
+    "lat": 38.44,
+    "lon": -122.714,
+    "section": "construction-and-stages"
+   },
+   {
+    "name": "Sebastopol",
+    "lat": 38.402,
+    "lon": -122.824,
+    "section": "construction-and-stages"
+   },
+   {
+    "name": "Forestville",
+    "lat": 38.474,
+    "lon": -122.89,
+    "section": "construction-and-stages"
+   },
+   {
+    "name": "Two Rock",
+    "lat": 38.271,
+    "lon": -122.786,
+    "section": "construction-and-stages"
+   },
+   {
+    "name": "Graton",
+    "lat": 38.436,
+    "lon": -122.869,
+    "section": "construction-and-stages"
+   }
+  ]
  },
  {
   "id": "metropolitan-railway",
@@ -317,33 +416,41 @@
   "source": "b9b4d687-37a6-44ce-b7ed-fa41633e44c4"
  },
  {
-  "id": "class-leader-histories",
-  "title": "Class Leader Histories",
-  "blurb": "Short service histories of the British locomotive classes that lead each route-availability row, each with one real line story.",
-  "region": "United Kingdom",
-  "era": "1900s–present",
-  "kind": "Reference",
-  "tags": [
-   "locomotives",
-   "route availability"
-  ],
-  "sizeKb": 33,
-  "source": "5886dcb6-bbcf-4c13-8872-af31ac72ff15"
- },
- {
   "id": "british-ra-matrix",
-  "title": "British RA Locomotive Matrix",
-  "blurb": "Locomotive classes against Route Availability RA1–RA10, with per-route leaders and rated kW per £ of annual running cost.",
+  "title": "British locomotive route availability",
+  "blurb": "33 British locomotive classes against Route Availability RA1–RA10: who leads each route on power, tractive effort and kW per pound of running cost, with the twelve leaders' service histories.",
   "region": "United Kingdom",
-  "era": "present",
-  "kind": "Reference",
+  "era": "1952–present",
+  "kind": "Comparison",
   "tags": [
    "locomotives",
    "costs",
-   "route availability"
+   "route availability",
+   "class histories"
   ],
-  "sizeKb": 37,
-  "source": "c33600d7-6271-4d3a-91a0-d68639987e49"
+  "sizeKb": 80,
+  "source": "c33600d7-6271-4d3a-91a0-d68639987e49",
+  "shortDesc": "British locomotive classes by route availability and cost",
+  "related": [
+   "loco-stat-blocks",
+   "plymouth-railways",
+   "waverley-route"
+  ],
+  "categories": [
+   "Lists and comparisons",
+   "Locomotives",
+   "Rail transport in Great Britain"
+  ],
+  "converted": true,
+  "leadImage": {
+   "file": "lead/british-ra-matrix.svg",
+   "caption": "Rated power of 33 British locomotive classes against their route availability. Electrics (blue) dominate the RA6–RA8 bands; no diesel or electric class was found at RA9 or RA10.",
+   "alt": "Scatter chart. Dots for locomotive classes sit in columns RA1 to RA8. Small diesel shunters cluster below 500 kW at RA1 to RA6. Electric classes 87, 91 and 92 rise to between 3,730 and 5,040 kW at RA6 to RA8. The RA9 and RA10 columns are shaded and empty.",
+   "thumb": "lead/british-ra-matrix.png",
+   "thumbDark": "lead/british-ra-matrix-dark.png",
+   "hero": "lead/british-ra-matrix-hero.jpg",
+   "heroDark": "lead/british-ra-matrix-hero-dark.jpg"
+  }
  },
  {
   "id": "humboldt-bay-rails",
@@ -391,18 +498,77 @@
  },
  {
   "id": "flint-corunna",
-  "title": "Flint–Corunna Interurban",
+  "title": "Flint–Corunna interurban survey (1916)",
   "blurb": "Route choice, survey method, grades and a recomputed right-of-way land table from a 1916 thesis.",
   "region": "Midwest USA",
   "era": "1916",
-  "kind": "Report",
+  "kind": "Source report",
   "tags": [
    "michigan",
    "survey",
-   "interurban"
+   "interurban",
+   "thesis"
   ],
-  "sizeKb": 22,
-  "source": "2355e321-980b-4ea2-adc9-526fe186154f"
+  "sizeKb": 37,
+  "source": "2355e321-980b-4ea2-adc9-526fe186154f",
+  "shortDesc": "1916 survey for an unbuilt Michigan electric railway",
+  "coords": {
+   "lat": 43.0,
+   "lon": -83.9
+  },
+  "places": [
+   {
+    "name": "Flint",
+    "lat": 43.0125,
+    "lon": -83.6875,
+    "section": "route-selection"
+   },
+   {
+    "name": "Flushing",
+    "lat": 43.0631,
+    "lon": -83.8508,
+    "section": "alignment-within-the-flushing-route"
+   },
+   {
+    "name": "Corunna",
+    "lat": 42.9819,
+    "lon": -84.1175,
+    "section": "route-selection"
+   },
+   {
+    "name": "New Lothrop",
+    "lat": 43.1156,
+    "lon": -83.9697,
+    "section": "places-the-line-would-serve"
+   },
+   {
+    "name": "Swartz Creek",
+    "lat": 42.9572,
+    "lon": -83.8305,
+    "section": "places-the-line-would-serve"
+   }
+  ],
+  "related": [
+   "iowa-traction",
+   "petaluma-santa-rosa",
+   "cuban-railroads"
+  ],
+  "categories": [
+   "Source reports",
+   "Interurban railways",
+   "Railway surveys",
+   "Railways in Michigan"
+  ],
+  "converted": true,
+  "leadImage": {
+   "file": "lead/flint-corunna.svg",
+   "caption": "The two corridors the 1916 survey weighed between Flint and Corunna: the chosen route north-west through Flushing, and the rejected straight route south through Swartz Creek. Schematic; the survey's own maps were not scanned.",
+   "alt": "Schematic map of the country between Flint and Corunna, Michigan. A solid red line runs from Flint north-west along the Flint River to Flushing, then south-west to Corunna. A dashed grey line runs almost straight west from Flint through Swartz Creek to Corunna, and a short dashed spur heads north to New Lothrop.",
+   "thumb": "lead/flint-corunna.png",
+   "thumbDark": "lead/flint-corunna-dark.png",
+   "hero": "lead/flint-corunna-hero.jpg",
+   "heroDark": "lead/flint-corunna-hero-dark.jpg"
+  }
  },
  {
   "id": "sf-street-railway",
@@ -421,23 +587,123 @@
  },
  {
   "id": "john-stanley-of-mann",
-  "title": "Sir John Stanley of Mann",
+  "title": "Sir John Stanley (died 1414)",
   "blurb": "Offices, income, expenses and benefits of the first Stanley lord of the Isle of Man, c. 1350–1414.",
   "region": "United Kingdom",
   "era": "c. 1350–1414",
-  "kind": "Reference",
+  "kind": "Biography",
   "tags": [
    "medieval",
    "isle of man",
-   "finance"
+   "finance",
+   "biography"
   ],
-  "sizeKb": 36,
-  "source": "19fa25b2-5e32-4047-819c-a615b4ecd170"
+  "sizeKb": 49,
+  "source": "19fa25b2-5e32-4047-819c-a615b4ecd170",
+  "shortDesc": "English knight and first Stanley lord of Man",
+  "coords": {
+   "lat": 54.2,
+   "lon": -4.5
+  },
+  "places": [
+   {
+    "name": "Castle Rushen, Isle of Man",
+    "lat": 54.074,
+    "lon": -4.653,
+    "section": "lord-of-man"
+   },
+   {
+    "name": "Lathom",
+    "lat": 53.565,
+    "lon": -2.87,
+    "section": "marriage-and-the-lathom-inheritance"
+   },
+   {
+    "name": "Knowsley",
+    "lat": 53.43,
+    "lon": -2.86,
+    "section": "marriage-and-the-lathom-inheritance"
+   },
+   {
+    "name": "Liverpool (the Tower)",
+    "lat": 53.406,
+    "lon": -2.994,
+    "section": "land-and-property"
+   },
+   {
+    "name": "Chester",
+    "lat": 53.19,
+    "lon": -2.89,
+    "section": "offices"
+   },
+   {
+    "name": "Macclesfield",
+    "lat": 53.26,
+    "lon": -2.13,
+    "section": "offices"
+   },
+   {
+    "name": "Storeton",
+    "lat": 53.33,
+    "lon": -3.04,
+    "section": "early-life"
+   },
+   {
+    "name": "Burscough Priory",
+    "lat": 53.6,
+    "lon": -2.84,
+    "section": "death"
+   },
+   {
+    "name": "Windsor Castle",
+    "lat": 51.48,
+    "lon": -0.6,
+    "section": "offices"
+   },
+   {
+    "name": "Dublin",
+    "lat": 53.35,
+    "lon": -6.26,
+    "section": "ireland"
+   },
+   {
+    "name": "Ardee",
+    "lat": 53.86,
+    "lon": -6.54,
+    "section": "death"
+   },
+   {
+    "name": "Roxburgh",
+    "lat": 55.6,
+    "lon": -2.47,
+    "section": "offices"
+   }
+  ],
+  "related": [
+   "cornwall-first-railways",
+   "plymouth-railways"
+  ],
+  "categories": [
+   "Biographies",
+   "Lords of Mann",
+   "Lords Lieutenant of Ireland",
+   "Knights of the Garter"
+  ],
+  "converted": true,
+  "leadImage": {
+   "file": "lead/john-stanley-of-mann.svg",
+   "caption": "Where Stanley held office: Ireland (Dublin, and Ardee where he died), the Isle of Man, his north-west England base, Shrewsbury, Windsor and Roxburgh on the Scottish border. Coastline generalised.",
+   "alt": "Generalised map of Britain and Ireland. Coloured dots mark Dublin and Ardee in Ireland, the Isle of Man, a north-west England cluster near Liverpool, Shrewsbury, Windsor west of London, and Roxburgh near the Scottish border.",
+   "thumb": "lead/john-stanley-of-mann.png",
+   "thumbDark": "lead/john-stanley-of-mann-dark.png",
+   "hero": "lead/john-stanley-of-mann-hero.jpg",
+   "heroDark": "lead/john-stanley-of-mann-hero-dark.jpg"
+  }
  },
  {
   "id": "light-railways-cost",
-  "title": "Light Railways: Cost, Stories, Impact",
-  "blurb": "Animated explainer on what light railways cost, the stories behind them and what they did for their districts.",
+  "title": "Light Railways: Cost, Stories, Impact (animated)",
+  "blurb": "Animated, narrated companion to Light railways in England and Cornwall.",
   "region": "United Kingdom",
   "era": "1890s–1930s",
   "kind": "Explainer",
@@ -446,49 +712,230 @@
    "animated"
   ],
   "sizeKb": 21,
-  "source": "b03b5b95-5693-494b-9a50-07f83d5cb286"
+  "source": "b03b5b95-5693-494b-9a50-07f83d5cb286",
+  "companionOf": "light-railways-england"
  },
  {
   "id": "light-railways-england",
-  "title": "Light Railways in England and Cornwall",
-  "blurb": "Late-Victorian rural depression and the 1896 Light Railways Act: how cheap lines were meant to rescue the countryside.",
+  "title": "Light railways in England and Cornwall",
+  "blurb": "Late-Victorian rural depression and the 1896 Light Railways Act: what cheap lines cost, how the Mid-Suffolk and Kent & East Sussex fared, and why buses won.",
   "region": "United Kingdom",
-  "era": "1890s–1930s",
-  "kind": "Report",
+  "era": "1896–1961",
+  "kind": "Line history",
   "tags": [
    "light railways",
-   "cornwall"
+   "cornwall",
+   "stephens",
+   "1896 act"
   ],
-  "sizeKb": 13,
-  "source": "7cdea0f6-5a68-4600-a353-2e06d7b4a065"
- },
- {
-  "id": "peninsula-railroad",
-  "title": "The Railroad That Built the Peninsula",
-  "blurb": "How a single line from San Francisco to San Jose shaped the towns of the Peninsula.",
-  "region": "San Francisco Bay Area",
-  "era": "1860–1900",
-  "kind": "Explainer",
-  "tags": [
-   "peninsula",
-   "towns"
+  "sizeKb": 32,
+  "source": "7cdea0f6-5a68-4600-a353-2e06d7b4a065",
+  "shortDesc": "Cheap rural railways under the Light Railways Act 1896",
+  "coords": {
+   "lat": 51.07,
+   "lon": 0.69
+  },
+  "places": [
+   {
+    "name": "Tenterden (Kent and East Sussex Railway)",
+    "lat": 51.07,
+    "lon": 0.69,
+    "section": "case-study-kent-and-east-sussex"
+   },
+   {
+    "name": "Laxfield (Mid-Suffolk Light Railway)",
+    "lat": 52.3,
+    "lon": 1.36,
+    "section": "case-study-the-mid-suffolk-middy"
+   },
+   {
+    "name": "Haughley",
+    "lat": 52.22,
+    "lon": 0.97,
+    "section": "case-study-the-mid-suffolk-middy"
+   },
+   {
+    "name": "Southwold",
+    "lat": 52.33,
+    "lon": 1.68,
+    "section": "case-study-southwold-and-buntingford"
+   },
+   {
+    "name": "Buntingford",
+    "lat": 51.95,
+    "lon": -0.02,
+    "section": "case-study-southwold-and-buntingford"
+   },
+   {
+    "name": "Helston",
+    "lat": 50.1,
+    "lon": -5.27,
+    "section": "cornwall"
+   },
+   {
+    "name": "The Lizard",
+    "lat": 49.96,
+    "lon": -5.2,
+    "section": "cornwall"
+   },
+   {
+    "name": "Tonbridge (Stephens' office)",
+    "lat": 51.195,
+    "lon": 0.27,
+    "section": "colonel-holman-f-stephens-1868-1931"
+   },
+   {
+    "name": "Selsey",
+    "lat": 50.73,
+    "lon": -0.79,
+    "section": "colonel-holman-f-stephens-1868-1931"
+   },
+   {
+    "name": "Ashover",
+    "lat": 53.16,
+    "lon": -1.48,
+    "section": "colonel-holman-f-stephens-1868-1931"
+   }
   ],
-  "sizeKb": 13,
-  "source": "7e26b7d6-1c66-4129-9baa-0466abb6675a"
+  "related": [
+   "cornwall-first-railways",
+   "plymouth-railways",
+   "british-ra-matrix"
+  ],
+  "categories": [
+   "Light railways",
+   "Rail transport in England",
+   "Railway legislation"
+  ],
+  "converted": true,
+  "leadImage": {
+   "file": "lead/light-railways-england.svg",
+   "caption": "Light railways and branches discussed in this article: the Kent & East Sussex, Mid-Suffolk and Southwold case studies, Helston and the Lizard in Cornwall, and other lines named, with Colonel Stephens' office at Tonbridge. Coastline generalised.",
+   "alt": "Generalised map of England and Wales. Red dots mark Kent and East Sussex in the south-east, Mid-Suffolk and Southwold in East Anglia, and Helston and the Lizard at the tip of Cornwall. Blue dots mark Selsey, Ashover, Shropshire and Montgomeryshire, and Wisbech and Upwell. A black square marks Tonbridge.",
+   "thumb": "lead/light-railways-england.png",
+   "thumbDark": "lead/light-railways-england-dark.png",
+   "hero": "lead/light-railways-england-hero.jpg",
+   "heroDark": "lead/light-railways-england-hero-dark.jpg"
+  }
  },
  {
   "id": "sf-sj-railroad",
-  "title": "San Francisco & San Jose Railroad, 1860–1870",
-  "blurb": "An explainer in motion: how the Peninsula's first railroad was financed, built, absorbed, and what it did for the region.",
+  "title": "San Francisco and San Jose Railroad",
+  "blurb": "How the Peninsula's first railroad was financed, built and absorbed by the Southern Pacific, and what it did for the towns along its 49.5 miles.",
   "region": "San Francisco Bay Area",
   "era": "1860–1870",
-  "kind": "Explainer",
+  "kind": "Line history",
   "tags": [
    "peninsula",
    "finance",
-   "animated"
+   "southern pacific",
+   "caltrain"
   ],
-  "sizeKb": 10,
-  "source": "b3983288-23d0-4ce8-a5d6-ed97fc86adc7"
+  "sizeKb": 26,
+  "source": "b3983288-23d0-4ce8-a5d6-ed97fc86adc7",
+  "shortDesc": "First railroad on the San Francisco Peninsula (1864)",
+  "coords": {
+   "lat": 37.5,
+   "lon": -122.3
+  },
+  "places": [
+   {
+    "name": "San Francisco",
+    "lat": 37.776,
+    "lon": -122.395,
+    "section": "history"
+   },
+   {
+    "name": "Bernal Cut",
+    "lat": 37.735,
+    "lon": -122.425,
+    "section": "case-study-the-bernal-cut-and-the-workforce"
+   },
+   {
+    "name": "San Mateo",
+    "lat": 37.568,
+    "lon": -122.324,
+    "section": "impact-on-towns-and-industry"
+   },
+   {
+    "name": "Belmont",
+    "lat": 37.52,
+    "lon": -122.276,
+    "section": "operations"
+   },
+   {
+    "name": "Redwood City",
+    "lat": 37.486,
+    "lon": -122.232,
+    "section": "operations"
+   },
+   {
+    "name": "Menlo Park",
+    "lat": 37.454,
+    "lon": -122.182,
+    "section": "impact-on-towns-and-industry"
+   },
+   {
+    "name": "Mayfield (Palo Alto)",
+    "lat": 37.428,
+    "lon": -122.142,
+    "section": "timeline"
+   },
+   {
+    "name": "Mountain View",
+    "lat": 37.394,
+    "lon": -122.076,
+    "section": "operations"
+   },
+   {
+    "name": "Santa Clara",
+    "lat": 37.353,
+    "lon": -121.937,
+    "section": "operations"
+   },
+   {
+    "name": "San Jose",
+    "lat": 37.33,
+    "lon": -121.902,
+    "section": "history"
+   }
+  ],
+  "related": [
+   "san-jose-streetcars",
+   "sf-street-railway",
+   "bay-area-freight",
+   "light-railways-england"
+  ],
+  "categories": [
+   "Predecessors of the Southern Pacific",
+   "Defunct railroads in California",
+   "Rail transport in the San Francisco Bay Area"
+  ],
+  "converted": true,
+  "leadImage": {
+   "file": "lead/sf-sj-railroad.svg",
+   "caption": "The San Francisco and San Jose Railroad as opened in January 1864, inland through the Bernal Cut and down the Peninsula to San Jose, with the Southern Pacific's 1907 Bayshore Cutoff. Schematic.",
+   "alt": "Schematic map of the San Francisco Peninsula. A red line runs from San Francisco south-west through the Bernal Cut, then south-east along the west side of the Bay through San Mateo, Redwood City, Menlo Park, Mayfield, Mountain View and Santa Clara to San Jose. A dashed grey line hugs the bay shore south of San Francisco.",
+   "thumb": "lead/sf-sj-railroad.png",
+   "thumbDark": "lead/sf-sj-railroad-dark.png",
+   "hero": "lead/sf-sj-railroad-hero.jpg",
+   "heroDark": "lead/sf-sj-railroad-hero-dark.jpg"
+  }
+ },
+ {
+  "id": "sf-sj-railroad-animated",
+  "region": "San Francisco Bay Area",
+  "era": "1860–1870",
+  "tags": [
+   "peninsula",
+   "finance",
+   "southern pacific",
+   "caltrain"
+  ],
+  "title": "The San Francisco & San Jose Railroad, 1860–1870 (animated)",
+  "blurb": "Animated companion to the San Francisco and San Jose Railroad article.",
+  "kind": "Explainer",
+  "companionOf": "sf-sj-railroad",
+  "sizeKb": 10
  }
 ]

@@ -1,0 +1,29 @@
+<svg class="lead-svg" viewBox="0 0 520 630" role="img" aria-label="Generalised map of Britain and Ireland. Coloured dots mark Dublin and Ardee in Ireland, the Isle of Man, a north-west England cluster near Liverpool, Shrewsbury, Windsor west of London, and Roxburgh near the Scottish border." xmlns="http://www.w3.org/2000/svg"><style>:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1c1b19; --ink2:#46433d; --muted:#6b675f; --rule:#dcd8cf; --wiki:#f3f1ea;
+  --accent:#8a3b12; --hot:#b3261e; --link:#1d4f91;
+  --s1:#2f5f8a; --s2:#b5651d; --s3:#4d7c4f; --s4:#7a4f8a; --s5:#8c8c3a;
+  --land:#ece6d3; --water:#cfe0e6; --river:#7fa8bd;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --serif:Georgia,"Times New Roman","DejaVu Serif",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#161614; --panel:#1f1e1b; --ink:#f0ede6; --ink2:#c9c5bb; --muted:#9c978c; --rule:#3a3832; --wiki:#23221e;
+  --accent:#e0905a; --hot:#ff8a80; --link:#8fb8ee;
+  --s1:#6ea3d1; --s2:#e0a15a; --s3:#86b988; --s4:#b98fcb; --s5:#c2c26a;
+  --land:#2a2820; --water:#1b2a30; --river:#4f7a90;}}
+svg text{font-family:var(--sans);fill:var(--ink2);font-size:12px}
+svg .lbl{fill:var(--ink)} svg .val,svg .axis{font-family:var(--mono);font-size:11px}
+svg .t-disp{font:700 15px var(--serif);fill:var(--ink)} svg .t-soft{fill:var(--muted);font-size:12px}
+svg .t-acc{fill:var(--accent);font-weight:700;font-size:12px;letter-spacing:.04em}
+.sm-water{fill:var(--water)} .sm-land{fill:var(--land);stroke:var(--rule);stroke-width:.6}
+.sm-lake{fill:var(--water);stroke:var(--river);stroke-width:.5} .sm-river{fill:none;stroke:var(--river);stroke-width:1}
+.sm-built{fill:none;stroke:var(--ink2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sm-new{fill:none;stroke:var(--hot);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.sm-closed{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:5 4;stroke-linecap:round}
+.sm-town{fill:var(--panel);stroke:var(--ink);stroke-width:1.6} .sm-name{font-size:11px;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.sm-title{font:700 14px var(--serif);fill:var(--ink)} .sm-sub{font-size:11px;fill:var(--muted)}
+.sm-edge{font-size:10px;fill:var(--muted);font-style:italic}
+.m-canal.sm-built,.m-canal.sm-new{stroke:var(--s1);stroke-dasharray:1 5;stroke-width:3}
+svg .lead-thick{stroke-width:2.6}
+svg .sm-key{font-size:11px;fill:var(--ink)}
+svg text{font-family:sans-serif}</style><rect width="520" height="630" fill="var(--water)"></rect><polygon points="201.7,609.0 292.2,602.0 374.6,567.0 448.6,560.0 493.9,535.5 473.3,511.0 506.3,441.0 489.8,413.0 448.6,409.5 440.4,364.0 428.1,329.0 411.6,301.0 378.7,266.0 370.4,224.0 354.0,210.0 325.2,196.0 333.4,161.0 362.2,126.0 354.0,84.0 292.2,77.0 312.8,14.0 230.5,14.0 222.3,63.0 197.6,105.0 205.8,154.0 201.7,196.0 234.6,238.0 230.5,273.0 234.6,287.0 296.4,269.5 296.4,301.0 304.6,322.0 312.8,343.0 310.8,364.0 308.7,378.0 296.4,385.0 247.0,385.0 251.1,406.0 242.8,420.0 267.5,437.5 267.5,469.0 222.3,483.0 255.2,500.5 304.6,518.0 312.8,532.0 263.4,532.0 230.5,574.0" fill="var(--land)" stroke="var(--rule)" stroke-width="1.2"></polygon><polygon points="177.0,462.0 185.2,406.0 185.2,378.0 181.1,336.0 205.8,322.0 209.9,301.0 189.3,252.0 135.8,238.0 94.7,259.0 78.2,315.0 24.7,315.0 28.8,350.0 16.5,371.0 45.3,392.0 53.5,406.0 28.8,462.0 8.2,469.0 12.3,490.0 32.9,511.0 94.7,490.0 127.6,469.0 152.3,462.0" fill="var(--land)" stroke="var(--rule)" stroke-width="1.2"></polygon><polygon points="256.4,306.6 259.3,315.0 249.0,332.5 238.7,332.5 240.8,322.0 249.0,308.0" fill="var(--land)" stroke="var(--rule)" stroke-width="1.2"></polygon><circle cx="334.6" cy="224.0" r="9" fill="var(--s3)" stroke="var(--panel)" stroke-width="2"></circle><text x="344.6" y="214" class="sm-name" style="font-size:21px;stroke-width:4px" text-anchor="start">Roxburgh</text><circle cx="316.9" cy="374.5" r="9" fill="var(--s3)" stroke="var(--panel)" stroke-width="2"></circle><text x="302.9" y="368.5" class="sm-name" style="font-size:21px;stroke-width:4px" text-anchor="end">NW England (Fig. 3)</text><circle cx="323.1" cy="426.3" r="9" fill="var(--s2)" stroke="var(--panel)" stroke-width="2"></circle><text x="335.1" y="430.3" class="sm-name" style="font-size:21px;stroke-width:4px" text-anchor="start">Shrewsbury</text><circle cx="411.6" cy="512.4" r="9" fill="var(--s2)" stroke="var(--panel)" stroke-width="2"></circle><text x="399.6" y="516.4" class="sm-name" style="font-size:21px;stroke-width:4px" text-anchor="end">Windsor</text><circle cx="178.6" cy="381.5" r="9" fill="var(--s1)" stroke="var(--panel)" stroke-width="2"></circle><text x="166.6" y="397.5" class="sm-name" style="font-size:21px;stroke-width:4px" text-anchor="end">Dublin</text><circle cx="167.1" cy="345.8" r="9" fill="var(--s1)" stroke="var(--panel)" stroke-width="2"></circle><text x="155.1" y="349.8" class="sm-name" style="font-size:21px;stroke-width:4px" text-anchor="end">Ardee</text><circle cx="244.9" cy="331.1" r="9" fill="var(--hot)" stroke="var(--panel)" stroke-width="2"></circle><text x="232.9" y="323.1" class="sm-name" style="font-size:21px;stroke-width:4px" text-anchor="end">Isle of Man</text><text x="14" y="618" class="sm-sub" style="font-size:15px">Coastline generalised; places from latitude and longitude</text><text class="sm-sub" x="500" y="40" font-size="12" text-anchor="end">N ↑</text></svg>

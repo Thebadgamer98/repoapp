@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The San Francisco & San Jose Railroad, 1860–1870</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f1e7;--fg:#2a2118;--mut:#6b5d4d;--card:#fffaf0;--acc:#9a3b1f;--line:#d9ccb4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17130f;--fg:#efe6d6;--mut:#a89a85;--card:#221c15;--acc:#e0764f;--line:#40362a}}
+:root[data-theme="dark"]{--bg:#17130f;--fg:#efe6d6;--mut:#a89a85;--card:#221c15;--acc:#e0764f;--line:#40362a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+h2{font-size:1.25rem;border-bottom:2px solid var(--acc);padding-bottom:4px;margin-top:2em}
+.sub{color:var(--mut);margin:0 0 14px}
+.player{background:#1b1510;color:#f3e9d6;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.stage{position:relative;min-height:330px;padding:22px 20px 14px}
+.scene{display:none;animation:in .8s ease}
+.scene.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.yr{font-size:3rem;font-weight:bold;color:#e8946b;line-height:1}
+.scene h3{margin:.3em 0;font-size:1.2rem}
+.scene p{margin:.4em 0;font-size:.98rem}
+.track{height:34px;margin-top:14px;position:relative;border-bottom:3px solid #6e5c47}
+.track:before{content:"";position:absolute;left:0;right:0;bottom:-9px;height:3px;background:repeating-linear-gradient(90deg,#6e5c47 0 6px,transparent 6px 18px)}
+.train{position:absolute;bottom:2px;left:-120px;font-size:0;animation:go 9s linear infinite}
+.train svg{width:110px;height:28px}
+@keyframes go{to{left:100%}}
+.ctl{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#120e0a}
+.ctl button{background:#9a3b1f;color:#fff;border:0;border-radius:6px;padding:8px 12px;font:inherit;cursor:pointer}
+.bar{flex:1;height:6px;background:#3a2f23;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#e8946b}
+.cnt{font-size:.8rem;color:#bfae93;min-width:44px;text-align:right}
+.dots{display:flex;flex-wrap:wrap;gap:4px;padding:0 12px 10px;background:#120e0a}
+.dots button{flex:1;min-width:60px;font-size:.7rem;padding:5px 2px;background:#2a2118;color:#bfae93;border:0;border-radius:4px;cursor:pointer}
+.dots button.on{background:#e8946b;color:#1b1510}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:520px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0}
+.flag{color:var(--acc);font-size:.85rem}
+sup{color:var(--acc)}
+a{color:var(--acc)}
+footer ol{font-size:.85rem;color:var(--mut)}
+</style></head><body><main>
+<h1>The San Francisco & San Jose Railroad, 1860–1870</h1>
+<p class="sub">An explainer in motion: how the Peninsula's first railroad was financed, built, absorbed, and what it did for the region. Press play, or tap a chapter.</p>
+
+<div class="player" id="pl">
+<div class="stage" id="stage"></div>
+<div class="track"><div class="train"><svg viewBox="0 0 110 28"><rect x="4" y="8" width="34" height="14" fill="#e8946b"/><rect x="30" y="2" width="8" height="8" fill="#e8946b"/><polygon points="0,4 10,4 6,10" fill="#e8946b"/><rect x="42" y="8" width="30" height="14" fill="#8a6a4a"/><rect x="76" y="8" width="30" height="14" fill="#8a6a4a"/><circle cx="12" cy="24" r="4" fill="#ddd"/><circle cx="28" cy="24" r="4" fill="#ddd"/><circle cx="52" cy="24" r="3" fill="#ddd"/><circle cx="66" cy="24" r="3" fill="#ddd"/><circle cx="86" cy="24" r="3" fill="#ddd"/><circle cx="100" cy="24" r="3" fill="#ddd"/></svg></div></div>
+<div class="ctl"><button id="pp">⏸ Pause</button><div class="bar"><i id="pb"></i></div><span class="cnt" id="cn"></span></div>
+<div class="dots" id="dots"></div>
+</div>
+
+<h2>Archive photographs and film</h2>
+<p>I could not embed archival images here, because this page can only load its own content. Surviving moving film of this railroad is unlikely for the 1860s; still photographs are the realistic source. Search these collections for "San Francisco and San Jose Railroad," "Southern Pacific Peninsula," and station names:</p>
+<div class="card"><ul>
+<li><a href="https://www.loc.gov/pictures/">Library of Congress Prints & Photographs</a></li>
+<li><a href="https://calisphere.org">Calisphere (University of California and California libraries)</a></li>
+<li><a href="https://sfpl.org">San Francisco Public Library Historical Photograph Collection</a></li>
+<li><a href="https://csrmf.org">California State Railroad Museum Library</a></li>
+<li><a href="https://oac.cdlib.org">Online Archive of California</a></li>
+</ul></div>
+
+<h2>Key facts and dates</h2>
+<div class="wrap"><table>
+<tr><th>Item</th><th>Detail</th><th>Src</th></tr>
+<tr><td>Incorporated</td><td>Aug 18, 1860, by Peter Donahue and Timothy Dame</td><td>1</td></tr>
+<tr><td>Construction began</td><td>Jul 15, 1861</td><td>1</td></tr>
+<tr><td>Line completed</td><td>Jan 16, 1864 (another account says Jan 11); about 49.5 miles</td><td>1, 2</td></tr>
+<tr><td>Cost</td><td>Reported to exceed $2 million</td><td>2</td></tr>
+<tr><td>Investors / promoters</td><td>Peter Donahue (iron works and gas company owner), Timothy Dame, Henry M. Newhall</td><td>1, 2, 3</td></tr>
+<tr><td>First California-built locomotive</td><td>Ran on the line Aug 30, 1865</td><td>1</td></tr>
+<tr><td>Sold to Southern Pacific</td><td>March 1868 per one source; Newhall's sale is dated Oct 1870 in another. Integration was complete by 1870.</td><td>1, 2</td></tr>
+<tr><td>Recorded cargo</td><td>Quicksilver flasks from New Almaden forwarded from San Jose to San Francisco (receipt dated Aug 3, 1870)</td><td>4</td></tr>
+</table></div>
+<p class="flag">Note the two dates for the sale. The sources conflict, and the likely explanation is purchase of control in 1868 with full financial buyout later. I could not confirm this.</p>
+
+<h2>Impact on towns and industry</h2>
+<div class="card">
+<p><b>What the sources support:</b> the line was described as California's first financially successful railroad,<sup>2</sup> it carried New Almaden quicksilver to San Francisco,<sup>4</sup> and its backers tied it to the city's iron, gas and ferry industries.<sup>3, 5</sup></p>
+<p><b>What is general historical consensus, not verified here:</b> Peninsula stations such as San Mateo, Redwood City, Menlo Park, Mountain View and Santa Clara became commuter and market towns; wealthy San Franciscans built country estates along the line; and farm and orchard output from the Santa Clara Valley reached the city's markets faster. The path from this railroad to later growth in the Southern Pacific network and the Bay Area is well documented in general, but I did not find town-by-town population or freight-rate figures. A measured benefit estimate would require census data and tariff records, which is where a BCR-style analysis could start.</p>
+</div>
+
+<h2>Political and social history, briefly</h2>
+<ul>
+<li><b>Competition with the Big Four:</b> Newhall was left out of the 1861 Pacific Railroad contract that went to the Central Pacific, and the Southern Pacific later bought the independents.<sup>2</sup></li>
+<li><b>Labor:</b> one account says Donahue refused to hire Chinese workers, unlike the Central Pacific.<sup>5</sup> Treat as a single secondary source.</li>
+<li><b>Municipal friction:</b> Donahue's later northern railroad was routed around Petaluma after a dispute with the city.<sup>6</sup> This shows how routing was a political bargain.</li>
+</ul>
+
+<footer><h2>Sources</h2><ol>
+<li>PCAD entry, "Hibernia Savings and Loan Society, Headquarters Building #2" (pcad.lib.washington.edu/building/20923)</li>
+<li>Santa Clarita Valley History in Pictures, Newhall page (scvhistory.com/scvhistory/al1870.htm)</li>
+<li>SJSU Dumbarton Rail Corridor Archive, History (sjsu.edu/metropolitanstudies)</li>
+<li>Receipt dated Aug 3, 1870, reproduced at scvhistory.com</li>
+<li>Bay Crossings, "Those Amazing Donahue Boys" (baycrossings.com/?p=9020)</li>
+<li>Wikipedia, San Francisco and North Pacific Railroad</li>
+</ol></footer>
+</main>
+<script>
+var S=[
+["1860","A railroad chartered","Peter Donahue, an iron works and gas company owner, and Judge Timothy Dame incorporate the San Francisco & San Jose Railroad on Aug 18, 1860, with Henry Newhall as a partner. Goal: link the city to the Santa Clara Valley along the Bay's west shore."],
+["1861","Ground broken","Track laying begins Jul 15, 1861. The same year, the Pacific Railroad Act contract goes to the Central Pacific. The Peninsula line is left to local capital."],
+["1864","The line opens","About 49.5 miles open between San Francisco and San Jose by Jan 1864, at a reported cost above $2 million. It is later described as California's first financially successful railroad."],
+["1865","Made in California","A locomotive built in California runs on the line on Aug 30, 1865, evidence of the state's growing iron and machine industry, which Donahue's own works helped to build."],
+["Cargo","What it carried","Passengers between city and valley, and freight such as New Almaden quicksilver, forwarded from San Jose to San Francisco in the receipt of Aug 3, 1870. General produce and mail are likely but not verified here."],
+["1868–70","Absorbed","The Southern Pacific buys the line in 1868, with full integration by 1870. Newhall later joins the SP board. The independent line becomes part of a larger network."],
+["Impact","Why it mattered","The railroad shortened travel to the Peninsula and Santa Clara Valley, supported commuter towns and market access, and anchored later expansion. Quantified effects need census and tariff data."]
+];
+var i=0,on=true,t=0,D=9000,st=document.getElementById('stage'),dots=document.getElementById('dots');
+S.forEach(function(s,k){var d=document.createElement('div');d.className='scene';d.innerHTML='<div class="yr">'+s[0]+'</div><h3>'+s[1]+'</h3><p>'+s[2]+'</p>';st.appendChild(d);var b=document.createElement('button');b.textContent=s[0];b.onclick=function(){go(k)};dots.appendChild(b)});
+function go(k){i=k;t=0;[].forEach.call(st.children,function(e,j){e.classList.toggle('on',j==i)});[].forEach.call(dots.children,function(e,j){e.classList.toggle('on',j==i)});document.getElementById('cn').textContent=(i+1)+' / '+S.length}
+setInterval(function(){if(!on)return;t+=100;document.getElementById('pb').style.width=(t/D*100)+'%';if(t>=D)go((i+1)%S.length)},100);
+document.getElementById('pp').onclick=function(){on=!on;this.textContent=on?'⏸ Pause':'▶ Play'};
+go(0);
+</script></body></html>

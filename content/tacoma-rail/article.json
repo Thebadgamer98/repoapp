@@ -1,50 +1,158 @@
 {
  "id": "tacoma-rail",
  "title": "Tacoma Rail",
+ "shortDesc": "City-owned freight railroad in Tacoma, Washington",
  "kicker": "Railway History · Tacoma, Washington",
  "blurb": "From a trolley over the 11th Street Bridge to Port of Tacoma container switching, and a 131-mile rural line the city bought and sold.",
  "region": "Pacific Northwest",
  "era": "1914–2024",
  "kind": "Line history",
- "tags": ["washington", "municipal", "port", "trolley", "switching"],
- "categories": ["Municipal railways", "Switching and terminal railroads", "Railways in Washington"],
- "coords": {"lat": 47.25, "lon": -122.44},
+ "tags": [
+  "washington",
+  "municipal",
+  "port",
+  "trolley",
+  "switching"
+ ],
+ "categories": [
+  "Municipal railways",
+  "Switching and terminal railroads",
+  "Railways in Washington"
+ ],
+ "coords": {
+  "lat": 47.25,
+  "lon": -122.44
+ },
+ "places": [
+  {
+   "name": "Tacoma tideflats and Port of Tacoma",
+   "lat": 47.265,
+   "lon": -122.405,
+   "section": "tideflats"
+  },
+  {
+   "name": "Lakewood",
+   "lat": 47.172,
+   "lon": -122.518,
+   "section": "history"
+  },
+  {
+   "name": "Frederickson",
+   "lat": 47.085,
+   "lon": -122.36,
+   "section": "frederickson-and-the-mountain-division"
+  },
+  {
+   "name": "Morton",
+   "lat": 46.558,
+   "lon": -122.275,
+   "section": "case-study-3-the-mountain-division"
+  },
+  {
+   "name": "Chehalis",
+   "lat": 46.662,
+   "lon": -122.964,
+   "section": "case-study-3-the-mountain-division"
+  }
+ ],
  "leadImage": {
   "file": "lead.svg",
   "caption": "Tacoma Rail's network: the Tideflats belt line and the Lakewood line (added November 2004) that it runs today, and the Mountain Division it assembled in 1990–95 and sold in 2016 and 2023. Schematic.",
   "alt": "Schematic map of southern Puget Sound. Short red lines mark Tacoma Rail's Tideflats belt line at the Port of Tacoma and its Lakewood line. Dashed grey lines run south from Frederickson to Morton and south-west to Chehalis, marking the former Mountain Division."
  },
- "related": ["petaluma-santa-rosa", "san-jose-streetcars"],
+ "related": [
+  "petaluma-santa-rosa",
+  "san-jose-streetcars"
+ ],
  "see_also": [
-  {"id": "petaluma-santa-rosa", "title": "Petaluma and Santa Rosa Railway", "note": "an electric interurban whose passenger service ended in 1932 while freight carried on"},
-  {"id": "san-jose-streetcars", "title": "Street railways of San Jose", "note": "another American trolley system replaced by buses in the 1930s"}
+  {
+   "id": "petaluma-santa-rosa",
+   "title": "Petaluma and Santa Rosa Railway",
+   "note": "an electric interurban whose passenger service ended in 1932 while freight carried on"
+  },
+  {
+   "id": "san-jose-streetcars",
+   "title": "Street railways of San Jose",
+   "note": "another American trolley system replaced by buses in the 1930s"
+  }
  ],
  "ambox": [
-  {"title": "Source quality", "html": "Prepared from web sources. Several secondary sources (Wikipedia, hobby sites) are used where primary records could not be retrieved. See <a href=\"#conflicts-and-open-points\">Conflicts and open points</a>."}
+  {
+   "title": "Source quality",
+   "html": "Prepared from web sources. Several secondary sources (Wikipedia, hobby sites) are used where primary records could not be retrieved. See <a href=\"#conflicts-and-open-points\">Conflicts and open points</a>."
+  }
  ],
  "infobox": {
   "title": "Tacoma Rail",
   "sub": "City-owned railroad, Tacoma Public Utilities",
   "rows": [
-   ["Locale", "Tacoma, Washington (tideflats and Port of Tacoma)"],
-   ["Owner", "City of Tacoma, through Tacoma Public Utilities"],
-   ["Began", "1914 (track over the 11th Street Bridge); city ownership from January 1, 1919"],
-   ["Type", "Municipal belt-line and switching railroad (formerly a trolley system)"],
-   ["#", "Traffic and money"],
-   ["Passengers", "17 million in 1941–45, about 3.4 million a year {{D}}"],
-   ["Customers (2024)", "41"],
-   ["2024 income", "$44.3 million total income, $6.0 million above operating expenses {{D}}"],
-   ["#", "Mountain Division"],
-   ["Acquired", "54.5 miles donated 1990; 77 miles bought 1995 for $3,159,457 ($3.16 million)"],
-   ["Sold", "34.6 miles in 2016; most of the rest in May 2023"],
-   ["Ten-year loss", "about $11 million before the 2023 sale"]
+   [
+    "Locale",
+    "Tacoma, Washington (tideflats and Port of Tacoma)"
+   ],
+   [
+    "Owner",
+    "City of Tacoma, through Tacoma Public Utilities"
+   ],
+   [
+    "Began",
+    "1914 (track over the 11th Street Bridge); city ownership from January 1, 1919"
+   ],
+   [
+    "Type",
+    "Municipal belt-line and switching railroad (formerly a trolley system)"
+   ],
+   [
+    "#",
+    "Traffic and money"
+   ],
+   [
+    "Passengers",
+    "17 million in 1941–45, about 3.4 million a year {{D}}"
+   ],
+   [
+    "Customers (2024)",
+    "41"
+   ],
+   [
+    "2024 income",
+    "$44.3 million total income, $6.0 million above operating expenses {{D}}"
+   ],
+   [
+    "#",
+    "Mountain Division"
+   ],
+   [
+    "Acquired",
+    "54.5 miles donated 1990; 77 miles bought 1995 for $3,159,457 ($3.16 million)"
+   ],
+   [
+    "Sold",
+    "34.6 miles in 2016; most of the rest in May 2023"
+   ],
+   [
+    "Ten-year loss",
+    "about $11 million before the 2023 sale"
+   ]
   ]
  },
  "events": [
-  {"date": "1919-01-01", "text": "The City of Tacoma becomes owner and operator of the trolleys and freight switching."},
-  {"date": "1942-03-23", "text": "Tacoma Municipal Belt Line recognized as a common carrier."},
-  {"date": "1947-01-01", "text": "Passenger service handed to Tacoma Transit Co."},
-  {"date": "1985-10-01", "text": "Becomes a tariffed common carrier with Interstate Commerce Commission rates."}
+  {
+   "date": "1919-01-01",
+   "text": "The City of Tacoma becomes owner and operator of the trolleys and freight switching."
+  },
+  {
+   "date": "1942-03-23",
+   "text": "Tacoma Municipal Belt Line recognized as a common carrier."
+  },
+  {
+   "date": "1947-01-01",
+   "text": "Passenger service handed to Tacoma Transit Co."
+  },
+  {
+   "date": "1985-10-01",
+   "text": "Becomes a tariffed common carrier with Interstate Commerce Commission rates."
+  }
  ],
  "footer": "Originally prepared Nov 25, 2026 from web sources; converted to encyclopedia format Dec 5, 2026. Figures are tagged reported, derived or inferred."
 }

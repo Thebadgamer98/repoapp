@@ -1,0 +1,201 @@
+{
+ "id": "light-railways-england",
+ "title": "Light railways in England and Cornwall",
+ "shortDesc": "Cheap rural railways under the Light Railways Act 1896",
+ "kicker": "Railway History · England and Cornwall",
+ "blurb": "Late-Victorian rural depression and the 1896 Light Railways Act: what cheap lines cost, how the Mid-Suffolk and Kent & East Sussex fared, and why buses won.",
+ "region": "United Kingdom",
+ "era": "1896–1961",
+ "kind": "Line history",
+ "tags": [
+  "light railways",
+  "cornwall",
+  "stephens",
+  "1896 act"
+ ],
+ "categories": [
+  "Light railways",
+  "Rail transport in England",
+  "Railway legislation"
+ ],
+ "coords": {
+  "lat": 51.07,
+  "lon": 0.69
+ },
+ "places": [
+  {
+   "name": "Tenterden (Kent and East Sussex Railway)",
+   "lat": 51.07,
+   "lon": 0.69,
+   "section": "case-study-kent-and-east-sussex"
+  },
+  {
+   "name": "Laxfield (Mid-Suffolk Light Railway)",
+   "lat": 52.3,
+   "lon": 1.36,
+   "section": "case-study-the-mid-suffolk-middy"
+  },
+  {
+   "name": "Haughley",
+   "lat": 52.22,
+   "lon": 0.97,
+   "section": "case-study-the-mid-suffolk-middy"
+  },
+  {
+   "name": "Southwold",
+   "lat": 52.33,
+   "lon": 1.68,
+   "section": "case-study-southwold-and-buntingford"
+  },
+  {
+   "name": "Buntingford",
+   "lat": 51.95,
+   "lon": -0.02,
+   "section": "case-study-southwold-and-buntingford"
+  },
+  {
+   "name": "Helston",
+   "lat": 50.1,
+   "lon": -5.27,
+   "section": "cornwall"
+  },
+  {
+   "name": "The Lizard",
+   "lat": 49.96,
+   "lon": -5.2,
+   "section": "cornwall"
+  },
+  {
+   "name": "Tonbridge (Stephens' office)",
+   "lat": 51.195,
+   "lon": 0.27,
+   "section": "colonel-holman-f-stephens-1868-1931"
+  },
+  {
+   "name": "Selsey",
+   "lat": 50.73,
+   "lon": -0.79,
+   "section": "colonel-holman-f-stephens-1868-1931"
+  },
+  {
+   "name": "Ashover",
+   "lat": 53.16,
+   "lon": -1.48,
+   "section": "colonel-holman-f-stephens-1868-1931"
+  }
+ ],
+ "companions": [
+  {
+   "id": "light-railways-cost",
+   "legacy": "light-railways-cost",
+   "title": "Light Railways: Cost, Stories, Impact (animated)",
+   "blurb": "Animated, narrated companion to Light railways in England and Cornwall.",
+   "kind": "Explainer"
+  }
+ ],
+ "hatnote": "This article includes the former <i>Light Railways: Cost, Stories, Impact</i> page; its animated version is kept as a companion. For the first Cornish lines, see [[cornwall-first-railways|Cornwall's First Railways]].",
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "Light railways and branches discussed in this article: the Kent &amp; East Sussex, Mid-Suffolk and Southwold case studies, Helston and the Lizard in Cornwall, and other lines named, with Colonel Stephens' office at Tonbridge. Coastline generalised.",
+  "alt": "Generalised map of England and Wales. Red dots mark Kent and East Sussex in the south-east, Mid-Suffolk and Southwold in East Anglia, and Helston and the Lizard at the tip of Cornwall. Blue dots mark Selsey, Ashover, Shropshire and Montgomeryshire, and Wisbech and Upwell. A black square marks Tonbridge."
+ },
+ "related": [
+  "cornwall-first-railways",
+  "plymouth-railways",
+  "british-ra-matrix"
+ ],
+ "see_also": [
+  {
+   "id": "cornwall-first-railways",
+   "title": "Cornwall's First Railways",
+   "note": "the tramroads and main line that came before"
+  },
+  {
+   "id": "sf-sj-railroad",
+   "title": "San Francisco and San Jose Railroad",
+   "note": "a line built like a main line, for comparison"
+  },
+  {
+   "id": "british-ra-matrix",
+   "title": "British locomotive route availability",
+   "note": "includes the Wisbech and Upwell Tramway, whose success helped bring about the Act"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "Source quality",
+   "html": "Built from a compilation whose citations are mostly Wikipedia and hobby sites, plus web searches for Cornwall. See <a href='#conflicts-and-open-points'>Conflicts and open points</a>."
+  }
+ ],
+ "infobox": {
+  "title": "Light railways",
+  "sub": "England and Cornwall, under the Light Railways Act 1896",
+  "rows": [
+   [
+    "Legislation",
+    "Light Railways Act 1896 (59 &amp; 60 Vict. c. 48)"
+   ],
+   [
+    "Authority",
+    "Light Railway Commission; Board of Trade"
+   ],
+   [
+    "Speed cap",
+    "about 25 mph"
+   ],
+   [
+    "State aid",
+    "up to £1,000,000 in loans or grants"
+   ],
+   [
+    "#",
+    "Cost per mile"
+   ],
+   [
+    "Thrifty light line",
+    "about £4,500 (Mid-Suffolk, planned)"
+   ],
+   [
+    "Kent &amp; East Sussex",
+    "£4,651"
+   ],
+   [
+    "Southwold (3 ft)",
+    "£10,285"
+   ],
+   [
+    "Main line, for comparison",
+    "£44,000 (Chester &amp; Holyhead)"
+   ],
+   [
+    "#",
+    "Decline"
+   ],
+   [
+    "Cause",
+    "Motor buses and lorries, 1920s–30s"
+   ],
+   [
+    "Working agreements",
+    "main line kept 75% of gross receipts"
+   ]
+  ]
+ },
+ "footer": "Originally prepared as two pages (a report and an animated explainer); merged and converted to encyclopedia format Dec 5, 2026.",
+ "drop_ok": [
+  "7",
+  "8",
+  "9",
+  "11",
+  "13",
+  "14",
+  "16",
+  "17",
+  "18",
+  "22",
+  "23",
+  "27",
+  "218",
+  "2024"
+ ]
+}

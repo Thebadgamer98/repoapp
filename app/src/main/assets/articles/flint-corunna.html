@@ -1,275 +1,107 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Flint–Corunna Interurban</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style>
-/* Layout: survey-sheet report. Header band, key figures, then one section per question the thesis answers. Rust = Flushing route / data; slate = Southern route / context. */
-:root{
-  --bg:#f2f4f3; --panel:#ffffff; --fg:#1d2a2e; --muted:#5b6a6e; --rule:#cfd8d6;
-  --accent:#a8421f; --accent-soft:#f1ddd4; --slate:#3f6272; --slate-soft:#d9e4e9; --warn:#8a6a00;
-  --f-display:'Barlow Condensed','Arial Narrow',sans-serif;
-  --f-body:'Source Sans 3','Segoe UI',system-ui,sans-serif;
-  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#12191b; --panel:#1a2427; --fg:#e4ebe9; --muted:#9bacaf; --rule:#2f3d41;
-  --accent:#e0805a; --accent-soft:#3a2418; --slate:#7fb0c6; --slate-soft:#1f3139; --warn:#d9b44a; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#12191b; --panel:#1a2427; --fg:#e4ebe9; --muted:#9bacaf; --rule:#2f3d41;
-  --accent:#e0805a; --accent-soft:#3a2418; --slate:#7fb0c6; --slate-soft:#1f3139; --warn:#d9b44a; color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
-.wrap{max-width:980px;margin:0 auto}
-header{padding-block:36px 20px;border-bottom:3px solid var(--fg)}
-.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-h1{font-family:var(--f-display);font-weight:700;font-size:clamp(38px,7vw,64px);line-height:1;margin:8px 0 10px;text-wrap:balance}
-.lede{max-width:65ch;color:var(--muted);margin:0}
-h2{font-family:var(--f-display);font-weight:600;font-size:28px;margin:0 0 4px;text-wrap:balance}
-h3{font-family:var(--f-display);font-weight:600;font-size:20px;margin:0 0 6px}
-section{padding-block:32px 8px;border-bottom:1px solid var(--rule)}
-.sub{color:var(--muted);margin:0 0 16px;max-width:70ch}
-p{max-width:70ch;margin:0 0 12px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding-block:20px}
-.stat{border-top:3px solid var(--accent);padding-top:8px;min-width:0}
-.stat b{display:block;font-family:var(--f-display);font-size:34px;line-height:1;font-weight:700}
-.stat span{font-size:13px;color:var(--muted)}
-.panel{background:var(--panel);border:1px solid var(--rule);padding:16px;margin-block:12px}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
-th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
-th{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
-td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-tr.tot td{font-weight:600;border-top:2px solid var(--fg)}
-.flag{color:var(--accent);font-weight:600}
-sup{font-size:11px;font-family:var(--f-mono)}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.two>*{min-width:0}
-.gap{border-left:4px solid var(--warn);background:var(--panel);padding:14px 16px;margin-block:12px}
-.gap ul{margin:6px 0 0;padding-left:20px;columns:2 220px}
-svg{display:block;width:100%;height:auto}
-svg text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
-svg .t{fill:var(--fg)}
-svg .lab{font-family:var(--f-body);font-size:12px;fill:var(--fg)}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
-.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
-footer{padding-top:24px;font-size:13px;color:var(--muted)}
-footer ol{padding-left:20px;max-width:80ch}
-footer li{margin-bottom:6px}
-</style>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flint–Corunna interurban survey (1916)</title>
+<link rel="stylesheet" href="../wiki/wiki.css">
+</head><body><div class="wrap">
+<div class="kicker">Railway History · Genesee and Shiawassee counties, Michigan</div>
+<h1>Flint–Corunna interurban survey (1916)</h1>
+<div class="leadwrap"><div class="ambox "><b>Scope of the source</b>This article summarizes one source, a 1916 student thesis read from a typed and partly blurred scan. The thesis contains no ridership, revenue, cost or operating figures; see <a href="#conflicts-and-open-points">Conflicts and open points</a>.</div><div class="infobox"><div class="ib-title">The Flint–Corunna Interurban R.R.</div><div class="ib-img"><svg class="lead-svg" viewBox="0 0 330 330" role="img" aria-label="Schematic map of the country between Flint and Corunna, Michigan. A solid red line runs from Flint north-west along the Flint River to Flushing, then south-west to Corunna. A dashed grey line runs almost straight west from Flint through Swartz Creek to Corunna, and a short dashed spur heads north to New Lothrop."><rect width="330" height="330" fill="var(--land)" stroke="var(--rule)"/><polyline points="342.7,134.5 296.7,122.2 260.9,110.0 214.8,86.9 189.3,61.0 173.9,15.5" class="sm-river" stroke-width="3"/><polyline points="107.4,201.0 87.0,166.0 77.8,143.6 48.6,132.4 30.7,103.0 20.5,61.0" class="sm-river" stroke-width="2"/><polyline points="296.7,122.2 260.9,141.5 225.1,161.1 163.7,155.5 112.5,148.5 78.3,143.6" class="sm-closed lead-thick"><title>Southern route via Swartz Creek: rejected</title></polyline><polyline points="189.3,92.5 153.5,50.1" class="sm-closed"><title>Spur toward New Lothrop: rejected</title></polyline><polyline points="296.7,113.5 260.9,103.0 214.3,86.9 173.9,99.5 133.0,117.0 102.3,134.5 78.3,143.6" class="sm-new"><title>Flushing route, about 23 miles: chosen</title></polyline><circle cx="298.0" cy="122.2" r="4" class="sm-town"/><text x="291.0" y="138.2" text-anchor="end" class="sm-name" style="font-weight:700">Flint</text><circle cx="214.4" cy="86.8" r="4" class="sm-town"/><text x="221.4" y="80.8" text-anchor="start" class="sm-name">Flushing</text><circle cx="78.0" cy="143.7" r="4" class="sm-town"/><text x="85.0" y="158.7" text-anchor="start" class="sm-name" style="font-weight:700">Corunna</text><circle cx="47.8" cy="132.5" r="4" class="sm-town"/><text x="54.8" y="125.5" text-anchor="start" class="sm-name">Owosso</text><circle cx="153.6" cy="50.1" r="4" class="sm-town"/><text x="160.6" y="54.1" text-anchor="start" class="sm-name">New Lothrop</text><circle cx="224.8" cy="161.0" r="4" class="sm-town"/><text x="231.8" y="175.0" text-anchor="start" class="sm-name">Swartz Creek</text><text x="240.4" y="40.0" class="sm-sub" font-style="italic">Flint River</text><text x="71.6" y="190.5" class="sm-sub" font-style="italic" text-anchor="middle">Shiawassee River</text><g transform="translate(14,262)"><rect x="-6" y="-8" width="166" height="46" fill="var(--panel)" stroke="var(--rule)" opacity=".92"/><line x1="0" x2="22" y1="4" y2="4" class="sm-new"/><text x="28" y="8" class="sm-key">Flushing route (chosen)</text><line x1="0" x2="22" y1="24" y2="24" class="sm-closed lead-thick"/><text x="28" y="28" class="sm-key">Southern route (rejected)</text></g><text x="320" y="320" text-anchor="end" class="sm-sub">Schematic · 1916 survey</text></svg><div class="ib-cap">The two corridors the 1916 survey weighed between Flint and Corunna: the chosen route north-west through Flushing, and the rejected straight route south through Swartz Creek. Schematic; the survey's own maps were not scanned.</div></div><div class="ib-sub">Bachelor of Science thesis, Michigan Agricultural College</div><table><tr><th>Authors</th><td>Glen G. Holihan and R. A. Ulbright</td></tr><tr><th>Date</th><td>June 1916</td></tr><tr><th>Pages</th><td>27 (scan)</td></tr><tr><th>Scope</th><td>Preliminary location survey for an electric line from Flint to Corunna, Michigan</td></tr><tr><td colspan="2" class="ib-h">The proposed line</td></tr><tr><th>Route</th><td>Flint – Flushing – Corunna (the Flushing route)</td></tr><tr><th>Length</th><td>about 23.1 mi (121,797 ft to the last land-table station) <span class="tag tag-derived" title="Derived: arithmetic on reported figures">D</span></td></tr><tr><th>Steepest grade</th><td>3.5%, against a 4% design cap</td></tr><tr><th>Right of way</th><td>60 ft wide; about 36.9 acres to buy, recomputed (thesis total 38.3) <span class="tag tag-derived" title="Derived: arithmetic on reported figures">D</span></td></tr><tr><th>Survey party</th><td>2 men and one automobile</td></tr><tr><td colspan="2" class="ib-h">What it lacks</td></tr><tr><th>Not in the source</th><td>Ridership, fares, revenue, construction and land prices, operating costs, schedules, equipment, earthwork volumes, financing</td></tr></table></div><p>The <b>Flint–Corunna interurban survey</b> is a June 1916 Bachelor of Science thesis at Michigan Agricultural College in which Glen G. Holihan and R. A. Ulbright made a preliminary location survey for an electric interurban railroad from Flint to Corunna, the seat of Shiawassee County, Michigan.<sup class="ref"><a id="r1-1" href="#n1">[1]</a></sup> The line was not built, and the 27-page thesis is a record of how such a line was located on paper rather than of a working railway.</p>
+<p>The authors compared two corridors and chose the longer, winding route through Flushing over a straight, level route through Swartz Creek. They then surveyed it with a two-man party and one automobile, and tabulated the land to be bought for a 60 ft right of way.<sup class="ref"><a id="r1-2" href="#n1">[1]</a></sup></p>
+<p>The proposed line is about 23.1 miles long, implied by the last station in the land table (121,797 ft ÷ 5,280 ft per mile) <span class="tag tag-derived" title="Derived: arithmetic on reported figures">D</span>.<sup class="ref"><a id="r2-1" href="#n2">[2]</a></sup> Its steepest grade is 3.5% against a 4% design cap <span class="tag tag-reported" title="Reported in the source">R</span>, and the land to buy comes to about 36.9 acres when recomputed, against the thesis's printed 38.3 <span class="tag tag-derived" title="Derived: arithmetic on reported figures">D</span>.<sup class="ref"><a id="r3-1" href="#n3">[3]</a></sup> The scan contains no ridership, operating, revenue or cost figures.</p>
 
-<div class="wrap">
-<header>
-  <div class="eyebrow">Bachelor of Science thesis · Michigan Agricultural College · June 1916</div>
-  <h1>The Flint–Corunna Interurban Railroad</h1>
-  <p class="lede">A preliminary location survey for an electric line from Flint to Corunna, Michigan, by G. G. Holihan and R. A. Ulbright. This report summarizes the 27-page scan and recomputes its one data table. The scan contains no ridership, operating, revenue or cost figures; the last section lists what is missing.</p>
-</header>
+</div><div class="toc"><b>Contents</b><ol><li><a href="#background">Background</a></li><li><a href="#route-selection">Route selection</a><ol><li><a href="#case-study-choosing-the-corridor">Case study: choosing the corridor</a></li><li><a href="#alignment-within-the-flushing-route">Alignment within the Flushing route</a></ol></li><li><a href="#places-the-line-would-serve">Places the line would serve</a></li><li><a href="#survey-method">Survey method</a><ol><li><a href="#leapfrog-method">Leapfrog method</a></li><li><a href="#line-location-rules">Line location rules</a></li><li><a href="#profile-survey">Profile survey</a></ol></li><li><a href="#right-of-way">Right of way</a><ol><li><a href="#where-the-land-segments-sit">Where the land segments sit</a></li><li><a href="#land-table-recomputed">Land table, recomputed</a></ol></li><li><a href="#grades-and-cross-sections">Grades and cross sections</a><ol><li><a href="#design-assumptions">Design assumptions</a></ol></li><li><a href="#conflicts-and-open-points">Conflicts and open points</a><ol><li><a href="#what-the-thesis-does-not-contain">What the thesis does not contain</a></li><li><a href="#discrepancies-in-the-source">Discrepancies in the source</a></ol></li><li><a href="#see-also">See also</a></li><li><a href="#references">References</a></li></ol></div>
+<h2 id="background">Background</h2>
+<p>The thesis is a student survey exercise. It states that it covers a preliminary survey only, so economics were outside its scope.<sup class="ref"><a id="r1-3" href="#n1">[1]</a></sup> Its two maps and one supplement, which held the plan and the cross-section notes, are in a pocket at the back of the book and are not in the scan.<sup class="ref"><a id="r4-1" href="#n4">[4]</a></sup></p>
 
-<div class="stats" role="list">
-  <div class="stat" role="listitem"><b>23.1 mi</b><span>Line length implied by last station in the land table (121,797 ft)<sup>1</sup></span></div>
-  <div class="stat" role="listitem"><b>3.5%</b><span>Steepest grade used, against a 4% design cap</span></div>
-  <div class="stat" role="listitem"><b>60 ft</b><span>Right-of-way width to buy</span></div>
-  <div class="stat" role="listitem"><b>36.9 ac</b><span>Land to buy, recomputed (thesis total: 38.3)<sup>2</sup></span></div>
-  <div class="stat" role="listitem"><b>2 men</b><span>Survey party, plus one automobile</span></div>
-</div>
-
-<section>
-  <h2>The route decision</h2>
-  <p class="sub">The authors compared two corridors between Flint and the Shiawassee County seat. They chose the longer, winding one through Flushing.</p>
-  <div class="panel">
-    <svg viewBox="0 0 900 250" role="img" aria-label="Schematic of the two candidate routes between Flint and Corunna. Not to scale.">
-      <!-- Flint River bend -->
-      <path d="M140 150 C 260 110, 330 60, 450 58 C 560 56, 600 110, 700 130" fill="none" stroke="var(--slate-soft)" stroke-width="14" stroke-linecap="round"/>
-      <text x="320" y="34">Flint River (approx.)</text>
-      <!-- Southern route -->
-      <line x1="90" y1="195" x2="810" y2="195" stroke="var(--slate)" stroke-width="4" stroke-dasharray="10 6"/>
-      <text class="lab" x="450" y="222" text-anchor="middle" style="fill:var(--slate)">Southern route · West Court St / Corunna Road · rejected</text>
-      <!-- Flushing route -->
-      <polyline points="90,150 235,118 330,84 450,66 560,98 690,150 810,150" fill="none" stroke="var(--accent)" stroke-width="5"/>
-      <!-- New Lothrop spur rejected -->
-      <polyline points="560,98 600,28" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 4"/>
-      <text x="606" y="30">New Lothrop (pop. ~450) · rejected</text>
-      <g fill="var(--fg)"><circle cx="90" cy="150" r="7"/><circle cx="810" cy="150" r="7"/><circle cx="450" cy="66" r="6"/><circle cx="560" cy="98" r="4"/></g>
-      <text class="lab" x="90" y="130" text-anchor="middle">Flint</text>
-      <text class="lab" x="810" y="130" text-anchor="middle">Corunna</text>
-      <text class="lab" x="450" y="50" text-anchor="middle" style="font-weight:600">Flushing</text>
-      <text x="500" y="122" style="fill:var(--accent)">Juddsville road</text>
-      <text x="170" y="96" style="fill:var(--accent)">Town line road (north of Buick plants)</text>
-      <text x="676" y="176" text-anchor="middle">Angle road → Owosso road</text>
-    </svg>
-    <div class="legend"><span><i style="background:var(--accent)"></i>Chosen: Flushing route</span><span><i style="background:var(--slate)"></i>Rejected: Southern route</span><span>Schematic only, not to scale</span></div>
-  </div>
-
-  <div class="scroll"><table>
-    <thead><tr><th>Item</th><th>Southern route</th><th>Flushing route (chosen)</th></tr></thead>
+<h2 id="route-selection">Route selection</h2>
+<h3 id="case-study-choosing-the-corridor">Case study: choosing the corridor</h3>
+<p>The authors compared two corridors between Flint and the Shiawassee County seat and chose the longer one through Flushing (see the map at the top of the article).<sup class="ref"><a id="r1-4" href="#n1">[1]</a></sup> The Southern route would have left Flint on West Court Street and followed the Corunna Road; the Flushing route left from Detroit Street at the north end of the city, on the town line road north of the Buick plants, and ran past Juddsville to the Angle road and the Owosso road into Corunna.<sup class="ref"><a id="r1-5" href="#n1">[1]</a></sup></p>
+<div class="tbl"><table class="wikitable txt">
+    <thead><tr><th class="l">Item</th><th>Southern route</th><th>Flushing route (chosen)</th></tr></thead>
     <tbody>
-      <tr><td>Leaves Flint on</td><td>West Court Street</td><td>Detroit Street, north end of city</td></tr>
-      <tr><td>Towns served</td><td>Otterburn and Swartz Creek, about 350 combined (1910 census)</td><td>Flushing (about 1,000); New Lothrop (about 450) and Juddsville (about 50) considered</td></tr>
-      <tr><td>Existing service</td><td>Residents can already reach Flint and Owosso on the Grand Trunk</td><td>No rail link to Flint or Owosso, only highways</td></tr>
-      <tr><td>Terrain</td><td>Straight and level</td><td>More circuitous, follows the Flint River, more problems</td></tr>
-      <tr><td>Market</td><td>—</td><td>Larger, richer farming district; Flint auto workers could live in a town "of many desirable features"</td></tr>
+      <tr><td class="l">Leaves Flint on</td><td>West Court Street</td><td>Detroit Street, north end of city</td></tr>
+      <tr><td class="l">Towns served</td><td>Otterburn and Swartz Creek, about 350 combined (1910 census)</td><td>Flushing (about 1,000); New Lothrop (about 450) and Juddsville (about 50) considered</td></tr>
+      <tr><td class="l">Existing service</td><td>Residents can already reach Flint and Owosso on the Grand Trunk</td><td>No rail link to Flint or Owosso, only highways</td></tr>
+      <tr><td class="l">Terrain</td><td>Straight and level</td><td>More circuitous, follows the Flint River, more problems</td></tr>
+      <tr><td class="l">Market</td><td>—</td><td>Larger, richer farming district; Flint auto workers could live in a town "of many desirable features"</td></tr>
     </tbody>
   </table></div>
-  <p style="margin-top:12px">The authors give four reasons for the Flushing route: more people without rail service, a larger farm market, a commuter option for Flint's automobile factories, and local talk that a Flushing line was "a possibility" rather than a dream. They also note the route "will probably be a certainty," based on remarks from residents.</p>
-
-  <h3>Alignment choices inside the Flushing route</h3>
-  <div class="scroll"><table>
-    <thead><tr><th>Segment</th><th>Option</th><th>Decision</th><th>Reason given</th></tr></thead>
+<p>They give four reasons for the Flushing route: more people without rail service, a larger farm market, a commuter option for Flint's automobile factories, and local talk that a Flushing line was "a possibility" rather than a dream. They also note that the route "will probably be a certainty," based on remarks from residents.<sup class="ref"><a id="r1-6" href="#n1">[1]</a></sup></p>
+<h3 id="alignment-within-the-flushing-route">Alignment within the Flushing route</h3>
+<p>Inside the chosen corridor the authors weighed several roads for each segment. From Flint to Flushing (about 10 miles north-west) they picked the town line road; from Flushing to Corunna, the Juddsville road and the Angle road.<sup class="ref"><a id="r1-7" href="#n1">[1]</a></sup></p>
+<div class="tbl"><table class="wikitable txt">
+    <thead><tr><th class="l">Segment</th><th>Option</th><th>Decision</th><th>Reason given</th></tr></thead>
     <tbody>
-      <tr><td rowspan="4">Flint → Flushing (about 10 mi NW)</td><td>South bank of river</td><td class="flag">Rejected</td><td>Two bridges needed to reach Flushing, which sits on the north bank</td></tr>
-      <tr><td>River road (north bank)</td><td class="flag">Rejected</td><td>Too crooked; many grades, cuts and fills; flood and washout risk</td></tr>
-      <tr><td>Flushing road</td><td class="flag">Rejected</td><td>Too far north for a short, economical line; no extra customers</td></tr>
-      <tr><td>Town line road</td><td>Chosen</td><td>Most direct from the factory district, short, one bad hill, many gravel pits usable as borrow pits</td></tr>
-      <tr><td rowspan="2">Flushing → Corunna</td><td>Via New Lothrop</td><td class="flag">Rejected</td><td>Well north of a direct route; much extra work</td></tr>
-      <tr><td>Juddsville road, then the Angle road past the Genesee–Shiawassee county line, Owosso road, to the Corunna courthouse</td><td>Chosen</td><td>Shortest and most logical route</td></tr>
+      <tr><td class="l" rowspan="4">Flint → Flushing (about 10 mi NW)</td><td>South bank of river</td><td class="flag">Rejected</td><td>Two bridges needed to reach Flushing, which sits on the north bank</td></tr>
+      <tr><td class="l">River road (north bank)</td><td class="flag">Rejected</td><td>Too crooked; many grades, cuts and fills; flood and washout risk</td></tr>
+      <tr><td class="l">Flushing road</td><td class="flag">Rejected</td><td>Too far north for a short, economical line; no extra customers</td></tr>
+      <tr><td class="l">Town line road</td><td>Chosen</td><td>Most direct from the factory district, short, one bad hill, many gravel pits usable as borrow pits</td></tr>
+      <tr><td class="l" rowspan="2">Flushing → Corunna</td><td>Via New Lothrop</td><td class="flag">Rejected</td><td>Well north of a direct route; much extra work</td></tr>
+      <tr><td class="l">Juddsville road, then the Angle road past the Genesee–Shiawassee county line, Owosso road, to the Corunna courthouse</td><td>Chosen</td><td>Shortest and most logical route</td></tr>
     </tbody>
   </table></div>
-</section>
 
-<section>
-  <h2>Places the line would serve</h2>
-  <p class="sub">Populations as the thesis states them. The two Southern-route villages are given only as a combined figure.</p>
-  <div class="panel"><svg id="popchart" viewBox="0 0 900 190" role="img" aria-label="Bar chart of town populations"></svg></div>
-</section>
+<h2 id="places-the-line-would-serve">Places the line would serve</h2>
+<p>Populations are as the thesis states them. The two Southern-route villages are given only as a combined figure.<sup class="ref"><a id="r1-8" href="#n1">[1]</a></sup></p>
+<figure><figcaption><b>Figure 2. Populations of the places on each corridor</b>Populations as the thesis states them (1910 census and text estimates). Swartz Creek and Otterburn are given only as a combined figure.</figcaption><div class="legend"><span><i style="background:var(--accent)"></i>Flushing route</span><span><i style="background:var(--s1)"></i>Southern route</span></div><svg viewBox="0 0 360 110" role="img" aria-label="Bar chart of town populations"><g tabindex="0" data-tip="Flushing: 1,000"><title>Flushing: 1,000</title><text x="144" y="16" text-anchor="end" class="lbl">Flushing</text><rect x="150" y="4" width="158.0" height="16" fill="var(--accent)"/><text x="313.0" y="16" class="val">1,000</text></g><g tabindex="0" data-tip="New Lothrop: 450"><title>New Lothrop: 450</title><text x="144" y="42" text-anchor="end" class="lbl">New Lothrop</text><rect x="150" y="30" width="71.1" height="16" fill="var(--accent)"/><text x="226.1" y="42" class="val">450</text></g><g tabindex="0" data-tip="Swartz Creek + Otterburn: 350"><title>Swartz Creek + Otterburn: 350</title><text x="144" y="68" text-anchor="end" class="lbl">Swartz Creek + Otterburn</text><rect x="150" y="56" width="55.3" height="16" fill="var(--s1)"/><text x="210.3" y="68" class="val">350</text></g><g tabindex="0" data-tip="Juddsville: 50"><title>Juddsville: 50</title><text x="144" y="94" text-anchor="end" class="lbl">Juddsville</text><rect x="150" y="82" width="7.9" height="16" fill="var(--accent)"/><text x="162.9" y="94" class="val">50</text></g></svg><div class="fsrc">Holihan and Ulbright (1916).<sup class="ref"><a id="r1-9" href="#n1">[1]</a></sup></div></figure>
 
-<section>
-  <h2>How the survey was done</h2>
-  <p class="sub">A two-man party with a car, working through five tasks in order.</p>
-  <div class="two">
-    <div class="panel"><h3>Tasks</h3>
-      <p style="margin:0">Transit survey, profile survey, topography, one mile of cross sections, then the maps. The two maps and one supplement are in a pocket at the back of the book and are not in the scan.<sup>3</sup></p></div>
-    <div class="panel"><h3>Leapfrog method</h3>
-      <p style="margin:0">The transit man drove ahead, set up, and sighted the rear flag. He left the instrument standing and went back for the rear flagman. The flagman then took the car and flag forward, and the cycle repeated. The authors say this covered more ground than any method short of adding a rear flagman.</p></div>
-    <div class="panel"><h3>Line location rules</h3>
-      <p style="margin:0">Take the longest sights possible. Cut across fields whenever that shortened the line or removed right-angle turns. Measure the line after surveying and locate fences and bridges at that time.</p></div>
-    <div class="panel"><h3>Profile survey</h3>
-      <p style="margin:0">The largest task, because of the number of turning points. Elevations were taken only at breaks in grade, so long stretches have no readings. Benches were set where accessible and probably permanent.</p></div>
-  </div>
-  <div class="gap" style="border-left-color:var(--accent)"><b>Data caveat.</b> The Flint River elevation at Flushing is uncertain. A dam about 500 ft upstream had just partly failed and the water was exceedingly high, so the party recorded what it supposed to be normal elevation.</div>
-</section>
 
-<section>
-  <h2>Where the line sits along its length</h2>
-  <p class="sub">The thesis's land table lists ten segments, stationed in feet from Flint. This strip shows where each sits on the 23-mile line. The thesis does not say why only these stretches need purchase; one reading is that the rest follows existing highway.<sup>4</sup></p>
-  <div class="panel"><svg id="strip" viewBox="0 0 900 130" role="img" aria-label="Strip chart of land-purchase segments along the line by station"></svg></div>
-</section>
+<h2 id="survey-method">Survey method</h2>
+<p>A two-man party with a car worked through five tasks in order: transit survey, profile survey, topography, one mile of cross sections, then the maps.<sup class="ref"><a id="r1-10" href="#n1">[1]</a><a id="r4-2" href="#n4">[4]</a></sup></p>
+<h3 id="leapfrog-method">Leapfrog method</h3>
+<p>The transit man drove ahead, set up, and sighted the rear flag. He left the instrument standing and went back for the rear flagman. The flagman then took the car and flag forward, and the cycle repeated. The authors say this covered more ground than any method short of adding a rear flagman.<sup class="ref"><a id="r1-11" href="#n1">[1]</a></sup></p>
+<h3 id="line-location-rules">Line location rules</h3>
+<p>The party took the longest sights possible and cut across fields whenever that shortened the line or removed right-angle turns. It measured the line after surveying and located fences and bridges at that time.<sup class="ref"><a id="r1-12" href="#n1">[1]</a></sup></p>
+<h3 id="profile-survey">Profile survey</h3>
+<p>The profile was the largest task, because of the number of turning points. Elevations were taken only at breaks in grade, so long stretches have no readings. Benches were set where accessible and probably permanent.<sup class="ref"><a id="r1-13" href="#n1">[1]</a></sup></p>
+<p class="note"><b>Data caveat.</b> The Flint River elevation at Flushing is uncertain. A dam about 500 ft upstream had just partly failed and the water was exceedingly high, so the party recorded what it supposed to be normal elevation.<sup class="ref"><a id="r1-14" href="#n1">[1]</a></sup></p>
 
-<section>
-  <h2>Right-of-way land table, recomputed</h2>
-  <p class="sub">The table gives a 60 ft right of way. Area should equal length × 60 ft, and acres should equal square feet ÷ 43,560. I rechecked every row.</p>
-  <div class="panel"><svg id="acres" viewBox="0 0 900 400" role="img" aria-label="Paired bars comparing acres stated in the thesis with recomputed acres per segment"></svg>
-    <div class="legend"><span><i style="background:var(--slate)"></i>Acres as printed in thesis</span><span><i style="background:var(--accent)"></i>Acres recomputed from length × 60 ft</span></div></div>
-  <div class="scroll"><table id="landtbl"></table></div>
-  <p style="margin-top:12px">Three rows (4, 5 and 9) differ by more than 0.3 acre from the arithmetic, and row 9's printed square footage (91,230) does not equal 1,538.5 × 60 (92,310). The scan is typed and partly blurred, so some of this may be transcription. The printed total of 38.303 acres is the sum of the printed acres column, so it carries the same errors. Recomputed, the purchase is about 36.9 acres over 26,774 ft (5.07 mi).<sup>2</sup></p>
-</section>
+<h2 id="right-of-way">Right of way</h2>
+<h3 id="where-the-land-segments-sit">Where the land segments sit</h3>
+<p>The thesis's land table lists ten segments, stationed in feet from Flint. The thesis does not say why only these stretches need purchase; one reading is that the rest follows existing highway <span class="tag tag-inf" title="Inferred: not stated by the source">I</span>.<sup class="ref"><a id="r5-1" href="#n5">[5]</a></sup></p>
+<figure><figcaption><b>Figure 3. Land-purchase segments along the line</b>The ten segments of the thesis's land table, stationed in feet from Flint, on the 23-mile line.</figcaption><svg viewBox="0 0 360 120" role="img" aria-label="Strip chart of land-purchase segments along the line by station"><rect x="10" y="46" width="331.3" height="6" fill="var(--rule)"/><g tabindex="0" data-tip="Segment 1: 1,016–2,342 ft"><title>Segment 1: 1,016–2,342 ft</title><rect x="12.8" y="34" width="3.6" height="30" fill="var(--accent)"/><text x="14.6" y="28" text-anchor="middle" class="val">1</text></g><g tabindex="0" data-tip="Segment 2: 5,600–6,974.8 ft"><title>Segment 2: 5,600–6,974.8 ft</title><rect x="25.2" y="34" width="3.7" height="30" fill="var(--accent)"/><text x="27.1" y="80" text-anchor="middle" class="val">2</text></g><g tabindex="0" data-tip="Segment 3: 25,782–28,996 ft"><title>Segment 3: 25,782–28,996 ft</title><rect x="80.1" y="34" width="8.7" height="30" fill="var(--accent)"/><text x="84.5" y="28" text-anchor="middle" class="val">3</text></g><g tabindex="0" data-tip="Segment 4: 48,478–50,678 ft"><title>Segment 4: 48,478–50,678 ft</title><rect x="141.9" y="34" width="6.0" height="30" fill="var(--accent)"/><text x="144.9" y="80" text-anchor="middle" class="val">4</text></g><g tabindex="0" data-tip="Segment 5: 66,480–68,160 ft"><title>Segment 5: 66,480–68,160 ft</title><rect x="190.8" y="34" width="4.6" height="30" fill="var(--accent)"/><text x="193.1" y="28" text-anchor="middle" class="val">5</text></g><g tabindex="0" data-tip="Segment 6: 72,780–77,980 ft"><title>Segment 6: 72,780–77,980 ft</title><rect x="208.0" y="34" width="14.1" height="30" fill="var(--accent)"/><text x="215.0" y="80" text-anchor="middle" class="val">6</text></g><g tabindex="0" data-tip="Segment 7: 82,577–83,550 ft"><title>Segment 7: 82,577–83,550 ft</title><rect x="234.6" y="34" width="3.0" height="30" fill="var(--accent)"/><text x="235.9" y="28" text-anchor="middle" class="val">7</text></g><g tabindex="0" data-tip="Segment 8: 96,000–103,200 ft"><title>Segment 8: 96,000–103,200 ft</title><rect x="271.1" y="34" width="19.6" height="30" fill="var(--accent)"/><text x="280.9" y="80" text-anchor="middle" class="val">8</text></g><g tabindex="0" data-tip="Segment 9: 115,215.5–116,754 ft"><title>Segment 9: 115,215.5–116,754 ft</title><rect x="323.4" y="34" width="4.2" height="30" fill="var(--accent)"/><text x="325.5" y="28" text-anchor="middle" class="val">9</text></g><g tabindex="0" data-tip="Segment 10: 119,729–121,797 ft"><title>Segment 10: 119,729–121,797 ft</title><rect x="335.7" y="34" width="5.6" height="30" fill="var(--accent)"/><text x="338.5" y="80" text-anchor="middle" class="val">10</text></g><line x1="10.0" x2="10.0" y1="86" y2="92" stroke="var(--muted)"/><text x="10.0" y="104" text-anchor="middle" class="axis">0 mi</text><line x1="81.8" x2="81.8" y1="86" y2="92" stroke="var(--muted)"/><text x="81.8" y="104" text-anchor="middle" class="axis">5 mi</text><line x1="153.6" x2="153.6" y1="86" y2="92" stroke="var(--muted)"/><text x="153.6" y="104" text-anchor="middle" class="axis">10 mi</text><line x1="225.4" x2="225.4" y1="86" y2="92" stroke="var(--muted)"/><text x="225.4" y="104" text-anchor="middle" class="axis">15 mi</text><line x1="297.2" x2="297.2" y1="86" y2="92" stroke="var(--muted)"/><text x="297.2" y="104" text-anchor="middle" class="axis">20 mi</text><text x="10" y="118" class="t-soft">Flint (station 0)</text><text x="350" y="118" text-anchor="end" class="t-soft">Corunna (121,797 ft)</text></svg><div class="fsrc">Stations from the land table.<sup class="ref"><a id="r1-15" href="#n1">[1]</a><a id="r2-2" href="#n2">[2]</a></sup> Why only these stretches need purchase is not stated; see note.<sup class="ref"><a id="r5-2" href="#n5">[5]</a></sup></div></figure>
 
-<section>
-  <h2>Grades and cross sections</h2>
-  <p class="sub">Cross sections were cut every 100 ft from station 162+11.8 to about station 235+22, roughly 7,310 ft and 74 sections. The authors chose the stretch for practice.</p>
-  <div class="two">
-    <div class="panel"><h3>Design assumptions</h3>
-      <div class="scroll"><table style="min-width:0">
+<h3 id="land-table-recomputed">Land table, recomputed</h3>
+<p>The table gives a 60 ft right of way, so area should equal length × 60 ft, and acres should equal square feet ÷ 43,560. Every row was rechecked <span class="tag tag-derived" title="Derived: arithmetic on reported figures">D</span>.<sup class="ref"><a id="r3-2" href="#n3">[3]</a></sup></p>
+<figure><figcaption><b>Figure 4. Acres per segment: as printed and recomputed</b>Acres should equal length × 60 ft ÷ 43,560. Rows 4, 5 and 9 differ from the arithmetic by more than 0.3 acre.</figcaption><div class="legend"><span><i style="background:var(--s1)"></i>Acres as printed in the thesis</span><span><i style="background:var(--accent)"></i>Recomputed from length × 60 ft</span></div><svg viewBox="0 0 360 370" role="img" aria-label="Paired bars comparing acres stated in the thesis with recomputed acres per segment"><line x1="58.0" x2="58.0" y1="4" y2="344" stroke="var(--rule)"/><text x="58.0" y="360" text-anchor="middle" class="axis">0 ac</text><line x1="108.0" x2="108.0" y1="4" y2="344" stroke="var(--rule)"/><text x="108.0" y="360" text-anchor="middle" class="axis">2 ac</text><line x1="158.0" x2="158.0" y1="4" y2="344" stroke="var(--rule)"/><text x="158.0" y="360" text-anchor="middle" class="axis">4 ac</text><line x1="208.0" x2="208.0" y1="4" y2="344" stroke="var(--rule)"/><text x="208.0" y="360" text-anchor="middle" class="axis">6 ac</text><line x1="258.0" x2="258.0" y1="4" y2="344" stroke="var(--rule)"/><text x="258.0" y="360" text-anchor="middle" class="axis">8 ac</text><line x1="308.0" x2="308.0" y1="4" y2="344" stroke="var(--rule)"/><text x="308.0" y="360" text-anchor="middle" class="axis">10 ac</text><g tabindex="0" data-tip="Segment 1: printed 1.835, recomputed 1.826 acres"><title>Segment 1: printed 1.835, recomputed 1.826 acres</title><text x="52" y="24" text-anchor="end" class="lbl">Seg 1</text><rect x="58" y="6" width="45.9" height="12" fill="var(--s1)"/><rect x="58" y="20" width="45.7" height="12" fill="var(--accent)"/><text x="107.9" y="16" class="val">1.835</text><text x="107.7" y="30" class="val">1.826</text></g><g tabindex="0" data-tip="Segment 2: printed 1.895, recomputed 1.893 acres"><title>Segment 2: printed 1.895, recomputed 1.893 acres</title><text x="52" y="58" text-anchor="end" class="lbl">Seg 2</text><rect x="58" y="40" width="47.4" height="12" fill="var(--s1)"/><rect x="58" y="54" width="47.3" height="12" fill="var(--accent)"/><text x="109.4" y="50" class="val">1.895</text><text x="109.3" y="64" class="val">1.893</text></g><g tabindex="0" data-tip="Segment 3: printed 4.440, recomputed 4.427 acres"><title>Segment 3: printed 4.440, recomputed 4.427 acres</title><text x="52" y="92" text-anchor="end" class="lbl">Seg 3</text><rect x="58" y="74" width="111.0" height="12" fill="var(--s1)"/><rect x="58" y="88" width="110.7" height="12" fill="var(--accent)"/><text x="173.0" y="84" class="val">4.440</text><text x="172.7" y="98" class="val">4.427</text></g><g tabindex="0" data-tip="Segment 4: printed 3.380, recomputed 3.030 acres"><title>Segment 4: printed 3.380, recomputed 3.030 acres</title><text x="52" y="126" text-anchor="end" class="lbl">Seg 4</text><rect x="58" y="108" width="84.5" height="12" fill="var(--s1)"/><rect x="58" y="122" width="75.8" height="12" fill="var(--accent)"/><text x="146.5" y="118" class="val">3.380</text><text x="137.8" y="132" class="val">3.030</text></g><g tabindex="0" data-tip="Segment 5: printed 2.488, recomputed 2.314 acres"><title>Segment 5: printed 2.488, recomputed 2.314 acres</title><text x="52" y="160" text-anchor="end" class="lbl">Seg 5</text><rect x="58" y="142" width="62.2" height="12" fill="var(--s1)"/><rect x="58" y="156" width="57.9" height="12" fill="var(--accent)"/><text x="124.2" y="152" class="val">2.488</text><text x="119.9" y="166" class="val">2.314</text></g><g tabindex="0" data-tip="Segment 6: printed 7.175, recomputed 7.163 acres"><title>Segment 6: printed 7.175, recomputed 7.163 acres</title><text x="52" y="194" text-anchor="end" class="lbl">Seg 6</text><rect x="58" y="176" width="179.4" height="12" fill="var(--s1)"/><rect x="58" y="190" width="179.1" height="12" fill="var(--accent)"/><text x="241.4" y="186" class="val">7.175</text><text x="241.1" y="200" class="val">7.163</text></g><g tabindex="0" data-tip="Segment 7: printed 1.340, recomputed 1.340 acres"><title>Segment 7: printed 1.340, recomputed 1.340 acres</title><text x="52" y="228" text-anchor="end" class="lbl">Seg 7</text><rect x="58" y="210" width="33.5" height="12" fill="var(--s1)"/><rect x="58" y="224" width="33.5" height="12" fill="var(--accent)"/><text x="95.5" y="220" class="val">1.340</text><text x="95.5" y="234" class="val">1.340</text></g><g tabindex="0" data-tip="Segment 8: printed 9.950, recomputed 9.917 acres"><title>Segment 8: printed 9.950, recomputed 9.917 acres</title><text x="52" y="262" text-anchor="end" class="lbl">Seg 8</text><rect x="58" y="244" width="248.7" height="12" fill="var(--s1)"/><rect x="58" y="258" width="247.9" height="12" fill="var(--accent)"/><text x="310.8" y="254" class="val">9.950</text><text x="309.9" y="268" class="val">9.917</text></g><g tabindex="0" data-tip="Segment 9: printed 2.950, recomputed 2.119 acres"><title>Segment 9: printed 2.950, recomputed 2.119 acres</title><text x="52" y="296" text-anchor="end" class="lbl">Seg 9</text><rect x="58" y="278" width="73.8" height="12" fill="var(--s1)"/><rect x="58" y="292" width="53.0" height="12" fill="var(--accent)"/><text x="135.8" y="288" class="val">2.950</text><text x="115.0" y="302" class="val">2.119</text></g><g tabindex="0" data-tip="Segment 10: printed 2.850, recomputed 2.848 acres"><title>Segment 10: printed 2.850, recomputed 2.848 acres</title><text x="52" y="330" text-anchor="end" class="lbl">Seg 10</text><rect x="58" y="312" width="71.3" height="12" fill="var(--s1)"/><rect x="58" y="326" width="71.2" height="12" fill="var(--accent)"/><text x="133.2" y="322" class="val">2.850</text><text x="133.2" y="336" class="val">2.848</text></g></svg><div class="fsrc">Recomputed <span class="tag tag-derived" title="Derived: arithmetic on reported figures">D</span> from the printed segment lengths.<sup class="ref"><a id="r3-3" href="#n3">[3]</a></sup></div></figure>
+
+<div class="tbl"><table class="wikitable"><thead><tr><th class="l">Seg</th><th class="n">From (ft)</th><th class="n">To (ft)</th><th class="n">Length (ft)</th><th class="n">Sq ft printed</th><th class="n">Sq ft = L×60</th><th class="n">Acres printed</th><th class="n">Acres recomputed</th><th class="n">Diff (ac)</th></tr></thead><tbody><tr><td class="l">1</td><td class="n">1,016</td><td class="n">2,342</td><td class="n">1,326</td><td class="n">79,560</td><td class="n">79,560</td><td class="n">1.835</td><td class="n">1.826</td><td class="n">+0.009</td></tr><tr><td class="l">2</td><td class="n">5,600</td><td class="n">6,974.8</td><td class="n">1,374</td><td class="n">82,480</td><td class="n">82,440</td><td class="n">1.895</td><td class="n">1.893</td><td class="n">+0.002</td></tr><tr><td class="l">3</td><td class="n">25,782</td><td class="n">28,996</td><td class="n">3,214</td><td class="n">192,840</td><td class="n">192,840</td><td class="n">4.440</td><td class="n">4.427</td><td class="n">+0.013</td></tr><tr><td class="l">4</td><td class="n">48,478</td><td class="n">50,678</td><td class="n">2,200</td><td class="n">132,000</td><td class="n">132,000</td><td class="n">3.380</td><td class="n">3.030</td><td class="n flag">+0.350</td></tr><tr><td class="l">5</td><td class="n">66,480</td><td class="n">68,160</td><td class="n">1,680</td><td class="n">100,800</td><td class="n">100,800</td><td class="n">2.488</td><td class="n">2.314</td><td class="n">+0.174</td></tr><tr><td class="l">6</td><td class="n">72,780</td><td class="n">77,980</td><td class="n">5,200</td><td class="n">312,000</td><td class="n">312,000</td><td class="n">7.175</td><td class="n">7.163</td><td class="n">+0.012</td></tr><tr><td class="l">7</td><td class="n">82,577</td><td class="n">83,550</td><td class="n">973</td><td class="n">58,380</td><td class="n">58,380</td><td class="n">1.340</td><td class="n">1.340</td><td class="n">-0.000</td></tr><tr><td class="l">8</td><td class="n">96,000</td><td class="n">103,200</td><td class="n">7,200</td><td class="n">432,000</td><td class="n">432,000</td><td class="n">9.950</td><td class="n">9.917</td><td class="n">+0.033</td></tr><tr><td class="l">9</td><td class="n">115,215.5</td><td class="n">116,754</td><td class="n">1,538.5</td><td class="n flag">91,230</td><td class="n">92,310</td><td class="n">2.950</td><td class="n">2.119</td><td class="n flag">+0.831</td></tr><tr><td class="l">10</td><td class="n">119,729</td><td class="n">121,797</td><td class="n">2,068</td><td class="n">124,080</td><td class="n">124,080</td><td class="n">2.850</td><td class="n">2.848</td><td class="n">+0.002</td></tr><tr class="tot"><td class="l">Total</td><td></td><td></td><td class="n">26,773.5</td><td class="n">1,605,370</td><td class="n">1,606,410</td><td class="n">38.303</td><td class="n">36.878</td><td class="n">+1.425</td></tr></tbody></table></div>
+<p>Three rows (4, 5 and 9) differ by more than 0.3 acre from the arithmetic, and row 9's printed square footage (91,230) does not equal 1,538.5 × 60 (92,310). The scan is typed and partly blurred, so some of this may be transcription. The printed total of 38.303 acres is the sum of the printed acres column, so it carries the same errors. Recomputed, the purchase is about 36.9 acres over 26,774 ft (5.07 mi) <span class="tag tag-derived" title="Derived: arithmetic on reported figures">D</span>.<sup class="ref"><a id="r3-4" href="#n3">[3]</a></sup></p>
+
+<h2 id="grades-and-cross-sections">Grades and cross sections</h2>
+<p>Cross sections were cut every 100 ft from station 162+11.8 to about station 235+22, roughly 7,310 ft and 74 sections. The authors chose the stretch for practice.<sup class="ref"><a id="r1-16" href="#n1">[1]</a></sup></p>
+<h3 id="design-assumptions">Design assumptions</h3>
+<div class="tbl"><table class="wikitable txt">
         <tbody>
-          <tr><td>Roadbed width</td><td class="n">16 ft</td></tr>
-          <tr><td>Side slope</td><td class="n">1½ : 1</td></tr>
-          <tr><td>Design maximum grade</td><td class="n">4%</td></tr>
-          <tr><td>Maximum grade reached here</td><td class="n">3.5%</td></tr>
-          <tr><td>Line position</td><td class="n">south side of highway</td></tr>
+          <tr><td class="l">Roadbed width</td><td class="n">16 ft</td></tr>
+          <tr><td class="l">Side slope</td><td class="n">1½ : 1</td></tr>
+          <tr><td class="l">Design maximum grade</td><td class="n">4%</td></tr>
+          <tr><td class="l">Maximum grade reached here</td><td class="n">3.5%</td></tr>
+          <tr><td class="l">Line position</td><td class="n">south side of highway</td></tr>
         </tbody></table></div>
-      <p style="margin:12px 0 0">At station 220+90 a road crosses under the line. The road is at elevation 112.50 ft and the grade at 125 ft, a 12.5 ft gap. Cutting the road down about 3 ft gives roughly 15 ft of clearance for loads passing under the line (my arithmetic; the thesis says only that headroom is sufficient).</p></div>
-    <div class="panel"><h3>Grade sequence on this stretch</h3>
-      <svg id="grades" viewBox="0 0 440 260" role="img" aria-label="Bar chart of the six grade segments in order, with the 4 percent cap marked"></svg>
-      <p style="font-size:13px;color:var(--muted);margin:8px 0 0">Shown in the order the thesis lists them. Station breakpoints between grades are not given, so bar widths carry no length.</p></div>
-  </div>
-</section>
+<p>At station 220+90 a road crosses under the line. The road is at elevation 112.50 ft and the grade at 125 ft, a 12.5 ft gap. Cutting the road down about 3 ft gives roughly 15 ft of clearance for loads passing under the line <span class="tag tag-derived" title="Derived: arithmetic on reported figures">D</span>; the thesis says only that headroom is sufficient.<sup class="ref"><a id="r1-17" href="#n1">[1]</a></sup></p>
+<figure><figcaption><b>Figure 5. Grade sequence on the cross-section stretch</b>The six grades in the order the thesis lists them, against the 4% design cap. Station breakpoints between grades are not given, so bar widths carry no length.</figcaption><svg viewBox="0 0 360 225" role="img" aria-label="Bar chart of the six grade segments in order, with the 4 percent cap marked"><line x1="36" x2="352" y1="194.0" y2="194.0" stroke="var(--rule)"/><text x="30" y="198.0" text-anchor="end" class="axis">0%</text><line x1="36" x2="352" y1="156.2" y2="156.2" stroke="var(--rule)"/><text x="30" y="160.2" text-anchor="end" class="axis">1%</text><line x1="36" x2="352" y1="118.4" y2="118.4" stroke="var(--rule)"/><text x="30" y="122.4" text-anchor="end" class="axis">2%</text><line x1="36" x2="352" y1="80.7" y2="80.7" stroke="var(--rule)"/><text x="30" y="84.7" text-anchor="end" class="axis">3%</text><line x1="36" x2="352" y1="42.9" y2="42.9" stroke="var(--rule)"/><text x="30" y="46.9" text-anchor="end" class="axis">4%</text><line x1="36" x2="352" y1="42.9" y2="42.9" stroke="var(--hot)" stroke-width="2" stroke-dasharray="6 4"/><text x="350" y="36.9" text-anchor="end" style="fill:var(--hot)">4% design cap</text><rect x="46" y="193.6" width="38" height="0.4" fill="var(--accent)"/><text x="65" y="187.6" text-anchor="middle" class="val">0.0118%</text><text x="65" y="212" text-anchor="middle" class="axis">#1</text><rect x="97" y="191" width="38" height="3" fill="var(--s1)"/><text x="116" y="185.0" text-anchor="middle" class="val">level</text><text x="116" y="212" text-anchor="middle" class="axis">#2</text><rect x="148" y="127.9" width="38" height="66.1" fill="var(--accent)"/><text x="167" y="121.9" text-anchor="middle" class="val">1.75%</text><text x="167" y="212" text-anchor="middle" class="axis">#3</text><rect x="199" y="191" width="38" height="3" fill="var(--s1)"/><text x="218" y="185.0" text-anchor="middle" class="val">level</text><text x="218" y="212" text-anchor="middle" class="axis">#4</text><rect x="250" y="61.8" width="38" height="132.2" fill="var(--accent)"/><text x="269" y="55.8" text-anchor="middle" class="val">3.50%</text><text x="269" y="212" text-anchor="middle" class="axis">#5</text><rect x="301" y="191" width="38" height="3" fill="var(--s1)"/><text x="320" y="185.0" text-anchor="middle" class="val">level</text><text x="320" y="212" text-anchor="middle" class="axis">#6</text></svg><div class="fsrc">Holihan and Ulbright (1916).<sup class="ref"><a id="r1-18" href="#n1">[1]</a></sup></div></figure>
 
-<section>
-  <h2>What the thesis does not contain</h2>
-  <p class="sub">You asked for ridership, operations, income and costs. The scan has none of these, and I have not substituted estimates.</p>
-  <div class="gap">
-    <b>Not in the scan</b>
-    <ul>
-      <li>Ridership or traffic forecasts</li>
-      <li>Fares, revenue or income</li>
-      <li>Construction or land prices</li>
-      <li>Operating costs and expenses</li>
-      <li>Headways, schedules, running times</li>
-      <li>Equipment, power supply, car counts</li>
-      <li>Earthwork volumes from the cross sections</li>
-      <li>Financing or franchise terms</li>
-    </ul>
-  </div>
-  <p>The only costs implied are physical: acres to purchase, 16 ft roadbed, grade and clearance limits. Earthwork quantities would come from the cross-section notes, which are in the supplement and not in the scan. The thesis states it covers a preliminary survey only, so economics were outside its scope.</p>
-</section>
 
-<footer>
-  <ol>
-    <li>Station 121,797 ft ÷ 5,280 = 23.07 mi, taken from the end of the last land-table row. The thesis text does not state total length, and the table positions are OCR-read.</li>
-    <li>Recomputed from the printed segment lengths: 26,773.5 ft × 60 ft = 1,606,410 sq ft ÷ 43,560 = 36.9 acres. The printed square-foot column sums to 1,605,370. The printed total of 38.303 acres is the sum of the printed acres column.</li>
-    <li>The back-of-book pocket is noted on the scan as "2 Maps &amp; 1 Suppl." and is not digitized in this file.</li>
-    <li>Inference, not stated by the authors: the ten segments total about 5 mi of a 23 mi line, and the text says the line follows highways where practical.</li>
-  </ol>
-  <p style="margin-top:12px">Source: Glen G. Holihan and R. A. Ulbright, <i>The Flint-Corunna Interurban R.R.</i>, thesis, Michigan Agricultural College, June 1916. Digitized by Google from Michigan State University; public domain in the United States. HathiTrust: https://hdl.handle.net/2027/msu.31293031781952. Text read from a typed, partly blurred scan, so individual figures may be misread.</p>
-</footer>
-</div>
-
-<script>
-(function(){
-  var NS='http://www.w3.org/2000/svg';
-  function el(p,n,a,t){var e=document.createElementNS(NS,n);for(var k in a){e.setAttribute(k,a[k])}if(t!=null)e.textContent=t;p.appendChild(e);return e}
-  // [from ft, to ft, length ft, thesis sq ft, thesis acres]
-  var R=[[1016,2342,1326,79560,1.835],[5600,6974.8,1374,82480,1.895],[25782,28996,3214,192840,4.440],[48478,50678,2200,132000,3.380],[66480,68160,1680,100800,2.488],[72780,77980,5200,312000,7.175],[82577,83550,973,58380,1.340],[96000,103200,7200,432000,9.950],[115215.5,116754,1538.5,91230,2.950],[119729,121797,2068,124080,2.850]];
-  function f(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
-
-  // population chart
-  var pop=[['Flushing',1000,'a'],['New Lothrop',450,'a'],['Swartz Creek + Otterburn (combined)',350,'s'],['Juddsville',50,'a']];
-  var s=document.getElementById('popchart');
-  pop.forEach(function(d,i){var y=14+i*42,w=d[1]/1000*480;
-    el(s,'text',{x:250,y:y+19,'text-anchor':'end',class:'lab'},d[0]);
-    el(s,'rect',{x:260,y:y,width:w,height:28,fill:d[2]=='a'?'var(--accent)':'var(--slate)'});
-    el(s,'text',{x:268+w,y:y+19,class:'t'},f(d[1]));});
-  el(s,'text',{x:260,y:186},'Rust: Flushing route · Blue: Southern route · census 1910 and text estimates');
-  s.setAttribute('viewBox','0 0 900 200');
-
-  // strip chart
-  s=document.getElementById('strip');var X0=30,W=840,MAX=125000;
-  function sx(v){return X0+v*W/MAX}
-  el(s,'rect',{x:X0,y:52,width:W*121797/MAX,height:6,fill:'var(--rule)'});
-  R.forEach(function(r,i){el(s,'rect',{x:sx(r[0]),y:40,width:Math.max(3,sx(r[1])-sx(r[0])),height:30,fill:'var(--accent)'});
-    el(s,'text',{x:(sx(r[0])+sx(r[1]))/2,y:32,'text-anchor':'middle',class:'t'},String(i+1));});
-  for(var m=0;m<=23;m+=5){var x=sx(m*5280);el(s,'line',{x1:x,x2:x,y1:76,y2:84,stroke:'var(--muted)'});el(s,'text',{x:x,y:98,'text-anchor':'middle'},m+' mi')}
-  el(s,'text',{x:X0,y:120},'Flint (station 0)');el(s,'text',{x:X0+W,y:120,'text-anchor':'end'},'Corunna (station 121,797 ft)');
-
-  // acres chart
-  s=document.getElementById('acres');var LX=70,BW=700;
-  for(var a=0;a<=10;a+=2){var gx=LX+a/10*BW;el(s,'line',{x1:gx,x2:gx,y1:6,y2:366,stroke:'var(--rule)'});el(s,'text',{x:gx,y:386,'text-anchor':'middle'},a+' ac')}
-  R.forEach(function(r,i){var y=10+i*36,calc=r[2]*60/43560;
-    el(s,'text',{x:LX-8,y:y+20,'text-anchor':'end',class:'lab'},'Seg '+(i+1));
-    el(s,'rect',{x:LX,y:y,width:r[4]/10*BW,height:13,fill:'var(--slate)'});
-    el(s,'rect',{x:LX,y:y+15,width:calc/10*BW,height:13,fill:'var(--accent)'});
-    el(s,'text',{x:LX+r[4]/10*BW+6,y:y+11,class:'t'},f(r[4],3));
-    el(s,'text',{x:LX+calc/10*BW+6,y:y+26,class:'t'},f(calc,3));});
-
-  // land table
-  var t=document.getElementById('landtbl'),h='<thead><tr><th>Seg</th><th class="n">From (ft)</th><th class="n">To (ft)</th><th class="n">Length (ft)</th><th class="n">Sq ft printed</th><th class="n">Sq ft = L×60</th><th class="n">Acres printed</th><th class="n">Acres recomputed</th><th class="n">Diff (ac)</th></tr></thead><tbody>';
-  var tl=0,tp=0,tc=0,ta=0,tr=0;
-  R.forEach(function(r,i){var sq=r[2]*60,ac=sq/43560,d=r[4]-ac,bad=Math.abs(d)>0.3||Math.abs(r[3]-sq)>100;
-    tl+=r[2];tp+=r[3];tc+=sq;ta+=r[4];tr+=ac;
-    h+='<tr><td>'+(i+1)+'</td><td class="n">'+f(r[0],r[0]%1?1:0)+'</td><td class="n">'+f(r[1],r[1]%1?1:0)+'</td><td class="n">'+f(r[2],r[2]%1?1:0)+'</td><td class="n'+(Math.abs(r[3]-sq)>100?' flag':'')+'">'+f(r[3])+'</td><td class="n">'+f(sq)+'</td><td class="n">'+f(r[4],3)+'</td><td class="n">'+f(ac,3)+'</td><td class="n'+(bad?' flag':'')+'">'+(d>=0?'+':'')+f(d,3)+'</td></tr>';});
-  h+='<tr class="tot"><td>Total</td><td></td><td></td><td class="n">'+f(tl,1)+'</td><td class="n">'+f(tp)+'</td><td class="n">'+f(tc)+'</td><td class="n">'+f(ta,3)+'</td><td class="n">'+f(tr,3)+'</td><td class="n">+'+f(ta-tr,3)+'</td></tr></tbody>';
-  t.innerHTML=h;
-
-  // grades chart
-  s=document.getElementById('grades');var G=[0.0118,0,1.75,0,3.5,0],GY=30,GH=190;
-  function gy(v){return GY+GH-v/4.5*GH}
-  for(var g=0;g<=4;g++){el(s,'line',{x1:44,x2:430,y1:gy(g),y2:gy(g),stroke:'var(--rule)'});el(s,'text',{x:38,y:gy(g)+4,'text-anchor':'end'},g+'%')}
-  el(s,'line',{x1:44,x2:430,y1:gy(4),y2:gy(4),stroke:'var(--warn)','stroke-width':2,'stroke-dasharray':'6 4'});
-  el(s,'text',{x:428,y:gy(4)-6,'text-anchor':'end',style:'fill:var(--warn)'},'4% design cap');
-  G.forEach(function(v,i){var x=56+i*62;
-    if(v>0)el(s,'rect',{x:x,y:gy(v),width:46,height:GY+GH-gy(v),fill:'var(--accent)'});
-    else el(s,'rect',{x:x,y:GY+GH-3,width:46,height:3,fill:'var(--slate)'});
-    el(s,'text',{x:x+23,y:(v>0?gy(v):GY+GH-3)-6,'text-anchor':'middle',class:'t'},v===0?'level':f(v,v<1?4:2)+'%');
-    el(s,'text',{x:x+23,y:GY+GH+18,'text-anchor':'middle'},'#'+(i+1));});
-})();
-</script>
-
-</body></html>
+<h2 id="conflicts-and-open-points">Conflicts and open points</h2>
+<h3 id="what-the-thesis-does-not-contain">What the thesis does not contain</h3>
+<p>The scan has no ridership, operating, revenue or cost figures, and none have been substituted by estimates. Missing are:</p>
+<ul>
+<li>Ridership or traffic forecasts</li>
+<li>Fares, revenue or income</li>
+<li>Construction or land prices</li>
+<li>Operating costs and expenses</li>
+<li>Headways, schedules, running times</li>
+<li>Equipment, power supply, car counts</li>
+<li>Earthwork volumes from the cross sections</li>
+<li>Financing or franchise terms</li>
+</ul>
+<p>The only costs implied are physical: acres to purchase, a 16 ft roadbed, and grade and clearance limits. Earthwork quantities would come from the cross-section notes, which are in the supplement and not in the scan.<sup class="ref"><a id="r1-19" href="#n1">[1]</a><a id="r4-3" href="#n4">[4]</a></sup></p>
+<h3 id="discrepancies-in-the-source">Discrepancies in the source</h3>
+<ul>
+<li>Land table rows 4, 5 and 9 do not match length × 60 ft; the printed total (38.303 acres) inherits the errors.<sup class="ref"><a id="r3-5" href="#n3">[3]</a></sup></li>
+<li>Total line length is not stated in the text; 23.07 mi is derived from the last land-table station.<sup class="ref"><a id="r2-3" href="#n2">[2]</a></sup></li>
+<li>Flint River elevation at Flushing was recorded during a flood after a dam failure.<sup class="ref"><a id="r1-20" href="#n1">[1]</a></sup></li>
+</ul>
+<h2 id="see-also">See also</h2><ul><li><a class="rh" data-id="iowa-traction" href="iowa-traction.html">Iowa Traction Railway</a> — a Midwestern electric interurban that was built and still runs</li><li><a class="rh" data-id="petaluma-santa-rosa" href="petaluma-santa-rosa.html">Petaluma and Santa Rosa Railway</a> — an electric interurban of the same era, with its operating figures</li><li><a class="rh" data-id="cuban-railroads" href="cuban-railroads.html">Cuban railroads, 1901</a> — another article built on a single primary report</li></ul><h2 id="references">References</h2><ol class="notes"><li id="n1" value="1">Glen G. Holihan and R. A. Ulbright, <i>The Flint-Corunna Interurban R.R.</i>, thesis, Michigan Agricultural College, June 1916. Digitized by Google from Michigan State University; public domain in the United States. HathiTrust: <a href="https://hdl.handle.net/2027/msu.31293031781952">https://hdl.handle.net/2027/msu.31293031781952</a>. Text read from a typed, partly blurred scan, so individual figures may be misread.<span class="backrefs">↑ <a href="#r1-1">a</a> <a href="#r1-2">b</a> <a href="#r1-3">c</a> <a href="#r1-4">d</a> <a href="#r1-5">e</a> <a href="#r1-6">f</a> <a href="#r1-7">g</a> <a href="#r1-8">h</a> <a href="#r1-9">i</a> <a href="#r1-10">j</a> <a href="#r1-11">k</a> <a href="#r1-12">l</a> <a href="#r1-13">m</a> <a href="#r1-14">n</a> <a href="#r1-15">o</a> <a href="#r1-16">p</a> <a href="#r1-17">q</a> <a href="#r1-18">r</a> <a href="#r1-19">s</a> <a href="#r1-20">t</a></span></li><li id="n2" value="2">Station 121,797 ft ÷ 5,280 = 23.07 mi, taken from the end of the last land-table row. The thesis text does not state total length, and the table positions are OCR-read.<span class="backrefs">↑ <a href="#r2-1">a</a> <a href="#r2-2">b</a> <a href="#r2-3">c</a></span></li><li id="n3" value="3">Recomputed from the printed segment lengths: 26,773.5 ft × 60 ft = 1,606,410 sq ft ÷ 43,560 = 36.9 acres. The printed square-foot column sums to 1,605,370. The printed total of 38.303 acres is the sum of the printed acres column.<span class="backrefs">↑ <a href="#r3-1">a</a> <a href="#r3-2">b</a> <a href="#r3-3">c</a> <a href="#r3-4">d</a> <a href="#r3-5">e</a></span></li><li id="n4" value="4">The back-of-book pocket is noted on the scan as "2 Maps &amp; 1 Suppl." and is not digitized in this file.<span class="backrefs">↑ <a href="#r4-1">a</a> <a href="#r4-2">b</a> <a href="#r4-3">c</a></span></li><li id="n5" value="5">Inference, not stated by the authors: the ten segments total about 5 mi of a 23 mi line, and the text says the line follows highways where practical.<span class="backrefs">↑ <a href="#r5-1">a</a> <a href="#r5-2">b</a></span></li></ol><p class="tagkey">Source tags: <span class="tag tag-reported">R</span> reported in the source · <span class="tag tag-derived">D</span> derived by arithmetic · <span class="tag tag-sec">S</span> secondary source · <span class="tag tag-inf">I</span> inferred · <span class="tag tag-est">E</span> estimated.</p><footer>Originally prepared from the HathiTrust scan; converted to encyclopedia format Dec 5, 2026. Figures are tagged reported or derived.</footer>
+</div><div id="tip" role="status"></div><script src="../wiki/wiki.js"></script></body></html>

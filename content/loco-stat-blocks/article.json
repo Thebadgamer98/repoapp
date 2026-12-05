@@ -1,0 +1,85 @@
+{
+ "id": "loco-stat-blocks",
+ "title": "Comparison of locomotive and railcar types",
+ "shortDesc": "Specs, modelled speed and costs of 11 rail vehicles",
+ "kicker": "Railway History · Vehicle data",
+ "blurb": "Steam, diesel, EMU, light rail and tram: specifications, modelled acceleration and stop spacing, and capital costs.",
+ "region": "Reference",
+ "era": "1941–present",
+ "kind": "Comparison",
+ "tags": [
+  "locomotives",
+  "specs",
+  "costs",
+  "stop spacing"
+ ],
+ "categories": [
+  "Lists and comparisons",
+  "Locomotives",
+  "Multiple units",
+  "Light rail vehicles"
+ ],
+ "spatial": false,
+ "coords": null,
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "Modelled schedule speed against distance between stops for four electric vehicles. The N700 Shinkansen keeps gaining speed out to 64 km spacing; the S200 light-rail vehicle levels off by about 8 km.",
+  "alt": "Line chart with four rising curves. The N700 line climbs steeply to about 217 km/h at 64 km stop spacing. The KISS line levels near 150 km/h, the E235 near 116 km/h and the S200 near 95 km/h."
+ },
+ "related": [
+  "british-ra-matrix",
+  "iowa-traction",
+  "sf-street-railway"
+ ],
+ "see_also": [
+  {
+   "id": "british-ra-matrix",
+   "title": "British locomotive route availability",
+   "note": "British classes ranked by route availability, power and running cost"
+  }
+ ],
+ "infobox": {
+  "title": "Locomotive and railcar types",
+  "sub": "Comparison list",
+  "rows": [
+   [
+    "Vehicles",
+    "11: 2 steam, 4 diesel, 3 EMU, 1 LRV, 1 tram"
+   ],
+   [
+    "Countries",
+    "United States, Japan, United Kingdom; KISS in Europe and California"
+   ],
+   [
+    "Built",
+    "1941 (Big Boy) to present"
+   ],
+   [
+    "#",
+    "Headline figures"
+   ],
+   [
+    "Model check",
+    "N700 to 270 km/h: 182 s modelled vs. about 180 s reported {{D}}"
+   ],
+   [
+    "Capital cost",
+    "$5.0 M (S200) to $23.5 M (Charger B+AC) per vehicle, 2025 dollars {{D}}"
+   ],
+   [
+    "Fastest",
+    "N700: 285 km/h Tokaido, 300 km/h Sanyo {{R}}"
+   ],
+   [
+    "Stop spacing",
+    "KISS ≥10.2 km for 70% of top speed {{D}}"
+   ]
+  ]
+ },
+ "footer": "Originally prepared Nov 22, 2026 from Wikipedia vehicle pages; converted to encyclopedia format Dec 5, 2026.",
+ "drop_ok": [
+  "54",
+  "109",
+  "163"
+ ]
+}

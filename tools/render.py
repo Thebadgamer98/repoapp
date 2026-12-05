@@ -10,12 +10,19 @@ Authoring DSL used in body.html
   {{figure:fig1}} {{table:t1}}      fragments from content/<id>/figures|tables
   <h2>/<h3> without ids; ids and the contents box are generated
 
+article.json "shortDesc": Wikipedia-style one-liner under the title (<= 60 chars, no full stop).
+article.json "coords" {"lat","lon"} and "places" [{"name","lat","lon","section"}]: map pins (Gameplan 2).
+  Non-spatial articles (lists, comparisons) set "coords": null and "spatial": false.
+article.json "merged_from": ["legacy-id", ...]: legacy pages folded into this article. check.py
+  checks their numbers too, and tools/merge.py drops them from catalog.json (their page becomes a redirect).
+
 article.json "leadImage": {"file": "lead.svg", "caption": "...", "alt": "..."}
   Required for every converted article (tools/check.py fails without it).
   file is relative to content/<id>/. An .svg is inlined at the top of the infobox
   (so it follows the light/dark CSS variables) and also written standalone to
   assets/lead/<id>.svg; .png/.jpg/.webp files are copied to assets/lead/.
-  Feed thumbnails (assets/lead/<id>.png and <id>-dark.png) come from tools/thumbs.py.
+  Feed thumbnails (assets/lead/<id>.png, <id>-dark.png) and Featured-card heroes
+  (<id>-hero.jpg, <id>-hero-dark.jpg) come from tools/thumbs.py.
 """
 import html, json, re, sys
 from pathlib import Path
@@ -67,9 +74,10 @@ def lead_image(id_, a, d):
     cap = li.get("caption", "")
     block = f'<div class="ib-img">{media}<div class="ib-cap">{cap}</div></div>'
     entry = {"file": file, "caption": html.unescape(re.sub(r"<[^>]+>", "", cap)), "alt": li.get("alt", "")}
-    for k, suffix in (("thumb", ""), ("thumbDark", "-dark")):
-        if (out_dir / f"{id_}{suffix}.png").exists():
-            entry[k] = f"lead/{id_}{suffix}.png"
+    for k, name in (("thumb", f"{id_}.png"), ("thumbDark", f"{id_}-dark.png"),
+                    ("hero", f"{id_}-hero.jpg"), ("heroDark", f"{id_}-hero-dark.jpg")):
+        if (out_dir / name).exists():
+            entry[k] = f"lead/{name}"
     return block, entry
 
 
@@ -149,13 +157,19 @@ def render(id_):
     rest = re.sub(r"\{\{r:([\d,]+)\}\}", refmark, rest)
     extra = re.sub(r"\{\{r:([\d,]+)\}\}", refmark, extra)
 
+    def lab(i):
+        s = ""
+        while i > 0:
+            i, r = divmod(i - 1, 26); s = chr(97 + r) + s
+        return s
+
     def note(n):
         k = occ.get(n, 0)
         if k == 1:
             back = f'<span class="backrefs"><a href="#r{n}-1" title="Back to text">↑</a></span>'
         else:
             back = '<span class="backrefs">↑ ' + " ".join(
-                f'<a href="#r{n}-{i}">{chr(96 + i)}</a>' for i in range(1, k + 1)) + "</span>"
+                f'<a href="#r{n}-{i}">{lab(i)}</a>' for i in range(1, k + 1)) + "</span>"
         return f'<li id="n{n}" value="{n}">{refs[n]}{back}</li>'
     notes = '<h2 id="references">References</h2><ol class="notes">' + "".join(note(n) for n in cited if n in refs) + "</ol>"
     if further:
@@ -257,7 +271,9 @@ def render(id_):
     entry = next((c for c in cat if c["id"] == id_), None)
     if entry is None:
         entry = {"id": id_}; cat.append(entry)
-    entry.update({k: a[k] for k in ("title", "blurb", "region", "era", "kind", "tags", "coords", "related", "categories") if k in a})
+    entry.update({k: a[k] for k in ("title", "shortDesc", "blurb", "region", "era", "kind", "tags", "coords", "places", "related", "categories") if k in a})
+    if a.get("coords") is None:
+        entry.pop("coords", None)  # non-spatial article: no map pin
     entry["sizeKb"] = len(page.encode()) // 1024
     entry["converted"] = True
     if lead_entry:
