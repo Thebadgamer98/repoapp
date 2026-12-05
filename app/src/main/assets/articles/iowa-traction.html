@@ -1,169 +1,175 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Iowa Traction Railway Report</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style>
-/* Layout: engineering-report format. Title block, findings first, then numbered figures set against a 760px reading column with wider tables and drawings that scroll inside their own frames. */
-:root {
-  --bg: #f0f3f3;
-  --panel: #e3e9ea;
-  --ink: #14212b;
-  --ink-soft: #46586a;
-  --rule: #b9c5c9;
-  --accent: #1d5c8d;      /* Westinghouse blue: structure, links */
-  --hot: #d9581f;         /* locomotive orange: active/emphasis in data */
-  --good: #2f7d5b;
-  --on-acc: #ffffff;
-  --font-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
-  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f1a21; --panel: #17252e; --ink: #e6ecef; --ink-soft: #9fb1bd;
-    --rule: #2b3d48; --accent: #6db2e3; --hot: #f08a52; --good: #5fc29a; --on-acc: #0f1a21;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0f1a21; --panel: #17252e; --ink: #e6ecef; --ink-soft: #9fb1bd;
-  --rule: #2b3d48; --accent: #6db2e3; --hot: #f08a52; --good: #5fc29a; --on-acc: #0f1a21;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; }
-body {
-  background: var(--bg); color: var(--ink);
-  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
-  padding-block: 28px 64px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-.wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px; }
-.col { max-width: 700px; }
-h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.05; margin: 0; letter-spacing: 0.01em; }
-h1 { font-size: clamp(2.6rem, 9vw, 4.4rem); font-weight: 800; text-transform: uppercase; }
-h2 { font-size: clamp(1.8rem, 5vw, 2.4rem); font-weight: 800; text-transform: uppercase; border-top: 3px solid var(--ink); padding-top: 10px; }
-h3 { font-size: 1.35rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
-p { margin: 0 0 14px; }
-a { color: var(--accent); }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; }
-sup a { text-decoration: none; font-family: var(--font-mono); font-size: 0.72em; padding: 0 1px; }
-.label { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); }
-section { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
-.stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-
-/* title block */
-.titleblock { display: grid; grid-template-columns: 1fr; gap: 18px; }
-.tb-table { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border: 2px solid var(--ink); }
-.tb-table > div { padding: 8px 12px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); min-width: 0; }
-.tb-table b { display: block; font-weight: 500; font-size: 0.95rem; }
-.deck { font-size: 1.15rem; color: var(--ink-soft); max-width: 640px; }
-
-/* findings */
-.findings { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: f; }
-.findings li { display: grid; grid-template-columns: 2.2rem 1fr; gap: 10px; align-items: start; }
-.findings li::before { counter-increment: f; content: counter(f); font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; line-height: 1; color: var(--hot); }
-.findings li > div { min-width: 0; }
-
-/* tables */
-.tablewrap { overflow-x: auto; border: 1px solid var(--rule); background: var(--bg); }
-table { border-collapse: collapse; width: 100%; font-size: 0.92rem; min-width: 560px; }
-caption { text-align: left; padding: 10px 12px; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
-th, td { text-align: left; padding: 8px 12px; border-top: 1px solid var(--rule); vertical-align: top; }
-th { background: var(--panel); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
-td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
-tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--panel) 45%, transparent); }
-
-/* figures */
-figure { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-figcaption { font-size: 0.85rem; color: var(--ink-soft); max-width: 700px; }
-figcaption b { font-family: var(--font-mono); font-weight: 500; color: var(--ink); }
-.fig { overflow-x: auto; border: 1px solid var(--rule); background: var(--panel); padding: 8px; }
-.fig svg { display: block; width: 100%; height: auto; min-width: 640px; }
-.fig.narrow svg { min-width: 520px; }
-svg text { font-family: var(--font-mono); fill: var(--ink); font-size: 12px; }
-svg .t-soft { fill: var(--ink-soft); }
-svg .t-hot { fill: var(--hot); font-weight: 500; }
-svg .t-acc { fill: var(--accent); font-weight: 500; }
-svg .t-on { fill: var(--on-acc); font-size: 11px; }
-svg .t-dk { fill: #14212b; font-size: 11px; }
-svg .t-disp { font-family: var(--font-display); font-size: 17px; font-weight: 800; letter-spacing: 0.04em; }
-.s-ink { stroke: var(--ink); fill: none; }
-.s-rule { stroke: var(--rule); fill: none; }
-.s-hot { stroke: var(--hot); fill: none; }
-.s-acc { stroke: var(--accent); fill: none; }
-.f-ink { fill: var(--ink); } .f-hot { fill: var(--hot); } .f-acc { fill: var(--accent); }
-.f-panel { fill: var(--panel); } .f-bg { fill: var(--bg); } .f-rule { fill: var(--rule); } .f-good { fill: var(--good); }
-
-.callout { border-left: 4px solid var(--hot); background: var(--panel); padding: 12px 16px; }
-.callout p:last-child { margin-bottom: 0; }
-.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-.two > div { min-width: 0; }
-.note { font-size: 0.85rem; color: var(--ink-soft); }
-ol.sources { padding-left: 0; list-style: none; display: grid; gap: 8px; font-size: 0.88rem; margin: 0; }
-ol.sources li { display: grid; grid-template-columns: 2.4rem 1fr; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
-ol.sources li > span.n { font-family: var(--font-mono); color: var(--accent); }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iowa Traction Railway</title>
+<link rel="stylesheet" href="../wiki/wiki.css">
+<style>td.num, th.num{text-align: right; font-variant-numeric: tabular-nums; font-family: var(--font-mono);}
+.fig{overflow-x: auto; border: 1px solid var(--rule); background: var(--panel); padding: 8px;}
+.fig svg{display: block; width: 100%; height: auto; min-width: 640px;}
+.fig.narrow svg{min-width: 520px;}
+svg .t-hot{fill: var(--hot); font-weight: 500;}
+svg .t-on{fill: var(--on-acc); font-size: 11px;}
+svg .t-dk{fill: #14212b; font-size: 11px;}
+.s-ink{stroke: var(--ink); fill: none;}
+.s-rule{stroke: var(--rule); fill: none;}
+.s-hot{stroke: var(--hot); fill: none;}
+.s-acc{stroke: var(--accent); fill: none;}
+.f-hot{fill: var(--hot);}
+.f-acc{fill: var(--accent);}
+.f-bg{fill: var(--bg);}
+.f-rule{fill: var(--rule);}
+.f-good{fill: var(--good);}
+:root{--good:#2f7d5b;--on-acc:#ffffff;--font-mono:ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--good:#5fc29a;--on-acc:#0f1a21}}
 </style>
-
-<div class="wrap">
-
-<header class="titleblock">
-  <div class="label">Short line study &middot; Mason City, Iowa &middot; Report dated 1 November 2026</div>
-  <h1>Iowa Traction Railway</h1>
-  <p class="deck">A history of the last working interurban freight railroad in North America, and an economic reading of why it still runs on 600-volt overhead wire.</p>
-  <div class="tb-table">
-    <div><span class="label">Carrier</span><b>IATR, Class III</b></div>
-    <div><span class="label">Route</span><b>Mason City to Clear Lake, 10.4 mi</b></div>
-    <div><span class="label">Power</span><b>600 V DC overhead</b></div>
-    <div><span class="label">Owner</span><b>Progressive Rail, since 2012</b></div>
-    <div><span class="label">Opened</span><b>4 July 1897</b></div>
-    <div><span class="label">Basis</span><b>Public sources, notes [1]&ndash;[17]</b></div>
-  </div>
-  <p class="note">The request named the "Iowa attraction Railway." This report treats that as the Iowa Traction Railway. Statements marked "analysis" are interpretation by the author, not facts from a source.</p>
-</header>
-
-<section id="findings">
-  <h2>Findings</h2>
-  <ul class="findings">
-    <li><div>The line was built as a utility-backed electric interurban in 1896&ndash;97 and has used electric traction for 129 years. Passenger trains ended in 1936, so 90 of those years have been freight only (70%).<sup><a href="#n1">[1]</a><a href="#n2">[2]</a></sup></div></li>
-    <li><div>Electric traction was the default technology of its founding era. It survived because the wire, substation and shops were already paid for, and because every later crisis was answered by buying more used electric locomotives rather than diesels (1948, 1963, 1967).<sup><a href="#n2">[2]</a><a href="#n11">[11]</a></sup> This is analysis built on documented purchases.</div></li>
-    <li><div>The one time the wire was destroyed, on the Charles City Division in 1968, the owner switched to diesel instead of rebuilding it.<sup><a href="#n1">[1]</a></sup> That decision shows where the economics break: sunk plant is worth keeping, but new-build electrification is not worth buying at this traffic level.</div></li>
-    <li><div>Today the railroad is small: 10.4 miles owned, 9 employees, no trackage rights. About 34% of the route (3.5 miles in Mason City) carries most traffic. Freight is 57% food products and 28% chemicals.<sup><a href="#n1">[1]</a><a href="#n3">[3]</a></sup></div></li>
-    <li><div>Public records give no energy, maintenance or revenue figures for the railroad. The cost comparison here is therefore a conceptual model, labelled as such, and a proper benefit-cost test would need Progressive Rail's books.</div></li>
-  </ul>
-</section>
-
-<section id="stats">
-  <h2>Key statistics</h2>
-  <div class="tablewrap">
-    <table>
+</head><body><div class="wrap">
+<div class="kicker">Railway History · Mason City, Iowa</div>
+<h1>Iowa Traction Railway</h1>
+<div class="leadwrap"><div class="ambox "><b>No railroad accounts</b>No energy, maintenance or revenue figures are public, so the cost model in Figure 4 is illustrative. See <a href='#conflicts-and-open-points'>Conflicts and open points</a>.</div><div class="infobox"><div class="ib-title">Iowa Traction Railway</div><div class="ib-img"><svg class="lead-svg" style="overflow:hidden" viewBox="0 0 330 300" role="img" aria-label="Schematic. A blue line runs east from Clear Lake beside the lake through Emery shops and a Union Pacific junction to Mason City; the last section into Mason City is red, marked busiest 3.5 miles. Below, a side view of a small box-cab electric locomotive with a trolley pole under an overhead wire."><rect width="330" height="300" class="sm-land"/><path d="M0,40 C18,30 40,34 52,52 C62,70 58,96 44,112 C30,126 10,128 0,122 Z" class="sm-water"/><text x="8" y="80" class="sm-sub" font-style="italic">Clear</text><text x="8" y="93" class="sm-sub" font-style="italic">Lake</text><line x1="40" y1="150" x2="300" y2="150" stroke="var(--rule)" stroke-width="1" stroke-dasharray="2 3"/><polyline points="62,96 76,108 96,108 160,108 228,104 318,104" class="sm-built" style="stroke:var(--s1);stroke-width:3"/><polyline points="246,104 318,104" class="sm-new"/><circle cx="76" cy="108" r="4" class="sm-town"/><text x="70" y="128" class="sm-name">Clear Lake</text><circle cx="160" cy="108" r="5" class="sm-town" style="stroke-width:2.4"/><text x="160" y="94" text-anchor="middle" class="sm-name" style="font-weight:700">Emery shops</text><rect x="196" y="100" width="7" height="7" fill="var(--ink)"/><text x="199" y="128" text-anchor="middle" class="sm-name">UP jct</text><circle cx="300" cy="104" r="4.5" class="sm-town"/><text x="318" y="88" text-anchor="end" class="sm-name" style="font-weight:700">Mason City</text><text x="282" y="128" text-anchor="middle" class="sm-sub">busiest 3.5 mi</text><text x="165" y="26" text-anchor="middle" class="sm-title">Mason City – Clear Lake, 10.4 mi</text><text x="165" y="44" text-anchor="middle" class="sm-sub">600 V DC overhead, since 1897</text><g transform="translate(0,170)"><line x1="0" y1="18" x2="330" y2="18" stroke="var(--ink2)" stroke-width="1.4"/><path d="M0,24 Q55,34 110,24 Q165,34 220,24 Q275,34 330,24" fill="none" stroke="var(--ink2)" stroke-width="1"/><g stroke="var(--ink2)" stroke-width="2.4"><line x1="0" y1="10" x2="0" y2="100"/><line x1="110" y1="10" x2="110" y2="100"/><line x1="220" y1="10" x2="220" y2="100"/><line x1="330" y1="10" x2="330" y2="100"/></g><g stroke="var(--ink2)" stroke-width="1.4" fill="none"><path d="M138,30 L152,62 L168,62"/></g><rect x="112" y="62" width="112" height="22" rx="2" fill="var(--s1)"/><rect x="146" y="44" width="44" height="22" rx="3" fill="var(--s1)"/><rect x="153" y="50" width="11" height="9" fill="var(--panel)"/><rect x="172" y="50" width="11" height="9" fill="var(--panel)"/><rect x="104" y="80" width="128" height="6" fill="var(--ink2)"/><g fill="var(--ink)"><circle cx="128" cy="94" r="8"/><circle cx="150" cy="94" r="8"/><circle cx="186" cy="94" r="8"/><circle cx="208" cy="94" r="8"/></g><line x1="0" y1="103" x2="330" y2="103" stroke="var(--ink)" stroke-width="2.4"/><text x="168" y="124" text-anchor="middle" class="sm-sub">Baldwin-Westinghouse steeple cab (side view)</text></g></svg><div class="ib-cap">The 10.4-mile line from Clear Lake through the Emery shops to Mason City, where the busiest 3.5 miles lie, and a steeple-cab electric under the 600-volt wire. Schematic, not to scale.</div></div><div class="ib-sub">Electric freight railroad, Mason City – Clear Lake</div><table><tr><th>Reporting mark</th><td>IATR, Class III</td></tr><tr><th>Opened</th><td>4 July 1897</td></tr><tr><th>Length</th><td>10.4 mi</td></tr><tr><th>Power</th><td>600 V DC overhead</td></tr><tr><th>Gauge</th><td>Standard</td></tr><tr><th>Headquarters</th><td>Emery shops</td></tr><tr><td colspan="2" class="ib-h">Today</td></tr><tr><th>Owner</th><td>Progressive Rail, since 2012</td></tr><tr><th>Employees</th><td>9</td></tr><tr><th>Traffic</th><td>57% food products, 28% chemicals</td></tr><tr><th>Passenger service</th><td>ended 1936</td></tr></table></div><p>The <b>Iowa Traction Railway</b> (reporting mark IATR) is a Class III short-line railroad running 10.4 miles between Mason City and Clear Lake, Iowa, and the last working interurban freight railroad in North America. It opened on 4 July 1897 and still runs on 600-volt DC overhead wire.<sup class="ref"><a id="r1-1" href="#n1">[1]</a><a id="r2-1" href="#n2">[2]</a></sup> Passenger trains ended in 1936, so of its 129 years of electric operation, 90 (70%) have been freight only.<sup class="ref"><a id="r1-2" href="#n1">[1]</a><a id="r2-2" href="#n2">[2]</a></sup> Progressive Rail has owned it since 2012.<sup class="ref"><a id="r1-3" href="#n1">[1]</a></sup></p>
+<p>Electric traction was the default technology of the line's founding era. It survived because the wire, substation and shops were already paid for, and because each later crisis was answered by buying more used electric locomotives rather than diesels (1948, 1963, 1967).<sup class="ref"><a id="r2-3" href="#n2">[2]</a><a id="r11-1" href="#n11">[11]</a></sup> The one time the wire was destroyed, on the Charles City Division in 1968, the owner switched to diesel instead of rebuilding it.<sup class="ref"><a id="r1-4" href="#n1">[1]</a></sup> Today the railroad owns 10.4 miles, has 9 employees and no trackage rights; about 34% of the route (3.5 miles in Mason City) carries most traffic, and freight is 57% food products and 28% chemicals.<sup class="ref"><a id="r1-5" href="#n1">[1]</a><a id="r3-1" href="#n3">[3]</a></sup></p>
+<div class="tbl"><table class="wikitable txt">
       <caption>Table 1. Iowa Traction Railway at a glance</caption>
-      <thead><tr><th>Measure</th><th class="num">Value</th><th>Source / basis</th></tr></thead>
+      <thead><tr><th class="l">Measure</th><th class="num">Value</th><th>Source / basis</th></tr></thead>
       <tbody>
-        <tr><td>Route length</td><td class="num">10.4 mi</td><td>Iowa DOT profile [3]; original timetable [2]</td></tr>
-        <tr><td>Employees in Iowa</td><td class="num">9</td><td>Iowa DOT [3]</td></tr>
-        <tr><td>Route miles per employee</td><td class="num">1.16</td><td>Derived: 10.4 / 9</td></tr>
-        <tr><td>Trackage rights miles</td><td class="num">0</td><td>Iowa DOT [3]</td></tr>
-        <tr><td>Track gauge</td><td class="num">4 ft 8.5 in</td><td>Wikipedia [1]</td></tr>
-        <tr><td>Electrification</td><td class="num">600 V DC overhead</td><td>Wikipedia [1]</td></tr>
-        <tr><td>Miles carrying most traffic (2020)</td><td class="num">3.5 mi (33.7%)</td><td>Wikipedia [1]; share derived</td></tr>
-        <tr><td>Years of electric operation, 1897&ndash;2026</td><td class="num">129</td><td>Derived from opening date [1][2]</td></tr>
-        <tr><td>Years freight only, 1936&ndash;2026</td><td class="num">90 (69.8%)</td><td>Derived; charter expiry 30 Aug 1936 [1][4]</td></tr>
-        <tr><td>Locomotive fleet (steeple cabs)</td><td class="num">4 in service</td><td>American-Rails [2]; see Table 5</td></tr>
-        <tr><td>Average age of the four electrics</td><td class="num">105.8 yr</td><td>Derived from build years 1917&ndash;1923 [2]</td></tr>
-        <tr><td>Interchange railroads</td><td class="num">UP, CPKC</td><td>Iowa DOT [3]</td></tr>
+        <tr><td class="l">Route length</td><td class="num">10.4 mi</td><td>Iowa DOT profile <sup class="ref"><a id="r3-2" href="#n3">[3]</a></sup>; original timetable <sup class="ref"><a id="r2-4" href="#n2">[2]</a></sup></td></tr>
+        <tr><td class="l">Employees in Iowa</td><td class="num">9</td><td>Iowa DOT <sup class="ref"><a id="r3-3" href="#n3">[3]</a></sup></td></tr>
+        <tr><td class="l">Route miles per employee</td><td class="num">1.16</td><td>Derived: 10.4 / 9</td></tr>
+        <tr><td class="l">Trackage rights miles</td><td class="num">0</td><td>Iowa DOT <sup class="ref"><a id="r3-4" href="#n3">[3]</a></sup></td></tr>
+        <tr><td class="l">Track gauge</td><td class="num">4 ft 8.5 in</td><td>Wikipedia <sup class="ref"><a id="r1-6" href="#n1">[1]</a></sup></td></tr>
+        <tr><td class="l">Electrification</td><td class="num">600 V DC overhead</td><td>Wikipedia <sup class="ref"><a id="r1-7" href="#n1">[1]</a></sup></td></tr>
+        <tr><td class="l">Miles carrying most traffic (2020)</td><td class="num">3.5 mi (33.7%)</td><td>Wikipedia <sup class="ref"><a id="r1-8" href="#n1">[1]</a></sup>; share derived</td></tr>
+        <tr><td class="l">Years of electric operation, 1897&ndash;2026</td><td class="num">129</td><td>Derived from opening date <sup class="ref"><a id="r1-9" href="#n1">[1]</a><a id="r2-5" href="#n2">[2]</a></sup></td></tr>
+        <tr><td class="l">Years freight only, 1936&ndash;2026</td><td class="num">90 (69.8%)</td><td>Derived; charter expiry 30 Aug 1936 <sup class="ref"><a id="r1-10" href="#n1">[1]</a><a id="r4-1" href="#n4">[4]</a></sup></td></tr>
+        <tr><td class="l">Locomotive fleet (steeple cabs)</td><td class="num">4 in service</td><td>American-Rails <sup class="ref"><a id="r2-6" href="#n2">[2]</a></sup>; see Table 5</td></tr>
+        <tr><td class="l">Average age of the four electrics</td><td class="num">105.8 yr</td><td>Derived from build years 1917&ndash;1923 <sup class="ref"><a id="r2-7" href="#n2">[2]</a></sup></td></tr>
+        <tr><td class="l">Interchange railroads</td><td class="num">UP, CPKC</td><td>Iowa DOT <sup class="ref"><a id="r3-5" href="#n3">[3]</a></sup></td></tr>
       </tbody>
-    </table>
-  </div>
-</section>
+    </table></div>
 
-<section id="network">
-  <h2>Network and map</h2>
-  <div class="stack col">
-    <p>The railroad runs east to west. Its shops and offices are at Emery, the midpoint between the two towns, about 5.5 miles from Mason City on the original timetable.<sup><a href="#n2">[2]</a></sup> It connects with Union Pacific at Clear Lake Junction and with CPKC in Mason City and at the Emery transload center.<sup><a href="#n1">[1]</a></sup> The western section ends east of Interstate 35 and is not in regular use. Track also remains beyond Clear Lake Junction to 15th Street Southeast.<sup><a href="#n19">[19]</a></sup></p>
-  </div>
-  <figure>
+</div><div class="toc"><b>Contents</b><ol><li><a href="#history">History</a><ol><li><a href="#1896-1913-a-utility-builds-a-lake-line">1896–1913: a utility builds a lake line</a></li><li><a href="#1913-1960-passengers-leave-freight-stays">1913–1960: passengers leave, freight stays</a></li><li><a href="#1960-1987-iowa-terminal-and-two-disasters">1960–1987: Iowa Terminal and two disasters</a></li><li><a href="#1987-to-today-traction-on-purpose">1987 to today: "Traction" on purpose</a></li><li><a href="#case-study-why-electric-traction-survived">Case study: why electric traction survived</a></ol></li><li><a href="#route">Route</a></li><li><a href="#operations-and-finances">Operations and finances</a><ol><li><a href="#traffic">Traffic</a></li><li><a href="#public-funding">Public funding</a></li><li><a href="#locomotive-fleet">Locomotive fleet</a></li><li><a href="#survivors-among-electric-freight-lines">Survivors among electric freight lines</a></ol></li><li><a href="#assessment">Assessment</a></li><li><a href="#conflicts-and-open-points">Conflicts and open points</a><ol><li><a href="#data-needed-for-a-benefit-cost-test">Data needed for a benefit-cost test</a></ol></li><li><a href="#see-also">See also</a></li><li><a href="#references">References</a></li></ol></div>
+<h2 id="history">History</h2>
+<h3 id="1896-1913-a-utility-builds-a-lake-line">1896–1913: a utility builds a lake line</h3>
+<p>The company began in 1896 as the Mason City and Clear Lake Traction Company. Passenger service opened on 4 July 1897 on a route of 10.4 miles.<sup class="ref"><a id="r1-11" href="#n1">[1]</a><a id="r2-8" href="#n2">[2]</a></sup> Clear Lake was then a resort village of about 1,000 people, and Mason City had grown to about 12,000 by 1903.<sup class="ref"><a id="r2-9" href="#n2">[2]</a><a id="r14-1" href="#n14">[14]</a></sup> The Bayside Amusement Park opened in 1909 and added to summer traffic.<sup class="ref"><a id="r2-10" href="#n2">[2]</a></sup> Freight was part of the business from the start, including ice cut from the lake in winter and interchanged with the Milwaukee Road, the Chicago &amp; North Western and the Rock Island.<sup class="ref"><a id="r2-11" href="#n2">[2]</a></sup> A state historical journal described it as the shortest Iowa interurban and, mile for mile, among the most profitable.<sup class="ref"><a id="r5-1" href="#n5">[5]</a></sup> The name changed to Railway in 1908 and to Railroad in 1910, when a new corporation took a perpetual franchise.<sup class="ref"><a id="r1-12" href="#n1">[1]</a></sup> Its founder, a local utility magnate, sold to United Light &amp; Railway in 1913.<sup class="ref"><a id="r1-13" href="#n1">[1]</a></sup></p>
+<h3 id="1913-1960-passengers-leave-freight-stays">1913–1960: passengers leave, freight stays</h3>
+<p>In 1923 the company began replacing heavy interurban cars with lighter used equipment to cut operating cost.<sup class="ref"><a id="r2-12" href="#n2">[2]</a></sup> The Mason City trolley charter expired on 30 August 1936, and passenger service moved to a company bus line that ran from January 1937 until September 1959.<sup class="ref"><a id="r1-14" href="#n1">[1]</a></sup> The utility holding company's successor was liquidated in 1950 and the railroad went to a utility executive.<sup class="ref"><a id="r1-15" href="#n1">[1]</a></sup> During these decades the company bought second-hand Baldwin-Westinghouse steeple-cab locomotives, in the 1920s and again between 1948 and 1968.<sup class="ref"><a id="r2-13" href="#n2">[2]</a><a id="r6-1" href="#n6">[6]</a></sup></p>
+<h3 id="1960-1987-iowa-terminal-and-two-disasters">1960–1987: Iowa Terminal and two disasters</h3>
+<p>Harold C. Boyer, a General Motors executive and railroad enthusiast, bought the company in December 1960 and renamed it Iowa Terminal.<sup class="ref"><a id="r1-16" href="#n1">[1]</a></sup> Failing locomotives led to the 1963 purchase of three electrics from the abandoned Kansas City, Kaw Valley &amp; Western.<sup class="ref"><a id="r1-17" href="#n1">[1]</a></sup> In late November 1967 a fire that began in a neighbouring lumberyard destroyed the Emery carbarn, rolling stock and the main rotary converter; electric service resumed about a week later.<sup class="ref"><a id="r1-18" href="#n1">[1]</a><a id="r18-1" href="#n18">[18]</a></sup> In May 1968 a tornado wrecked the Charles City overhead wire, and the owner converted that division to diesel and moved its equipment to Mason City.<sup class="ref"><a id="r1-19" href="#n1">[1]</a></sup> The 1970s and 1980s brought traffic losses to trucks, bankruptcies among connecting railroads and the farm crisis. The Staggers Rail Act of 1980 allowed smaller crews and other changes that kept the company viable.<sup class="ref"><a id="r1-20" href="#n1">[1]</a></sup></p>
+<h3 id="1987-to-today-traction-on-purpose">1987 to today: "Traction" on purpose</h3>
+<p>On 13 April 1987 a local group bought the near-abandoned railroad, and the word "Traction" was put in the name to signal that it would stay electric.<sup class="ref"><a id="r10-1" href="#n10">[10]</a><a id="r15-1" href="#n15">[15]</a></sup> Progressive Rail of Lakeville, Minnesota bought it in fall 2012, and its officials said they planned to keep the electric locomotives and perhaps add diesel.<sup class="ref"><a id="r1-21" href="#n1">[1]</a><a id="r17-1" href="#n17">[17]</a></sup> An Iowa commission loan of $655,000 supported a $1.384 million rehabilitation between Emery and Clear Lake, with three miles of new rail and two strengthened bridges.<sup class="ref"><a id="r9-1" href="#n9">[9]</a></sup> In 2023 the railroad received the first NRHS, <i>Railway Age</i> and <i>Railway Track &amp; Structures</i> preservation award.<sup class="ref"><a id="r4-2" href="#n4">[4]</a><a id="r7-1" href="#n7">[7]</a></sup></p>
+<figure>
+    <div class="fig">
+      <svg viewBox="0 0 760 346" role="img" aria-label="Timeline 1896 to 2026 of ownership, passenger service, and power events.">
+        <!-- x = 40 + (year-1896)*5.4 ; 1896->40, 2026->742 -->
+        <text class="t-disp" x="20" y="26">OWNERSHIP AND SERVICE, 1896 TO 2026</text>
+        <g class="s-rule" stroke-width="1">
+          <line x1="40" y1="52" x2="40" y2="292"/><line x1="148" y1="52" x2="148" y2="292"/><line x1="256" y1="52" x2="256" y2="292"/>
+          <line x1="364" y1="52" x2="364" y2="292"/><line x1="472" y1="52" x2="472" y2="292"/><line x1="580" y1="52" x2="580" y2="292"/>
+          <line x1="688" y1="52" x2="688" y2="292"/>
+        </g>
+        <g text-anchor="middle">
+          <text class="t-soft" x="40" y="308">1896</text><text class="t-soft" x="148" y="308">1916</text><text class="t-soft" x="256" y="308">1936</text>
+          <text class="t-soft" x="364" y="308">1956</text><text class="t-soft" x="472" y="308">1976</text><text class="t-soft" x="580" y="308">1996</text><text class="t-soft" x="688" y="308">2016</text>
+        </g>
+        <text class="t-soft" x="40" y="68">OWNER</text>
+        <rect class="f-rule" x="40" y="74" width="92" height="26"/><text x="44" y="91" style="font-size:11px">Brice, local</text>
+        <rect class="f-acc" x="132" y="74" width="200" height="26"/><text class="t-on" x="138" y="91">United Light &amp; Railway</text>
+        <rect class="f-rule" x="332" y="74" width="54" height="26"/><text x="336" y="91" style="font-size:11px">1950 buyer</text>
+        <rect class="f-hot" x="386" y="74" width="146" height="26"/><text class="t-dk" x="392" y="91">Iowa Terminal</text>
+        <rect class="f-rule" x="532" y="74" width="134" height="26"/><text x="538" y="91" style="font-size:11px">D. Johnson</text>
+        <rect class="f-acc" x="666" y="74" width="76" height="26"/><text class="t-on" x="672" y="91">Progressive</text>
+        <text class="t-soft" x="40" y="130">SERVICE</text>
+        <rect class="f-good" x="45" y="136" width="211" height="22"/><text class="t-on" x="50" y="151">passenger and freight 1897-1936</text>
+        <rect class="f-rule" x="261" y="136" width="119" height="22"/><text x="266" y="151" style="font-size:11px">bus 1937-59</text>
+        <rect class="f-acc" x="256" y="162" width="486" height="22"/><text class="t-on" x="262" y="177">electric freight only, 1936 to present (90 years)</text>
+        <text class="t-soft" x="40" y="206">EVENTS</text>
+        <g>
+          <line class="s-hot" x1="332" y1="212" x2="332" y2="228" stroke-width="2"/><circle class="f-hot" cx="332" cy="212" r="4"/>
+          <text class="t-hot" x="326" y="232" text-anchor="end">1950 sale</text>
+          <line class="s-hot" x1="402" y1="212" x2="402" y2="244" stroke-width="2"/><circle class="f-hot" cx="402" cy="212" r="4"/>
+          <text class="t-hot" x="396" y="248" text-anchor="end">1963 used electrics</text>
+          <line class="s-hot" x1="425" y1="212" x2="425" y2="260" stroke-width="2"/><circle class="f-hot" cx="425" cy="212" r="4"/>
+          <text class="t-hot" x="419" y="264" text-anchor="end">1967 fire, 1968 tornado</text>
+          <line class="s-hot" x1="531" y1="212" x2="531" y2="276" stroke-width="2"/><circle class="f-hot" cx="531" cy="212" r="4"/>
+          <text class="t-hot" x="525" y="280" text-anchor="end">1987 "Traction"</text>
+          <line class="s-hot" x1="726" y1="212" x2="726" y2="228" stroke-width="2"/><circle class="f-hot" cx="726" cy="212" r="4"/>
+          <text class="t-hot" x="720" y="232" text-anchor="end">2023 award</text>
+        </g>
+        <text class="t-soft" x="40" y="336">Scale 5.4 px per year. Bars are approximate where sources give only a year [1], [2], [16].</text>
+      </svg>
+    </div>
+    <figcaption><b>Figure 3.</b> Ownership, service and key events. The bus line ran in parallel with the freight railroad from 1937 to 1959. Ownership between Boyer's death in 1965 and the 1987 sale is not detailed in the sources used.</figcaption>
+  </figure>
+<div class="tbl"><table class="wikitable txt">
+      <caption>Table 2. Corporate lineage</caption>
+      <thead><tr><th class="num">Year</th><th class="l">Name or owner</th><th>Change</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1896&ndash;97</td><td class="l">Mason City &amp; Clear Lake Traction Co.</td><td>Founded 1896; service from 4 July 1897 <sup class="ref"><a id="r1-22" href="#n1">[1]</a><a id="r2-14" href="#n2">[2]</a></sup></td></tr>
+        <tr><td class="num">1908</td><td class="l">Mason City &amp; Clear Lake Railway</td><td>Renamed <sup class="ref"><a id="r1-23" href="#n1">[1]</a></sup></td></tr>
+        <tr><td class="num">1910</td><td class="l">Mason City &amp; Clear Lake Railroad</td><td>New corporation, perpetual franchise <sup class="ref"><a id="r1-24" href="#n1">[1]</a></sup></td></tr>
+        <tr><td class="num">1913</td><td class="l">United Light &amp; Railway</td><td>Brice sells his interest <sup class="ref"><a id="r1-25" href="#n1">[1]</a></sup></td></tr>
+        <tr><td class="num">1950</td><td class="l">Mason City &amp; Clear Lake Railroad</td><td>Sold to a utility executive <sup class="ref"><a id="r1-26" href="#n1">[1]</a><a id="r2-15" href="#n2">[2]</a></sup></td></tr>
+        <tr><td class="num">1960&ndash;61</td><td class="l">Iowa Terminal Railroad</td><td>Harold C. Boyer, Detroit <sup class="ref"><a id="r1-27" href="#n1">[1]</a><a id="r2-16" href="#n2">[2]</a></sup></td></tr>
+        <tr><td class="num">1963</td><td class="l">Iowa Terminal plus Charles City Western</td><td>Acquired 31 Dec 1963 <sup class="ref"><a id="r1-28" href="#n1">[1]</a></sup></td></tr>
+        <tr><td class="num">1987</td><td class="l">Iowa Traction Railroad</td><td>Sold to Dave Johnson, 13 Apr 1987 <sup class="ref"><a id="r1-29" href="#n1">[1]</a><a id="r2-17" href="#n2">[2]</a></sup></td></tr>
+        <tr><td class="num">2012</td><td class="l">Iowa Traction Railway</td><td>Progressive Rail Inc. <sup class="ref"><a id="r1-30" href="#n1">[1]</a><a id="r17-2" href="#n17">[17]</a></sup></td></tr>
+      </tbody>
+    </table></div>
+<p class="fsrc">Ownership lineage also in source.<sup class="ref"><a id="r16-1" href="#n16">[16]</a></sup></p>
+
+<h3 id="case-study-why-electric-traction-survived">Case study: why electric traction survived</h3>
+<p>No source records a formal decision memo for the railroad, so this section combines documented facts with analysis <span class="tag tag-inf" title="Inferred: not stated by the source">I</span>. The general trade-off is well known: electric traction costs more up front and less to maintain, while diesel is the reverse, and the answer depends on service life, energy cost and traffic.<sup class="ref"><a id="r12-1" href="#n12">[12]</a></sup> Electric locomotives bring higher efficiency, more tractive effort and fewer failures, but need overhead wire and substations that diesels do not.<sup class="ref"><a id="r13-1" href="#n13">[13]</a></sup></p>
+<p><b>In 1897 it was the modern choice.</b> The line was promoted by local utility interests and later owned by a power company.<sup class="ref"><a id="r1-31" href="#n1">[1]</a><a id="r2-18" href="#n2">[2]</a></sup> <span class="tag tag-inf" title="Inferred: not stated by the source">I</span> A utility owner gains a power customer, and frequent short-hop passenger service suits electric cars far better than steam. The railroad also ran standard-gauge freight cars on the same wire from the start.<sup class="ref"><a id="r2-19" href="#n2">[2]</a></sup></p>
+<p><b>After 1936 the plant was already paid for.</b> When passenger service ended, the company still owned the wire, the Emery shops and the substation equipment. <span class="tag tag-inf" title="Inferred: not stated by the source">I</span> A sunk plant changes the question from "what does electrification cost" to "what does the upkeep cost against a diesel fleet plus its fuel and maintenance". Locomotives were bought second-hand from abandoned interurbans, so little new capital went into power.<sup class="ref"><a id="r2-20" href="#n2">[2]</a><a id="r6-2" href="#n6">[6]</a></sup></p>
+<p><b>Four decisions that reveal the economics.</b> The table sets out the main choices; the last column is analysis.<sup class="ref"><a id="r1-32" href="#n1">[1]</a><a id="r2-21" href="#n2">[2]</a><a id="r10-2" href="#n10">[10]</a><a id="r15-2" href="#n15">[15]</a></sup></p>
+<div class="tbl"><table class="wikitable txt">
+      <caption>Table 3. Decisions at the margin</caption>
+      <thead><tr><th class="num">Year</th><th class="l">Event</th><th>Choice made</th><th>Reading (analysis)</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1963</td><td class="l">Several locomotives failed</td><td>Bought three used electrics</td><td>Plant still worth running; used units are cheap</td></tr>
+        <tr><td class="num">1967</td><td class="l">Fire destroyed carbarn and main rotary converter</td><td>Restored electric service in about a week; built a new shop in 1968</td><td>Power supply was recoverable and worth rebuilding</td></tr>
+        <tr><td class="num">1968</td><td class="l">Tornado destroyed Charles City wire; a customer's foundry already barred wire</td><td>Went to diesel there</td><td>New wire spend on a thin line failed the test</td></tr>
+        <tr><td class="num">1987</td><td class="l">Near abandonment, local buyer</td><td>Named it "Traction" to stay electric</td><td>Identity and existing plant outweighed switching</td></tr>
+      </tbody>
+    </table></div>
+<figure>
+    <div class="fig narrow">
+      <svg viewBox="0 0 760 400" role="img" aria-label="Conceptual cost comparison: annual cost against traffic for diesel, new-build electric and electric on existing sunk plant, with crossover points at traffic 22 and 89.">
+        <!-- plot area x 70..720 (traffic 0..100 => 6.5 px/unit), y 340..30 (cost 0..120 => 2.583 px/unit) -->
+        <text class="t-disp" x="20" y="22">CONCEPTUAL ANNUAL COST BY TRAFFIC LEVEL</text>
+        <g class="s-rule" stroke-width="1">
+          <line x1="70" y1="340" x2="720" y2="340"/><line x1="70" y1="288" x2="720" y2="288"/><line x1="70" y1="237" x2="720" y2="237"/>
+          <line x1="70" y1="185" x2="720" y2="185"/><line x1="70" y1="133" x2="720" y2="133"/><line x1="70" y1="82" x2="720" y2="82"/><line x1="70" y1="30" x2="720" y2="30"/>
+        </g>
+        <line class="s-ink" x1="70" y1="30" x2="70" y2="340" stroke-width="2"/>
+        <line class="s-ink" x1="70" y1="340" x2="720" y2="340" stroke-width="2"/>
+        <g text-anchor="end"><text class="t-soft" x="62" y="344">0</text><text class="t-soft" x="62" y="292">20</text><text class="t-soft" x="62" y="241">40</text><text class="t-soft" x="62" y="189">60</text><text class="t-soft" x="62" y="137">80</text><text class="t-soft" x="62" y="86">100</text><text class="t-soft" x="62" y="34">120</text></g>
+        <g text-anchor="middle"><text class="t-soft" x="70" y="358">0</text><text class="t-soft" x="200" y="358">20</text><text class="t-soft" x="330" y="358">40</text><text class="t-soft" x="460" y="358">60</text><text class="t-soft" x="590" y="358">80</text><text class="t-soft" x="720" y="358">100</text></g>
+        <text class="t-soft" x="395" y="380" text-anchor="middle">annual traffic (index, 100 = busy short line)</text>
+        <text class="t-soft" x="14" y="190" transform="rotate(-90 14 190)" text-anchor="middle">annual cost (index)</text>
+        <!-- diesel: y=20+0.9x -> (0,20)->(100,110) : px (70,288.3) -> (720,56.0) -->
+        <line class="s-ink" x1="70" y1="288" x2="720" y2="56" stroke-width="3"/>
+        <!-- new-build electric: y=60+0.45x -> (0,60)->(100,105): (70,185) -> (720,68.8) -->
+        <line class="s-hot" x1="70" y1="185" x2="720" y2="69" stroke-width="3"/>
+        <!-- existing plant: y=30+0.45x -> (0,30)->(100,75): (70,262.5)->(720,146.3) -->
+        <line class="s-acc" x1="70" y1="263" x2="720" y2="146" stroke-width="3"/>
+        <!-- crossover existing x=22.2,y=40 => px (214.4, 236.7); new x=88.9,y=100 => px (647.9, 81.7) -->
+        <circle class="f-bg s-acc" cx="214" cy="237" r="6" stroke-width="3"/>
+        <circle class="f-bg s-hot" cx="648" cy="82" r="6" stroke-width="3"/>
+        <line class="s-acc" x1="214" y1="243" x2="214" y2="256" stroke-width="1"/><text class="t-acc" x="214" y="270" text-anchor="middle">crossover at traffic 22</text>
+        <line class="s-hot" x1="648" y1="88" x2="648" y2="118" stroke-width="1"/><text class="t-hot" x="700" y="132" text-anchor="end">crossover at traffic 89</text>
+        <text x="700" y="46" text-anchor="end">Diesel</text>
+        <text class="t-hot" x="400" y="112" text-anchor="end">New-build electric</text>
+        <text class="t-acc" x="470" y="224">Electric on existing plant</text>
+      </svg>
+    </div>
+    <figcaption><b>Figure 4.</b> Illustrative cost structure, not railroad data. Parameters are assumed: diesel 20 fixed plus 0.9 per unit of traffic; new-build electric 60 plus 0.45; electric on existing plant 30 plus 0.45 (upkeep only). Crossovers are computed from those assumptions: 10/0.45 = 22 and 40/0.45 = 89. The shape, not the values, is the point.</figcaption>
+  </figure>
+<p>Electric has a lower cost per unit of traffic, so it wins once volume is high enough. For a new project the crossover is far to the right, which is why the Charles City tornado ended wire there. For plant already in the ground the crossover moves left, which is why Mason City kept it. <span class="tag tag-inf" title="Inferred: not stated by the source">I</span> A 10-mile line with about nine employees sits in the middle of that range, so the result is sensitive to upkeep cost, the power tariff and the age of the converters, none of which are public.</p>
+<p><b>What the technology limits.</b> The units are small. In a 2006 observation one locomotive could not take seven loaded gondolas up a grade and the crew split the cut into sections.<sup class="ref"><a id="r2-22" href="#n2">[2]</a></sup> The heaviest electric weighs 60 tons.<sup class="ref"><a id="r20-1" href="#n20">[20]</a></sup> Wire also cannot reach inside some customer plants, as the Charles City foundry showed.<sup class="ref"><a id="r1-33" href="#n1">[1]</a></sup> The owner keeps the equipment repaired in a manner consistent with its original construction, and the overhead system is contemporary with the rolling stock.<sup class="ref"><a id="r4-3" href="#n4">[4]</a></sup></p>
+<p><b>Value beyond cost.</b> The railroad has been called the last functional interurban freight line in North America.<sup class="ref"><a id="r4-4" href="#n4">[4]</a></sup> A 2024 federal rail energy plan names it as one of two non-passenger railroads in the country still using electric locomotives, the other being Deseret Power in Utah and Colorado.<sup class="ref"><a id="r1-34" href="#n1">[1]</a></sup> These give the owner reputational value that a diesel operation would not have; they are unpriced here.</p>
+
+<h2 id="route">Route</h2>
+<p>The railroad runs east to west. Its shops and offices are at Emery, the midpoint between the two towns, about 5.5 miles from Mason City on the original timetable.<sup class="ref"><a id="r2-23" href="#n2">[2]</a></sup> It connects with Union Pacific at Clear Lake Junction and with CPKC in Mason City and at the Emery transload center.<sup class="ref"><a id="r1-35" href="#n1">[1]</a></sup> The western section ends east of Interstate 35 and is not in regular use. Track also remains beyond Clear Lake Junction to 15th Street Southeast.<sup class="ref"><a id="r19-1" href="#n19">[19]</a></sup></p>
+<figure>
     <div class="fig">
       <svg viewBox="0 0 760 330" role="img" aria-label="Schematic route map of the Iowa Traction Railway, west to east: Clear Lake end near Interstate 35, Emery shops, Clear Lake Junction and Mason City, with the busiest 3.5 miles in Mason City highlighted.">
         <text class="t-disp" x="20" y="28">MASON CITY DIVISION</text>
@@ -204,7 +210,7 @@ ol.sources li > span.n { font-family: var(--font-mono); color: var(--accent); }
     </div>
     <figcaption><b>Figure 1.</b> Schematic of the Mason City Division. The 4.9-mile western segment is derived by subtracting the 5.5-mile Emery to Mason City distance from the 10.4-mile total. The placement of the busiest 3.5 miles is approximate.</figcaption>
   </figure>
-  <figure>
+<figure>
     <div class="fig narrow">
       <svg viewBox="0 0 760 200" role="img" aria-label="Schematic of the Charles City Division, which was never connected to the Mason City Division: Marble Rock, Charles City, Waller, Colwell.">
         <text class="t-disp" x="20" y="28">CHARLES CITY DIVISION (1963 TO MID-1970S)</text>
@@ -225,179 +231,11 @@ ol.sources li > span.n { font-family: var(--font-mono); color: var(--accent); }
     </div>
     <figcaption><b>Figure 2.</b> The Charles City Western, bought on 31 December 1963 and run as a second division. Plans to link it with Mason City were under way when owner Harold Boyer died in May 1965 and were dropped.</figcaption>
   </figure>
-</section>
 
-<section id="history">
-  <h2>History</h2>
-  <div class="stack col">
-    <h3>1896&ndash;1913: a utility builds a lake line</h3>
-    <p>The company began in 1896 as the Mason City and Clear Lake Traction Company. Passenger service opened on 4 July 1897 on a route of 10.4 miles.<sup><a href="#n1">[1]</a><a href="#n2">[2]</a></sup> Clear Lake was then a resort village of about 1,000 people, and Mason City had grown to about 12,000 by 1903.<sup><a href="#n2">[2]</a><a href="#n14">[14]</a></sup> The Bayside Amusement Park opened in 1909 and added to summer traffic.<sup><a href="#n2">[2]</a></sup> Freight was part of the business from the start, including ice cut from the lake in winter and interchanged with the Milwaukee Road, the Chicago &amp; North Western and the Rock Island.<sup><a href="#n2">[2]</a></sup> A state historical journal described it as the shortest Iowa interurban and, mile for mile, among the most profitable.<sup><a href="#n5">[5]</a></sup> The name changed to Railway in 1908 and to Railroad in 1910, when a new corporation took a perpetual franchise.<sup><a href="#n1">[1]</a></sup> Founder William E. Brice, a local utility magnate, sold to United Light &amp; Railway in 1913.<sup><a href="#n1">[1]</a></sup></p>
-
-    <h3>1913&ndash;1960: passengers leave, freight stays</h3>
-    <p>In 1923 the company began replacing heavy interurban cars with lighter used equipment to cut operating cost.<sup><a href="#n2">[2]</a></sup> The Mason City trolley charter expired on 30 August 1936, and passenger service moved to a company bus line that ran from January 1937 until September 1959.<sup><a href="#n1">[1]</a></sup> The utility holding company's successor was liquidated in 1950 and the railroad went to a utility executive.<sup><a href="#n1">[1]</a></sup> During these decades the company bought second-hand Baldwin-Westinghouse steeple-cab locomotives, in the 1920s and again between 1948 and 1968.<sup><a href="#n2">[2]</a><a href="#n6">[6]</a></sup></p>
-
-    <h3>1960&ndash;1987: Iowa Terminal and two disasters</h3>
-    <p>Harold C. Boyer, a General Motors executive and railroad enthusiast, bought the company in December 1960 and renamed it Iowa Terminal.<sup><a href="#n1">[1]</a></sup> Failing locomotives led to the 1963 purchase of three electrics from the abandoned Kansas City, Kaw Valley &amp; Western.<sup><a href="#n1">[1]</a></sup> In late November 1967 a fire that began in a neighbouring lumberyard destroyed the Emery carbarn, rolling stock and the main rotary converter. Electric service resumed about a week later.<sup><a href="#n1">[1]</a></sup> In May 1968 a tornado wrecked the Charles City overhead wire, and the owner converted that division to diesel and moved its equipment to Mason City.<sup><a href="#n1">[1]</a></sup> The 1970s and 1980s brought traffic losses to trucks, bankruptcies among connecting railroads and the farm crisis. The Staggers Rail Act of 1980 allowed smaller crews and other changes that kept the company viable.<sup><a href="#n1">[1]</a></sup></p>
-
-    <h3>1987 to today: "Traction" on purpose</h3>
-    <p>On 13 April 1987 a local group led by Dave Johnson bought the near-abandoned railroad. The word "Traction" was put in the name to signal that it would stay electric.<sup><a href="#n10">[10]</a><a href="#n15">[15]</a></sup> Progressive Rail of Lakeville, Minnesota bought it in fall 2012, and its officials said they planned to keep the electric locomotives and perhaps add diesel.<sup><a href="#n1">[1]</a></sup> An Iowa commission loan of $655,000 supported a $1.384 million rehabilitation between Emery and Clear Lake, with three miles of new rail and two strengthened bridges.<sup><a href="#n9">[9]</a></sup> In 2023 the railroad received the first NRHS, Railway Age and Railway Track &amp; Structures preservation award.<sup><a href="#n4">[4]</a><a href="#n7">[7]</a></sup></p>
-  </div>
-
-  <figure>
-    <div class="fig">
-      <svg viewBox="0 0 760 346" role="img" aria-label="Timeline 1896 to 2026 of ownership, passenger service, and power events.">
-        <!-- x = 40 + (year-1896)*5.4 ; 1896->40, 2026->742 -->
-        <text class="t-disp" x="20" y="26">OWNERSHIP AND SERVICE, 1896 TO 2026</text>
-        <g class="s-rule" stroke-width="1">
-          <line x1="40" y1="52" x2="40" y2="292"/><line x1="148" y1="52" x2="148" y2="292"/><line x1="256" y1="52" x2="256" y2="292"/>
-          <line x1="364" y1="52" x2="364" y2="292"/><line x1="472" y1="52" x2="472" y2="292"/><line x1="580" y1="52" x2="580" y2="292"/>
-          <line x1="688" y1="52" x2="688" y2="292"/>
-        </g>
-        <g text-anchor="middle">
-          <text class="t-soft" x="40" y="308">1896</text><text class="t-soft" x="148" y="308">1916</text><text class="t-soft" x="256" y="308">1936</text>
-          <text class="t-soft" x="364" y="308">1956</text><text class="t-soft" x="472" y="308">1976</text><text class="t-soft" x="580" y="308">1996</text><text class="t-soft" x="688" y="308">2016</text>
-        </g>
-        <text class="t-soft" x="40" y="68">OWNER</text>
-        <rect class="f-rule" x="40" y="74" width="92" height="26"/><text x="44" y="91" style="font-size:11px">Brice, local</text>
-        <rect class="f-acc" x="132" y="74" width="200" height="26"/><text class="t-on" x="138" y="91">United Light &amp; Railway</text>
-        <rect class="f-rule" x="332" y="74" width="54" height="26"/><text x="336" y="91" style="font-size:11px">1950 buyer</text>
-        <rect class="f-hot" x="386" y="74" width="146" height="26"/><text class="t-dk" x="392" y="91">Iowa Terminal</text>
-        <rect class="f-rule" x="532" y="74" width="134" height="26"/><text x="538" y="91" style="font-size:11px">D. Johnson</text>
-        <rect class="f-acc" x="666" y="74" width="76" height="26"/><text class="t-on" x="672" y="91">Progressive</text>
-        <text class="t-soft" x="40" y="130">SERVICE</text>
-        <rect class="f-good" x="45" y="136" width="211" height="22"/><text class="t-on" x="50" y="151">passenger and freight 1897-1936</text>
-        <rect class="f-rule" x="261" y="136" width="119" height="22"/><text x="266" y="151" style="font-size:11px">bus 1937-59</text>
-        <rect class="f-acc" x="256" y="162" width="486" height="22"/><text class="t-on" x="262" y="177">electric freight only, 1936 to present (90 years)</text>
-        <text class="t-soft" x="40" y="206">EVENTS</text>
-        <g>
-          <line class="s-hot" x1="332" y1="212" x2="332" y2="228" stroke-width="2"/><circle class="f-hot" cx="332" cy="212" r="4"/>
-          <text class="t-hot" x="326" y="232" text-anchor="end">1950 sale</text>
-          <line class="s-hot" x1="402" y1="212" x2="402" y2="244" stroke-width="2"/><circle class="f-hot" cx="402" cy="212" r="4"/>
-          <text class="t-hot" x="396" y="248" text-anchor="end">1963 used electrics</text>
-          <line class="s-hot" x1="425" y1="212" x2="425" y2="260" stroke-width="2"/><circle class="f-hot" cx="425" cy="212" r="4"/>
-          <text class="t-hot" x="419" y="264" text-anchor="end">1967 fire, 1968 tornado</text>
-          <line class="s-hot" x1="531" y1="212" x2="531" y2="276" stroke-width="2"/><circle class="f-hot" cx="531" cy="212" r="4"/>
-          <text class="t-hot" x="525" y="280" text-anchor="end">1987 "Traction"</text>
-          <line class="s-hot" x1="726" y1="212" x2="726" y2="228" stroke-width="2"/><circle class="f-hot" cx="726" cy="212" r="4"/>
-          <text class="t-hot" x="720" y="232" text-anchor="end">2023 award</text>
-        </g>
-        <text class="t-soft" x="40" y="336">Scale 5.4 px per year. Bars are approximate where sources give only a year [1][2][16].</text>
-      </svg>
-    </div>
-    <figcaption><b>Figure 3.</b> Ownership, service and key events. The bus line ran in parallel with the freight railroad from 1937 to 1959. Ownership between Boyer's death in 1965 and the 1987 sale is not detailed in the sources used.</figcaption>
-  </figure>
-
-  <div class="tablewrap">
-    <table>
-      <caption>Table 2. Corporate lineage</caption>
-      <thead><tr><th class="num">Year</th><th>Name or owner</th><th>Change</th></tr></thead>
-      <tbody>
-        <tr><td class="num">1896&ndash;97</td><td>Mason City &amp; Clear Lake Traction Co.</td><td>Founded 1896; service from 4 July 1897 [1][2]</td></tr>
-        <tr><td class="num">1908</td><td>Mason City &amp; Clear Lake Railway</td><td>Renamed [1]</td></tr>
-        <tr><td class="num">1910</td><td>Mason City &amp; Clear Lake Railroad</td><td>New corporation, perpetual franchise [1]</td></tr>
-        <tr><td class="num">1913</td><td>United Light &amp; Railway</td><td>Brice sells his interest [1]</td></tr>
-        <tr><td class="num">1950</td><td>Mason City &amp; Clear Lake Railroad</td><td>Sold to a utility executive [1][2]</td></tr>
-        <tr><td class="num">1960&ndash;61</td><td>Iowa Terminal Railroad</td><td>Harold C. Boyer, Detroit [1][2]</td></tr>
-        <tr><td class="num">1963</td><td>Iowa Terminal plus Charles City Western</td><td>Acquired 31 Dec 1963 [1]</td></tr>
-        <tr><td class="num">1987</td><td>Iowa Traction Railroad</td><td>Sold to Dave Johnson, 13 Apr 1987 [1][2]</td></tr>
-        <tr><td class="num">2012</td><td>Iowa Traction Railway</td><td>Progressive Rail Inc. [1][17]</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="electric">
-  <h2>Why electric traction</h2>
-  <div class="stack col">
-    <p>No source found records a formal decision memo for the railroad, so the reasoning below combines documented facts with analysis. The general trade-off is well known: electric traction costs more up front and less to maintain, while diesel is the reverse, and the answer depends on service life, energy cost and traffic.<sup><a href="#n12">[12]</a></sup> Electric locomotives bring higher efficiency, more tractive effort and fewer failures, but they need overhead wire and substations that diesels do not.<sup><a href="#n13">[13]</a></sup></p>
-
-    <h3>1. In 1897 it was the modern choice</h3>
-    <p>The line was promoted by local utility interests and later owned by a power company.<sup><a href="#n1">[1]</a><a href="#n2">[2]</a></sup> Analysis: a utility owner gains a power customer, and frequent short-hop passenger service suits electric cars far better than steam. The railroad also ran standard-gauge freight cars on the same wire from the start.<sup><a href="#n2">[2]</a></sup></p>
-
-    <h3>2. After 1936 the plant was already paid for</h3>
-    <p>When passenger service ended, the company still owned the wire, the Emery shops and the substation equipment. Analysis: a sunk plant changes the question from "what does electrification cost" to "what does the upkeep cost against a diesel fleet plus its fuel and maintenance." Locomotives were bought second-hand from abandoned interurbans, so little new capital went into power.<sup><a href="#n2">[2]</a><a href="#n6">[6]</a></sup></p>
-
-    <h3>3. Four decisions that reveal the economics</h3>
-  </div>
-  <div class="tablewrap">
-    <table>
-      <caption>Table 3. Decisions at the margin</caption>
-      <thead><tr><th class="num">Year</th><th>Event</th><th>Choice made</th><th>Reading (analysis)</th></tr></thead>
-      <tbody>
-        <tr><td class="num">1963</td><td>Several locomotives failed</td><td>Bought three used electrics</td><td>Plant still worth running; used units are cheap</td></tr>
-        <tr><td class="num">1967</td><td>Fire destroyed carbarn and main rotary converter</td><td>Restored electric service in about a week; built a new shop in 1968</td><td>Power supply was recoverable and worth rebuilding</td></tr>
-        <tr><td class="num">1968</td><td>Tornado destroyed Charles City wire; a customer's foundry already barred wire</td><td>Went to diesel there</td><td>New wire spend on a thin line failed the test</td></tr>
-        <tr><td class="num">1987</td><td>Near abandonment, local buyer</td><td>Named it "Traction" to stay electric</td><td>Identity and existing plant outweighed switching</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note col">Table 3 facts: [1], [2], [10], [15]. The last column is analysis.</p>
-
-  <figure>
-    <div class="fig narrow">
-      <svg viewBox="0 0 760 400" role="img" aria-label="Conceptual cost comparison: annual cost against traffic for diesel, new-build electric and electric on existing sunk plant, with crossover points at traffic 22 and 89.">
-        <!-- plot area x 70..720 (traffic 0..100 => 6.5 px/unit), y 340..30 (cost 0..120 => 2.583 px/unit) -->
-        <text class="t-disp" x="20" y="22">CONCEPTUAL ANNUAL COST BY TRAFFIC LEVEL</text>
-        <g class="s-rule" stroke-width="1">
-          <line x1="70" y1="340" x2="720" y2="340"/><line x1="70" y1="288" x2="720" y2="288"/><line x1="70" y1="237" x2="720" y2="237"/>
-          <line x1="70" y1="185" x2="720" y2="185"/><line x1="70" y1="133" x2="720" y2="133"/><line x1="70" y1="82" x2="720" y2="82"/><line x1="70" y1="30" x2="720" y2="30"/>
-        </g>
-        <line class="s-ink" x1="70" y1="30" x2="70" y2="340" stroke-width="2"/>
-        <line class="s-ink" x1="70" y1="340" x2="720" y2="340" stroke-width="2"/>
-        <g text-anchor="end"><text class="t-soft" x="62" y="344">0</text><text class="t-soft" x="62" y="292">20</text><text class="t-soft" x="62" y="241">40</text><text class="t-soft" x="62" y="189">60</text><text class="t-soft" x="62" y="137">80</text><text class="t-soft" x="62" y="86">100</text><text class="t-soft" x="62" y="34">120</text></g>
-        <g text-anchor="middle"><text class="t-soft" x="70" y="358">0</text><text class="t-soft" x="200" y="358">20</text><text class="t-soft" x="330" y="358">40</text><text class="t-soft" x="460" y="358">60</text><text class="t-soft" x="590" y="358">80</text><text class="t-soft" x="720" y="358">100</text></g>
-        <text class="t-soft" x="395" y="380" text-anchor="middle">annual traffic (index, 100 = busy short line)</text>
-        <text class="t-soft" x="14" y="190" transform="rotate(-90 14 190)" text-anchor="middle">annual cost (index)</text>
-        <!-- diesel: y=20+0.9x -> (0,20)->(100,110) : px (70,288.3) -> (720,56.0) -->
-        <line class="s-ink" x1="70" y1="288" x2="720" y2="56" stroke-width="3"/>
-        <!-- new-build electric: y=60+0.45x -> (0,60)->(100,105): (70,185) -> (720,68.8) -->
-        <line class="s-hot" x1="70" y1="185" x2="720" y2="69" stroke-width="3"/>
-        <!-- existing plant: y=30+0.45x -> (0,30)->(100,75): (70,262.5)->(720,146.3) -->
-        <line class="s-acc" x1="70" y1="263" x2="720" y2="146" stroke-width="3"/>
-        <!-- crossover existing x=22.2,y=40 => px (214.4, 236.7); new x=88.9,y=100 => px (647.9, 81.7) -->
-        <circle class="f-bg s-acc" cx="214" cy="237" r="6" stroke-width="3"/>
-        <circle class="f-bg s-hot" cx="648" cy="82" r="6" stroke-width="3"/>
-        <line class="s-acc" x1="214" y1="243" x2="214" y2="256" stroke-width="1"/><text class="t-acc" x="214" y="270" text-anchor="middle">crossover at traffic 22</text>
-        <line class="s-hot" x1="648" y1="88" x2="648" y2="118" stroke-width="1"/><text class="t-hot" x="700" y="132" text-anchor="end">crossover at traffic 89</text>
-        <text x="700" y="46" text-anchor="end">Diesel</text>
-        <text class="t-hot" x="400" y="112" text-anchor="end">New-build electric</text>
-        <text class="t-acc" x="470" y="224">Electric on existing plant</text>
-      </svg>
-    </div>
-    <figcaption><b>Figure 4.</b> Illustrative cost structure, not railroad data. Parameters are assumed: diesel 20 fixed plus 0.9 per unit of traffic; new-build electric 60 plus 0.45; electric on existing plant 30 plus 0.45 (upkeep only). Crossovers are computed from those assumptions: 10/0.45 = 22 and 40/0.45 = 89. The shape, not the values, is the point.</figcaption>
-  </figure>
-  <div class="stack col">
-    <p>Reading the chart. Electric has a lower cost per unit of traffic, so it wins once volume is high enough. For a new project the crossover is far to the right, which is why the Charles City tornado ended wire there. For plant already in the ground the crossover moves left, which is why Mason City kept it. Analysis: a 10-mile line with about nine employees sits in the middle of that range, so the result is sensitive to upkeep cost, the power tariff and the age of the converters, none of which are public.</p>
-
-    <h3>4. What the technology limits</h3>
-    <p>The units are small. In a 2006 observation one locomotive could not take seven loaded gondolas up a grade and the crew split the cut into sections.<sup><a href="#n2">[2]</a></sup> The heaviest electric weighs 60 tons.<sup><a href="#n20">[20]</a></sup> Wire also cannot reach inside some customer plants, as the Charles City foundry showed.<sup><a href="#n1">[1]</a></sup> The owner keeps the equipment repaired in a manner consistent with its original construction, and the overhead system is contemporary with the rolling stock.<sup><a href="#n4">[4]</a></sup></p>
-
-    <h3>5. Value beyond cost</h3>
-    <p>The railroad has been called the last functional interurban freight line in North America, and it won a preservation award in 2023.<sup><a href="#n4">[4]</a></sup> A 2024 federal rail energy plan names it as one of two non-passenger railroads in the country still using electric locomotives, the other being Deseret Power in Utah and Colorado.<sup><a href="#n1">[1]</a></sup> These give the owner reputational value that a diesel operation would not have. They are unpriced here.</p>
-
-    <h3>What would settle the question</h3>
-  </div>
-  <div class="tablewrap">
-    <table>
-      <caption>Table 4. Data needed for a real benefit-cost test</caption>
-      <thead><tr><th>Item</th><th>Why it matters</th><th>Status</th></tr></thead>
-      <tbody>
-        <tr><td>Annual carloads and ton-miles</td><td>Sets position on the traffic axis in Figure 4</td><td>Not published</td></tr>
-        <tr><td>Purchased power cost, kWh per train-mile</td><td>Variable cost of electric operation</td><td>Not published</td></tr>
-        <tr><td>Wire, substation and converter upkeep</td><td>Fixed cost of the sunk plant</td><td>Not published</td></tr>
-        <tr><td>Remaining life of 1917&ndash;1923 locomotives</td><td>Replacement date and replacement type</td><td>Not published</td></tr>
-        <tr><td>Quote for diesel fleet of equal capacity</td><td>Alternative cost, including fuel and shop</td><td>Obtainable from vendors</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="traffic">
-  <h2>Traffic and finances</h2>
-  <div class="stack col">
-    <p>The railroad serves agribusiness and industry in northern Iowa and southern Minnesota and transloads between trucks and rail at Emery.<sup><a href="#n3">[3]</a></sup> Its largest customer has been AGP, a soybean processor, with covered hoppers switched into the plant almost daily.<sup><a href="#n6">[6]</a></sup> Union Pacific lists scrap metal, fertilizers, wood products, ethanol and frozen food as traffic.<sup><a href="#n8">[8]</a></sup> Other customers listed include a lubricant maker, a renewable fuels producer, a scrapyard and the Emery transload center.<sup><a href="#n19">[19]</a></sup></p>
-  </div>
-  <figure>
+<h2 id="operations-and-finances">Operations and finances</h2>
+<h3 id="traffic">Traffic</h3>
+<p>The railroad serves agribusiness and industry in northern Iowa and southern Minnesota and transloads between trucks and rail at Emery.<sup class="ref"><a id="r3-6" href="#n3">[3]</a></sup> Its largest customer has been AGP, a soybean processor, with covered hoppers switched into the plant almost daily.<sup class="ref"><a id="r6-3" href="#n6">[6]</a></sup> Union Pacific lists scrap metal, fertilizers, wood products, ethanol and frozen food as traffic.<sup class="ref"><a id="r8-1" href="#n8">[8]</a></sup> Other customers listed include a lubricant maker, a renewable fuels producer, a scrapyard and the Emery transload center.<sup class="ref"><a id="r19-2" href="#n19">[19]</a></sup></p>
+<figure>
     <div class="fig narrow">
       <svg viewBox="0 0 760 210" role="img" aria-label="Bar chart of commodity mix: food and kindred products 57 percent, chemical and allied products 28, other 13, farm products 2.">
         <text class="t-disp" x="20" y="24">COMMODITY MIX, SHARE OF TRAFFIC</text>
@@ -410,20 +248,25 @@ ol.sources li > span.n { font-family: var(--font-mono); color: var(--accent); }
         </g>
       </svg>
     </div>
-    <figcaption><b>Figure 5.</b> Commodity shares as published by Iowa DOT [3]. The four shares sum to 100%. The unit of measure (carloads, tons or revenue) is not stated.</figcaption>
+    <figcaption><b>Figure 5.</b> Commodity shares as published by Iowa DOT <sup class="ref"><a id="r3-7" href="#n3">[3]</a></sup>. The four shares sum to 100%. The unit of measure (carloads, tons or revenue) is not stated.</figcaption>
   </figure>
-
-  <div class="two col">
-    <div>
-      <h3>Public funding</h3>
-      <p>Iowa's rail loan and grant program committed $655,000 toward a $1.384 million project to re-establish freight service to Clear Lake. That is 47.3% of cost, leaving $729,000 for other sources. Spread over the roughly 4.9-mile segment the project is about $282,000 per route mile, bridges included.<sup><a href="#n9">[9]</a></sup> A local newspaper headline called the award a grant while the commission called it a loan, so the terms need confirming.<sup><a href="#n1">[1]</a></sup></p>
-    </div>
-    <div>
-      <h3>Survivors among electric freight lines</h3>
-      <p>Until the 1980s three original interurbans still ran freight: East Troy Electric ended freight in 1985 after 78 years, Texas Transportation closed in 2001 after 114 years, and Iowa Traction is at 129 years in 2026.<sup><a href="#n2">[2]</a></sup></p>
-    </div>
-  </div>
-  <figure>
+<h3 id="public-funding">Public funding</h3>
+<p>Iowa's rail loan and grant program committed $655,000 toward a $1.384 million project to re-establish freight service to Clear Lake. That is 47.3% of cost, leaving $729,000 for other sources. Spread over the roughly 4.9-mile segment the project is about $282,000 per route mile, bridges included.<sup class="ref"><a id="r9-2" href="#n9">[9]</a></sup> A local newspaper headline called the award a grant while the commission called it a loan, so the terms need confirming.<sup class="ref"><a id="r1-36" href="#n1">[1]</a></sup></p>
+<h3 id="locomotive-fleet">Locomotive fleet</h3>
+<div class="tbl"><table class="wikitable">
+      <caption>Table 5. Baldwin-Westinghouse steeple cabs in service</caption>
+      <thead><tr><th class="l">No.</th><th class="num">Built</th><th class="num">Age 2026</th><th>Original owner</th><th>Path to Iowa</th></tr></thead>
+      <tbody>
+        <tr><td class="l">60</td><td class="num">1917</td><td class="num">109</td><td>Youngstown &amp; Ohio River #5</td><td>Union Electric Railway (Kansas) 1932; MC&amp;CL #52 in 1948; renumbered 60 in 1961</td></tr>
+        <tr><td class="l">50</td><td class="num">1920</td><td class="num">106</td><td>Washington &amp; Old Dominion #50</td><td>Crandic 1947; Kansas City Kaw Valley 1955; Iowa Terminal 1962, renumbered 1963</td></tr>
+        <tr><td class="l">51</td><td class="num">1921</td><td class="num">105</td><td>Northeastern Oklahoma #2</td><td>Crandic 1940; Kaw Valley 1954; Iowa Terminal 1963</td></tr>
+        <tr><td class="l">54</td><td class="num">1923</td><td class="num">103</td><td>Southern Iowa Railway #400</td><td>Sold to Iowa Terminal 1967, renumbered 52 then 54 in 1969</td></tr>
+      </tbody>
+    </table></div>
+<p class="fsrc">Source: American-Rails.<sup class="ref"><a id="r2-24" href="#n2">[2]</a></sup> <i>Railway Age</i> says 50 and 54 came from the Kansas City Kaw Valley in 1963,<sup class="ref"><a id="r4-5" href="#n4">[4]</a></sup> and a 2012 trade report counted five electric locomotives,<sup class="ref"><a id="r17-3" href="#n17">[17]</a></sup> so the fleet history differs by source.</p>
+<h3 id="survivors-among-electric-freight-lines">Survivors among electric freight lines</h3>
+<p>Until the 1980s three original interurbans still ran freight: East Troy Electric ended freight in 1985 after 78 years, Texas Transportation closed in 2001 after 114 years, and Iowa Traction is at 129 years in 2026.<sup class="ref"><a id="r2-25" href="#n2">[2]</a></sup></p>
+<figure>
     <div class="fig narrow">
       <svg viewBox="0 0 760 180" role="img" aria-label="Bar chart of years of operation: East Troy 78, Texas Transportation 114, Iowa Traction 129 and counting.">
         <text class="t-disp" x="20" y="24">YEARS OF ELECTRIC OPERATION</text>
@@ -432,81 +275,39 @@ ol.sources li > span.n { font-family: var(--font-mono); color: var(--accent); }
         <text x="220" y="138" text-anchor="end">Iowa Traction</text><rect class="f-hot" x="230" y="122" width="529" height="24"/><text class="t-dk" x="240" y="139" style="font-size:12px">129 and counting</text>
       </svg>
     </div>
-    <figcaption><b>Figure 6.</b> Bars use a common scale of 4.1 px per year (129 years fills the frame). Figures from American-Rails [2], with Iowa Traction's 129 derived from the 1897 opening.</figcaption>
+    <figcaption><b>Figure 6.</b> Bars use a common scale of 4.1 px per year (129 years fills the frame). Figures from American-Rails <sup class="ref"><a id="r2-26" href="#n2">[2]</a></sup>with Iowa Traction's 129 derived from the 1897 opening.</figcaption>
   </figure>
-</section>
 
-<section id="fleet">
-  <h2>Locomotive fleet</h2>
-  <div class="tablewrap">
-    <table>
-      <caption>Table 5. Baldwin-Westinghouse steeple cabs in service</caption>
-      <thead><tr><th>No.</th><th class="num">Built</th><th class="num">Age 2026</th><th>Original owner</th><th>Path to Iowa</th></tr></thead>
-      <tbody>
-        <tr><td>60</td><td class="num">1917</td><td class="num">109</td><td>Youngstown &amp; Ohio River #5</td><td>Union Electric Railway (Kansas) 1932; MC&amp;CL #52 in 1948; renumbered 60 in 1961</td></tr>
-        <tr><td>50</td><td class="num">1920</td><td class="num">106</td><td>Washington &amp; Old Dominion #50</td><td>Crandic 1947; Kansas City Kaw Valley 1955; Iowa Terminal 1962, renumbered 1963</td></tr>
-        <tr><td>51</td><td class="num">1921</td><td class="num">105</td><td>Northeastern Oklahoma #2</td><td>Crandic 1940; Kaw Valley 1954; Iowa Terminal 1963</td></tr>
-        <tr><td>54</td><td class="num">1923</td><td class="num">103</td><td>Southern Iowa Railway #400</td><td>Sold to Iowa Terminal 1967, renumbered 52 then 54 in 1969</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note col">Source: American-Rails [2]. Railway Age says 50 and 54 came from the Kansas City Kaw Valley in 1963 [4], and a 2012 trade report counted five electric locomotives [17], so the fleet history differs by source.</p>
-</section>
+<h2 id="assessment">Assessment</h2>
+<p><b>What the evidence supports.</b> The railroad is electric because it was built in the electric era, and it stayed electric because each owner found that keeping a paid-for system running was cheaper than switching. The 1968 diesel conversion at Charles City is the clearest case of the opposite choice, made when new wire spending would have been required.</p>
+<p><b>What it does not support.</b> There is no public evidence that electric traction is cheaper than diesel on this line today. The railroad's finances, energy use and maintenance cost are not published. Claims that it is "efficient" rest on general electrification economics,<sup class="ref"><a id="r13-2" href="#n13">[13]</a></sup> not on measured results here.</p>
+<p><b>Risks.</b> The four locomotives average about 106 years old and are tied to scarce parts and skills. A major wire or converter failure, such as the 1967 loss, would reopen the diesel question. The 3.5-mile traffic core also means one large customer decision could change the economics quickly.</p>
 
-<section id="assessment">
-  <h2>Assessment</h2>
-  <div class="stack col">
-    <p><b>What the evidence supports.</b> The railroad is electric because it was built in the electric era, and it stayed electric because each owner found that keeping a paid-for system running was cheaper than switching. The 1968 diesel conversion at Charles City is the clearest case of the opposite choice, made when new wire spending would have been required.</p>
-    <p><b>What it does not support.</b> There is no public evidence that electric traction is cheaper than diesel on this line today. The railroad's finances, energy use and maintenance cost are not published. Claims that it is "efficient" rest on general electrification economics [13], not on measured results here.</p>
-    <p><b>Risks to watch.</b> The four locomotives average about 106 years old and are tied to scarce parts and skills. A major wire or converter failure, such as the 1967 loss, would reopen the diesel question. The 3.5-mile traffic core also means one large customer decision could change the economics quickly.</p>
-  </div>
-</section>
-
-<section id="conflicts">
-  <h2>Where sources disagree</h2>
-  <div class="tablewrap">
-    <table>
+<h2 id="conflicts-and-open-points">Conflicts and open points</h2>
+<div class="tbl"><table class="wikitable txt">
       <caption>Table 6. Source conflicts</caption>
-      <thead><tr><th>Topic</th><th>Versions</th><th>Treatment</th></tr></thead>
+      <thead><tr><th class="l">Topic</th><th>Versions</th><th>Treatment</th></tr></thead>
       <tbody>
-        <tr><td>End of passenger service</td><td>30 Aug 1936 charter expiry; bus from Jan 1937</td><td>Both stated; consistent</td></tr>
-        <tr><td>Charles City Western length</td><td>23 mi [1]; 21 mi [2]</td><td>Both shown</td></tr>
-        <tr><td>Source of locomotives 50 and 54</td><td>1963 from Kaw Valley [4]; 50 in 1962, 54 in 1967 [2]</td><td>Table 5 follows [2]</td></tr>
-        <tr><td>Founding and opening</td><td>1896 company; 3 July test run, 4 July 1897 opening [1][15]</td><td>4 July 1897 used</td></tr>
-        <tr><td>Fire date</td><td>Thanksgiving, November 1967 [1]; 24 Nov [18]</td><td>"Late November 1967"</td></tr>
-        <tr><td>Locomotive count</td><td>Four [2][6]; five [17]</td><td>Four used</td></tr>
+        <tr><td class="l">End of passenger service</td><td>30 Aug 1936 charter expiry; bus from Jan 1937</td><td>Both stated; consistent</td></tr>
+        <tr><td class="l">Charles City Western length</td><td>23 mi <sup class="ref"><a id="r1-37" href="#n1">[1]</a></sup>; 21 mi <sup class="ref"><a id="r2-27" href="#n2">[2]</a></sup></td><td>Both shown</td></tr>
+        <tr><td class="l">Source of locomotives 50 and 54</td><td>1963 from Kaw Valley <sup class="ref"><a id="r4-6" href="#n4">[4]</a></sup>; 50 in 1962, 54 in 1967 <sup class="ref"><a id="r2-28" href="#n2">[2]</a></sup></td><td>Table 5 follows <sup class="ref"><a id="r2-29" href="#n2">[2]</a></sup></td></tr>
+        <tr><td class="l">Founding and opening</td><td>1896 company; 3 July test run, 4 July 1897 opening <sup class="ref"><a id="r1-38" href="#n1">[1]</a><a id="r15-3" href="#n15">[15]</a></sup></td><td>4 July 1897 used</td></tr>
+        <tr><td class="l">Fire date</td><td>Thanksgiving, November 1967 <sup class="ref"><a id="r1-39" href="#n1">[1]</a></sup>; 24 Nov <sup class="ref"><a id="r18-2" href="#n18">[18]</a></sup></td><td>"Late November 1967"</td></tr>
+        <tr><td class="l">Locomotive count</td><td>Four <sup class="ref"><a id="r2-30" href="#n2">[2]</a><a id="r6-4" href="#n6">[6]</a></sup>; five <sup class="ref"><a id="r17-4" href="#n17">[17]</a></sup></td><td>Four used</td></tr>
       </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="sources">
-  <h2>Notes and sources</h2>
-  <ol class="sources">
-    <li id="n1"><span class="n">[1]</span><span>Wikipedia, "Iowa Traction Railway," drawing on P. Rickershauser, "Last of the steam-road trolleys," <i>Trains</i>, April 1986, and Trains News Wire, 18 Sept 2012. <a href="https://en.wikipedia.org/wiki/Iowa_Traction_Railway">en.wikipedia.org/wiki/Iowa_Traction_Railway</a></span></li>
-    <li id="n2"><span class="n">[2]</span><span>A. Burns, "Iowa Traction Railway: Last of the Interurbans," American-Rails.com, revised 2 Sept 2024. <a href="https://www.american-rails.com/iatr.html">american-rails.com/iatr.html</a></span></li>
-    <li id="n3"><span class="n">[3]</span><span>Iowa DOT, "Iowa Traction Railway (IATR) Profile" (updated 2026). <a href="https://iowadot.gov/modes-travel/rail/highway-railroad-crossings/railroad-contacts/iowa-traction-railway-iatr-profile">iowadot.gov, IATR profile</a></span></li>
-    <li id="n4"><span class="n">[4]</span><span>W. Vantuono, "Iowa Traction Railway, Living History," <i>Railway Age</i>, Nov 2023. <a href="https://www.railwayage.com/freight/short-lines-regionals/iowa-traction-railway-living-history/">railwayage.com</a></span></li>
-    <li id="n5"><span class="n">[5]</span><span>"Short Line Interurbans," <i>The Palimpsest</i> (State Historical Society of Iowa). <a href="https://pubs.lib.uiowa.edu/palimpsest/article/22203/galley/130599/view">pubs.lib.uiowa.edu</a></span></li>
-    <li id="n6"><span class="n">[6]</span><span>nycsubway.org, "Iowa: Electric Traction in Iowa." <a href="https://www.nycsubway.org/wiki/Iowa_-_Electric_Traction_in_Iowa">nycsubway.org</a></span></li>
-    <li id="n7"><span class="n">[7]</span><span>Trains News Wire, report on the 2023 NRHS preservation award. <a href="https://trains.com/?p=174471">trains.com</a></span></li>
-    <li id="n8"><span class="n">[8]</span><span>Union Pacific, short line profile for IATR. <a href="https://www.up.com/shipping/short-line/lines/iatr">up.com</a></span></li>
-    <li id="n9"><span class="n">[9]</span><span>Progressive Railroading and <i>Railway Track &amp; Structures</i>, reports on Iowa Railroad Revolving Loan and Grant awards. <a href="https://www.progressiverailroading.com/short_lines_regionals/news.aspx?id=52867">progressiverailroading.com</a>; <a href="https://www.rtands.com/?p=10005">rtands.com</a></span></li>
-    <li id="n10"><span class="n">[10]</span><span>The Trolley Dodger, "Iowa Traction," 6 Dec 2016. <a href="https://thetrolleydodger.com/2016/12/06/iowa-traction/">thetrolleydodger.com</a></span></li>
-    <li id="n11"><span class="n">[11]</span><span>Don's Rail Photos, "Mason City &amp; Clear Lake / Iowa Terminal / Iowa Traction." <a href="https://donsdepot.irm.org/dr145.htm">donsdepot.irm.org</a></span></li>
-    <li id="n12"><span class="n">[12]</span><span>Transportation Research Board, "Economic Choice of Railway Traction" (abstract). <a href="https://trid.trb.org/View/35063">trid.trb.org/View/35063</a></span></li>
-    <li id="n13"><span class="n">[13]</span><span>Transportation Research Board, "Economics of Electrifying North American Railways" (abstract). <a href="https://trid.trb.org/View/1240906">trid.trb.org/View/1240906</a></span></li>
-    <li id="n14"><span class="n">[14]</span><span>Wikipedia, "Mason City, Iowa." <a href="https://en.wikipedia.org/wiki/Mason_City,_Iowa">en.wikipedia.org</a></span></li>
-    <li id="n15"><span class="n">[15]</span><span>TWERHS, "Iowa Traction." <a href="http://trainweb.org/twerhs/iowatraction.html">trainweb.org</a></span></li>
-    <li id="n16"><span class="n">[16]</span><span>"Iowa Traction &amp; Iowa Terminal," ownership lineage. <a href="https://dieselshop.us/IowaTrac.HTML">dieselshop.us</a></span></li>
-    <li id="n17"><span class="n">[17]</span><span>Progressive Railroading, "Progressive Rail acquires Iowa Traction Railroad," 16 Oct 2012. <a href="https://www.progressiverailroading.com/RailPrime/details/Progressive-Rail-acquires-Iowa-Traction-Railroad-10162012--77917">progressiverailroading.com</a></span></li>
-    <li id="n18"><span class="n">[18]</span><span>Iowa Traction page citing 24 Nov 1967 shop fire. <a href="https://thetrolleydodger.com/2016/12/06/iowa-traction/">thetrolleydodger.com</a></span></li>
-    <li id="n19"><span class="n">[19]</span><span>RailroadfanWiki, "Iowa Traction Railway" (route, customers). <a href="https://railroadfan.com/wiki/index.php/Iowa_Traction_Railway">railroadfan.com</a></span></li>
-    <li id="n20"><span class="n">[20]</span><span>Railroad picture archive caption for IATR 60. <a href="https://www.rrpicturearchives.net/albums/116547">rrpicturearchives.net</a></span></li>
-  </ol>
-  <p class="note col">Dates and counts reflect sources read on 1 November 2026. Items marked derived were computed by the author from cited figures. The cost model in Figure 4 is illustrative.</p>
-</section>
-
-</div>
-
-</body></html>
+    </table></div>
+<h3 id="data-needed-for-a-benefit-cost-test">Data needed for a benefit-cost test</h3>
+<p>Public records give no energy, maintenance or revenue figures for the railroad, so the cost comparison above is a conceptual model, and a proper benefit-cost test would need Progressive Rail's books.</p>
+<div class="tbl"><table class="wikitable txt">
+      <caption>Table 4. Data needed for a real benefit-cost test</caption>
+      <thead><tr><th class="l">Item</th><th>Why it matters</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td class="l">Annual carloads and ton-miles</td><td>Sets position on the traffic axis in Figure 4</td><td>Not published</td></tr>
+        <tr><td class="l">Purchased power cost, kWh per train-mile</td><td>Variable cost of electric operation</td><td>Not published</td></tr>
+        <tr><td class="l">Wire, substation and converter upkeep</td><td>Fixed cost of the sunk plant</td><td>Not published</td></tr>
+        <tr><td class="l">Remaining life of 1917&ndash;1923 locomotives</td><td>Replacement date and replacement type</td><td>Not published</td></tr>
+        <tr><td class="l">Quote for diesel fleet of equal capacity</td><td>Alternative cost, including fuel and shop</td><td>Obtainable from vendors</td></tr>
+      </tbody>
+    </table></div>
+<h2 id="see-also">See also</h2><ul><li><a class="rh" data-id="san-jose-streetcars" href="san-jose-streetcars.html">Street railways of San Jose</a> — electric interurbans that did not survive</li><li><a class="rh" data-id="flint-corunna" href="flint-corunna.html">Flint–Corunna interurban survey (1916)</a> — an interurban that was only surveyed</li><li><a class="rh" data-id="loco-stat-blocks" href="loco-stat-blocks.html">Comparison of locomotive and railcar types</a> — the motive power in context</li></ul><h2 id="references">References</h2><ol class="notes"><li id="n1" value="1">Wikipedia, "Iowa Traction Railway," drawing on P. Rickershauser, "Last of the steam-road trolleys," <i>Trains</i>, April 1986, and Trains News Wire, 18 Sept 2012. <a href="https://en.wikipedia.org/wiki/Iowa_Traction_Railway">en.wikipedia.org/wiki/Iowa_Traction_Railway</a><span class="backrefs">↑ <a href="#r1-1">a</a> <a href="#r1-2">b</a> <a href="#r1-3">c</a> <a href="#r1-4">d</a> <a href="#r1-5">e</a> <a href="#r1-6">f</a> <a href="#r1-7">g</a> <a href="#r1-8">h</a> <a href="#r1-9">i</a> <a href="#r1-10">j</a> <a href="#r1-11">k</a> <a href="#r1-12">l</a> <a href="#r1-13">m</a> <a href="#r1-14">n</a> <a href="#r1-15">o</a> <a href="#r1-16">p</a> <a href="#r1-17">q</a> <a href="#r1-18">r</a> <a href="#r1-19">s</a> <a href="#r1-20">t</a> <a href="#r1-21">u</a> <a href="#r1-22">v</a> <a href="#r1-23">w</a> <a href="#r1-24">x</a> <a href="#r1-25">y</a> <a href="#r1-26">z</a> <a href="#r1-27">aa</a> <a href="#r1-28">ab</a> <a href="#r1-29">ac</a> <a href="#r1-30">ad</a> <a href="#r1-31">ae</a> <a href="#r1-32">af</a> <a href="#r1-33">ag</a> <a href="#r1-34">ah</a> <a href="#r1-35">ai</a> <a href="#r1-36">aj</a> <a href="#r1-37">ak</a> <a href="#r1-38">al</a> <a href="#r1-39">am</a></span></li><li id="n2" value="2">A. Burns, "Iowa Traction Railway: Last of the Interurbans," American-Rails.com, revised 2 Sept 2024. <a href="https://www.american-rails.com/iatr.html">american-rails.com/iatr.html</a><span class="backrefs">↑ <a href="#r2-1">a</a> <a href="#r2-2">b</a> <a href="#r2-3">c</a> <a href="#r2-4">d</a> <a href="#r2-5">e</a> <a href="#r2-6">f</a> <a href="#r2-7">g</a> <a href="#r2-8">h</a> <a href="#r2-9">i</a> <a href="#r2-10">j</a> <a href="#r2-11">k</a> <a href="#r2-12">l</a> <a href="#r2-13">m</a> <a href="#r2-14">n</a> <a href="#r2-15">o</a> <a href="#r2-16">p</a> <a href="#r2-17">q</a> <a href="#r2-18">r</a> <a href="#r2-19">s</a> <a href="#r2-20">t</a> <a href="#r2-21">u</a> <a href="#r2-22">v</a> <a href="#r2-23">w</a> <a href="#r2-24">x</a> <a href="#r2-25">y</a> <a href="#r2-26">z</a> <a href="#r2-27">aa</a> <a href="#r2-28">ab</a> <a href="#r2-29">ac</a> <a href="#r2-30">ad</a></span></li><li id="n3" value="3">Iowa DOT, "Iowa Traction Railway (IATR) Profile" (updated 2026). <a href="https://iowadot.gov/modes-travel/rail/highway-railroad-crossings/railroad-contacts/iowa-traction-railway-iatr-profile">iowadot.gov, IATR profile</a><span class="backrefs">↑ <a href="#r3-1">a</a> <a href="#r3-2">b</a> <a href="#r3-3">c</a> <a href="#r3-4">d</a> <a href="#r3-5">e</a> <a href="#r3-6">f</a> <a href="#r3-7">g</a></span></li><li id="n4" value="4">W. Vantuono, "Iowa Traction Railway, Living History," <i>Railway Age</i>, Nov 2023. <a href="https://www.railwayage.com/freight/short-lines-regionals/iowa-traction-railway-living-history/">railwayage.com</a><span class="backrefs">↑ <a href="#r4-1">a</a> <a href="#r4-2">b</a> <a href="#r4-3">c</a> <a href="#r4-4">d</a> <a href="#r4-5">e</a> <a href="#r4-6">f</a></span></li><li id="n5" value="5">"Short Line Interurbans," <i>The Palimpsest</i> (State Historical Society of Iowa). <a href="https://pubs.lib.uiowa.edu/palimpsest/article/22203/galley/130599/view">pubs.lib.uiowa.edu</a><span class="backrefs"><a href="#r5-1" title="Back to text">↑</a></span></li><li id="n6" value="6">nycsubway.org, "Iowa: Electric Traction in Iowa." <a href="https://www.nycsubway.org/wiki/Iowa_-_Electric_Traction_in_Iowa">nycsubway.org</a><span class="backrefs">↑ <a href="#r6-1">a</a> <a href="#r6-2">b</a> <a href="#r6-3">c</a> <a href="#r6-4">d</a></span></li><li id="n7" value="7">Trains News Wire, report on the 2023 NRHS preservation award. <a href="https://trains.com/?p=174471">trains.com</a><span class="backrefs"><a href="#r7-1" title="Back to text">↑</a></span></li><li id="n8" value="8">Union Pacific, short line profile for IATR. <a href="https://www.up.com/shipping/short-line/lines/iatr">up.com</a><span class="backrefs"><a href="#r8-1" title="Back to text">↑</a></span></li><li id="n9" value="9">Progressive Railroading and <i>Railway Track &amp; Structures</i>, reports on Iowa Railroad Revolving Loan and Grant awards. <a href="https://www.progressiverailroading.com/short_lines_regionals/news.aspx?id=52867">progressiverailroading.com</a>; <a href="https://www.rtands.com/?p=10005">rtands.com</a><span class="backrefs">↑ <a href="#r9-1">a</a> <a href="#r9-2">b</a></span></li><li id="n10" value="10">The Trolley Dodger, "Iowa Traction," 6 Dec 2016. <a href="https://thetrolleydodger.com/2016/12/06/iowa-traction/">thetrolleydodger.com</a><span class="backrefs">↑ <a href="#r10-1">a</a> <a href="#r10-2">b</a></span></li><li id="n11" value="11">Don's Rail Photos, "Mason City &amp; Clear Lake / Iowa Terminal / Iowa Traction." <a href="https://donsdepot.irm.org/dr145.htm">donsdepot.irm.org</a><span class="backrefs"><a href="#r11-1" title="Back to text">↑</a></span></li><li id="n12" value="12">Transportation Research Board, "Economic Choice of Railway Traction" (abstract). <a href="https://trid.trb.org/View/35063">trid.trb.org/View/35063</a><span class="backrefs"><a href="#r12-1" title="Back to text">↑</a></span></li><li id="n13" value="13">Transportation Research Board, "Economics of Electrifying North American Railways" (abstract). <a href="https://trid.trb.org/View/1240906">trid.trb.org/View/1240906</a><span class="backrefs">↑ <a href="#r13-1">a</a> <a href="#r13-2">b</a></span></li><li id="n14" value="14">Wikipedia, "Mason City, Iowa." <a href="https://en.wikipedia.org/wiki/Mason_City,_Iowa">en.wikipedia.org</a><span class="backrefs"><a href="#r14-1" title="Back to text">↑</a></span></li><li id="n15" value="15">TWERHS, "Iowa Traction." <a href="http://trainweb.org/twerhs/iowatraction.html">trainweb.org</a><span class="backrefs">↑ <a href="#r15-1">a</a> <a href="#r15-2">b</a> <a href="#r15-3">c</a></span></li><li id="n16" value="16">"Iowa Traction &amp; Iowa Terminal," ownership lineage. <a href="https://dieselshop.us/IowaTrac.HTML">dieselshop.us</a><span class="backrefs"><a href="#r16-1" title="Back to text">↑</a></span></li><li id="n17" value="17">Progressive Railroading, "Progressive Rail acquires Iowa Traction Railroad," 16 Oct 2012. <a href="https://www.progressiverailroading.com/RailPrime/details/Progressive-Rail-acquires-Iowa-Traction-Railroad-10162012--77917">progressiverailroading.com</a><span class="backrefs">↑ <a href="#r17-1">a</a> <a href="#r17-2">b</a> <a href="#r17-3">c</a> <a href="#r17-4">d</a></span></li><li id="n18" value="18">Iowa Traction page citing 24 Nov 1967 shop fire. <a href="https://thetrolleydodger.com/2016/12/06/iowa-traction/">thetrolleydodger.com</a><span class="backrefs">↑ <a href="#r18-1">a</a> <a href="#r18-2">b</a></span></li><li id="n19" value="19">RailroadfanWiki, "Iowa Traction Railway" (route, customers). <a href="https://railroadfan.com/wiki/index.php/Iowa_Traction_Railway">railroadfan.com</a><span class="backrefs">↑ <a href="#r19-1">a</a> <a href="#r19-2">b</a></span></li><li id="n20" value="20">Railroad picture archive caption for IATR 60. <a href="https://www.rrpicturearchives.net/albums/116547">rrpicturearchives.net</a><span class="backrefs"><a href="#r20-1" title="Back to text">↑</a></span></li></ol><p class="tagkey">Source tags: <span class="tag tag-reported">R</span> reported in the source · <span class="tag tag-derived">D</span> derived by arithmetic · <span class="tag tag-sec">S</span> secondary source · <span class="tag tag-inf">I</span> inferred · <span class="tag tag-est">E</span> estimated.</p><footer>Report dated 1 November 2026, from public sources; dates and counts reflect sources read then. The cost model in Figure 4 is illustrative. Converted to encyclopedia format Dec 5, 2026.</footer>
+</div><div id="tip" role="status"></div><script src="../wiki/wiki.js"></script></body></html>

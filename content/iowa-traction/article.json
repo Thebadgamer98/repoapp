@@ -1,0 +1,150 @@
+{
+ "id": "iowa-traction",
+ "title": "Iowa Traction Railway",
+ "shortDesc": "Electric freight interurban in Mason City, Iowa, since 1897",
+ "kicker": "Railway History · Mason City, Iowa",
+ "blurb": "The last working interurban freight railroad in North America, and an economic reading of why it still runs on 600-volt overhead wire.",
+ "region": "Midwest United States",
+ "era": "1897–present",
+ "kind": "Line history",
+ "tags": [
+  "interurban",
+  "electric traction",
+  "short line",
+  "iowa",
+  "freight"
+ ],
+ "categories": [
+  "Interurban railways in Iowa",
+  "Electric railways in the United States",
+  "Class III railroads",
+  "Rail transport in Iowa"
+ ],
+ "coords": {
+  "lat": 43.145,
+  "lon": -93.29
+ },
+ "places": [
+  {
+   "name": "Mason City",
+   "lat": 43.153,
+   "lon": -93.201,
+   "section": "route"
+  },
+  {
+   "name": "Emery shops",
+   "lat": 43.143,
+   "lon": -93.286,
+   "section": "route"
+  },
+  {
+   "name": "Clear Lake",
+   "lat": 43.138,
+   "lon": -93.379,
+   "section": "1896-1913-a-utility-builds-a-lake-line"
+  },
+  {
+   "name": "Charles City",
+   "lat": 43.066,
+   "lon": -92.672,
+   "section": "1960-1987-iowa-terminal-and-two-disasters"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The 10.4-mile line from Clear Lake through the Emery shops to Mason City, where the busiest 3.5 miles lie, and a steeple-cab electric under the 600-volt wire. Schematic, not to scale.",
+  "alt": "Schematic. A blue line runs east from Clear Lake beside the lake through Emery shops and a Union Pacific junction to Mason City; the last section into Mason City is red, marked busiest 3.5 miles. Below, a side view of a small box-cab electric locomotive with a trolley pole under an overhead wire."
+ },
+ "related": [
+  "san-jose-streetcars",
+  "sf-street-railway",
+  "humboldt-bay-rails",
+  "loco-stat-blocks"
+ ],
+ "see_also": [
+  {
+   "id": "san-jose-streetcars",
+   "title": "Street railways of San Jose",
+   "note": "electric interurbans that did not survive"
+  },
+  {
+   "id": "flint-corunna",
+   "title": "Flint–Corunna interurban survey (1916)",
+   "note": "an interurban that was only surveyed"
+  },
+  {
+   "id": "loco-stat-blocks",
+   "title": "Comparison of locomotive and railcar types",
+   "note": "the motive power in context"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "No railroad accounts",
+   "html": "No energy, maintenance or revenue figures are public, so the cost model in Figure 4 is illustrative. See <a href='#conflicts-and-open-points'>Conflicts and open points</a>."
+  }
+ ],
+ "infobox": {
+  "title": "Iowa Traction Railway",
+  "sub": "Electric freight railroad, Mason City – Clear Lake",
+  "rows": [
+   [
+    "Reporting mark",
+    "IATR, Class III"
+   ],
+   [
+    "Opened",
+    "4 July 1897"
+   ],
+   [
+    "Length",
+    "10.4 mi"
+   ],
+   [
+    "Power",
+    "600 V DC overhead"
+   ],
+   [
+    "Gauge",
+    "Standard"
+   ],
+   [
+    "Headquarters",
+    "Emery shops"
+   ],
+   [
+    "#",
+    "Today"
+   ],
+   [
+    "Owner",
+    "Progressive Rail, since 2012"
+   ],
+   [
+    "Employees",
+    "9"
+   ],
+   [
+    "Traffic",
+    "57% food products, 28% chemicals"
+   ],
+   [
+    "Passenger service",
+    "ended 1936"
+   ]
+  ]
+ },
+ "footer": "Report dated 1 November 2026, from public sources; dates and counts reflect sources read then. The cost model in Figure 4 is illustrative. Converted to encyclopedia format Dec 5, 2026.",
+ "drop_ok": [
+  "7",
+  "8",
+  "11",
+  "12",
+  "14",
+  "17",
+  "18",
+  "1986",
+  "35063",
+  "1240906"
+ ]
+}

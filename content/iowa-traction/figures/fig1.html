@@ -1,0 +1,41 @@
+<figure>
+    <div class="fig">
+      <svg viewBox="0 0 760 330" role="img" aria-label="Schematic route map of the Iowa Traction Railway, west to east: Clear Lake end near Interstate 35, Emery shops, Clear Lake Junction and Mason City, with the busiest 3.5 miles in Mason City highlighted.">
+        <text class="t-disp" x="20" y="28">MASON CITY DIVISION</text>
+        <text class="t-soft" x="20" y="46">schematic, distances along the line, not geographic</text>
+        <!-- mile scale -->
+        <line class="s-rule" x1="60" y1="150" x2="700" y2="150" stroke-width="1"/>
+        <!-- dormant west segment 0 to 4.9 mi : x = 60 + mi*61.5 -->
+        <line class="s-ink" x1="60" y1="120" x2="361" y2="120" stroke-width="5" stroke-dasharray="10 7"/>
+        <!-- active Emery (4.9) to Mason City end (10.4) -->
+        <line class="s-acc" x1="361" y1="120" x2="700" y2="120" stroke-width="5"/>
+        <!-- busiest 3.5 miles (7 to 10.4 mi approx at east end) -->
+        <line class="s-hot" x1="485" y1="120" x2="700" y2="120" stroke-width="9"/>
+        <!-- stations -->
+        <circle class="f-bg s-ink" cx="60" cy="120" r="7" stroke-width="3"/>
+        <circle class="f-acc" cx="361" cy="120" r="9"/>
+        <circle class="f-bg s-hot" cx="700" cy="120" r="7" stroke-width="3"/>
+        <!-- ticks -->
+        <g class="t-soft">
+          <line class="s-rule" x1="60" y1="144" x2="60" y2="156"/><text class="t-soft" x="60" y="172" text-anchor="middle">0 mi</text>
+          <line class="s-rule" x1="361" y1="144" x2="361" y2="156"/><text class="t-soft" x="361" y="172" text-anchor="middle">4.9 mi</text>
+          <line class="s-rule" x1="700" y1="144" x2="700" y2="156"/><text class="t-soft" x="700" y="172" text-anchor="middle">10.4 mi</text>
+        </g>
+        <!-- labels above -->
+        <text x="60" y="92" text-anchor="start" class="t-acc">CLEAR LAKE END</text>
+        <text x="60" y="76" text-anchor="start" class="t-soft">east of I-35</text>
+        <text x="361" y="92" text-anchor="middle" class="t-acc">EMERY</text>
+        <text x="361" y="76" text-anchor="middle" class="t-soft">shops, offices, transload</text>
+        <text x="700" y="92" text-anchor="end" class="t-hot">MASON CITY</text>
+        <text x="700" y="76" text-anchor="end" class="t-soft">UP at Clear Lake Jct, CPKC</text>
+        <!-- legend -->
+        <g transform="translate(60,206)">
+          <line class="s-ink" x1="0" y1="0" x2="40" y2="0" stroke-width="5" stroke-dasharray="8 5"/><text x="50" y="4" class="t-soft">owned, not in regular use (about 4.9 mi, derived 10.4 minus 5.5)</text>
+          <line class="s-acc" x1="0" y1="24" x2="40" y2="24" stroke-width="5"/><text x="50" y="28" class="t-soft">active, Emery to Mason City</text>
+          <line class="s-hot" x1="0" y1="48" x2="40" y2="48" stroke-width="9"/><text x="50" y="52" class="t-soft">3.5 mi carrying most traffic (2020), north of 19th Street; position approximate</text>
+        </g>
+        <text class="t-soft" x="60" y="312">Sources: [1], [2], [19]. Not to scale in plan.</text>
+      </svg>
+    </div>
+    <figcaption><b>Figure 1.</b> Schematic of the Mason City Division. The 4.9-mile western segment is derived by subtracting the 5.5-mile Emery to Mason City distance from the 10.4-mile total. The placement of the busiest 3.5 miles is approximate.</figcaption>
+  </figure>
