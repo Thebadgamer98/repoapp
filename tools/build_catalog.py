@@ -1,6 +1,13 @@
+"""Rebuild catalog.json from the legacy pages (one-off bootstrap).
+
+Converted articles keep their rendered page and catalog fields (coords, related,
+categories, leadImage, ...): run tools/render.py afterwards to refresh them.
+"""
 import json, os, shutil
+from pathlib import Path
 from manifest import M, D
-OUT="/home/claude/repoapp/app/src/main/assets"
+OUT=str(Path(__file__).resolve().parent.parent/"app/src/main/assets")
+_old={c["id"]:c for c in json.load(open(OUT+"/catalog.json"))} if os.path.exists(OUT+"/catalog.json") else {}
 os.makedirs(OUT+"/articles",exist_ok=True)
 # id: (title, blurb, region, era, kind, tags)
 META={
@@ -37,6 +44,8 @@ META={
 }
 cat=[]
 for id,slug,b in M:
+    if _old.get(id,{}).get("converted"):
+        cat.append(_old[id]); continue
     src=D+b+".html"
     shutil.copy(src,f"{OUT}/articles/{id}.html")
     t,bl,r,e,k,tg=META[id]

@@ -9,6 +9,11 @@
  "tags": ["sonoma", "interurban", "freight", "electric", "steamers"],
  "categories": ["Interurban railways", "Defunct railways in California", "600 V DC railway electrification"],
  "coords": {"lat": 38.35, "lon": -122.65},
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The Petaluma &amp; Santa Rosa Railway at its greatest extent, after the Two Rock branch opened in 1913: the main line from Petaluma to Sebastopol and Santa Rosa, the Forestville and Two Rock branches, and the company's steamers down Petaluma Creek. Schematic.",
+  "alt": "Schematic map of southern Sonoma County. Red lines run north-west from Petaluma through Liberty to Sebastopol, then east to Santa Rosa and north-west to Forestville, with a short branch from Liberty to Two Rock. A dotted blue line follows Petaluma Creek south-east to San Pablo Bay."
+ },
  "related": ["tacoma-rail", "iowa-traction", "san-jose-streetcars"],
  "hatnote": "For another electric-traction freight railroad, see [[iowa-traction|Iowa Traction Railway]].",
  "see_also": [

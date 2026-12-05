@@ -1,6 +1,9 @@
 package com.railhistory.app
 
 import android.content.Intent
+import android.content.res.Configuration
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
@@ -10,6 +13,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
@@ -188,6 +192,7 @@ class ArticleAdapter(private val onClick: (Article) -> Unit) : RecyclerView.Adap
 
     class CardVH(v: View) : RecyclerView.ViewHolder(v) {
         private val tile = v.findViewById<TextView>(R.id.tile)
+        private val thumb = v.findViewById<ImageView>(R.id.thumb)
         private val title = v.findViewById<TextView>(R.id.title)
         private val blurb = v.findViewById<TextView>(R.id.blurb)
         private val meta = v.findViewById<TextView>(R.id.meta)
@@ -201,6 +206,22 @@ class ArticleAdapter(private val onClick: (Article) -> Unit) : RecyclerView.Adap
             bg.setColor(regionColor(a.region))
             tile.background = bg
             tile.text = a.title.firstOrNull { it.isLetterOrDigit() }?.uppercase() ?: "R"
+            val night = (itemView.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+                Configuration.UI_MODE_NIGHT_YES
+            val bmp = (if (night) a.thumbDark ?: a.thumb else a.thumb)?.let { loadThumb(it) }
+            if (bmp != null) {
+                val clip = GradientDrawable()
+                clip.cornerRadius = bg.cornerRadius
+                clip.setColor(Color.TRANSPARENT)
+                thumb.background = clip
+                thumb.clipToOutline = true
+                thumb.setImageBitmap(bmp)
+                thumb.visibility = View.VISIBLE
+                tile.text = ""
+            } else {
+                thumb.setImageDrawable(null)
+                thumb.visibility = View.GONE
+            }
             title.text = a.title
             blurb.text = a.blurb
             val size = if (a.sizeKb >= 1024) "%.1f MB".format(a.sizeKb / 1024f) else "${a.sizeKb} KB"
@@ -211,6 +232,14 @@ class ArticleAdapter(private val onClick: (Article) -> Unit) : RecyclerView.Adap
                 progress.progress = row.pct
             } else progress.visibility = View.GONE
             itemView.setOnClickListener { onClick(a) }
+        }
+
+        private fun loadThumb(path: String): Bitmap? = THUMBS.getOrPut(path) {
+            runCatching { itemView.context.assets.open(path).use { BitmapFactory.decodeStream(it) } }.getOrNull()
+        }
+
+        companion object {
+            private val THUMBS = HashMap<String, Bitmap?>()
         }
     }
 }

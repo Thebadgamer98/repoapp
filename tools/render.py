@@ -9,6 +9,13 @@ Authoring DSL used in body.html
   [[id|text]]  [[id#section|text]]   link to another article
   {{figure:fig1}} {{table:t1}}      fragments from content/<id>/figures|tables
   <h2>/<h3> without ids; ids and the contents box are generated
+
+article.json "leadImage": {"file": "lead.svg", "caption": "...", "alt": "..."}
+  Required for every converted article (tools/check.py fails without it).
+  file is relative to content/<id>/. An .svg is inlined at the top of the infobox
+  (so it follows the light/dark CSS variables) and also written standalone to
+  assets/lead/<id>.svg; .png/.jpg/.webp files are copied to assets/lead/.
+  Feed thumbnails (assets/lead/<id>.png and <id>-dark.png) come from tools/thumbs.py.
 """
 import html, json, re, sys
 from pathlib import Path
@@ -31,6 +38,39 @@ def slug(t):
     t = re.sub(r"<[^>]+>", "", html.unescape(t)).lower()
     t = re.sub(r"[^a-z0-9]+", "-", t).strip("-")
     return t or "section"
+
+
+def lead_image(id_, a, d):
+    """Return (infobox html, catalog dict) for article.json's leadImage, or ("", None)."""
+    li = a.get("leadImage")
+    if not li or not li.get("file"):
+        return "", None
+    src = d / li["file"]
+    out_dir = ASSETS / "lead"
+    out_dir.mkdir(exist_ok=True)
+    alt = html.escape(li.get("alt", ""), quote=True)
+    if src.suffix == ".svg":
+        svg = src.read_text(encoding="utf-8").strip().replace("__ALT__", alt)
+        # standalone copy carries its own palette so it renders outside the article too
+        css = (ASSETS / "wiki" / "wiki.css").read_text(encoding="utf-8")
+        vars_ = "\n".join(re.findall(r"(:root\{.*?\}|@media \(prefers-color-scheme:dark\)\{:root\{.*?\}\})", css, flags=re.S))
+        rules = "\n".join(l for l in css.splitlines() if re.match(r"\s*(\.sm-|\.m-canal|svg text|svg \.)", l))
+        standalone = svg.replace(">", ' xmlns="http://www.w3.org/2000/svg">', 1)
+        standalone = re.sub(r"(<svg[^>]*>)", r"\1<style>" + vars_ + "\n" + rules + "\nsvg text{font-family:sans-serif}</style>", standalone, count=1)
+        (out_dir / f"{id_}.svg").write_text(standalone, encoding="utf-8")
+        media = svg
+        file = f"lead/{id_}.svg"
+    else:
+        file = f"lead/{id_}{src.suffix}"
+        (out_dir / f"{id_}{src.suffix}").write_bytes(src.read_bytes())
+        media = f'<img src="../{file}" alt="{alt}">'
+    cap = li.get("caption", "")
+    block = f'<div class="ib-img">{media}<div class="ib-cap">{cap}</div></div>'
+    entry = {"file": file, "caption": html.unescape(re.sub(r"<[^>]+>", "", cap)), "alt": li.get("alt", "")}
+    for k, suffix in (("thumb", ""), ("thumbDark", "-dark")):
+        if (out_dir / f"{id_}{suffix}.png").exists():
+            entry[k] = f"lead/{id_}{suffix}.png"
+    return block, entry
 
 
 def render(id_):
@@ -171,6 +211,7 @@ def render(id_):
     toc_html = f'<div class="toc"><b>Contents</b><ol>{items}</ol></div>'
 
     # infobox
+    lead_block, lead_entry = lead_image(id_, a, d)
     ib = a.get("infobox")
     ib_html = ""
     if ib:
@@ -181,7 +222,7 @@ def render(id_):
             else:
                 rows += f"<tr><th>{label}</th><td>{val}</td></tr>"
         sub = f'<div class="ib-sub">{ib["sub"]}</div>' if ib.get("sub") else ""
-        ib_html = f'<div class="infobox"><div class="ib-title">{ib["title"]}</div>{sub}<table>{rows}</table></div>'
+        ib_html = f'<div class="infobox"><div class="ib-title">{ib["title"]}</div>{lead_block}{sub}<table>{rows}</table></div>'
         ib_html = re.sub(r"\{\{([RDSIE])\}\}", tag, ib_html)
         ib_html = link_re.sub(link, ib_html)
 
@@ -219,6 +260,10 @@ def render(id_):
     entry.update({k: a[k] for k in ("title", "blurb", "region", "era", "kind", "tags", "coords", "related", "categories") if k in a})
     entry["sizeKb"] = len(page.encode()) // 1024
     entry["converted"] = True
+    if lead_entry:
+        entry["leadImage"] = lead_entry
+    else:
+        entry.pop("leadImage", None)
     cpath.write_text(json.dumps(cat, indent=1, ensure_ascii=False), encoding="utf-8")
     for w in warnings:
         print(f"  WARN {id_}: {w}")

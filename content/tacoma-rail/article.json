@@ -9,6 +9,11 @@
  "tags": ["washington", "municipal", "port", "trolley", "switching"],
  "categories": ["Municipal railways", "Switching and terminal railroads", "Railways in Washington"],
  "coords": {"lat": 47.25, "lon": -122.44},
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "Tacoma Rail's network: the Tideflats belt line and the Lakewood line (added November 2004) that it runs today, and the Mountain Division it assembled in 1990–95 and sold in 2016 and 2023. Schematic.",
+  "alt": "Schematic map of southern Puget Sound. Short red lines mark Tacoma Rail's Tideflats belt line at the Port of Tacoma and its Lakewood line. Dashed grey lines run south from Frederickson to Morton and south-west to Chehalis, marking the former Mountain Division."
+ },
  "related": ["petaluma-santa-rosa", "san-jose-streetcars"],
  "see_also": [
   {"id": "petaluma-santa-rosa", "title": "Petaluma and Santa Rosa Railway", "note": "an electric interurban whose passenger service ended in 1932 while freight carried on"},

@@ -60,7 +60,7 @@
    "trolley",
    "switching"
   ],
-  "sizeKb": 41,
+  "sizeKb": 45,
   "source": "e47f1496-f972-4929-b325-36c5d3f5d1af",
   "coords": {
    "lat": 47.25,
@@ -75,7 +75,14 @@
    "Switching and terminal railroads",
    "Railways in Washington"
   ],
-  "converted": true
+  "converted": true,
+  "leadImage": {
+   "file": "lead/tacoma-rail.svg",
+   "caption": "Tacoma Rail's network: the Tideflats belt line and the Lakewood line (added November 2004) that it runs today, and the Mountain Division it assembled in 1990–95 and sold in 2016 and 2023. Schematic.",
+   "alt": "Schematic map of southern Puget Sound. Short red lines mark Tacoma Rail's Tideflats belt line at the Port of Tacoma and its Lakewood line. Dashed grey lines run south from Frederickson to Morton and south-west to Chehalis, marking the former Mountain Division.",
+   "thumb": "lead/tacoma-rail.png",
+   "thumbDark": "lead/tacoma-rail-dark.png"
+  }
  },
  {
   "id": "bay-area-terrain-map",
@@ -224,7 +231,7 @@
    "electric",
    "steamers"
   ],
-  "sizeKb": 56,
+  "sizeKb": 61,
   "source": "44a66bcf-df69-4e10-805b-c66f6caf696d",
   "coords": {
    "lat": 38.35,
@@ -240,7 +247,14 @@
    "Defunct railways in California",
    "600 V DC railway electrification"
   ],
-  "converted": true
+  "converted": true,
+  "leadImage": {
+   "file": "lead/petaluma-santa-rosa.svg",
+   "caption": "The Petaluma & Santa Rosa Railway at its greatest extent, after the Two Rock branch opened in 1913: the main line from Petaluma to Sebastopol and Santa Rosa, the Forestville and Two Rock branches, and the company's steamers down Petaluma Creek. Schematic.",
+   "alt": "Schematic map of southern Sonoma County. Red lines run north-west from Petaluma through Liberty to Sebastopol, then east to Santa Rosa and north-west to Forestville, with a short branch from Liberty to Two Rock. A dotted blue line follows Petaluma Creek south-east to San Pablo Bay.",
+   "thumb": "lead/petaluma-santa-rosa.png",
+   "thumbDark": "lead/petaluma-santa-rosa-dark.png"
+  }
  },
  {
   "id": "metropolitan-railway",

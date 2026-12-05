@@ -87,7 +87,27 @@ def check(id_):
     if re.search(r"\bI (found|could not|did not|read|retrieved|recomputed|kept|flagged)\b|\bmy reading\b", re.sub(r"<[^>]+>", " ", new)):
         warns.append("first-person wording remains")
 
-    # 7. size
+    # 7. lead image (required for every converted article; also the feed thumbnail)
+    li = a.get("leadImage") or {}
+    if not li.get("file"):
+        errs.append("no leadImage in article.json (route map, hero chart or period figure, with caption and alt)")
+    else:
+        if not (CONTENT / id_ / li["file"]).exists():
+            errs.append(f"leadImage file missing: content/{id_}/{li['file']}")
+        for k in ("caption", "alt"):
+            if not (li.get(k) or "").strip():
+                errs.append(f"leadImage has no {k}")
+        if not re.search(r'<div class="infobox"><div class="ib-title">.*?</div><div class="ib-img">', new):
+            errs.append("lead image not rendered at the top of the infobox")
+        cat = json.loads((ASSETS / "catalog.json").read_text(encoding="utf-8"))
+        ce = next((c for c in cat if c["id"] == id_), {}).get("leadImage") or {}
+        if not ce.get("file") or not (ASSETS / ce["file"]).exists():
+            errs.append("leadImage not copied into catalog.json / assets/lead")
+        for k in ("thumb", "thumbDark"):
+            if not ce.get(k) or not (ASSETS / ce[k]).exists():
+                errs.append(f"feed thumbnail {k} missing (run tools/thumbs.py, then tools/render.py)")
+
+    # 8. size
     kb = len(new.encode()) // 1024
     if kb > 300:
         warns.append(f"large page: {kb} KB")

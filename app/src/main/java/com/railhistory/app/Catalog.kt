@@ -12,6 +12,9 @@ data class Article(
     val kind: String,
     val tags: List<String>,
     val sizeKb: Int,
+    /** Lead image rendered as a feed thumbnail (asset paths), null for legacy pages. */
+    val thumb: String? = null,
+    val thumbDark: String? = null,
 ) {
     val url get() = "file:///android_asset/articles/$id.html"
     val haystack: String =
@@ -31,6 +34,7 @@ object Catalog {
             val tg = o.optJSONArray("tags")
             val tags = ArrayList<String>()
             if (tg != null) for (j in 0 until tg.length()) tags.add(tg.getString(j))
+            val lead = o.optJSONObject("leadImage")
             out.add(
                 Article(
                     id = o.getString("id"),
@@ -41,6 +45,8 @@ object Catalog {
                     kind = o.getString("kind"),
                     tags = tags,
                     sizeKb = o.optInt("sizeKb", 0),
+                    thumb = lead?.optString("thumb")?.takeIf { it.isNotEmpty() },
+                    thumbDark = lead?.optString("thumbDark")?.takeIf { it.isNotEmpty() },
                 )
             )
         }

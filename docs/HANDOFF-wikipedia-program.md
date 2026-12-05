@@ -44,7 +44,7 @@ Repo: `Thebadgamer98/repoapp`, branch `main`. Working copy used so far: `/home/c
 
 **Wikipedia components in the template.** Hatnote, source-quality ambox, infobox, auto contents box, slug heading ids, References with back-links, Further reading, See also, tag key. Footnote popovers are done in `wiki.js`. Mobile CSS order is lead, then ambox, then infobox.
 
-**Converted so far:** `tacoma-rail`, `petaluma-santa-rosa`. The other 28 are legacy pages.
+**Converted so far:** `tacoma-rail`, `petaluma-santa-rosa` (both with lead images, backfilled 2026-12-05). The other 28 are legacy pages.
 
 **Docs:** `docs/GAMEPLAN-1-wikipedia-conversion.md` and `docs/GAMEPLAN-2-app-wikipedia-features.md`. Both are also in the Railway History project docs (`claude/gameplan-wikipedia-conversion.md`, `claude/gameplan-app-wikipedia-features.md`).
 
@@ -76,7 +76,16 @@ Repo: `Thebadgamer98/repoapp`, branch `main`. Working copy used so far: `/home/c
 - The image goes at the top of the infobox, so on mobile it sits right after the lead and ambox.
 - `article.json` gets a `leadImage` field (file, caption, alt). `render.py` puts it in the infobox. `build_catalog.py` copies it to catalog.json for feed thumbnails.
 - `check.py` gains a gate: fail if a converted article has no lead image.
-- Backfill the two pilot articles first.
+- Backfill the two pilot articles first. **Done 2026-12-05.**
+
+**How it works now (built 2026-12-05)**
+- `content/<id>/lead.svg` (or .png/.jpg) plus `"leadImage": {"file", "caption", "alt"}` in `article.json`. Write `__ALT__` as the SVG's aria-label; render fills it in. Use the `sm-*` map classes and CSS variables so the map follows light and dark, avoid ids inside the SVG, and keep the viewBox near square (it is cropped square for thumbnails).
+- `render.py` inlines the SVG under the infobox title with the caption, writes a standalone copy to `assets/lead/<id>.svg` (palette embedded), and copies `leadImage` (file, caption, alt, thumb, thumbDark) into `catalog.json`.
+- `tools/thumbs.py <id>` makes 192 px square PNG thumbnails `assets/lead/<id>.png` and `<id>-dark.png` (Android cannot draw SVG natively). Order: `thumbs.py`, then `render.py`, then `check.py`, then `shot.py`.
+- `check.py` fails a converted article with no lead image, no caption or alt, no image at the top of the infobox, or missing catalog entry or thumbnails.
+- The feed card shows the thumbnail (dark variant in night mode) in place of the coloured letter tile when the catalog has one.
+- Pilot choices: Tacoma Rail uses a single-panel network map (Tideflats and Lakewood lines run today, Mountain Division dashed as sold 2016–23). Petaluma & Santa Rosa uses the 1913 greatest-extent map with the steamer route. Both reuse the geometry of the article's own staged map (Figure 1).
+- Sandbox note: Python Playwright is not preinstalled; `pip install playwright` and both scripts use `/usr/bin/google-chrome`.
 
 ## 7. Working agreements
 
