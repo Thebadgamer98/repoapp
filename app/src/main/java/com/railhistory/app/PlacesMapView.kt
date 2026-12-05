@@ -100,7 +100,9 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
             val lat = a.lat ?: continue; val lon = a.lon ?: continue
             ps.add(Pin(a, mercX(lon), mercY(lat)))
             for (p in a.places) ds.add(Dot(a, p, mercX(p.lon), mercY(p.lat)))
-            // Neighbouring places in article order, when close enough to plausibly be one line.
+            // Neighbouring places in article order, but only for articles whose places really are listed
+            // along a line (order matches a north-south or east-west sweep); otherwise lines would mislead.
+            if (!lineLike(a.places)) continue
             for (i in 0 until a.places.size - 1) {
                 val p = a.places[i]; val q = a.places[i + 1]
                 if (distanceKm(p.lat, p.lon, q.lat, q.lon) <= 45.0) {
@@ -110,6 +112,14 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
         }
         pins = ps; dots = ds; links = ln.toDoubleArray()
         invalidate()
+    }
+
+    private fun pathKm(ps: List<Place>) = (0 until ps.size - 1).sumOf { distanceKm(ps[it].lat, ps[it].lon, ps[it + 1].lat, ps[it + 1].lon) }
+
+    private fun lineLike(ps: List<Place>): Boolean {
+        if (ps.size < 3) return false
+        val sweep = min(pathKm(ps.sortedBy { it.lat }), pathKm(ps.sortedBy { it.lon }))
+        return pathKm(ps) <= sweep * 1.25
     }
 
     fun setMe(lat: Double, lon: Double) { me = doubleArrayOf(mercX(lon), mercY(lat)); invalidate() }
@@ -280,12 +290,16 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
 
     private fun drawDots(c: Canvas, sc: Double) {
         text.textSize = 11.5f * dp; text.typeface = android.graphics.Typeface.DEFAULT
+        val taken = ArrayList<android.graphics.RectF>()
         for (d in dots) {
             val x = ((d.wx - cx) * sc + width / 2.0).toFloat(); val y = ((d.wy - cy) * sc + height / 2.0).toFloat()
             if (x < -40 * dp || x > width + 40 * dp || y < -20 * dp || y > height + 20 * dp) continue
             fill.color = cRing; c.drawCircle(x, y, 6 * dp, fill)
             fill.color = cRail; c.drawCircle(x, y, 4.2f * dp, fill)
-            if (zoom >= LABEL_ZOOM) {
+            val tw = text.measureText(d.p.name)
+            val box = android.graphics.RectF(x - tw / 2, y + 6 * dp, x + tw / 2, y + 22 * dp)
+            if (zoom >= LABEL_ZOOM && taken.none { android.graphics.RectF.intersects(it, box) }) {
+                taken.add(box)
                 val ty = y + 18 * dp
                 text.style = Paint.Style.STROKE; text.strokeWidth = 3 * dp; text.color = cLand; c.drawText(d.p.name, x, ty, text)
                 text.style = Paint.Style.FILL; text.color = cText; c.drawText(d.p.name, x, ty, text)
