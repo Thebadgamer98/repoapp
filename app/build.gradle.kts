@@ -13,6 +13,9 @@ android {
         targetSdk = 34
         versionCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
         versionName = "1.0." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
+        // No-login feedback relay (relay/worker.js). Empty means the app uses the GitHub-login route.
+        val relay = (System.getenv("FEEDBACK_RELAY_URL") ?: "").replace("\"", "")
+        buildConfigField("String", "FEEDBACK_RELAY_URL", "\"$relay\"")
     }
 
     signingConfigs {
@@ -37,6 +40,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
+    buildFeatures { buildConfig = true }
     androidResources { noCompress += listOf("html", "json") }
 }
 

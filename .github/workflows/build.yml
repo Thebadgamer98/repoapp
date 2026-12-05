@@ -14,6 +14,10 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # The no-login feedback relay (relay/) is deployed only once these secrets exist.
+      HAS_RELAY: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.FEEDBACK_ISSUES_TOKEN != '' && 'true' || '' }}
+      FEEDBACK_RELAY_URL: ${{ vars.FEEDBACK_RELAY_URL }}
     steps:
       - uses: actions/checkout@v4
 
@@ -25,6 +29,36 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
+
+      - name: Deploy feedback relay (Cloudflare Worker)
+        id: relay
+        if: env.HAS_RELAY == 'true'
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: relay
+          command: deploy
+          secrets: |
+            ISSUES_TOKEN
+        env:
+          ISSUES_TOKEN: ${{ secrets.FEEDBACK_ISSUES_TOKEN }}
+
+      - name: Find relay URL
+        if: steps.relay.outcome == 'success'
+        env:
+          DEPLOY_URL: ${{ steps.relay.outputs.deployment-url }}
+          CMD_OUT: ${{ steps.relay.outputs.command-output }}
+        run: |
+          URL="$DEPLOY_URL"
+          [ -n "$URL" ] || URL=$(printf '%s' "$CMD_OUT" | grep -oE 'https://[a-z0-9.-]+\.workers\.dev' | head -1)
+          if [ -n "$URL" ] && curl -fsS "$URL" >/dev/null; then
+            echo "FEEDBACK_RELAY_URL=$URL" >> "$GITHUB_ENV"
+            echo "Feedback relay live at $URL" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Relay deployed but URL not found or not responding; the app will use the GitHub-login route."
+          fi
 
       - name: Build release APK
         run: gradle --no-daemon assembleRelease
@@ -44,4 +78,4 @@ jobs:
           gh release delete latest --yes --cleanup-tag || true
           gh release create latest RailwayHistory.apk \
             --title "Railway History (build ${{ github.run_number }})" \
-            --notes "Sideloadable APK built from commit ${{ github.sha }}."
+            --notes "Sideloadable APK built from commit ${{ github.sha }}. Feedback relay: ${FEEDBACK_RELAY_URL:-off (GitHub-login route)}."

@@ -37,6 +37,7 @@ class ReaderActivity : AppCompatActivity() {
         bar = findViewById(R.id.readProgress)
         updateStar()
         star.setOnClickListener { store.toggleBookmark(article.id); updateStar() }
+        findViewById<TextView>(R.id.btnFeedback).setOnClickListener { FeedbackActivity.open(this, article.id) }
 
         web = findViewById(R.id.web)
         val s = web.settings

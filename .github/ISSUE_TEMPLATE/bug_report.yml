@@ -1,0 +1,39 @@
+name: Bug report
+description: Something in the Railway History app is broken or wrong.
+title: "[Bug] "
+labels: ["bug", "feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. This issue is public, so please don't include anything private.
+        If you opened this from the app's Feedback screen, the fields below are already filled in.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What went wrong, and what did you expect instead? Steps to reproduce help a lot.
+    validations:
+      required: true
+  - type: input
+    id: article
+    attributes:
+      label: Article
+      description: The article you were reading, if any (article id).
+    validations:
+      required: false
+  - type: input
+    id: contact
+    attributes:
+      label: Contact (optional)
+      description: How to reach you for follow-up. Visible to everyone.
+    validations:
+      required: false
+  - type: textarea
+    id: app-info
+    attributes:
+      label: App and device
+      description: App version, Android version and device model.
+      render: text
+    validations:
+      required: false

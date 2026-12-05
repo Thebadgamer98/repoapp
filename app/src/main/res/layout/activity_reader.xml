@@ -51,6 +51,15 @@
             android:text="☆"
             android:textColor="@color/accent"
             android:textSize="24sp" />
+
+        <TextView
+            android:id="@+id/btnFeedback"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="Send feedback"
+            android:gravity="center"
+            android:text="💬"
+            android:textSize="20sp" />
     </LinearLayout>
 
     <ProgressBar
