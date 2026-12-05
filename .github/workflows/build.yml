@@ -137,3 +137,17 @@ jobs:
         with:
           name: screens
           path: screens/
+
+      # Also keep the latest set on the "ci-screens" branch, so they can be viewed on GitHub.
+      - name: Publish to the ci-screens branch
+        if: always()
+        run: |
+          [ -n "$(ls screens/*.png 2>/dev/null)" ] || exit 0
+          cd screens
+          git init -q -b ci-screens
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          printf '# Emulator screenshots\n\nBuild ${{ github.run_number }}, commit ${{ github.sha }} (${{ github.ref_name }}).\n\n' > README.md
+          for f in *.png; do printf '### %s\n![%s](%s)\n\n' "$f" "$f" "$f" >> README.md; done
+          git add -A && git commit -qm "Screenshots for build ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-screens

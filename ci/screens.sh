@@ -38,7 +38,7 @@ adb shell cmd uimode night no
 # Reading log check: background the reader so its time is written, then dump the log.
 adb shell input keyevent KEYCODE_HOME; sleep 2
 adb logcat -c
-adb shell am start -W -n $MAIN --ez rh.logVisits true >/dev/null; sleep 3
+start --ez rh.logVisits true; sleep 3
 adb logcat -d -s RHVisits:I > "$OUT/visits.txt"
 cat "$OUT/visits.txt"
 adb logcat -d '*:E' | grep -iE "railhistory|AndroidRuntime" > "$OUT/errors.txt" || true
