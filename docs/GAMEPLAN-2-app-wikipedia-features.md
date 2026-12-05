@@ -7,7 +7,7 @@ Current app (v1): feed with featured article, continue reading, region chips, se
 Main gaps against the Wikipedia app: **no bottom navigation, no map, no link previews, no contents drawer, no history or activity tracking, no reading lists, no full-text search, no categories, thin Home feed.**
 
 **What changed in this revision**
-- Added a screen-by-screen spec (section 3) taken from the screenshots: a 5-tab bottom nav (Home, Saved, Search, Activity, More), a Featured article hero card, a Community / For you split, a thumbnail map with clusters and a bottom sheet, a Search tab with dated history, Saved with reading lists, and an Activity tab with reading stats.
+- Added a screen-by-screen spec (section 3) taken from the screenshots: a 5-tab bottom nav (Home, Places, Saved, Search, Activity; William chose a Places tab on 2026-12-05), a Featured article hero card, a Community / For you split, a thumbnail map with clusters and a bottom sheet, a Search tab with dated history, Saved with reading lists, and an Activity tab with reading stats.
 - One shared **article sheet** (thumbnail, title, short description, meta line, summary, Read / Save / Share) serves link previews, map pins and list long-press.
 - New per-article field `shortDesc` ("Freight short line, Tacoma, Washington"), the grey one-liner under every title in the screenshots.
 - **History and reading-time logging moves into P0**, so the Activity tab has weeks of data by the time it ships.
@@ -101,12 +101,12 @@ Articles without a lead image (legacy pages not yet converted: 28 of 30 today) g
 **Logging** (local only, never leaves the device): a small SQLite table `visits(id, openedAt, seconds, via)` where `via` is `feed | search | link | map | saved`. ReaderActivity records time while the page is in the foreground. This feeds Search history, Activity, "For you" and "Most read".
 
 ### 3.1 Bottom navigation
-Five tabs, Material `BottomNavigationView`, same order as Wikipedia: **Home · Saved · Search · Activity · More**. The map is **not** a tab in the Wikipedia app (it opens from Home's Places card and the More menu); we keep it one tap away with a **Places card on Home** and a **map button in each article**. If William wants Places as a tab, it replaces Activity or More (Android caps a bottom nav at five).
+Five tabs, Material `BottomNavigationView`: **Home · Places · Saved · Search · Activity**. William chose (2026-12-05) to make the map a bottom tab, unlike the Wikipedia app. Android caps a bottom nav at five, so Wikipedia's **More** tab becomes a **menu button (☰) at the top right of Home** that opens the same settings screen (3.7). Each article also keeps a map button that opens the Places tab centred on it.
 
 ### 3.2 Home
 - Header: app wordmark (serif), no bell or badge.
 - **Community / For you** tabs at the top:
-  - **Community** (curated, same for everyone): date line ("Today – Dec 05, 2026"), **Featured article** hero card (large lead image, Save and Share buttons over the image, title, `shortDesc`, rule, first lines of the lead), then **On this day**, **Did you know**, **Picture of the day** (a map or chart), and a **Places** card with a mini map.
+  - **Community** (curated, same for everyone): date line ("Today – Dec 05, 2026"), **Featured article** hero card (large lead image, Save and Share buttons over the image, title, `shortDesc`, rule, first lines of the lead), then **On this day**, **Did you know**, **Picture of the day** (a map or chart), and a small **Places** preview card that jumps to the Places tab.
   - **For you** (local, from logging): Continue reading, Because you read …, Most read, Random, Nearby (if location is on).
 - Featured article rotates daily through **converted articles that have a lead image** (date-seeded, no server). Until Batch 1 lands the pool is the two pilots plus Jamaica, so it repeats often; flagged.
 - Existing v1 feed content (region chips, continue reading, random) moves into these two tabs.
@@ -130,8 +130,8 @@ Local reading stats, styled after the screenshot:
 - **Timeline** below: every visit grouped by day ("Yesterday", "December 3, 2026"), article rows with a search or link icon showing how it was opened.
 - Later: a "Year in review" card (P6), built entirely from the local log.
 
-### 3.6 Places (map screen)
-- Top bar: back, **Search places** (searches article titles and `places[]` names offline), clear.
+### 3.6 Places (bottom tab)
+- Top bar: **Search places** (searches article titles and `places[]` names offline), clear.
 - **Map / List** toggle under the bar. List shows the same pins as article rows, sorted by distance (location on) or by name.
 - **Pins**: circular lead-image thumbnails; placeholder circles for articles without one; smaller dots for `places[]` secondary pins (tap opens the parent article at that section).
 - **Clusters**: grey circles with a count when pins overlap; tap zooms in.
@@ -139,7 +139,7 @@ Local reading stats, styled after the screenshot:
 - Locate-me button bottom right (only when location permission is granted; off by default per D4), info button bottom left (attribution, legend of non-spatial articles, "routes are schematic").
 - Route lines and the **time slider** come in P5.
 
-### 3.7 More
+### 3.7 More (menu on Home)
 Settings (appearance: light, dark, sepia, black; text size; font), Categories browse, Timeline view, Random article, Source-quality tag key, About and sources, Export/import saved lists (a JSON file, so lists survive a reinstall).
 
 ### 3.8 Not copied
@@ -164,8 +164,8 @@ Estimates are working sessions, ±50%.
 | Phase | Deliverable | Needs | Sessions |
 |---|---|---|---|
 | **P0** Foundations | `shortDesc` in schema and catalog, link preview using the **article sheet**, contents drawer, **visit and reading-time logging**, CI emulator screenshots | Pilot articles; lead-image pipeline (done) | 2 |
-| **P1** App shell | **5-tab bottom nav**; **Home** with Community / For you and the **Featured hero card**; **Saved** with All articles tab and thumbnail rows; **Search** tab with dated History; More tab with existing settings | P0; `-hero` thumbnails from `thumbs.py` | 2 |
-| **P2** Places map | Bundled basemap, **circular thumbnail pins**, placeholders, **clusters**, **Map/List toggle**, Search places, article sheet, per-article map button, Places card on Home | `coords`/`extent`/`places[]` (pilots + Batch 1 give ~8 articles) | 2 |
+| **P1** App shell | **5-tab bottom nav** (Places and Activity tabs show a simple placeholder until P2 and P4); **Home** with Community / For you, the **Featured hero card** and the ☰ settings menu; **Saved** with All articles tab and thumbnail rows; **Search** tab with dated History | P0; `-hero` thumbnails from `thumbs.py` | 2 |
+| **P2** Places tab | Bundled basemap, **circular thumbnail pins**, placeholders, **clusters**, **Map/List toggle**, Search places, article sheet, per-article map button, Places preview card on Home | `coords`/`extent`/`places[]` (pilots + Batch 1 give ~8 articles) | 2 |
 | **P3** Links | Links across all converted articles, hub/stub pages, See also, What links here | Runs alongside Batches 1–3; finishes after Batch 3 | 2–3 |
 | **P4** Activity and lists | **Activity tab** (time this week, read and saved this month, top categories, timeline), **Reading lists** tab, categories browse, full-text search, On this day / Did you know / Picture of the day | `categories`, `events.json`, facts list; P0 log has been collecting | 2–3 |
 | **P5** Routes and time | Route lines on the map and the **time slider** | `routes` with years (mostly Batches 2–3) | 2–3 |
@@ -213,4 +213,4 @@ What moved and why:
 | D3 | Hub/stub pages | Yes, ~25–40, from existing text only |
 | D4 | Nearby and distance (location permission) | Yes, off by default; the sheet shows region and years when off |
 | D5 | Feature priority | Now taken from the screenshots: app shell and Home → map → Activity and lists → routes and time slider |
-| D6 | Places as a bottom tab | No: follow Wikipedia (Home, Saved, Search, Activity, More) and reach the map from Home and each article. Say if you would rather have a Places tab |
+| D6 | Places as a bottom tab | **Decided 2026-12-05: yes.** Tabs are Home, Places, Saved, Search, Activity; More moves to a ☰ menu on Home |

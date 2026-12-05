@@ -66,7 +66,7 @@ Repo: `Thebadgamer98/repoapp`, branch `main`. Working copy used so far: `/home/c
 **Workstream B: app features** (per Gameplan 2)
 - Revised 2026-12-05 from William's Wikipedia app screenshots (see Gameplan 2, sections 3 and 5).
 - P0: `shortDesc` field, link preview via the shared article sheet, contents drawer, visit and reading-time logging, emulator screenshot CI.
-- P1: 5-tab shell (Home, Saved, Search, Activity, More), Home with Community / For you and Featured hero card, Saved rows, Search history.
+- P1: 5-tab shell (Home, Places, Saved, Search, Activity; William chose a Places tab, More becomes a ☰ menu on Home), Home with Community / For you and Featured hero card, Saved rows, Search history.
 - P2: Places map with circular thumbnail pins, clusters, Map/List, article sheet. P3: links pass. P4: Activity tab, reading lists, categories, full-text search, On this day. P5: route lines and time slider. P6: extras.
 - Feed cards, map pins and all list rows use the lead image thumbnail; placeholder when none. `thumbs.py` needs a `-hero` size for the Featured card.
 
