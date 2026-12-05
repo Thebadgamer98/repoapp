@@ -5,7 +5,7 @@ Usage: python3 tools/render.py [id ...]     (no ids = every folder in content/)
 
 Authoring DSL used in body.html
   {{r:2,4}}            footnote marker(s)
-  {{R}} {{D}} {{S}} {{I}} {{E}}   source tags (reported, derived, secondary, inferred, estimated)
+  {{R}} {{D}} {{S}} {{I}} {{E}} {{F}}   source tags (reported, derived, secondary, inferred, estimated, invented)
   [[id|text]]  [[id#section|text]]   link to another article
   {{figure:fig1}} {{table:t1}}      fragments from content/<id>/figures|tables
   <h2>/<h3> without ids; ids and the contents box are generated
@@ -34,7 +34,8 @@ CONTENT = ROOT / "content"
 ASSETS = ROOT / "app/src/main/assets"
 TAG = {"R": ("reported", "Reported in the source"), "D": ("derived", "Derived: arithmetic on reported figures"),
        "S": ("sec", "Secondary source"), "I": ("inf", "Inferred: not stated by the source"),
-       "E": ("est", "Estimated by a stated method")}
+       "E": ("est", "Estimated by a stated method"),
+       "F": ("fic", "Invented: part of a fictional scenario, not a real figure")}
 
 
 def known_ids():
@@ -184,8 +185,8 @@ def render(id_):
     def tag(m):
         cls, title = TAG[m.group(1)]
         return f'<span class="tag tag-{"reported" if cls=="reported" else cls}" title="{title}">{m.group(1)}</span>'
-    full = re.sub(r"\{\{([RDSIE])\}\}", tag, full)
-    lead_html = re.sub(r"\{\{([RDSIE])\}\}", tag, lead)
+    full = re.sub(r"\{\{([RDSIEF])\}\}", tag, full)
+    lead_html = re.sub(r"\{\{([RDSIEF])\}\}", tag, lead)
     rest_html = full[len(lead):] if False else None  # placeholder (kept simple below)
 
     # links
@@ -239,18 +240,19 @@ def render(id_):
                 rows += f"<tr><th>{label}</th><td>{val}</td></tr>"
         sub = f'<div class="ib-sub">{ib["sub"]}</div>' if ib.get("sub") else ""
         ib_html = f'<div class="infobox"><div class="ib-title">{ib["title"]}</div>{lead_block}{sub}<table>{rows}</table></div>'
-        ib_html = re.sub(r"\{\{([RDSIE])\}\}", tag, ib_html)
+        ib_html = re.sub(r"\{\{([RDSIEF])\}\}", tag, ib_html)
         ib_html = link_re.sub(link, ib_html)
 
     amb = ""
     for b in a.get("ambox", []):
-        b_html = link_re.sub(link, re.sub(r"\{\{([RDSIE])\}\}", tag, b["html"]))
+        b_html = link_re.sub(link, re.sub(r"\{\{([RDSIEF])\}\}", tag, b["html"]))
         amb += f'<div class="ambox {b.get("class", "")}"><b>{b["title"]}</b>{b_html}</div>'
     hat = f'<div class="hatnote">{link_re.sub(link, a["hatnote"])}</div>' if a.get("hatnote") else ""
 
     tagkey = ('<p class="tagkey">Source tags: <span class="tag tag-reported">R</span> reported in the source · '
               '<span class="tag tag-derived">D</span> derived by arithmetic · <span class="tag tag-sec">S</span> secondary source · '
-              '<span class="tag tag-inf">I</span> inferred · <span class="tag tag-est">E</span> estimated.</p>')
+              '<span class="tag tag-inf">I</span> inferred · <span class="tag tag-est">E</span> estimated' +
+              (' · <span class="tag tag-fic">F</span> invented (fictional scenario)' if 'tag-fic' in full + ib_html else '') + '.</p>')
     footer = f'<footer>{a.get("footer", "")}</footer>' if a.get("footer") else ""
     kicker = a.get("kicker", "Railway History")
     # page-specific figure styles carried over from the legacy page (company colours, chart marks)

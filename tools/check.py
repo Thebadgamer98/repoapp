@@ -74,7 +74,8 @@ def check(id_):
     # 5. tags preserved
     if sources:
         old_tags = sum(len(re.findall(r'class="tag tag-', p.read_text(encoding="utf-8"))) for p in sources)
-        new_tags = len(re.findall(r'class="tag tag-', new)) - 5  # legend
+        legend = re.search(r'<p class="tagkey">.*?</p>', new, flags=re.S)
+        new_tags = len(re.findall(r'class="tag tag-', new)) - (len(re.findall(r'class="tag tag-', legend.group(0))) if legend else 0)
         if new_tags < old_tags:
             errs.append(f"source tags dropped: {old_tags} -> {new_tags}")
 

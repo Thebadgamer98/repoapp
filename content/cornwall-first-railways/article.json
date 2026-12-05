@@ -1,0 +1,66 @@
+{
+ "id": "cornwall-first-railways",
+ "title": "Early railways of Cornwall",
+ "shortDesc": "Tramroads and first main lines in Cornwall, 1809–1863",
+ "kicker": "Railway History · Cornwall, England",
+ "blurb": "Copper tramroads, a steam railway nobody could afford to finish, and a main line the 1840s mania almost killed: what each cost, what it carried, and what it did to the towns.",
+ "region": "Cornwall",
+ "era": "1809–1863",
+ "kind": "Line history",
+ "tags": ["cornwall", "mining", "brunel", "railway mania", "tramroads"],
+ "categories": ["Early British railway companies", "Rail transport in Cornwall", "Mineral railways"],
+ "coords": {"lat": 50.30, "lon": -5.05},
+ "places": [
+  {"name": "Portreath", "lat": 50.261, "lon": -5.289, "section": "case-study-a-monopoly-breaks-portreath-versus-devoran-1809-1915"},
+  {"name": "Devoran", "lat": 50.214, "lon": -5.091, "section": "case-study-a-monopoly-breaks-portreath-versus-devoran-1809-1915"},
+  {"name": "Redruth", "lat": 50.233, "lon": -5.226, "section": "mineral-tramroads"},
+  {"name": "Hayle", "lat": 50.186, "lon": -5.420, "section": "case-study-steam-first-then-rebuilt-as-a-main-line-hayle-to-west-cornwall-1834-1866"},
+  {"name": "Penzance", "lat": 50.118, "lon": -5.537, "section": "case-study-steam-first-then-rebuilt-as-a-main-line-hayle-to-west-cornwall-1834-1866"},
+  {"name": "Truro", "lat": 50.263, "lon": -5.051, "section": "case-study-falmouth-loses-the-packets-and-the-county-fights-over-its-main-line-1842-1863"},
+  {"name": "Falmouth", "lat": 50.153, "lon": -5.067, "section": "case-study-falmouth-loses-the-packets-and-the-county-fights-over-its-main-line-1842-1863"},
+  {"name": "Royal Albert Bridge, Saltash", "lat": 50.407, "lon": -4.203, "section": "case-study-falmouth-loses-the-packets-and-the-county-fights-over-its-main-line-1842-1863"},
+  {"name": "Bodmin", "lat": 50.471, "lon": -4.718, "section": "impact-on-towns-and-industries"},
+  {"name": "Wadebridge", "lat": 50.517, "lon": -4.835, "section": "impact-on-towns-and-industries"},
+  {"name": "Liskeard", "lat": 50.455, "lon": -4.465, "section": "traffic-and-returns"},
+  {"name": "Caradon Hill", "lat": 50.510, "lon": -4.430, "section": "impact-on-towns-and-industries"},
+  {"name": "Pentewan", "lat": 50.290, "lon": -4.785, "section": "impact-on-towns-and-industries"},
+  {"name": "Launceston", "lat": 50.637, "lon": -4.360, "section": "schemes-that-failed"}
+ ],
+ "companions": [
+  {"id": "cornwall-pixel-map", "legacy": "cornwall-pixel-map", "title": "Cornwall, c. 1860 (pixel map)", "blurb": "Interactive pixel map of Cornwall just after the Cornwall Railway opened: railways, mines and china clay country.", "kind": "Map"}
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "Cornwall's railways at the end of 1863, after the Cornwall Railway reached Truro (1859) and Falmouth (1863). Earlier mineral lines in grey, tramroads dashed, schemes never built dotted. Schematic.",
+  "alt": "Map of Cornwall. A red main line runs from Plymouth in the east through Liskeard, St Austell, Truro and Redruth to Penzance in the far west, with a branch to Falmouth. Short grey mineral lines run to Wadebridge, Bodmin, Looe and the mining district around Redruth. Dotted lines mark failed central routes towards Launceston."
+ },
+ "related": ["light-railways-england", "plymouth-railways", "british-ra-matrix"],
+ "see_also": [
+  {"id": "plymouth-railways", "title": "Railways of Plymouth", "note": "the Devon end of the Cornwall Railway"},
+  {"id": "light-railways-england", "title": "Light railways in England and Cornwall", "note": "later Cornish branch lines built under the 1896 Act"},
+  {"id": "cornwall-pixel-map", "title": "Cornwall, c. 1860 (pixel map)", "note": "interactive companion map"}
+ ],
+ "ambox": [
+  {"title": "Source quality", "html": "Most figures come from Wikipedia summaries of older books and two local-history sites, and several dates and lengths conflict. See <a href='#conflicts-and-open-points'>Conflicts and open points</a>."}
+ ],
+ "infobox": {
+  "title": "Early railways of Cornwall",
+  "sub": "Tramroads, mineral railways and the first main line, 1809–1863",
+  "rows": [
+   ["First line", "Portreath Tramroad, rails laid 1809"],
+   ["First steam railway", "Bodmin and Wadebridge, 1834"],
+   ["Main line", "Cornwall Railway, Act 3 Aug 1846; Plymouth–Truro 4 May 1859; Falmouth 24 Aug 1863"],
+   ["Act to opening", "12 yr 9 mo {{D}}"],
+   ["Gauge", "Mostly standard or narrow mineral lines; broad gauge main line"],
+   ["#", "Costs"],
+   ["Cheapest", "Pentewan Railway, 4 mi, £5,732 {{R}}; harbour £22,000"],
+   ["Overrun", "Liskeard and Caradon +68.8% {{D}}: about £27,000 spent against £16,000 authorised"],
+   ["Royal Albert Bridge", "£225,000 against a £162,000 contract, +38.9% {{D}}"],
+   ["Main line capital", "£1.6M shares + £533,333 borrowing; about £32,650 a mile {{D}}"],
+   ["#", "Traffic"],
+   ["Busiest early line", "Redruth and Chasewater, about 90,000 t in 1859"],
+   ["Cornwall Railway receipts", "£125,034 gross (1879)"]
+  ]
+ },
+ "footer": "Originally compiled 25 Nov 2026 from the footnoted secondary sources; converted to encyclopedia format Dec 5, 2026. Route lines are hand-placed and schematic. Pre-1863 scope: later Cornish lines are mentioned only where they bear on the early story."
+}

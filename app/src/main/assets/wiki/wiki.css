@@ -132,3 +132,14 @@ table.wikitable.txt td{text-align:left}
 svg .lead-thick{stroke-width:2.6}
 svg .sm-key{font-size:11px;fill:var(--ink)}
 .notes li{overflow-wrap:anywhere}
+
+/* ---- Batch 3 additions: invented-figure tag, failed/proposed schemes, tram lines ---- */
+.tag-fic{color:var(--hot);border-style:dotted}
+.sm-failed{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:1 5;stroke-linecap:round;opacity:.7}
+.sm-prop{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-dasharray:1 5;stroke-linecap:round}
+.sm-built.m-tram,.sm-new.m-tram{stroke-width:2.3;stroke-dasharray:2 4}
+.m-tram.sm-closed{stroke-dasharray:2 4}
+.m-light.sm-built{stroke:var(--s3)}
+table.wikitable.wide{min-width:880px}
+figure.scroll{overflow-x:auto}
+figure.scroll svg.chart{min-width:640px}

@@ -1,0 +1,208 @@
+{
+ "id": "bay-area-peak",
+ "title": "Railways of the Bay Area at their peak",
+ "shortDesc": "San Francisco Bay Area rail network, 1860–1960",
+ "kicker": "Railway History · San Francisco Bay Area, California",
+ "blurb": "Steam railroads, interurbans, streetcars and rail ferries around San Francisco Bay over a century, with year-by-year companion maps.",
+ "region": "San Francisco Bay Area",
+ "era": "1860–1960",
+ "kind": "Regional network",
+ "tags": [
+  "bay area",
+  "interurbans",
+  "ferries",
+  "key system",
+  "southern pacific"
+ ],
+ "categories": [
+  "Rail transport in the San Francisco Bay Area",
+  "Interurban railways in California",
+  "Defunct railroads in California"
+ ],
+ "coords": {
+  "lat": 37.8,
+  "lon": -122.27
+ },
+ "places": [
+  {
+   "name": "San Francisco Ferry Building",
+   "lat": 37.7955,
+   "lon": -122.3935,
+   "section": "electric-era-1903-1917"
+  },
+  {
+   "name": "Oakland Mole",
+   "lat": 37.8085,
+   "lon": -122.304,
+   "section": "steam-era-1860s-1900s"
+  },
+  {
+   "name": "Key System pier, Emeryville",
+   "lat": 37.8365,
+   "lon": -122.304,
+   "section": "electric-era-1903-1917"
+  },
+  {
+   "name": "Port Costa – Benicia train ferry",
+   "lat": 38.047,
+   "lon": -122.174,
+   "section": "steam-era-1860s-1900s"
+  },
+  {
+   "name": "Sausalito",
+   "lat": 37.859,
+   "lon": -122.485,
+   "section": "electric-era-1903-1917"
+  },
+  {
+   "name": "Petaluma",
+   "lat": 38.233,
+   "lon": -122.636,
+   "section": "electric-era-1903-1917"
+  },
+  {
+   "name": "Napa",
+   "lat": 38.297,
+   "lon": -122.287,
+   "section": "electric-era-1903-1917"
+  },
+  {
+   "name": "Shepherd Canyon tunnel",
+   "lat": 37.835,
+   "lon": -122.2,
+   "section": "electric-era-1903-1917"
+  },
+  {
+   "name": "Dumbarton Rail Bridge",
+   "lat": 37.5,
+   "lon": -122.12,
+   "section": "electric-era-1903-1917"
+  },
+  {
+   "name": "San Jose",
+   "lat": 37.335,
+   "lon": -121.8925,
+   "section": "electric-era-1903-1917"
+  },
+  {
+   "name": "Santa Cruz",
+   "lat": 36.964,
+   "lon": -122.027,
+   "section": "decline-1920s-1960"
+  }
+ ],
+ "companions": [
+  {
+   "id": "bay-area-terrain-map",
+   "legacy": "bay-area-terrain-map",
+   "title": "Bay Area railways at their peak: terrain map",
+   "blurb": "Zoomable year-by-year map of 181 lines on an SRTM terrain base, 1860–1960.",
+   "kind": "Map"
+  },
+  {
+   "id": "bay-area-pixel-map",
+   "legacy": "bay-area-pixel-map",
+   "title": "Bay Area railways at their peak: pixel map",
+   "blurb": "Schematic pixel map of 100 lines with a year slider, 1860–1960.",
+   "kind": "Map"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "Lines in service in 1917, the year with the most dated lines on the companion maps: steam main lines and branches dark, interurbans red, streetcars purple, rail ferries dashed blue. Schematic.",
+  "alt": "Map of San Francisco Bay. Dark steam lines run down the Peninsula to San Jose, through Oakland and Hayward, and north-east past Martinez and Vallejo. Red interurban lines fan out around Oakland, Berkeley, San Jose and Marin. Dashed blue ferry routes converge on San Francisco from Oakland, Alameda, Sausalito and Vallejo."
+ },
+ "related": [
+  "sf-sj-railroad",
+  "petaluma-santa-rosa",
+  "san-jose-streetcars",
+  "sf-street-railway",
+  "bay-area-freight"
+ ],
+ "see_also": [
+  {
+   "id": "sf-sj-railroad",
+   "title": "San Francisco and San Jose Railroad",
+   "note": "the first line, 1864"
+  },
+  {
+   "id": "petaluma-santa-rosa",
+   "title": "Petaluma and Santa Rosa Railway",
+   "note": "the North Bay interurban and its steamers"
+  },
+  {
+   "id": "san-jose-streetcars",
+   "title": "Street railways of San Jose",
+   "note": "the Peninsular Railway's home city"
+  },
+  {
+   "id": "sf-street-railway",
+   "title": "San Francisco street railways, 1927 (Wilcox report)"
+  },
+  {
+   "id": "bay-area-freight",
+   "title": "Freight in the Bay Area"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "Schematic data",
+   "html": "Line years come mostly from Wikipedia and local-history sources; outside the Santa Cruz area the alignments are hand-placed and can be 1–2 km off, and some years are unverified. See <a href='#conflicts-and-open-points'>Conflicts and open points</a>."
+  }
+ ],
+ "infobox": {
+  "title": "Bay Area railways at their peak",
+  "sub": "Steam, interurban, streetcar and ferry, 1860–1960",
+  "rows": [
+   [
+    "Peak year",
+    "1917 {{D}} (most dated lines in service)"
+   ],
+   [
+    "Lines in service",
+    "103 {{D}}"
+   ],
+   [
+    "Drawn length",
+    "about 2,040 km {{D}}"
+   ],
+   [
+    "Lines mapped",
+    "181 on the terrain map (111 dated and drawn)"
+   ],
+   [
+    "Companies",
+    "21"
+   ],
+   [
+    "First line",
+    "Market Street Railroad, 1860; first steam railroad 1864"
+   ],
+   [
+    "Largest owner",
+    "Southern Pacific"
+   ],
+   [
+    "#",
+    "Electric era"
+   ],
+   [
+    "Key System",
+    "transbay from Oct 26, 1903; 22.2M riders (1946)"
+   ],
+   [
+    "East Bay Electric",
+    "about 22M riders (1920)"
+   ],
+   [
+    "Sacramento Northern",
+    "183 mi San Francisco–Chico"
+   ],
+   [
+    "End of rail transbay",
+    "Apr 20, 1958"
+   ]
+  ]
+ },
+ "footer": "Summary of two interactive companion maps (pixel map and terrain map); figures tagged D are counted from the maps' own line data. Converted to encyclopedia format Dec 5, 2026."
+}

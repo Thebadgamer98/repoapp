@@ -123,19 +123,146 @@
  },
  {
   "id": "cornwall-first-railways",
-  "title": "Cornwall's First Railways, 1809–1863",
-  "blurb": "Tramroads built to haul copper, a steam railway nobody could afford to finish, and a main line the 1840s mania almost killed.",
-  "region": "United Kingdom",
+  "title": "Early railways of Cornwall",
+  "blurb": "Copper tramroads, a steam railway nobody could afford to finish, and a main line the 1840s mania almost killed: what each cost, what it carried, and what it did to the towns.",
+  "region": "Cornwall",
   "era": "1809–1863",
-  "kind": "Report",
+  "kind": "Line history",
   "tags": [
    "cornwall",
-   "tramroads",
    "mining",
-   "maps"
+   "brunel",
+   "railway mania",
+   "tramroads"
   ],
-  "sizeKb": 548,
-  "source": "5f19c6dc-ad6b-4122-bab9-72f04ca7aa6b"
+  "sizeKb": 618,
+  "source": "5f19c6dc-ad6b-4122-bab9-72f04ca7aa6b",
+  "shortDesc": "Tramroads and first main lines in Cornwall, 1809–1863",
+  "coords": {
+   "lat": 50.3,
+   "lon": -5.05
+  },
+  "places": [
+   {
+    "name": "Portreath",
+    "lat": 50.261,
+    "lon": -5.289,
+    "section": "case-study-a-monopoly-breaks-portreath-versus-devoran-1809-1915"
+   },
+   {
+    "name": "Devoran",
+    "lat": 50.214,
+    "lon": -5.091,
+    "section": "case-study-a-monopoly-breaks-portreath-versus-devoran-1809-1915"
+   },
+   {
+    "name": "Redruth",
+    "lat": 50.233,
+    "lon": -5.226,
+    "section": "mineral-tramroads"
+   },
+   {
+    "name": "Hayle",
+    "lat": 50.186,
+    "lon": -5.42,
+    "section": "case-study-steam-first-then-rebuilt-as-a-main-line-hayle-to-west-cornwall-1834-1866"
+   },
+   {
+    "name": "Penzance",
+    "lat": 50.118,
+    "lon": -5.537,
+    "section": "case-study-steam-first-then-rebuilt-as-a-main-line-hayle-to-west-cornwall-1834-1866"
+   },
+   {
+    "name": "Truro",
+    "lat": 50.263,
+    "lon": -5.051,
+    "section": "case-study-falmouth-loses-the-packets-and-the-county-fights-over-its-main-line-1842-1863"
+   },
+   {
+    "name": "Falmouth",
+    "lat": 50.153,
+    "lon": -5.067,
+    "section": "case-study-falmouth-loses-the-packets-and-the-county-fights-over-its-main-line-1842-1863"
+   },
+   {
+    "name": "Royal Albert Bridge, Saltash",
+    "lat": 50.407,
+    "lon": -4.203,
+    "section": "case-study-falmouth-loses-the-packets-and-the-county-fights-over-its-main-line-1842-1863"
+   },
+   {
+    "name": "Bodmin",
+    "lat": 50.471,
+    "lon": -4.718,
+    "section": "impact-on-towns-and-industries"
+   },
+   {
+    "name": "Wadebridge",
+    "lat": 50.517,
+    "lon": -4.835,
+    "section": "impact-on-towns-and-industries"
+   },
+   {
+    "name": "Liskeard",
+    "lat": 50.455,
+    "lon": -4.465,
+    "section": "traffic-and-returns"
+   },
+   {
+    "name": "Caradon Hill",
+    "lat": 50.51,
+    "lon": -4.43,
+    "section": "impact-on-towns-and-industries"
+   },
+   {
+    "name": "Pentewan",
+    "lat": 50.29,
+    "lon": -4.785,
+    "section": "impact-on-towns-and-industries"
+   },
+   {
+    "name": "Launceston",
+    "lat": 50.637,
+    "lon": -4.36,
+    "section": "schemes-that-failed"
+   }
+  ],
+  "related": [
+   "light-railways-england",
+   "plymouth-railways",
+   "british-ra-matrix"
+  ],
+  "categories": [
+   "Early British railway companies",
+   "Rail transport in Cornwall",
+   "Mineral railways"
+  ],
+  "converted": true,
+  "leadImage": {
+   "file": "lead/cornwall-first-railways.svg",
+   "caption": "Cornwall's railways at the end of 1863, after the Cornwall Railway reached Truro (1859) and Falmouth (1863). Earlier mineral lines in grey, tramroads dashed, schemes never built dotted. Schematic.",
+   "alt": "Map of Cornwall. A red main line runs from Plymouth in the east through Liskeard, St Austell, Truro and Redruth to Penzance in the far west, with a branch to Falmouth. Short grey mineral lines run to Wadebridge, Bodmin, Looe and the mining district around Redruth. Dotted lines mark failed central routes towards Launceston.",
+   "thumb": "lead/cornwall-first-railways.png",
+   "thumbDark": "lead/cornwall-first-railways-dark.png",
+   "hero": "lead/cornwall-first-railways-hero.jpg",
+   "heroDark": "lead/cornwall-first-railways-hero-dark.jpg"
+  }
+ },
+ {
+  "id": "cornwall-pixel-map",
+  "title": "Cornwall, c. 1860 (pixel map)",
+  "blurb": "Interactive pixel map of Cornwall just after the Cornwall Railway opened: railways, mines and china clay country.",
+  "region": "United Kingdom",
+  "era": "c. 1860",
+  "kind": "Map",
+  "tags": [
+   "cornwall",
+   "map"
+  ],
+  "sizeKb": 13,
+  "source": "781c9aec-e764-4dc7-8505-b58b229e8225",
+  "companionOf": "cornwall-first-railways"
  },
  {
   "id": "tacoma-rail",
@@ -211,21 +338,6 @@
   ]
  },
  {
-  "id": "bay-area-terrain-map",
-  "title": "Bay Area Railways at Their Peak: Terrain Map",
-  "blurb": "Zoomable terrain-shaded pixel map of every major Bay Area railway at its peak.",
-  "region": "San Francisco Bay Area",
-  "era": "1860–1950",
-  "kind": "Map",
-  "tags": [
-   "map",
-   "terrain",
-   "zoomable"
-  ],
-  "sizeKb": 1104,
-  "source": "e9e29b53-c619-4d88-8e3b-82cbe6f7c194"
- },
- {
   "id": "astoria-corridor-map",
   "title": "Astoria Rail Corridor Map",
   "blurb": "Track from OpenHistoricalMap over an OpenStreetMap base, with town circles sized by census population.",
@@ -295,6 +407,148 @@
   "source": "fc556187-95f9-4f89-b150-f8395ec1dfc7"
  },
  {
+  "id": "bay-area-peak",
+  "title": "Railways of the Bay Area at their peak",
+  "shortDesc": "San Francisco Bay Area rail network, 1860–1960",
+  "blurb": "Steam railroads, interurbans, streetcars and rail ferries around San Francisco Bay over a century, with year-by-year companion maps.",
+  "region": "San Francisco Bay Area",
+  "era": "1860–1960",
+  "kind": "Regional network",
+  "tags": [
+   "bay area",
+   "interurbans",
+   "ferries",
+   "key system",
+   "southern pacific"
+  ],
+  "coords": {
+   "lat": 37.8,
+   "lon": -122.27
+  },
+  "places": [
+   {
+    "name": "San Francisco Ferry Building",
+    "lat": 37.7955,
+    "lon": -122.3935,
+    "section": "electric-era-1903-1917"
+   },
+   {
+    "name": "Oakland Mole",
+    "lat": 37.8085,
+    "lon": -122.304,
+    "section": "steam-era-1860s-1900s"
+   },
+   {
+    "name": "Key System pier, Emeryville",
+    "lat": 37.8365,
+    "lon": -122.304,
+    "section": "electric-era-1903-1917"
+   },
+   {
+    "name": "Port Costa – Benicia train ferry",
+    "lat": 38.047,
+    "lon": -122.174,
+    "section": "steam-era-1860s-1900s"
+   },
+   {
+    "name": "Sausalito",
+    "lat": 37.859,
+    "lon": -122.485,
+    "section": "electric-era-1903-1917"
+   },
+   {
+    "name": "Petaluma",
+    "lat": 38.233,
+    "lon": -122.636,
+    "section": "electric-era-1903-1917"
+   },
+   {
+    "name": "Napa",
+    "lat": 38.297,
+    "lon": -122.287,
+    "section": "electric-era-1903-1917"
+   },
+   {
+    "name": "Shepherd Canyon tunnel",
+    "lat": 37.835,
+    "lon": -122.2,
+    "section": "electric-era-1903-1917"
+   },
+   {
+    "name": "Dumbarton Rail Bridge",
+    "lat": 37.5,
+    "lon": -122.12,
+    "section": "electric-era-1903-1917"
+   },
+   {
+    "name": "San Jose",
+    "lat": 37.335,
+    "lon": -121.8925,
+    "section": "electric-era-1903-1917"
+   },
+   {
+    "name": "Santa Cruz",
+    "lat": 36.964,
+    "lon": -122.027,
+    "section": "decline-1920s-1960"
+   }
+  ],
+  "related": [
+   "sf-sj-railroad",
+   "petaluma-santa-rosa",
+   "san-jose-streetcars",
+   "sf-street-railway",
+   "bay-area-freight"
+  ],
+  "categories": [
+   "Rail transport in the San Francisco Bay Area",
+   "Interurban railways in California",
+   "Defunct railroads in California"
+  ],
+  "sizeKb": 79,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/bay-area-peak.svg",
+   "caption": "Lines in service in 1917, the year with the most dated lines on the companion maps: steam main lines and branches dark, interurbans red, streetcars purple, rail ferries dashed blue. Schematic.",
+   "alt": "Map of San Francisco Bay. Dark steam lines run down the Peninsula to San Jose, through Oakland and Hayward, and north-east past Martinez and Vallejo. Red interurban lines fan out around Oakland, Berkeley, San Jose and Marin. Dashed blue ferry routes converge on San Francisco from Oakland, Alameda, Sausalito and Vallejo.",
+   "thumb": "lead/bay-area-peak.png",
+   "thumbDark": "lead/bay-area-peak-dark.png",
+   "hero": "lead/bay-area-peak-hero.jpg",
+   "heroDark": "lead/bay-area-peak-hero-dark.jpg"
+  }
+ },
+ {
+  "id": "bay-area-terrain-map",
+  "title": "Bay Area railways at their peak: terrain map",
+  "blurb": "Zoomable year-by-year map of 181 lines on an SRTM terrain base, 1860–1960.",
+  "region": "San Francisco Bay Area",
+  "era": "1860–1950",
+  "kind": "Map",
+  "tags": [
+   "map",
+   "terrain",
+   "zoomable"
+  ],
+  "sizeKb": 1104,
+  "source": "e9e29b53-c619-4d88-8e3b-82cbe6f7c194",
+  "companionOf": "bay-area-peak"
+ },
+ {
+  "id": "bay-area-pixel-map",
+  "title": "Bay Area railways at their peak: pixel map",
+  "blurb": "Schematic pixel map of 100 lines with a year slider, 1860–1960.",
+  "region": "San Francisco Bay Area",
+  "era": "1860–1950",
+  "kind": "Map",
+  "tags": [
+   "map",
+   "schematic"
+  ],
+  "sizeKb": 79,
+  "source": "480a6673-9b54-4862-9453-1a1c0312287d",
+  "companionOf": "bay-area-peak"
+ },
+ {
   "id": "bay-area-freight",
   "title": "Bay Area Freight History",
   "blurb": "Goods by mode, 1769 to today: what the Bay grew, made and shipped, and where the handoffs happened.",
@@ -308,20 +562,6 @@
   ],
   "sizeKb": 59,
   "source": "81216df1-2452-4525-acab-e18b62090ffb"
- },
- {
-  "id": "bay-area-pixel-map",
-  "title": "Bay Area Railways at Their Peak: Pixel Map",
-  "blurb": "Schematic pixel map of the Bay Area's railways at their peak, system by system.",
-  "region": "San Francisco Bay Area",
-  "era": "1860–1950",
-  "kind": "Map",
-  "tags": [
-   "map",
-   "schematic"
-  ],
-  "sizeKb": 79,
-  "source": "480a6673-9b54-4862-9453-1a1c0312287d"
  },
  {
   "id": "san-jose-streetcars",
@@ -338,33 +578,42 @@
   "source": "8d3a42a6-8d06-4732-96e7-273e24e6d705"
  },
  {
-  "id": "cornwall-pixel-map",
-  "title": "Cornwall c. 1860: Pixel Map",
-  "blurb": "Pixel map of the county after the Cornwall Railway reached Truro and Penzance, at the height of the copper and tin boom.",
-  "region": "United Kingdom",
-  "era": "c. 1860",
-  "kind": "Map",
-  "tags": [
-   "cornwall",
-   "map"
-  ],
-  "sizeKb": 13,
-  "source": "781c9aec-e764-4dc7-8505-b58b229e8225"
- },
- {
   "id": "tirisfal-glades",
-  "title": "Tirisfal Glades Railways, 1783–1899",
-  "blurb": "What if the Undercity's home zone were a late-Victorian English industrial county? Rail, light rail, tramways and navigations, with the money worked out.",
-  "region": "Alt-history",
-  "era": "1783–1899",
-  "kind": "Report",
+  "title": "Railways of Tirisfal Glades",
+  "blurb": "What if the Undercity's home zone were a late-Victorian English industrial county? Rail, light rail, tramways and navigations, 1783–1899, with the money worked out against real British benchmarks.",
+  "region": "Fictional / what-if",
+  "era": "1783–1899 (analogue years)",
+  "kind": "What-if",
   "tags": [
-   "warcraft",
+   "fictional",
    "what-if",
-   "finance"
+   "light railways",
+   "underground",
+   "canals"
   ],
-  "sizeKb": 145,
-  "source": "b31fb3cd-8ad0-4251-bf58-767dff70aa7f"
+  "sizeKb": 153,
+  "source": "b31fb3cd-8ad0-4251-bf58-767dff70aa7f",
+  "shortDesc": "Fictional Victorian railway network in a Warcraft zone",
+  "related": [
+   "metropolitan-railway",
+   "light-railways-england",
+   "british-ra-matrix"
+  ],
+  "categories": [
+   "Fictional / what-if",
+   "Fictional railways",
+   "Railway economics"
+  ],
+  "converted": true,
+  "leadImage": {
+   "file": "lead/tirisfal-glades.svg",
+   "caption": "The invented Tirisfal network at the end of 1899. Railways dark, light railways green, tramways dashed, navigations blue; red marks the light railways of 1897. Schematic; the real zone has no railways.",
+   "alt": "Invented map of Tirisfal Glades. Railways link Agamand Mills, Garren's Haunt, Brill, Deathknell, Nightmare Vale and the Undercity in a ring, with branches to the Scarlet Monastery and the Bulwark. A dotted blue navigation runs through Brightwater Lake, and red light railways lead to Cold Hearth Manor and from Balnir Farmstead to the Bulwark.",
+   "thumb": "lead/tirisfal-glades.png",
+   "thumbDark": "lead/tirisfal-glades-dark.png",
+   "hero": "lead/tirisfal-glades-hero.jpg",
+   "heroDark": "lead/tirisfal-glades-hero-dark.jpg"
+  }
  },
  {
   "id": "petaluma-santa-rosa",
@@ -568,17 +817,118 @@
  {
   "id": "us-military-railroads",
   "title": "United States Military Railroads",
-  "blurb": "How a seven-mile line grew into a $42 million, 2,105-mile railroad run by 25,000 men, from McCallum's 1866 report.",
-  "region": "United States",
-  "era": "1861–1866",
-  "kind": "Report",
+  "blurb": "How a seven-mile line grew into a $42 million, 2,105-mile railroad system run by 25,000 men, from McCallum's 1866 report: money, repair speed and equipment.",
+  "region": "Eastern and Southern United States",
+  "era": "1862–1866",
+  "kind": "Source report",
   "tags": [
    "civil war",
+   "logistics",
    "mccallum",
-   "finance"
+   "construction corps",
+   "primary source"
   ],
-  "sizeKb": 389,
-  "source": "e3efb043-7cfa-488f-98a4-aa6cb8da33d1"
+  "sizeKb": 417,
+  "source": "e3efb043-7cfa-488f-98a4-aa6cb8da33d1",
+  "shortDesc": "Union Army railroad department in the Civil War",
+  "coords": {
+   "lat": 36.16,
+   "lon": -86.78
+  },
+  "places": [
+   {
+    "name": "Washington–Alexandria line",
+    "lat": 38.85,
+    "lon": -77.04,
+    "section": "case-study-virginia-a-railroad-that-kept-being-abandoned"
+   },
+   {
+    "name": "Culpeper",
+    "lat": 38.473,
+    "lon": -77.996,
+    "section": "case-study-virginia-a-railroad-that-kept-being-abandoned"
+   },
+   {
+    "name": "Aquia Creek",
+    "lat": 38.4,
+    "lon": -77.31,
+    "section": "impact-on-towns-industries-and-the-postwar-south"
+   },
+   {
+    "name": "Gettysburg",
+    "lat": 39.831,
+    "lon": -77.231,
+    "section": "case-study-virginia-a-railroad-that-kept-being-abandoned"
+   },
+   {
+    "name": "City Point",
+    "lat": 37.312,
+    "lon": -77.289,
+    "section": "case-study-virginia-a-railroad-that-kept-being-abandoned"
+   },
+   {
+    "name": "Nashville",
+    "lat": 36.162,
+    "lon": -86.781,
+    "section": "case-study-nashville-to-atlanta-a-360-mile-single-track"
+   },
+   {
+    "name": "Chattanooga rolling mill",
+    "lat": 35.046,
+    "lon": -85.309,
+    "section": "case-study-the-chattanooga-rolling-mill-making-iron-where-the-war-was"
+   },
+   {
+    "name": "Atlanta",
+    "lat": 33.749,
+    "lon": -84.388,
+    "section": "case-study-nashville-to-atlanta-a-360-mile-single-track"
+   },
+   {
+    "name": "Johnsonville",
+    "lat": 36.06,
+    "lon": -87.96,
+    "section": "impact-on-towns-industries-and-the-postwar-south"
+   },
+   {
+    "name": "Knoxville",
+    "lat": 35.96,
+    "lon": -83.92,
+    "section": "military-division-of-the-mississippi"
+   },
+   {
+    "name": "New Bern",
+    "lat": 35.108,
+    "lon": -77.044,
+    "section": "north-carolina-january-to-may-1865"
+   },
+   {
+    "name": "Goldsboro",
+    "lat": 35.385,
+    "lon": -77.993,
+    "section": "north-carolina-january-to-may-1865"
+   }
+  ],
+  "related": [
+   "metropolitan-railway",
+   "sf-sj-railroad",
+   "cuban-railroads"
+  ],
+  "categories": [
+   "Primary-source digests",
+   "American Civil War railroads",
+   "Military railways"
+  ],
+  "converted": true,
+  "leadImage": {
+   "file": "lead/us-military-railroads.svg",
+   "caption": "The Military Division of the Mississippi on June 30, 1865, at its peak: the Nashville spine with lines to Atlanta, Knoxville and Decatur. Reconstruction from the 1866 report; schematic.",
+   "alt": "Map of Tennessee, northern Alabama and northern Georgia. Dark lines radiate from Nashville: north to Clarksville, west to Johnsonville, south through Murfreesboro to Chattanooga and on through Dalton and Rome to Atlanta, south-west to Decatur, and north-east through Knoxville to Bull's Gap, where a short red section opened in 1865.",
+   "thumb": "lead/us-military-railroads.png",
+   "thumbDark": "lead/us-military-railroads-dark.png",
+   "hero": "lead/us-military-railroads-hero.jpg",
+   "heroDark": "lead/us-military-railroads-hero-dark.jpg"
+  }
  },
  {
   "id": "waverley-route",

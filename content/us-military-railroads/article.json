@@ -1,0 +1,203 @@
+{
+ "id": "us-military-railroads",
+ "title": "United States Military Railroads",
+ "shortDesc": "Union Army railroad department in the Civil War",
+ "kicker": "Railway History · Civil War logistics, 1862–1866",
+ "blurb": "How a seven-mile line grew into a $42 million, 2,105-mile railroad system run by 25,000 men, from McCallum's 1866 report: money, repair speed and equipment.",
+ "region": "Eastern and Southern United States",
+ "era": "1862–1866",
+ "kind": "Source report",
+ "tags": [
+  "civil war",
+  "logistics",
+  "mccallum",
+  "construction corps",
+  "primary source"
+ ],
+ "categories": [
+  "Primary-source digests",
+  "American Civil War railroads",
+  "Military railways"
+ ],
+ "coords": {
+  "lat": 36.16,
+  "lon": -86.78
+ },
+ "places": [
+  {
+   "name": "Washington–Alexandria line",
+   "lat": 38.85,
+   "lon": -77.04,
+   "section": "case-study-virginia-a-railroad-that-kept-being-abandoned"
+  },
+  {
+   "name": "Culpeper",
+   "lat": 38.473,
+   "lon": -77.996,
+   "section": "case-study-virginia-a-railroad-that-kept-being-abandoned"
+  },
+  {
+   "name": "Aquia Creek",
+   "lat": 38.4,
+   "lon": -77.31,
+   "section": "impact-on-towns-industries-and-the-postwar-south"
+  },
+  {
+   "name": "Gettysburg",
+   "lat": 39.831,
+   "lon": -77.231,
+   "section": "case-study-virginia-a-railroad-that-kept-being-abandoned"
+  },
+  {
+   "name": "City Point",
+   "lat": 37.312,
+   "lon": -77.289,
+   "section": "case-study-virginia-a-railroad-that-kept-being-abandoned"
+  },
+  {
+   "name": "Nashville",
+   "lat": 36.162,
+   "lon": -86.781,
+   "section": "case-study-nashville-to-atlanta-a-360-mile-single-track"
+  },
+  {
+   "name": "Chattanooga rolling mill",
+   "lat": 35.046,
+   "lon": -85.309,
+   "section": "case-study-the-chattanooga-rolling-mill-making-iron-where-the-war-was"
+  },
+  {
+   "name": "Atlanta",
+   "lat": 33.749,
+   "lon": -84.388,
+   "section": "case-study-nashville-to-atlanta-a-360-mile-single-track"
+  },
+  {
+   "name": "Johnsonville",
+   "lat": 36.06,
+   "lon": -87.96,
+   "section": "impact-on-towns-industries-and-the-postwar-south"
+  },
+  {
+   "name": "Knoxville",
+   "lat": 35.96,
+   "lon": -83.92,
+   "section": "military-division-of-the-mississippi"
+  },
+  {
+   "name": "New Bern",
+   "lat": 35.108,
+   "lon": -77.044,
+   "section": "north-carolina-january-to-may-1865"
+  },
+  {
+   "name": "Goldsboro",
+   "lat": 35.385,
+   "lon": -77.993,
+   "section": "north-carolina-january-to-may-1865"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The Military Division of the Mississippi on June 30, 1865, at its peak: the Nashville spine with lines to Atlanta, Knoxville and Decatur. Reconstruction from the 1866 report; schematic.",
+  "alt": "Map of Tennessee, northern Alabama and northern Georgia. Dark lines radiate from Nashville: north to Clarksville, west to Johnsonville, south through Murfreesboro to Chattanooga and on through Dalton and Rome to Atlanta, south-west to Decatur, and north-east through Knoxville to Bull's Gap, where a short red section opened in 1865."
+ },
+ "related": [
+  "metropolitan-railway",
+  "sf-sj-railroad",
+  "cuban-railroads"
+ ],
+ "see_also": [
+  {
+   "id": "cuban-railroads",
+   "title": "Cuban railroads, 1901 (Carlson report)",
+   "note": "another government report on railroads after a war"
+  },
+  {
+   "id": "sf-sj-railroad",
+   "title": "San Francisco and San Jose Railroad",
+   "note": "a civilian line built in the same years"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "Single primary source",
+   "html": "Figures come from McCallum's own 1866 report, whose tables disagree with themselves in places; the maps are reconstructions. See <a href='#conflicts-and-open-points'>Conflicts and open points</a>."
+  }
+ ],
+ "infobox": {
+  "title": "United States Military Railroads",
+  "sub": "Source report: McCallum, 1866",
+  "rows": [
+   [
+    "Author",
+    "Bvt. Brig. Gen. Daniel C. McCallum, Director and General Manager"
+   ],
+   [
+    "Submitted",
+    "May 26, 1866"
+   ],
+   [
+    "Scope",
+    "February 1862 to 1866; Virginia, North Carolina and the Military Division of the Mississippi"
+   ],
+   [
+    "Pages",
+    "40 (scan lacks the map)"
+   ],
+   [
+    "#",
+    "Department"
+   ],
+   [
+    "Created",
+    "Feb 11, 1862 (Stanton's order)"
+   ],
+   [
+    "Spending",
+    "$42.46M {{R}}; net $29.84M"
+   ],
+   [
+    "Route miles",
+    "2,105 mi {{R}}, sum of each line's greatest length"
+   ],
+   [
+    "Peak workforce",
+    "24,964 {{R}}, sum of theater peaks"
+   ],
+   [
+    "Bridges",
+    "137,418 ft (26 mi) {{R}}"
+   ],
+   [
+    "Track laid",
+    "641 mi 4,636 ft {{R}}"
+   ],
+   [
+    "Equipment",
+    "419 locomotives, 6,330 cars {{R}}"
+   ],
+   [
+    "Returned to owners",
+    "May 1865 – Jan 1866"
+   ],
+   [
+    "#",
+    "Report"
+   ],
+   [
+    "Covers",
+    "Spending, workforce, equipment, repair speed"
+   ],
+   [
+    "Lacks",
+    "Ridership and freight tonnage, costs by line, the map"
+   ]
+  ]
+ },
+ "footer": "Summary of McCallum's 1866 report with reconstruction maps; figures are from the report unless tagged derived, estimated or inferred. Converted to encyclopedia format Dec 5, 2026.",
+ "drop_ok": [
+  "2027",
+  "35556043849769"
+ ]
+}
