@@ -1,13 +1,11 @@
 package com.railhistory.app
 
 import android.content.Intent
-import android.content.res.Configuration
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.LayoutInflater
@@ -26,7 +24,7 @@ import java.time.LocalDate
 
 sealed class Row {
     data class Header(val text: String) : Row()
-    data class Card(val a: Article, val pct: Int = 0, val showProgress: Boolean = false) : Row()
+    data class Card(val a: Article, val pct: Int = 0, val showProgress: Boolean = false, val via: String = "feed") : Row()
     data class Empty(val text: String) : Row()
 }
 
@@ -58,7 +56,10 @@ class MainActivity : AppCompatActivity() {
         store = Store(this)
         all = Catalog.load(this)
 
-        adapter = ArticleAdapter { open(it) }
+        adapter = ArticleAdapter(
+            onClick = { a, via -> open(a, via) },
+            onLongClick = { a, via -> ArticleSheet.show(this, a, via, detailFor(via)) { refresh() } },
+        )
         val list = findViewById<RecyclerView>(R.id.list)
         list.layoutManager = LinearLayoutManager(this)
         list.adapter = adapter
@@ -77,7 +78,7 @@ class MainActivity : AppCompatActivity() {
 
         findViewById<TextView>(R.id.btnRandom).setOnClickListener {
             val pool = all.filter { it.id != store.last() }.ifEmpty { all }
-            open(pool.random())
+            open(pool.random(), "random")
         }
         findViewById<TextView>(R.id.btnFeedback).setOnClickListener { FeedbackActivity.open(this) }
         banner = findViewById(R.id.updateBanner)
@@ -89,6 +90,7 @@ class MainActivity : AppCompatActivity() {
             }) { showUpdate(it) }
             true
         }
+        screenshotHooks(intent)
         findViewById<TextView>(R.id.btnSaved).setOnClickListener {
             savedOnly = !savedOnly
             (it as TextView).text = if (savedOnly) "★" else "☆"
@@ -143,8 +145,36 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun open(a: Article) {
-        startActivity(Intent(this, ReaderActivity::class.java).putExtra("id", a.id))
+    private fun detailFor(via: String) = if (via == "search") query else null
+
+    private fun open(a: Article, via: String) = ReaderActivity.open(this, a.id, via, detailFor(via))
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        screenshotHooks(intent)
+    }
+
+    /**
+     * Hooks for the emulator screenshot job (.github/workflows/screens.yml), e.g.
+     * adb shell am start -n <pkg>/com.railhistory.app.MainActivity --es rh.open waverley-route --ez rh.contents true
+     * They only open screens a reader can reach by tapping; nothing is changed.
+     */
+    private fun screenshotHooks(i: Intent) {
+        i.getStringExtra("rh.open")?.let { id ->
+            val b = Bundle()
+            b.putBoolean("rh.contents", i.getBooleanExtra("rh.contents", false))
+            b.putBoolean("rh.tapLink", i.getBooleanExtra("rh.tapLink", false))
+            ReaderActivity.open(this, id, i.getStringExtra("rh.via") ?: "feed", null, null, b)
+        }
+        i.getStringExtra("rh.sheet")?.let { id -> Catalog.byId(this, id)?.let { ArticleSheet.show(this, it, "feed", null) } }
+        if (i.getBooleanExtra("rh.logVisits", false)) {
+            val v = Visits.get(this)
+            val week = System.currentTimeMillis() - 7L * 24 * 3600 * 1000
+            Log.i("RHVisits", "seconds this week: ${v.secondsSince(week)}")
+            v.recent(20).forEach { Log.i("RHVisits", "${it.openedAt} ${it.article} ${it.seconds}s via=${it.via} detail=${it.detail ?: ""}") }
+        }
+        i.removeExtra("rh.open"); i.removeExtra("rh.sheet"); i.removeExtra("rh.logVisits")
     }
 
     private fun buildChips() {
@@ -186,7 +216,7 @@ class MainActivity : AppCompatActivity() {
             val last = store.last()?.let { id -> all.firstOrNull { it.id == id } }
             if (last != null) {
                 rows.add(Row.Header("Continue reading"))
-                rows.add(Row.Card(last, (store.scrollPct(last.id) * 100).toInt(), true))
+                rows.add(Row.Card(last, (store.scrollPct(last.id) * 100).toInt(), true, "continue"))
             }
             rows.add(Row.Header("All articles (${all.size})"))
             all.sortedBy { it.title.lowercase() }.forEach { rows.add(Row.Card(it)) }
@@ -201,14 +231,18 @@ class MainActivity : AppCompatActivity() {
                     "No saved articles yet. Tap ☆ while reading." else "No matching articles."))
             } else {
                 rows.add(Row.Header(if (savedOnly) "Saved (${hits.size})" else "${hits.size} result" + if (hits.size == 1) "" else "s"))
-                hits.forEach { rows.add(Row.Card(it)) }
+                val via = if (query.isNotEmpty()) "search" else if (savedOnly) "saved" else "feed"
+                hits.forEach { rows.add(Row.Card(it, via = via)) }
             }
         }
         adapter.submit(rows, saved, store.readSet())
     }
 }
 
-class ArticleAdapter(private val onClick: (Article) -> Unit) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+class ArticleAdapter(
+    private val onClick: (Article, String) -> Unit,
+    private val onLongClick: (Article, String) -> Unit,
+) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     private var rows: List<Row> = emptyList()
     private var saved: Set<String> = emptySet()
     private var read: Set<String> = emptySet()
@@ -238,7 +272,7 @@ class ArticleAdapter(private val onClick: (Article) -> Unit) : RecyclerView.Adap
         when (val row = rows[position]) {
             is Row.Header -> (holder as TextVH).bind(row.text, false)
             is Row.Empty -> (holder as TextVH).bind(row.text, true)
-            is Row.Card -> (holder as CardVH).bind(row, saved.contains(row.a.id), read.contains(row.a.id), onClick)
+            is Row.Card -> (holder as CardVH).bind(row, saved.contains(row.a.id), read.contains(row.a.id), onClick, onLongClick)
         }
     }
 
@@ -254,21 +288,20 @@ class ArticleAdapter(private val onClick: (Article) -> Unit) : RecyclerView.Adap
         private val tile = v.findViewById<TextView>(R.id.tile)
         private val thumb = v.findViewById<ImageView>(R.id.thumb)
         private val title = v.findViewById<TextView>(R.id.title)
+        private val desc = v.findViewById<TextView>(R.id.desc)
         private val blurb = v.findViewById<TextView>(R.id.blurb)
         private val meta = v.findViewById<TextView>(R.id.meta)
         private val star = v.findViewById<TextView>(R.id.star)
         private val progress = v.findViewById<ProgressBar>(R.id.progress)
 
-        fun bind(row: Row.Card, isSaved: Boolean, isRead: Boolean, onClick: (Article) -> Unit) {
+        fun bind(row: Row.Card, isSaved: Boolean, isRead: Boolean, onClick: (Article, String) -> Unit, onLongClick: (Article, String) -> Unit) {
             val a = row.a
             val bg = GradientDrawable()
             bg.cornerRadius = 10f * itemView.resources.displayMetrics.density
             bg.setColor(regionColor(a.region))
             tile.background = bg
             tile.text = a.title.firstOrNull { it.isLetterOrDigit() }?.uppercase() ?: "R"
-            val night = (itemView.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
-                Configuration.UI_MODE_NIGHT_YES
-            val bmp = (if (night) a.thumbDark ?: a.thumb else a.thumb)?.let { loadThumb(it) }
+            val bmp = Thumbs.load(itemView.context, a)
             if (bmp != null) {
                 val clip = GradientDrawable()
                 clip.cornerRadius = bg.cornerRadius
@@ -283,23 +316,18 @@ class ArticleAdapter(private val onClick: (Article) -> Unit) : RecyclerView.Adap
                 thumb.visibility = View.GONE
             }
             title.text = a.title
+            desc.text = a.subtitle
             blurb.text = a.blurb
             val size = if (a.sizeKb >= 1024) "%.1f MB".format(a.sizeKb / 1024f) else "${a.sizeKb} KB"
-            meta.text = listOf(a.region, a.era, a.kind, size).joinToString(" · ") + if (isRead) " · read" else ""
+            // shortDesc already names the kind of article; the meta line keeps region, era and size.
+            meta.text = listOf(a.region, a.era, size).joinToString(" · ") + if (isRead) " · read" else ""
             star.visibility = if (isSaved) View.VISIBLE else View.GONE
             if (row.showProgress && row.pct > 0) {
                 progress.visibility = View.VISIBLE
                 progress.progress = row.pct
             } else progress.visibility = View.GONE
-            itemView.setOnClickListener { onClick(a) }
-        }
-
-        private fun loadThumb(path: String): Bitmap? = THUMBS.getOrPut(path) {
-            runCatching { itemView.context.assets.open(path).use { BitmapFactory.decodeStream(it) } }.getOrNull()
-        }
-
-        companion object {
-            private val THUMBS = HashMap<String, Bitmap?>()
+            itemView.setOnClickListener { onClick(a, row.via) }
+            itemView.setOnLongClickListener { onLongClick(a, row.via); true }
         }
     }
 }

@@ -1,17 +1,28 @@
 package com.railhistory.app
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.content.Intent
-import android.net.Uri
+import android.graphics.Typeface
 import android.os.Bundle
+import android.os.SystemClock
+import android.view.Gravity
+import android.view.MotionEvent
+import android.view.View
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.GravityCompat
+import androidx.drawerlayout.widget.DrawerLayout
+import org.json.JSONArray
+import org.json.JSONObject
+import org.json.JSONTokener
 
 class ReaderActivity : AppCompatActivity() {
     private lateinit var web: WebView
@@ -19,7 +30,13 @@ class ReaderActivity : AppCompatActivity() {
     private lateinit var article: Article
     private lateinit var star: TextView
     private lateinit var bar: ProgressBar
+    private lateinit var drawer: DrawerLayout
+    private lateinit var tocList: LinearLayout
     private val zooms = intArrayOf(100, 115, 130, 150)
+    private var sections: List<Triple<Int, String, String>> = emptyList()
+    private var visitRow = -1L
+    private val clock = ReadingClock { SystemClock.elapsedRealtime() }
+    private var loaded = false
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -38,6 +55,14 @@ class ReaderActivity : AppCompatActivity() {
         updateStar()
         star.setOnClickListener { store.toggleBookmark(article.id); updateStar() }
         findViewById<TextView>(R.id.btnFeedback).setOnClickListener { FeedbackActivity.open(this, article.id) }
+
+        drawer = findViewById(R.id.drawer)
+        tocList = findViewById(R.id.tocList)
+        drawer.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)  // unlocked once sections are known
+        findViewById<TextView>(R.id.btnContents).setOnClickListener { openContents() }
+        drawer.addDrawerListener(object : DrawerLayout.SimpleDrawerListener() {
+            override fun onDrawerOpened(drawerView: View) { highlightCurrent() }
+        })
 
         web = findViewById(R.id.web)
         val s = web.settings
@@ -61,11 +86,11 @@ class ReaderActivity : AppCompatActivity() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val u = request.url
                 if (u.scheme == "file") {
-                    // Link to another article: open it in its own reader screen so back returns here.
+                    // Link to another article: show the article sheet (link preview); Read opens it.
                     val m = Regex("/android_asset/articles/([\\w-]+)\\.html$").find(u.path ?: "")
-                    val target = m?.groupValues?.get(1)
-                    if (target != null && target != article.id && Catalog.byId(this@ReaderActivity, target) != null) {
-                        startActivity(Intent(this@ReaderActivity, ReaderActivity::class.java).putExtra("id", target))
+                    val target = m?.groupValues?.get(1)?.let { Catalog.byId(this@ReaderActivity, it) }
+                    if (target != null && target.id != article.id) {
+                        ArticleSheet.show(this@ReaderActivity, target, "link", article.id, u.fragment)
                         return true
                     }
                     return false
@@ -75,21 +100,131 @@ class ReaderActivity : AppCompatActivity() {
             }
 
             override fun onPageFinished(view: WebView, url: String) {
-                if (url.contains("#")) return
-                val y = store.scrollY(article.id)
-                if (y > 0) view.postDelayed({ view.scrollTo(0, y) }, 350)
+                if (loaded) return
+                loaded = true
+                loadSections()
+                if (!url.contains("#")) {
+                    val y = store.scrollY(article.id)
+                    if (y > 0) view.postDelayed({ view.scrollTo(0, y) }, 350)
+                }
+                screenshotHooks()
             }
         }
         web.setOnScrollChangeListener { _, _, y, _, _ -> bar.progress = (pct(y) * 1000).toInt() }
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (web.canGoBack()) web.goBack() else finish()
+                when {
+                    drawer.isDrawerOpen(GravityCompat.END) -> drawer.closeDrawer(GravityCompat.END)
+                    web.canGoBack() -> web.goBack()
+                    else -> finish()
+                }
             }
         })
 
         store.markRead(article.id)
-        web.loadUrl(article.url)
+        visitRow = Visits.get(this).start(article.id, intent.getStringExtra("via") ?: "feed", intent.getStringExtra("detail"))
+        val anchor = intent.getStringExtra("anchor")
+        web.loadUrl(if (anchor.isNullOrEmpty()) article.url else article.url + "#" + anchor)
+    }
+
+    // ---- Contents drawer ----
+
+    private fun loadSections() {
+        val js = """(function(){var hs=[].slice.call(document.querySelectorAll('h2,h3')).filter(function(h){
+            return !h.closest('.infobox,.toc,figure,table') && h.textContent.trim();});
+            return JSON.stringify(hs.map(function(h,i){if(!h.id)h.id='rh-sec-'+i;
+            return [h.tagName=='H3'?3:2,h.id,h.textContent.replace(/\s+/g,' ').trim()];}));})()"""
+        web.evaluateJavascript(js) { res ->
+            val arr = runCatching { JSONArray(JSONTokener(res).nextValue() as String) }.getOrNull() ?: return@evaluateJavascript
+            sections = (0 until arr.length()).map { i ->
+                val e = arr.getJSONArray(i); Triple(e.getInt(0), e.getString(1), e.getString(2))
+            }
+            buildContents()
+        }
+    }
+
+    private fun buildContents() {
+        tocList.removeAllViews()
+        val btn = findViewById<TextView>(R.id.btnContents)
+        if (sections.isEmpty()) { btn.visibility = View.GONE; return }
+        btn.visibility = View.VISIBLE
+        drawer.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED)
+        tocList.addView(row(1, "", article.title))
+        sections.forEach { (lvl, id, text) -> tocList.addView(row(lvl, id, text)) }
+    }
+
+    private fun row(level: Int, id: String, text: String): TextView {
+        val dp = resources.displayMetrics.density
+        val tv = TextView(this)
+        tv.text = text
+        tv.tag = id
+        tv.gravity = Gravity.CENTER_VERTICAL
+        tv.minHeight = (44 * dp).toInt()
+        val start = when (level) { 3 -> 36; else -> 20 }
+        tv.setPadding((start * dp).toInt(), (8 * dp).toInt(), (20 * dp).toInt(), (8 * dp).toInt())
+        tv.textSize = when (level) { 1 -> 17f; 2 -> 16f; else -> 14.5f }
+        if (level == 1) tv.typeface = Typeface.SERIF
+        tv.setTextColor(getColor(if (level == 3) R.color.ink2 else R.color.ink))
+        val out = android.util.TypedValue()
+        theme.resolveAttribute(android.R.attr.selectableItemBackground, out, true)
+        tv.setBackgroundResource(out.resourceId)
+        tv.setOnClickListener {
+            drawer.closeDrawer(GravityCompat.END)
+            if (id.isEmpty()) web.scrollTo(0, 0)
+            else web.evaluateJavascript(
+                "(function(){var e=document.getElementById(${JSONObject.quote(id)});" +
+                    "if(e){e.scrollIntoView();window.scrollBy(0,-6);}})()", null)
+        }
+        return tv
+    }
+
+    private fun openContents() {
+        if (sections.isNotEmpty()) drawer.openDrawer(GravityCompat.END)
+    }
+
+    /** Marks the section currently at the top of the page. */
+    private fun highlightCurrent() {
+        val js = """(function(){var c='';var hs=document.querySelectorAll('h2[id],h3[id]');
+            for(var i=0;i<hs.length;i++){if(hs[i].getBoundingClientRect().top<140)c=hs[i].id;}return c;})()"""
+        web.evaluateJavascript(js) { res ->
+            val cur = runCatching { JSONTokener(res).nextValue() as String }.getOrDefault("")
+            for (i in 0 until tocList.childCount) {
+                val tv = tocList.getChildAt(i) as TextView
+                val id = tv.tag as String
+                val on = id == cur || (cur.isEmpty() && id.isEmpty())
+                tv.setTextColor(getColor(if (on) R.color.accent else if (sections.firstOrNull { it.second == id }?.first == 3) R.color.ink2 else R.color.ink))
+                tv.setTypeface(if (id.isEmpty()) Typeface.SERIF else Typeface.DEFAULT, if (on) Typeface.BOLD else Typeface.NORMAL)
+                if (on) findViewById<View>(R.id.tocScroll).post { (findViewById<View>(R.id.tocScroll) as android.widget.ScrollView).smoothScrollTo(0, maxOf(0, tv.top - tv.height * 2)) }
+            }
+        }
+    }
+
+    // ---- Screenshot hooks (used by the emulator CI job via MainActivity extras) ----
+
+    private fun screenshotHooks() {
+        if (intent.getBooleanExtra("rh.contents", false)) {
+            web.postDelayed({
+                web.evaluateJavascript("(function(){var h=document.querySelectorAll('h2[id]');if(h[1])h[1].scrollIntoView();})()", null)
+                web.postDelayed({ openContents() }, 600)
+            }, 800)
+        }
+        if (intent.getBooleanExtra("rh.tapLink", false)) {
+            // Scroll to the first in-text article link, mark it, and click it as a reader would.
+            web.postDelayed({
+                web.evaluateJavascript(
+                    "(function(){var a=document.querySelector('.wrap p a.rh')||document.querySelector('a.rh');" +
+                        "if(!a)return;a.scrollIntoView({block:'center'});a.style.outline='2px solid #c96';" +
+                        "setTimeout(function(){a.click();},700);})()", null)
+            }, 800)
+        }
+    }
+
+    // ---- Reading time ----
+
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        clock.touch()
+        return super.dispatchTouchEvent(ev)
     }
 
     @Suppress("DEPRECATION")
@@ -107,16 +242,32 @@ class ReaderActivity : AppCompatActivity() {
         if (::web.isInitialized) {
             web.onPause()
             store.saveScroll(article.id, web.scrollY, pct(web.scrollY))
+            clock.pause()
+            Visits.get(this).setSeconds(visitRow, clock.totalMs / 1000)
         }
     }
 
     override fun onResume() {
         super.onResume()
-        if (::web.isInitialized) web.onResume()
+        if (::web.isInitialized) {
+            web.onResume()
+            clock.resume()
+            updateStar()
+        }
     }
 
     override fun onDestroy() {
         if (::web.isInitialized) web.destroy()
         super.onDestroy()
+    }
+
+    companion object {
+        fun open(ctx: Context, id: String, via: String, detail: String? = null, anchor: String? = null, extras: Bundle? = null) {
+            val i = Intent(ctx, ReaderActivity::class.java).putExtra("id", id).putExtra("via", via)
+            if (detail != null) i.putExtra("detail", detail)
+            if (!anchor.isNullOrEmpty()) i.putExtra("anchor", anchor)
+            if (extras != null) i.putExtras(extras)
+            ctx.startActivity(i)
+        }
     }
 }

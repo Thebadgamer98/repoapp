@@ -137,7 +137,7 @@ The pages are mostly hand-built HTML with inline SVG, so a blind auto-converter 
 | Links valid | Every `[[...]]` and `rh:` link resolves; no orphan articles |
 | Metadata complete | Infobox, coordinates, region, era, at least 2 related articles |
 | Renders on a phone | Playwright screenshot at 400 px, light and dark, no horizontal overflow, no console errors |
-| Size budget | Warn above 300 KB per article (excluding map companions) |
+| Size budget | Warn above 2 MB per article (excluding map companions); raised from 300 KB by William on 2026-12-05 |
 
 ---
 

@@ -2,6 +2,7 @@ package com.railhistory.app
 
 import android.content.Context
 import org.json.JSONArray
+import org.json.JSONObject
 
 data class Article(
     val id: String,
@@ -12,13 +13,19 @@ data class Article(
     val kind: String,
     val tags: List<String>,
     val sizeKb: Int,
+    /** Wikipedia-style one-liner shown under the title ("City-owned freight railroad in Tacoma"). */
+    val shortDesc: String? = null,
+    /** Set for companion pages (maps, explainers) that belong to a main article. */
+    val companionOf: String? = null,
     /** Lead image rendered as a feed thumbnail (asset paths), null for legacy pages. */
     val thumb: String? = null,
     val thumbDark: String? = null,
 ) {
     val url get() = "file:///android_asset/articles/$id.html"
+    /** The grey line under a title: shortDesc, or for pages without one, kind and region. */
+    val subtitle: String get() = shortDesc ?: listOf(kind, region).joinToString(" · ")
     val haystack: String =
-        (listOf(title, blurb, region, era, kind) + tags).joinToString(" ").lowercase()
+        (listOf(title, shortDesc ?: "", blurb, region, era, kind) + tags).joinToString(" ").lowercase()
 }
 
 object Catalog {
@@ -45,6 +52,8 @@ object Catalog {
                     kind = o.getString("kind"),
                     tags = tags,
                     sizeKb = o.optInt("sizeKb", 0),
+                    shortDesc = o.optString("shortDesc").takeIf { it.isNotEmpty() },
+                    companionOf = o.optString("companionOf").takeIf { it.isNotEmpty() },
                     thumb = lead?.optString("thumb")?.takeIf { it.isNotEmpty() },
                     thumbDark = lead?.optString("thumbDark")?.takeIf { it.isNotEmpty() },
                 )
@@ -55,4 +64,15 @@ object Catalog {
     }
 
     fun byId(ctx: Context, id: String): Article? = load(ctx).firstOrNull { it.id == id }
+
+    @Volatile private var leads: Map<String, String>? = null
+
+    /** Plain-text lead paragraphs from leads.json (built by tools/leads.py), falling back to the blurb. */
+    fun lead(ctx: Context, a: Article): String {
+        val m = leads ?: runCatching {
+            val o = JSONObject(ctx.assets.open("leads.json").bufferedReader().use { it.readText() })
+            o.keys().asSequence().associateWith { o.getString(it) }
+        }.getOrDefault(emptyMap()).also { leads = it }
+        return m[a.id]?.takeIf { it.isNotBlank() } ?: a.blurb
+    }
 }
