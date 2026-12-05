@@ -114,7 +114,7 @@ The pages are mostly hand-built HTML with inline SVG, so a blind auto-converter 
 1. **Freeze v1.** Tag the current repo `v1-artifacts` so nothing is lost.
 2. **Shared assets.** Pull Jamaica's CSS (infobox, toc, ambox, wikitable, tags, `sm-*` map classes, `chart` classes) into one `wiki.css` plus a small `wiki.js` (tooltips, footnote popovers). Pages shrink by roughly 10–25 KB each and theming is fixed in one place.
 3. **`split_article.py`** reads an old page and writes `content/<id>/draft.json`: sections (by H2/H3), figures (SVG + caption + source line), tables, footnote list, tags, plus a report of anything it could not place.
-4. **`article.json` per article** holds metadata (infobox fields, coordinates, aliases, stages, related articles, categories). This is also what Gameplan 2 needs, so it is filled in once, during conversion.
+4. **`article.json` per article** holds metadata (infobox fields, `shortDesc` one-line description like Wikipedia's, coordinates, `places[]`, aliases, stages, related articles, categories, `leadImage`). This is also what Gameplan 2 needs, so it is filled in once, during conversion.
 5. **`body.html` per article** is the Wikipedia-structured body, written from the draft with the section remap, using `[[article-id|text]]` for links.
 6. **`render.py`** merges template + metadata + body: builds the contents box, numbers footnotes with back-links, resolves links, adds hatnote, "See also" and the `ambox`, and writes the final HTML to `app/src/main/assets/articles/`.
 7. **CI** runs the QA gates below on every push and fails the build on a violation.
