@@ -1,0 +1,16 @@
+svg.map{min-width:760px}
+.ax{font:400 11px var(--f-mono);fill:var(--ink2)}
+.grid{stroke:var(--rule);stroke-width:1}
+.town{fill:var(--ink);stroke:var(--surface);stroke-width:1.5}
+.town-lbl{font:500 12px var(--f-body);fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3px}
+.rl{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rl.op{stroke:var(--line-op);stroke-width:2.4}
+.rl.gov{stroke:var(--line-gov);stroke-width:3.2}
+.rl.idle{stroke:var(--line-idle);stroke-width:2.4;stroke-dasharray:2 5}
+.rl.prop{stroke:var(--line-prop);stroke-width:3;stroke-dasharray:9 6}
+td.neg{color:var(--accent)}
+:root{--line-op:#14202e;--line-gov:#eb6834;--line-idle:#7b8794;--line-prop:#a8321f;--coast:var(--rule);--sea:var(--water);--surface:var(--panel);--f-body:var(--sans);--f-mono:ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--line-op:#e7edf3;--line-gov:#ee8a50;--line-idle:#8a97a5;--line-prop:#ee7a64}}
+.scroll{overflow-x:auto}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.legend i.sw{height:10px;border:0}

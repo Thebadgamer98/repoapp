@@ -1517,18 +1517,110 @@
  },
  {
   "id": "cuban-railroads",
-  "title": "Cuban Railroads, 1901",
-  "blurb": "Carlson's 1901 report: 124 railroads, their history, traffic, finances and recommended outcomes.",
+  "title": "Cuban railroads, 1901 (Carlson report)",
+  "blurb": "The first complete returns from every public railroad in Cuba, collected for the U.S. military governor in 1900–01: network, traffic, money, taxes and six recommendations.",
   "region": "Caribbean",
-  "era": "1837–1901",
-  "kind": "Report",
+  "era": "1837–1902",
+  "kind": "Source report",
   "tags": [
    "cuba",
-   "carlson",
-   "finance"
+   "sugar",
+   "carlson report",
+   "u.s. occupation",
+   "railroad finance",
+   "foraker amendment"
   ],
-  "sizeKb": 71,
-  "source": "45e417d1-d7fd-4ad0-beb5-e5879d9e231e"
+  "sizeKb": 81,
+  "source": "45e417d1-d7fd-4ad0-beb5-e5879d9e231e",
+  "shortDesc": "Survey of Cuba's 124 railroads under U.S. occupation",
+  "coords": {
+   "lat": 22.5,
+   "lon": -80.0
+  },
+  "places": [
+   {
+    "name": "Havana",
+    "lat": 23.136,
+    "lon": -82.359,
+    "section": "background"
+   },
+   {
+    "name": "Matanzas",
+    "lat": 23.041,
+    "lon": -81.578,
+    "section": "network"
+   },
+   {
+    "name": "Cárdenas",
+    "lat": 23.037,
+    "lon": -81.205,
+    "section": "case-study-c-rdenas-j-caro-a-third-class-railroad"
+   },
+   {
+    "name": "Pinar del Río",
+    "lat": 22.417,
+    "lon": -83.698,
+    "section": "network"
+   },
+   {
+    "name": "Cienfuegos",
+    "lat": 22.146,
+    "lon": -80.436,
+    "section": "network"
+   },
+   {
+    "name": "Santa Clara",
+    "lat": 22.406,
+    "lon": -79.965,
+    "section": "network"
+   },
+   {
+    "name": "Júcaro",
+    "lat": 21.617,
+    "lon": -78.851,
+    "section": "recommendations"
+   },
+   {
+    "name": "Puerto Príncipe (Camagüey)",
+    "lat": 21.381,
+    "lon": -77.917,
+    "section": "history"
+   },
+   {
+    "name": "Santiago de Cuba",
+    "lat": 20.024,
+    "lon": -75.821,
+    "section": "network"
+   },
+   {
+    "name": "Triscornia",
+    "lat": 23.143,
+    "lon": -82.33,
+    "section": "operations"
+   }
+  ],
+  "related": [
+   "us-military-railroads",
+   "jamaica-railway",
+   "sf-street-railway",
+   "loco-stat-blocks"
+  ],
+  "categories": [
+   "Rail transport in Cuba",
+   "Primary sources",
+   "United States military occupation of Cuba",
+   "Sugar industry railways"
+  ],
+  "converted": true,
+  "leadImage": {
+   "file": "lead/cuban-railroads.svg",
+   "caption": "Public railroads of western and central Cuba in 1900–01, from Havana and Pinar del Río to Santa Clara and Júcaro, with the proposed central trunk line. Schematic, from the report's station lists.",
+   "alt": "Schematic map of western and central Cuba. Black railroad lines form a dense network around Havana, Matanzas, Cárdenas, Cienfuegos and Santa Clara, with a line west to Pinar del Río. A red dashed line runs east from Santa Clara towards Sancti Spíritus, marking the proposed central line.",
+   "thumb": "lead/cuban-railroads.png",
+   "thumbDark": "lead/cuban-railroads-dark.png",
+   "hero": "lead/cuban-railroads-hero.jpg",
+   "heroDark": "lead/cuban-railroads-hero-dark.jpg"
+  }
  },
  {
   "id": "flint-corunna",

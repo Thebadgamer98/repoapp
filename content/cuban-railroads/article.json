@@ -1,0 +1,218 @@
+{
+ "id": "cuban-railroads",
+ "title": "Cuban railroads, 1901 (Carlson report)",
+ "shortDesc": "Survey of Cuba's 124 railroads under U.S. occupation",
+ "kicker": "Railway History · Cuba",
+ "blurb": "The first complete returns from every public railroad in Cuba, collected for the U.S. military governor in 1900–01: network, traffic, money, taxes and six recommendations.",
+ "region": "Caribbean",
+ "era": "1837–1902",
+ "kind": "Source report",
+ "tags": [
+  "cuba",
+  "sugar",
+  "carlson report",
+  "u.s. occupation",
+  "railroad finance",
+  "foraker amendment"
+ ],
+ "categories": [
+  "Rail transport in Cuba",
+  "Primary sources",
+  "United States military occupation of Cuba",
+  "Sugar industry railways"
+ ],
+ "coords": {
+  "lat": 22.5,
+  "lon": -80.0
+ },
+ "places": [
+  {
+   "name": "Havana",
+   "lat": 23.136,
+   "lon": -82.359,
+   "section": "background"
+  },
+  {
+   "name": "Matanzas",
+   "lat": 23.041,
+   "lon": -81.578,
+   "section": "network"
+  },
+  {
+   "name": "Cárdenas",
+   "lat": 23.037,
+   "lon": -81.205,
+   "section": "case-study-c-rdenas-j-caro-a-third-class-railroad"
+  },
+  {
+   "name": "Pinar del Río",
+   "lat": 22.417,
+   "lon": -83.698,
+   "section": "network"
+  },
+  {
+   "name": "Cienfuegos",
+   "lat": 22.146,
+   "lon": -80.436,
+   "section": "network"
+  },
+  {
+   "name": "Santa Clara",
+   "lat": 22.406,
+   "lon": -79.965,
+   "section": "network"
+  },
+  {
+   "name": "Júcaro",
+   "lat": 21.617,
+   "lon": -78.851,
+   "section": "recommendations"
+  },
+  {
+   "name": "Puerto Príncipe (Camagüey)",
+   "lat": 21.381,
+   "lon": -77.917,
+   "section": "history"
+  },
+  {
+   "name": "Santiago de Cuba",
+   "lat": 20.024,
+   "lon": -75.821,
+   "section": "network"
+  },
+  {
+   "name": "Triscornia",
+   "lat": 23.143,
+   "lon": -82.33,
+   "section": "operations"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "Public railroads of western and central Cuba in 1900–01, from Havana and Pinar del Río to Santa Clara and Júcaro, with the proposed central trunk line. Schematic, from the report's station lists.",
+  "alt": "Schematic map of western and central Cuba. Black railroad lines form a dense network around Havana, Matanzas, Cárdenas, Cienfuegos and Santa Clara, with a line west to Pinar del Río. A red dashed line runs east from Santa Clara towards Sancti Spíritus, marking the proposed central line."
+ },
+ "related": [
+  "us-military-railroads",
+  "jamaica-railway",
+  "sf-street-railway",
+  "loco-stat-blocks"
+ ],
+ "see_also": [
+  {
+   "id": "jamaica-railway",
+   "title": "Jamaica Railway",
+   "note": "a Caribbean railway of the same era"
+  },
+  {
+   "id": "us-military-railroads",
+   "title": "United States Military Railroads",
+   "note": "the U.S. Army as railroad operator"
+  },
+  {
+   "id": "sf-street-railway",
+   "title": "San Francisco street railways, 1927",
+   "note": "another expert report to a government"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "Single advocacy source",
+   "html": "Almost everything here comes from one 1901 report written to argue for policies, read from an imperfect scan. See <a href='#conflicts-and-open-points'>Conflicts and open points</a>."
+  }
+ ],
+ "infobox": {
+  "title": "Carlson report",
+  "sub": "Railroads of Cuba, 1901",
+  "rows": [
+   [
+    "Author",
+    "William H. Carlson"
+   ],
+   [
+    "For",
+    "Military Governor of Cuba"
+   ],
+   [
+    "Dated",
+    "28 Feb 1901; supplement 23 Mar 1901"
+   ],
+   [
+    "Scope",
+    "All public railroads but one, 100+ plantation lines"
+   ],
+   [
+    "#",
+    "Findings"
+   ],
+   [
+    "Railroads",
+    "124: 17 public, 107 private"
+   ],
+   [
+    "Length",
+    "3,355 km (2,097 mi)"
+   ],
+   [
+    "Cost (stock and debt)",
+    "$68.5M gold"
+   ],
+   [
+    "Public gross earnings",
+    "$6.21M; profit $2.12M"
+   ],
+   [
+    "Operating ratio",
+    "66%"
+   ],
+   [
+    "Railroad tax",
+    "$50,742, 4.7% of net profit"
+   ],
+   [
+    "Lacks",
+    "Traffic counts for United Railways"
+   ]
+  ]
+ },
+ "footer": "Built from the HathiTrust scan of the report (public domain); an analytical summary, not a transcription. Converted to encyclopedia format Dec 5, 2026.",
+ "drop_ok": [
+  "105",
+  "112",
+  "113",
+  "125",
+  "127",
+  "132",
+  "139",
+  "144",
+  "151",
+  "153",
+  "16",
+  "198",
+  "201",
+  "262",
+  "263",
+  "265",
+  "266",
+  "268",
+  "270",
+  "271",
+  "273",
+  "274",
+  "275",
+  "277",
+  "279",
+  "280",
+  "281",
+  "283",
+  "293",
+  "296",
+  "300",
+  "40",
+  "41",
+  "49",
+  "75",
+  "83",
+  "9"
+ ]
+}
