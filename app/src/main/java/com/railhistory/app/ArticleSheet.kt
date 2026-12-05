@@ -58,7 +58,7 @@ object ArticleSheet {
 
         val lead = Catalog.lead(act, a)
         val span = SpannableString(lead)
-        val at = lead.indexOf(a.title)
+        val at = lead.indexOf(a.title, ignoreCase = true)
         if (at >= 0) span.setSpan(StyleSpan(Typeface.BOLD), at, at + a.title.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         val leadView = v.findViewById<TextView>(R.id.sheetLead)
         val fade = v.findViewById<View>(R.id.sheetFade)
