@@ -97,5 +97,5 @@ class ReadingClock(private val now: () -> Long) {
         segStart = -1
     }
 
-    companion object { const val IDLE_MS = 3 * 60 * 1000L }
+    companion object { const val IDLE_MS = 5 * 60 * 1000L }
 }
