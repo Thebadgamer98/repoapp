@@ -1,0 +1,18 @@
+# Feedback relay: receives feedback from the Railway History app and files it as a GitHub issue,
+# so people can send feedback without a GitHub account. Deployed by .github/workflows/build.yml.
+name = "railhistory-feedback"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[vars]
+REPO = "Thebadgamer98/repoapp"
+
+# At most 3 submissions per minute from one IP address.
+[[ratelimits]]
+name = "RATE"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 3
+  period = 60

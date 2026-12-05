@@ -140,7 +140,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:text="Feedback is posted as a public issue on the app's GitHub page. Sending it opens GitHub in your browser with everything filled in; you'll need a free GitHub account to press Submit. No account, or offline? Use Share instead to send it any other way."
                 android:textColor="@color/ink2"
                 android:textSize="13sp" />
 
@@ -155,6 +154,18 @@
                 android:textColor="#FFFFFF"
                 android:textSize="15sp"
                 android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnGithubAlt"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_chip"
+                android:gravity="center"
+                android:text="Post on GitHub instead"
+                android:textColor="@color/ink"
+                android:textSize="15sp"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/btnShare"

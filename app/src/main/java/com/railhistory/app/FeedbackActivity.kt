@@ -13,11 +13,16 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import org.json.JSONObject
+import java.net.HttpURLConnection
+import java.net.URL
 
 /**
- * In-app feedback. Nothing is sent from the app itself and no GitHub token ships in the APK:
- * "Continue on GitHub" opens a prefilled issue form in the browser, where the user signs in
- * and presses Submit. "Share instead" hands the same text to any app (email, messages, notes).
+ * In-app feedback, stored as GitHub issues. No GitHub token ships in the APK.
+ * - When the build has a relay URL (relay/worker.js on Cloudflare), "Send feedback" POSTs to it
+ *   and the relay files the issue, so no GitHub account is needed.
+ * - Otherwise, or as a fallback, "Continue on GitHub" opens a prefilled issue form in the browser.
+ * - "Share instead" hands the same text to any app (email, messages, notes).
  * The draft is kept until it is sent, so nothing is lost when the user is offline.
  */
 class FeedbackActivity : AppCompatActivity() {
@@ -29,6 +34,9 @@ class FeedbackActivity : AppCompatActivity() {
     private var isBug = true
     private var articleId: String? = null
     private var articleTitle: String? = null
+    private val relay = BuildConfig.FEEDBACK_RELAY_URL
+    private var sending = false
+    private lateinit var btnSend: TextView
     private val sp by lazy { getSharedPreferences("rh_feedback", Context.MODE_PRIVATE) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -57,7 +65,23 @@ class FeedbackActivity : AppCompatActivity() {
 
         findViewById<TextView>(R.id.info).text = "Included automatically:\n" + appInfo()
         findViewById<TextView>(R.id.btnBack).setOnClickListener { finish() }
-        findViewById<TextView>(R.id.btnGithub).setOnClickListener { sendGithub() }
+        btnSend = findViewById(R.id.btnGithub)
+        val alt = findViewById<TextView>(R.id.btnGithubAlt)
+        val note = findViewById<TextView>(R.id.note)
+        if (relay.isNotEmpty()) {
+            btnSend.text = "Send feedback"
+            btnSend.setOnClickListener { sendRelay() }
+            alt.visibility = android.view.View.VISIBLE
+            alt.setOnClickListener { sendGithub() }
+            note.text = "Feedback is posted as a public issue on the app's GitHub page, so please don't include " +
+                "anything private. No account needed. Offline? Your draft is kept, or use Share instead."
+        } else {
+            btnSend.text = "Continue on GitHub"
+            btnSend.setOnClickListener { sendGithub() }
+            note.text = "Feedback is posted as a public issue on the app's GitHub page. This opens GitHub in your " +
+                "browser with everything filled in; you'll need a free GitHub account to press Submit. " +
+                "No account, or offline? Use Share instead."
+        }
         findViewById<TextView>(R.id.btnShare).setOnClickListener { share() }
     }
 
@@ -132,6 +156,62 @@ class FeedbackActivity : AppCompatActivity() {
             finish()
         } catch (_: ActivityNotFoundException) {
             Toast.makeText(this, "No browser found. Use Share instead.", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun sendRelay() {
+        if (sending) return
+        val m = validMessage() ?: return
+        if (!online()) {
+            Toast.makeText(this, "You're offline. Your draft is saved; send it later or use Share instead.", Toast.LENGTH_LONG).show()
+            return
+        }
+        val payload = JSONObject()
+            .put("type", if (isBug) "bug" else "feature")
+            .put("summary", subject.text.toString().trim())
+            .put("description", m)
+            .put("article", articleId?.let { id -> id + (articleTitle?.let { " ($it)" } ?: "") } ?: "")
+            .put("contact", contact.text.toString().trim())
+            .put("appInfo", appInfo())
+            .put("website", "")
+            .toString()
+        sending = true
+        btnSend.text = "Sending…"
+        Thread {
+            val result = runCatching { post(relay, payload) }
+            runOnUiThread {
+                sending = false
+                btnSend.text = "Send feedback"
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                val (code, resp) = result.getOrDefault(-1 to "")
+                val json = runCatching { JSONObject(resp) }.getOrNull()
+                if (code in 200..299 && json?.optBoolean("ok") == true) {
+                    val n = json.optInt("number")
+                    Toast.makeText(this, "Thanks! Your feedback was sent" + (if (n > 0) " (#$n)." else "."), Toast.LENGTH_LONG).show()
+                    clearDraft()
+                    finish()
+                } else {
+                    val why = json?.optString("error")?.takeIf { it.isNotEmpty() } ?: "Couldn't reach the feedback service"
+                    Toast.makeText(this, "$why. Your draft is saved; try again, post on GitHub, or share it.", Toast.LENGTH_LONG).show()
+                }
+            }
+        }.start()
+    }
+
+    private fun post(url: String, body: String): Pair<Int, String> {
+        val c = URL(url).openConnection() as HttpURLConnection
+        try {
+            c.requestMethod = "POST"
+            c.connectTimeout = 15000
+            c.readTimeout = 20000
+            c.doOutput = true
+            c.setRequestProperty("Content-Type", "application/json; charset=utf-8")
+            c.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }
+            val code = c.responseCode
+            val stream = if (code >= 400) c.errorStream else c.inputStream
+            return code to (stream?.bufferedReader()?.use { it.readText() } ?: "")
+        } finally {
+            c.disconnect()
         }
     }
 
