@@ -9,6 +9,7 @@ on:
       - "app/**"
       - "signing/**"
       - "relay/**"
+      - "ci/**"
       - "*.gradle.kts"
       - "gradle.properties"
       - ".github/workflows/build.yml"
@@ -72,7 +73,7 @@ jobs:
           fi
 
       - name: Build release APK
-        run: gradle --no-daemon assembleRelease
+        run: gradle --no-daemon testReleaseUnitTest assembleRelease
 
       - name: Name the APK
         run: cp app/build/outputs/apk/release/app-release.apk RailwayHistory.apk
@@ -90,3 +91,49 @@ jobs:
           gh release create latest RailwayHistory.apk \
             --title "Railway History (build ${{ github.run_number }})" \
             --notes "Sideloadable APK built from commit ${{ github.sha }}. versionCode ${{ github.run_number }}. The app checks this release and offers a one-tap update. Direct link: https://github.com/${{ github.repository }}/releases/download/latest/RailwayHistory.apk. Feedback relay: ${FEEDBACK_RELAY_URL:-off (GitHub-login route)}."
+
+  # Installs the APK just built on an Android emulator and captures the main screens in
+  # light and dark (ci/screens.sh), so each phase can be reviewed from real screenshots.
+  # Results: the "screens" artifact and the run summary. Never blocks the release above.
+  screens:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: RailwayHistory-apk
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Screenshots on a Pixel-sized emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash ci/screens.sh RailwayHistory.apk screens
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "### Emulator screenshots" >> "$GITHUB_STEP_SUMMARY"
+          ls screens/*.png 2>/dev/null | sed 's|^|- |' >> "$GITHUB_STEP_SUMMARY" || true
+          echo '### Reading log (RHVisits)' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"; cat screens/visits.txt >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true; echo '```' >> "$GITHUB_STEP_SUMMARY"
+          if [ -s screens/errors.txt ]; then echo '### Errors' >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"; cat screens/errors.txt >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screens
+          path: screens/

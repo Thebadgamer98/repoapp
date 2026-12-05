@@ -7,5 +7,6 @@
     <color name="muted">#9C978C</color>
     <color name="rule">#3A3832</color>
     <color name="accent">#E0905A</color>
+    <color name="panel_clear">#001F1E1B</color>
     <color name="icon_bg">#8A3B12</color>
 </resources>

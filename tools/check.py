@@ -128,10 +128,10 @@ def check(id_):
             if not ce.get(k) or not (ASSETS / ce[k]).exists():
                 errs.append(f"feed thumbnail {k} missing (run tools/thumbs.py, then tools/render.py)")
 
-    # 8. size
+    # 8. size (guideline raised from 300 KB to 2 MB by William, 2026-12-05)
     kb = len(new.encode()) // 1024
-    if kb > 300:
-        warns.append(f"large page: {kb} KB")
+    if kb > 2048:
+        warns.append(f"large page: {kb} KB (guideline 2 MB)")
     return errs, warns
 
 

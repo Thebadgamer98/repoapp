@@ -27,8 +27,10 @@ Converted articles live in `content/<id>/` (`article.json`, `body.html`, `figure
 and are rendered into `app/src/main/assets/articles/` with shared `wiki/wiki.css` and `wiki/wiki.js`:
 
     python3 tools/render.py <id>     # build the page and update catalog.json
+    python3 tools/merge.py           # merges and companion pages
+    python3 tools/leads.py           # leads.json: plain-text leads for the app's article sheet
     python3 tools/check.py           # QA gates (numbers kept, footnotes, links, metadata)
     python3 tools/shot.py <id>       # phone screenshots, light and dark
 
-Original pages are kept in `legacy/` for comparison. Converted so far: Tacoma Rail, Petaluma and Santa Rosa Railway.
+Original pages are kept in `legacy/` for comparison. All articles are converted. Page-size guideline: 2 MB.
 See `docs/` for the full gameplans.
