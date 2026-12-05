@@ -17,6 +17,7 @@ adb shell svc wifi disable || true
 adb shell svc data disable || true
 
 shot() { sleep "${2:-3}"; adb exec-out screencap -p > "$OUT/$1.png"; echo "shot $1"; }
+places() { adb shell am force-stop $PKG; adb shell am start -W -n $PKG/com.railhistory.app.PlacesActivity "$@" >/dev/null; }
 start() { adb shell am force-stop $PKG; adb shell am start -W -n $MAIN "$@" >/dev/null; }
 
 for mode in light dark; do
@@ -32,6 +33,12 @@ for mode in light dark; do
   start --es rh.open plymouth-railways --ez rh.contents true; shot "$mode-06-contents" 7
   start --es rh.open tacoma-rail;                            shot "$mode-07-reader" 6
   adb shell input swipe 540 1700 540 900 600; sleep 20      # a little reading time for the log
+  places;                                                    shot "$mode-10-places-map" 6
+  places --es focus waverley-route;                          shot "$mode-11-places-focus" 6
+  places --es sheet bay-area-peak;                           shot "$mode-12-places-sheet" 6
+  places --es mode list;                                     shot "$mode-13-places-list" 5
+  places --es q gala;                                        shot "$mode-14-places-search" 5
+  places --es focus sf-street-railway;                       shot "$mode-15-places-city" 6
 done
 adb shell cmd uimode night no
 

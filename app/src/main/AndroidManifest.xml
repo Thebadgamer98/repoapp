@@ -4,6 +4,11 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Only used for feedback and the update check; articles stay fully offline. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Places: only used when you tap the locate button; the map itself is fully offline. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
     <!-- In-app updates: hands the new APK from the GitHub "latest" release to the system installer. -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
@@ -29,6 +34,11 @@
             android:name=".ReaderActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
             android:exported="false" />
+
+        <!-- Exported so the emulator screenshot job can open it; it only shows the map. -->
+        <activity
+            android:name=".PlacesActivity"
+            android:exported="true" />
 
         <activity
             android:name=".FeedbackActivity"

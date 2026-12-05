@@ -1,0 +1,366 @@
+package com.railhistory.app
+
+import android.animation.ValueAnimator
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapShader
+import android.graphics.Canvas
+import android.graphics.DashPathEffect
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.Shader
+import android.util.AttributeSet
+import android.view.GestureDetector
+import android.view.MotionEvent
+import android.view.ScaleGestureDetector
+import android.view.View
+import android.view.animation.DecelerateInterpolator
+import kotlin.math.abs
+import kotlin.math.ln
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.pow
+import kotlin.math.sqrt
+
+/**
+ * The Places map: an offline Natural Earth basemap with article pins drawn as circular lead-image
+ * thumbnails, count bubbles where pins overlap, small dots for places named inside articles, and
+ * thin schematic lines joining neighbouring places. Pan, pinch and double-tap zoom, no network.
+ */
+class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet? = null) : View(ctx, attrs) {
+    class Pin(val a: Article, val wx: Double, val wy: Double)
+    class Dot(val a: Article, val p: Place, val wx: Double, val wy: Double)
+    private class Item(val x: Float, val y: Float, val r: Float, val pins: List<Pin>)
+
+    var onArticle: (Article) -> Unit = {}
+    var onPlace: (Article, Place) -> Unit = { _, _ -> }
+    var selectedId: String? = null
+        set(v) { field = v; invalidate() }
+
+    private val dp = resources.displayMetrics.density
+    private val night = Thumbs.isNight(ctx)
+
+    private var cx = 0.3
+    private var cy = 0.36
+    private var zoom = 2.5
+    private var pins: List<Pin> = emptyList()
+    private var dots: List<Dot> = emptyList()
+    private var links: DoubleArray = DoubleArray(0)
+    private var me: DoubleArray? = null
+    private var laidOut: List<Item> = emptyList()
+    private var pendingFit: (() -> Unit)? = null
+    private var anim: ValueAnimator? = null
+
+    // Colours: warm paper in light mode, the app's dark surface at night.
+    private val cOcean = if (night) 0xFF0F1A22.toInt() else 0xFFD3E2EA.toInt()
+    private val cLand = if (night) 0xFF262520.toInt() else 0xFFF4F0E6.toInt()
+    private val cCoast = if (night) 0xFF4B483F.toInt() else 0xFFB7AF9D.toInt()
+    private val cBorder = if (night) 0xFF5A564B.toInt() else 0xFFA79F8D.toInt()
+    private val cState = if (night) 0xFF38352E.toInt() else 0xFFD3CCBC.toInt()
+    private val cRail = if (night) 0xFFE0905A.toInt() else 0xFF8A3B12.toInt()
+    private val cRing = if (night) 0xFF1F1E1B.toInt() else 0xFFFFFFFF.toInt()
+    private val cText = if (night) 0xFFE9E5DC.toInt() else 0xFF3A372F.toInt()
+
+    private val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
+    private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeJoin = Paint.Join.ROUND }
+    private val text = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
+    private val path = Path().apply { fillType = Path.FillType.EVEN_ODD }
+    private val bitmaps = HashMap<String, Bitmap>()
+
+    private val scaler = ScaleGestureDetector(ctx, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
+        override fun onScale(d: ScaleGestureDetector): Boolean {
+            anim?.cancel()
+            zoomAbout(d.focusX, d.focusY, zoom + ln(d.scaleFactor.toDouble()) / ln(2.0))
+            return true
+        }
+    })
+    private val taps = GestureDetector(ctx, object : GestureDetector.SimpleOnGestureListener() {
+        override fun onDown(e: MotionEvent) = true
+        override fun onScroll(e1: MotionEvent?, e2: MotionEvent, dx: Float, dy: Float): Boolean {
+            anim?.cancel()
+            cx += dx / scale(); cy += dy / scale(); clamp(); invalidate()
+            return true
+        }
+        override fun onDoubleTap(e: MotionEvent): Boolean {
+            val s = scale()
+            val wx = cx + (e.x - width / 2.0) / s; val wy = cy + (e.y - height / 2.0) / s
+            animateTo(wx, wy, zoom + 1.0)
+            return true
+        }
+        override fun onSingleTapUp(e: MotionEvent): Boolean { tap(e.x, e.y); return true }
+    })
+
+    init {
+        Basemap.load(ctx) { invalidate() }
+    }
+
+    fun setData(articles: List<Article>) {
+        val ps = ArrayList<Pin>(); val ds = ArrayList<Dot>(); val ln = ArrayList<Double>()
+        for (a in articles) {
+            val lat = a.lat ?: continue; val lon = a.lon ?: continue
+            ps.add(Pin(a, mercX(lon), mercY(lat)))
+            for (p in a.places) ds.add(Dot(a, p, mercX(p.lon), mercY(p.lat)))
+            // Neighbouring places in article order, when close enough to plausibly be one line.
+            for (i in 0 until a.places.size - 1) {
+                val p = a.places[i]; val q = a.places[i + 1]
+                if (distanceKm(p.lat, p.lon, q.lat, q.lon) <= 45.0) {
+                    ln.add(mercX(p.lon)); ln.add(mercY(p.lat)); ln.add(mercX(q.lon)); ln.add(mercY(q.lat))
+                }
+            }
+        }
+        pins = ps; dots = ds; links = ln.toDoubleArray()
+        invalidate()
+    }
+
+    fun setMe(lat: Double, lon: Double) { me = doubleArrayOf(mercX(lon), mercY(lat)); invalidate() }
+
+    /** Zoom to show every pin, or the given articles when only some match a search. */
+    fun fitArticles(ids: Set<String>? = null, maxZoom: Double = 12.0) {
+        val pts = pins.filter { ids == null || it.a.id in ids }.map { doubleArrayOf(it.wx, it.wy) }
+        if (pts.isNotEmpty()) fit(pts, maxZoom)
+    }
+
+    /** Zoom to an article's extent: its centre point and every place named in it. */
+    fun focusArticle(a: Article, animate: Boolean = true) {
+        val pts = ArrayList<DoubleArray>()
+        a.lat?.let { la -> a.lon?.let { lo -> pts.add(doubleArrayOf(mercX(lo), mercY(la))) } }
+        a.places.forEach { pts.add(doubleArrayOf(mercX(it.lon), mercY(it.lat))) }
+        if (pts.isNotEmpty()) fit(pts, 11.0, animate)
+    }
+
+    fun focusPoint(lat: Double, lon: Double, z: Double) = whenSized { animateTo(mercX(lon), mercY(lat), z) }
+
+    private fun whenSized(block: () -> Unit) { if (width > 0) block() else pendingFit = block }
+
+    private fun fit(pts: List<DoubleArray>, maxZoom: Double, animate: Boolean = false) = whenSized {
+        var x0 = 9.0; var y0 = 9.0; var x1 = -9.0; var y1 = -9.0
+        for (p in pts) { x0 = min(x0, p[0]); x1 = max(x1, p[0]); y0 = min(y0, p[1]); y1 = max(y1, p[1]) }
+        val pad = 80 * dp
+        val w = max(1.0, width - 2.0 * pad); val h = max(1.0, height - 2.0 * pad)
+        val dx = max(x1 - x0, 1e-6); val dy = max(y1 - y0, 1e-6)
+        val z = min(min(log2(w / (256 * dx)), log2(h / (256 * dy))), maxZoom).coerceIn(minZoom(), MAX_ZOOM)
+        if (animate) animateTo((x0 + x1) / 2, (y0 + y1) / 2, z) else { cx = (x0 + x1) / 2; cy = (y0 + y1) / 2; zoom = z; clamp(); invalidate() }
+    }
+
+    private fun log2(v: Double) = ln(v) / ln(2.0)
+    private fun scale() = 256.0 * 2.0.pow(zoom)
+    private fun minZoom() = max(1.0, log2(max(width, 256) / 256.0))
+
+    private fun clamp() {
+        cx = cx.coerceIn(0.0, 1.0); cy = cy.coerceIn(0.05, 0.95)
+        zoom = zoom.coerceIn(minZoom(), MAX_ZOOM)
+    }
+
+    private fun zoomAbout(fx: Float, fy: Float, z: Double) {
+        val s0 = scale()
+        val wx = cx + (fx - width / 2.0) / s0; val wy = cy + (fy - height / 2.0) / s0
+        zoom = z.coerceIn(minZoom(), MAX_ZOOM)
+        val s1 = scale()
+        cx = wx - (fx - width / 2.0) / s1; cy = wy - (fy - height / 2.0) / s1
+        clamp(); invalidate()
+    }
+
+    fun animateTo(wx: Double, wy: Double, z: Double) {
+        anim?.cancel()
+        val x0 = cx; val y0 = cy; val z0 = zoom
+        val z1 = z.coerceIn(minZoom(), MAX_ZOOM)
+        anim = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = 380; interpolator = DecelerateInterpolator()
+            addUpdateListener {
+                val t = it.animatedValue as Float
+                cx = x0 + (wx - x0) * t; cy = y0 + (wy - y0) * t; zoom = z0 + (z1 - z0) * t
+                clamp(); invalidate()
+            }
+            start()
+        }
+    }
+
+    override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) {
+        super.onSizeChanged(w, h, ow, oh)
+        pendingFit?.let { pendingFit = null; it() }
+    }
+
+    override fun onTouchEvent(e: MotionEvent): Boolean {
+        if (e.actionMasked == MotionEvent.ACTION_DOWN) parent?.requestDisallowInterceptTouchEvent(true)
+        scaler.onTouchEvent(e)
+        if (!scaler.isInProgress) taps.onTouchEvent(e)
+        return true
+    }
+
+    private fun tap(x: Float, y: Float) {
+        // Pins and clusters first (topmost last drawn), then place dots.
+        for (it in laidOut.asReversed()) {
+            val d = sqrt(((x - it.x) * (x - it.x) + (y - it.y) * (y - it.y)).toDouble())
+            if (d <= it.r + 4 * dp) {
+                if (it.pins.size == 1) { selectedId = it.pins[0].a.id; onArticle(it.pins[0].a) }
+                else {
+                    val pts = it.pins.map { p -> doubleArrayOf(p.wx, p.wy) }
+                    val spreadPx = pts.maxOf { a -> pts.maxOf { b -> max(abs(a[0] - b[0]), abs(a[1] - b[1])) } } * scale()
+                    if (spreadPx < 12 * dp) animateTo(pts.map { p -> p[0] }.average(), pts.map { p -> p[1] }.average(), zoom + 2.5)
+                    else fit(pts, MAX_ZOOM, true)
+                }
+                return
+            }
+        }
+        if (zoom >= DOT_ZOOM) {
+            val s = scale(); var best: Dot? = null; var bd = 22 * dp.toDouble()
+            for (d in dots) {
+                val px = (d.wx - cx) * s + width / 2.0; val py = (d.wy - cy) * s + height / 2.0
+                val dist = sqrt((px - x) * (px - x) + (py - y) * (py - y))
+                if (dist < bd) { bd = dist; best = d }
+            }
+            best?.let { onPlace(it.a, it.p) }
+        }
+    }
+
+    override fun onDraw(c: Canvas) {
+        c.drawColor(cOcean)
+        val sc = scale()
+        Basemap.land?.let { l ->
+            shapes(c, l, true, sc); fill.color = cLand; c.drawPath(path, fill)
+            stroke.color = cCoast; stroke.strokeWidth = 1f * dp; stroke.pathEffect = null; c.drawPath(path, stroke)
+        }
+        Basemap.lakes?.let { l ->
+            shapes(c, l, true, sc); fill.color = cOcean; c.drawPath(path, fill)
+            stroke.color = cCoast; stroke.strokeWidth = 0.7f * dp; c.drawPath(path, stroke)
+        }
+        if (zoom >= 3.4) Basemap.states?.let { s ->
+            shapes(c, s, false, sc); stroke.color = cState; stroke.strokeWidth = 0.8f * dp; stroke.pathEffect = null; c.drawPath(path, stroke)
+        }
+        Basemap.borders?.let { b ->
+            shapes(c, b, false, sc); stroke.color = cBorder; stroke.strokeWidth = 0.9f * dp
+            stroke.pathEffect = DashPathEffect(floatArrayOf(5 * dp, 3 * dp), 0f); c.drawPath(path, stroke); stroke.pathEffect = null
+        }
+        drawLinks(c, sc)
+        if (zoom >= DOT_ZOOM) drawDots(c, sc)
+        drawPins(c, sc)
+        me?.let { m ->
+            val x = ((m[0] - cx) * sc + width / 2.0).toFloat(); val y = ((m[1] - cy) * sc + height / 2.0).toFloat()
+            fill.color = 0x331A73E8; c.drawCircle(x, y, 16 * dp, fill)
+            fill.color = 0xFFFFFFFF.toInt(); c.drawCircle(x, y, 8 * dp, fill)
+            fill.color = 0xFF1A73E8.toInt(); c.drawCircle(x, y, 6 * dp, fill)
+        }
+    }
+
+    /** Builds [path] from the shapes that touch the view, dropping points closer than a pixel. */
+    private fun shapes(c: Canvas, s: Basemap.Shapes, close: Boolean, sc: Double) {
+        path.reset()
+        val hw = width / 2.0; val hh = height / 2.0
+        val x0 = cx - hw / sc; val x1 = cx + hw / sc; val y0 = cy - hh / sc; val y1 = cy + hh / sc
+        for (i in s.rings.indices) {
+            val b = s.boxes[i]
+            if (b[2] < x0 || b[0] > x1 || b[3] < y0 || b[1] > y1) continue
+            val r = s.rings[i]
+            var lx = 0f; var ly = 0f; var j = 0
+            while (j < r.size) {
+                val px = ((r[j] - cx) * sc + hw).toFloat(); val py = ((r[j + 1] - cy) * sc + hh).toFloat()
+                if (j == 0) { path.moveTo(px, py); lx = px; ly = py }
+                else if (abs(px - lx) + abs(py - ly) >= 1f || j >= r.size - 2) { path.lineTo(px, py); lx = px; ly = py }
+                j += 2
+            }
+            if (close) path.close()
+        }
+    }
+
+    private fun drawLinks(c: Canvas, sc: Double) {
+        if (zoom < 5.0 || links.isEmpty()) return
+        stroke.color = cRail; stroke.strokeWidth = 1.6f * dp; stroke.pathEffect = DashPathEffect(floatArrayOf(7 * dp, 4 * dp), 0f)
+        stroke.alpha = 190
+        path.reset()
+        var i = 0
+        while (i < links.size) {
+            val ax = ((links[i] - cx) * sc + width / 2.0).toFloat(); val ay = ((links[i + 1] - cy) * sc + height / 2.0).toFloat()
+            val bx = ((links[i + 2] - cx) * sc + width / 2.0).toFloat(); val by = ((links[i + 3] - cy) * sc + height / 2.0).toFloat()
+            if (!(max(ax, bx) < 0 || min(ax, bx) > width || max(ay, by) < 0 || min(ay, by) > height)) { path.moveTo(ax, ay); path.lineTo(bx, by) }
+            i += 4
+        }
+        c.drawPath(path, stroke)
+        stroke.pathEffect = null; stroke.alpha = 255
+    }
+
+    private fun drawDots(c: Canvas, sc: Double) {
+        text.textSize = 11.5f * dp; text.typeface = android.graphics.Typeface.DEFAULT
+        for (d in dots) {
+            val x = ((d.wx - cx) * sc + width / 2.0).toFloat(); val y = ((d.wy - cy) * sc + height / 2.0).toFloat()
+            if (x < -40 * dp || x > width + 40 * dp || y < -20 * dp || y > height + 20 * dp) continue
+            fill.color = cRing; c.drawCircle(x, y, 6 * dp, fill)
+            fill.color = cRail; c.drawCircle(x, y, 4.2f * dp, fill)
+            if (zoom >= LABEL_ZOOM) {
+                val ty = y + 18 * dp
+                text.style = Paint.Style.STROKE; text.strokeWidth = 3 * dp; text.color = cLand; c.drawText(d.p.name, x, ty, text)
+                text.style = Paint.Style.FILL; text.color = cText; c.drawText(d.p.name, x, ty, text)
+            }
+        }
+    }
+
+    private fun drawPins(c: Canvas, sc: Double) {
+        val r = PIN_R * dp
+        val used = BooleanArray(pins.size)
+        val items = ArrayList<Item>()
+        val sx = DoubleArray(pins.size) { (pins[it].wx - cx) * sc + width / 2.0 }
+        val sy = DoubleArray(pins.size) { (pins[it].wy - cy) * sc + height / 2.0 }
+        for (i in pins.indices) {
+            if (used[i]) continue
+            val group = ArrayList<Int>(); group.add(i); used[i] = true
+            for (j in i + 1 until pins.size) {
+                if (used[j]) continue
+                val dx = sx[i] - sx[j]; val dy = sy[i] - sy[j]
+                if (sqrt(dx * dx + dy * dy) < r * 1.9) { group.add(j); used[j] = true }
+            }
+            val x = group.map { sx[it] }.average().toFloat(); val y = group.map { sy[it] }.average().toFloat()
+            if (x < -r || x > width + r || y < -r || y > height + r) continue
+            items.add(Item(x, y, if (group.size > 1) CLUSTER_R * dp else r, group.map { pins[it] }))
+        }
+        // The selected pin is drawn last so it is never hidden.
+        items.sortBy { if (it.pins.size == 1 && it.pins[0].a.id == selectedId) 1 else 0 }
+        laidOut = items
+        for (it in items) {
+            if (it.pins.size > 1) drawCluster(c, it) else drawPin(c, it.x, it.y, r, it.pins[0].a, it.pins[0].a.id == selectedId)
+        }
+    }
+
+    private fun drawCluster(c: Canvas, it: Item) {
+        fill.color = 0x40000000; c.drawCircle(it.x, it.y + 1.5f * dp, it.r + 2 * dp, fill)
+        fill.color = cRing; c.drawCircle(it.x, it.y, it.r + 2 * dp, fill)
+        fill.color = if (night) 0xFF8C887D.toInt() else 0xFF6B675F.toInt(); c.drawCircle(it.x, it.y, it.r, fill)
+        text.style = Paint.Style.FILL; text.color = 0xFFFFFFFF.toInt(); text.textSize = 16 * dp
+        text.typeface = android.graphics.Typeface.DEFAULT_BOLD
+        c.drawText(it.pins.size.toString(), it.x, it.y + 5.5f * dp, text)
+    }
+
+    private fun drawPin(c: Canvas, x: Float, y: Float, r: Float, a: Article, selected: Boolean) {
+        fill.color = 0x40000000; c.drawCircle(x, y + 1.5f * dp, r + 2.5f * dp, fill)
+        fill.color = if (selected) cRail else cRing; c.drawCircle(x, y, r + (if (selected) 4f else 2.5f) * dp, fill)
+        val bmp = pinBitmap(a, r)
+        if (bmp != null) c.drawBitmap(bmp, x - r, y - r, null)
+        else {
+            fill.color = 0xFF8C887D.toInt(); c.drawCircle(x, y, r, fill)
+            // Placeholder glyph: a little length of track in perspective.
+            stroke.color = 0xFFFFFFFF.toInt(); stroke.strokeWidth = 2f * dp; stroke.pathEffect = null
+            c.drawLine(x - 6 * dp, y + 10 * dp, x - 2.5f * dp, y - 10 * dp, stroke)
+            c.drawLine(x + 6 * dp, y + 10 * dp, x + 2.5f * dp, y - 10 * dp, stroke)
+            for (k in 0..2) { val ty = y + (6 - k * 6) * dp; val hw = (5.5f - k * 1.1f) * dp; c.drawLine(x - hw, ty, x + hw, ty, stroke) }
+        }
+    }
+
+    private fun pinBitmap(a: Article, r: Float): Bitmap? {
+        val key = a.id + (if (night) "-n" else "")
+        bitmaps[key]?.let { return it }
+        val src = Thumbs.load(context, a) ?: return null
+        val d = (2 * r).toInt()
+        val out = Bitmap.createBitmap(d, d, Bitmap.Config.ARGB_8888)
+        val p = Paint(Paint.ANTI_ALIAS_FLAG)
+        p.shader = BitmapShader(Bitmap.createScaledBitmap(src, d, d, true), Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
+        Canvas(out).drawCircle(r, r, r, p)
+        bitmaps[key] = out
+        return out
+    }
+
+    companion object {
+        const val MAX_ZOOM = 11.0
+        const val DOT_ZOOM = 7.5
+        const val LABEL_ZOOM = 9.5
+        const val PIN_R = 24f
+        const val CLUSTER_R = 21f
+    }
+}

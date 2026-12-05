@@ -1,0 +1,254 @@
+package com.railhistory.app
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.content.Context
+import android.content.pm.PackageManager
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.location.Location
+import android.location.LocationListener
+import android.location.LocationManager
+import android.os.Bundle
+import android.os.Looper
+import android.text.Editable
+import android.text.TextWatcher
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.view.inputmethod.InputMethodManager
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
+import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+
+/** One row in the Places list or search results: an article, or a place named inside one. */
+sealed class PRow {
+    data class Art(val a: Article, val km: Double?) : PRow()
+    data class Pl(val a: Article, val p: Place, val km: Double?) : PRow()
+}
+
+/**
+ * The Places tab (Gameplan 2, section 3.6), self-contained so the tab shell can host it as-is.
+ * Arguments: "focus" = article id to centre on, "showBack" = show a back arrow (standalone use).
+ * Everything here runs offline; the only optional extra is the phone's own location.
+ */
+class PlacesFragment : Fragment(R.layout.fragment_places) {
+    private lateinit var map: PlacesMapView
+    private lateinit var search: EditText
+    private lateinit var list: RecyclerView
+    private lateinit var results: RecyclerView
+    private lateinit var empty: TextView
+    private lateinit var tabMap: TextView
+    private lateinit var tabList: TextView
+    private lateinit var clear: View
+    private lateinit var articles: List<Article>
+    private val listAdapter = PlaceRowAdapter { open(it) }
+    private val resultsAdapter = PlaceRowAdapter { open(it) }
+    private var listMode = false
+    private var me: Location? = null
+
+    private val locPerm = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
+        if (grants.values.any { it }) locate() else toast("Location permission is off. The map still works without it.")
+    }
+
+    override fun onViewCreated(v: View, saved: Bundle?) {
+        articles = spatial(requireContext())
+        map = v.findViewById(R.id.placesMap)
+        search = v.findViewById(R.id.placesSearch)
+        list = v.findViewById(R.id.placesList)
+        results = v.findViewById(R.id.placesResults)
+        empty = v.findViewById(R.id.placesEmpty)
+        tabMap = v.findViewById(R.id.tabMap)
+        tabList = v.findViewById(R.id.tabList)
+        clear = v.findViewById(R.id.placesClear)
+
+        list.layoutManager = LinearLayoutManager(requireContext()); list.adapter = listAdapter
+        results.layoutManager = LinearLayoutManager(requireContext()); results.adapter = resultsAdapter
+
+        map.setData(articles)
+        map.onArticle = { showSheet(it, null, null) }
+        map.onPlace = { a, p -> showSheet(a, p.section, p.name) }
+
+        if (arguments?.getBoolean("showBack") == true) {
+            v.findViewById<View>(R.id.placesBack).apply { visibility = View.VISIBLE; setOnClickListener { requireActivity().finish() } }
+        }
+        tabMap.setOnClickListener { setMode(false) }
+        tabList.setOnClickListener { setMode(true) }
+        v.findViewById<View>(R.id.btnLocate).setOnClickListener { locate() }
+        v.findViewById<View>(R.id.btnInfo).setOnClickListener { showInfo() }
+        clear.setOnClickListener { search.setText(""); hideKeyboard() }
+        search.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, st: Int, c: Int, a: Int) {}
+            override fun onTextChanged(s: CharSequence?, st: Int, b: Int, c: Int) {}
+            override fun afterTextChanged(s: Editable?) = onQuery(s?.toString()?.trim() ?: "")
+        })
+
+        val focus = arguments?.getString("focus")?.let { id -> articles.firstOrNull { it.id == id } }
+        if (focus != null) { map.focusArticle(focus, false); map.selectedId = focus.id } else map.fitArticles()
+        setMode(arguments?.getString("mode") == "list")
+        arguments?.getString("q")?.let { search.setText(it) }
+        arguments?.getString("sheet")?.let { id -> articles.firstOrNull { it.id == id }?.let { map.focusArticle(it, false); showSheet(it, null, null) } }
+    }
+
+    private fun setMode(asList: Boolean) {
+        listMode = asList
+        map.visibility = if (asList) View.GONE else View.VISIBLE
+        list.visibility = if (asList) View.VISIBLE else View.GONE
+        styleTab(tabMap, !asList); styleTab(tabList, asList)
+        if (asList) fillList()
+    }
+
+    private fun styleTab(t: TextView, on: Boolean) {
+        t.setBackgroundResource(if (on) R.drawable.bg_chip_on else R.drawable.bg_chip)
+        t.setTextColor(if (on) Color.WHITE else requireContext().getColor(R.color.ink))
+    }
+
+    private fun km(a: Article): Double? {
+        val l = me ?: return null
+        return distanceKm(l.latitude, l.longitude, a.lat ?: return null, a.lon ?: return null)
+    }
+
+    private fun fillList() {
+        val rows = articles.map { PRow.Art(it, km(it)) }
+        listAdapter.submit(if (me != null) rows.sortedBy { it.km } else rows.sortedBy { it.a.title.lowercase() })
+    }
+
+    private fun onQuery(q: String) {
+        clear.visibility = if (q.isEmpty()) View.INVISIBLE else View.VISIBLE
+        if (q.isEmpty()) { results.visibility = View.GONE; empty.visibility = View.GONE; return }
+        val words = q.lowercase().split(" ").filter { it.isNotEmpty() }
+        val rows = ArrayList<PRow>()
+        articles.filter { a -> words.all { a.haystack.contains(it) } }.sortedBy { it.title.lowercase() }
+            .forEach { rows.add(PRow.Art(it, km(it))) }
+        for (a in articles) for (p in a.places) {
+            val n = p.name.lowercase()
+            if (words.all { n.contains(it) }) rows.add(PRow.Pl(a, p, me?.let { l -> distanceKm(l.latitude, l.longitude, p.lat, p.lon) }))
+        }
+        resultsAdapter.submit(rows)
+        results.visibility = View.VISIBLE
+        empty.visibility = if (rows.isEmpty()) View.VISIBLE else View.GONE
+    }
+
+    private fun open(r: PRow) {
+        hideKeyboard()
+        val a = if (r is PRow.Art) r.a else (r as PRow.Pl).a
+        search.setText("")
+        setMode(false)
+        if (r is PRow.Pl) {
+            map.focusPoint(r.p.lat, r.p.lon, 10.0)
+            showSheet(a, r.p.section, r.p.name)
+        } else {
+            map.focusArticle(a)
+            showSheet(a, null, null)
+        }
+    }
+
+    private fun showSheet(a: Article, anchor: String?, detail: String?) {
+        val act = activity ?: return
+        map.selectedId = a.id
+        val dlg = ArticleSheet.show(act, a, "places", detail, anchor)
+        // Meta line: distance when the phone's location is on, otherwise region and years.
+        km(a)?.let { d -> dlg.findViewById<TextView>(R.id.sheetMeta)?.text = formatDistance(d) + " · " + a.region }
+        dlg.setOnDismissListener { map.selectedId = null }
+    }
+
+    private fun showInfo() {
+        val none = Catalog.load(requireContext()).filter { it.lat == null }.filter { it.companionOf == null }.map { it.title }
+        val msg = "Map data: Natural Earth (public domain), bundled in the app, so the map works offline. It shows coasts and borders, not streets.\n\n" +
+            "Dashed lines join neighbouring places named in an article. They are schematic, not surveyed routes.\n\n" +
+            "Pins are articles; small dots are places named inside them (tap one to jump to that section). " +
+            "A number shows how many articles overlap there; tap to zoom in.\n\n" +
+            (if (none.isEmpty()) "" else "Not on the map (fictional or not about one place): " + none.joinToString(", ") + ".")
+        AlertDialog.Builder(requireContext()).setTitle("About this map").setMessage(msg).setPositiveButton("OK", null).show()
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun locate() {
+        val ctx = requireContext()
+        val ok = listOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+            .any { ContextCompat.checkSelfPermission(ctx, it) == PackageManager.PERMISSION_GRANTED }
+        if (!ok) {
+            locPerm.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+            return
+        }
+        val lm = ctx.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+        val providers = runCatching { lm.getProviders(true) }.getOrDefault(emptyList())
+        val best = providers.mapNotNull { runCatching { lm.getLastKnownLocation(it) }.getOrNull() }.maxByOrNull { it.time }
+        if (best != null) { useLocation(best); return }
+        val p = providers.firstOrNull { it != LocationManager.PASSIVE_PROVIDER }
+        if (p == null) { toast("Location is switched off on this phone."); return }
+        toast("Finding your location…")
+        runCatching {
+            lm.requestSingleUpdate(p, object : LocationListener {
+                override fun onLocationChanged(l: Location) { if (isAdded) useLocation(l) }
+                @Deprecated("Deprecated in Java") override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
+                override fun onProviderEnabled(provider: String) {}
+                override fun onProviderDisabled(provider: String) {}
+            }, Looper.getMainLooper())
+        }.onFailure { toast("Could not get your location.") }
+    }
+
+    private fun useLocation(l: Location) {
+        me = l
+        map.setMe(l.latitude, l.longitude)
+        if (listMode) fillList() else map.focusPoint(l.latitude, l.longitude, 9.0)
+    }
+
+    private fun toast(s: String) { context?.let { Toast.makeText(it, s, Toast.LENGTH_LONG).show() } }
+
+    private fun hideKeyboard() {
+        val imm = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        imm.hideSoftInputFromWindow(search.windowToken, 0)
+    }
+}
+
+class PlaceRowAdapter(private val onClick: (PRow) -> Unit) : RecyclerView.Adapter<PlaceRowAdapter.VH>() {
+    private var rows: List<PRow> = emptyList()
+
+    fun submit(r: List<PRow>) { rows = r; notifyDataSetChanged() }
+    override fun getItemCount() = rows.size
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
+        VH(LayoutInflater.from(parent.context).inflate(R.layout.item_place, parent, false))
+    override fun onBindViewHolder(h: VH, position: Int) = h.bind(rows[position], onClick)
+
+    class VH(v: View) : RecyclerView.ViewHolder(v) {
+        private val title = v.findViewById<TextView>(R.id.pTitle)
+        private val desc = v.findViewById<TextView>(R.id.pDesc)
+        private val meta = v.findViewById<TextView>(R.id.pMeta)
+        private val tile = v.findViewById<TextView>(R.id.pTile)
+        private val thumb = v.findViewById<ImageView>(R.id.pThumb)
+
+        fun bind(r: PRow, onClick: (PRow) -> Unit) {
+            val a = if (r is PRow.Art) r.a else (r as PRow.Pl).a
+            val km = if (r is PRow.Art) r.km else (r as PRow.Pl).km
+            if (r is PRow.Art) {
+                title.text = a.title
+                desc.text = a.subtitle
+                meta.text = if (km != null) formatDistance(km) else listOf(a.region, a.era).joinToString(" · ")
+            } else {
+                val p = (r as PRow.Pl).p
+                title.text = p.name
+                desc.text = "In " + a.title
+                meta.text = if (km != null) formatDistance(km) else a.region
+            }
+            val dp = itemView.resources.displayMetrics.density
+            val bg = GradientDrawable().apply { cornerRadius = 10 * dp; setColor(regionColor(a.region)) }
+            tile.background = bg
+            tile.text = a.title.firstOrNull { it.isLetterOrDigit() }?.uppercase() ?: "R"
+            val bmp = Thumbs.load(itemView.context, a)
+            if (bmp != null) {
+                thumb.background = GradientDrawable().apply { cornerRadius = 10 * dp; setColor(Color.TRANSPARENT) }
+                thumb.clipToOutline = true
+                thumb.setImageBitmap(bmp); thumb.visibility = View.VISIBLE; tile.text = ""
+            } else { thumb.setImageDrawable(null); thumb.visibility = View.GONE }
+            itemView.setOnClickListener { onClick(r) }
+        }
+    }
+}

@@ -39,6 +39,17 @@
                 android:textSize="17sp" />
 
             <TextView
+                android:id="@+id/btnMap"
+                android:layout_width="44dp"
+                android:layout_height="48dp"
+                android:contentDescription="Show on map"
+                android:gravity="center"
+                android:text="🗺"
+                android:textColor="@color/ink"
+                android:textSize="20sp"
+                android:visibility="gone" />
+
+            <TextView
                 android:id="@+id/btnContents"
                 android:layout_width="44dp"
                 android:layout_height="48dp"

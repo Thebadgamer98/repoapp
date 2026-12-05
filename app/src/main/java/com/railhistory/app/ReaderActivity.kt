@@ -54,6 +54,11 @@ class ReaderActivity : AppCompatActivity() {
         bar = findViewById(R.id.readProgress)
         updateStar()
         star.setOnClickListener { store.toggleBookmark(article.id); updateStar() }
+        // Articles with a place get a map button that opens Places on that article.
+        if (article.lat != null) findViewById<TextView>(R.id.btnMap).apply {
+            visibility = View.VISIBLE
+            setOnClickListener { PlacesActivity.open(this@ReaderActivity, article.id) }
+        }
         findViewById<TextView>(R.id.btnFeedback).setOnClickListener { FeedbackActivity.open(this, article.id) }
 
         drawer = findViewById(R.id.drawer)
