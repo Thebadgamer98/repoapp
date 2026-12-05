@@ -3,10 +3,21 @@ name: Build APK
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - "docs/**"
-      - "**.md"
+    # Only rebuild when something that goes into the APK (or the relay) changes.
+    # Docs, gameplans, content/ sources and tools/ pushes skip the build.
+    paths:
+      - "app/**"
+      - "signing/**"
+      - "relay/**"
+      - "*.gradle.kts"
+      - "gradle.properties"
+      - ".github/workflows/build.yml"
   workflow_dispatch:
+
+# Several threads push to main; publish one build at a time, newest wins.
+concurrency:
+  group: build-latest
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -78,4 +89,4 @@ jobs:
           gh release delete latest --yes --cleanup-tag || true
           gh release create latest RailwayHistory.apk \
             --title "Railway History (build ${{ github.run_number }})" \
-            --notes "Sideloadable APK built from commit ${{ github.sha }}. Feedback relay: ${FEEDBACK_RELAY_URL:-off (GitHub-login route)}."
+            --notes "Sideloadable APK built from commit ${{ github.sha }}. versionCode ${{ github.run_number }}. The app checks this release and offers a one-tap update. Direct link: https://github.com/${{ github.repository }}/releases/download/latest/RailwayHistory.apk. Feedback relay: ${FEEDBACK_RELAY_URL:-off (GitHub-login route)}."

@@ -2,8 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- Only used to send feedback to the relay; articles stay fully offline. -->
+    <!-- Only used for feedback and the update check; articles stay fully offline. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- In-app updates: hands the new APK from the GitHub "latest" release to the system installer. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <application
         android:allowBackup="true"
@@ -31,5 +33,9 @@
             android:name=".FeedbackActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <receiver
+            android:name=".InstallReceiver"
+            android:exported="false" />
     </application>
 </manifest>
