@@ -37,6 +37,7 @@ class ReaderActivity : AppCompatActivity() {
     private var visitRow = -1L
     private val clock = ReadingClock { SystemClock.elapsedRealtime() }
     private var loaded = false
+    private lateinit var listen: ReadAloud
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -86,6 +87,12 @@ class ReaderActivity : AppCompatActivity() {
             store.textZoom = next
             web.settings.textZoom = next
         }
+
+        listen = ReadAloud(this, web, findViewById(R.id.listenBar), findViewById(R.id.listenPlay),
+            findViewById(R.id.listenPrev), findViewById(R.id.listenNext), findViewById(R.id.listenSpeed),
+            findViewById(R.id.listenVoice), findViewById(R.id.listenStatus)) { runOnUiThread(it) }
+        findViewById<TextView>(R.id.btnListen).setOnClickListener { listen.toggle() }
+        findViewById<TextView>(R.id.listenClose).setOnClickListener { listen.close() }
 
         web.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
@@ -214,6 +221,7 @@ class ReaderActivity : AppCompatActivity() {
                 web.postDelayed({ openContents() }, 600)
             }, 800)
         }
+        if (intent.getBooleanExtra("rh.listen", false)) web.postDelayed({ listen.toggle() }, 1200)
         if (intent.getBooleanExtra("rh.tapLink", false)) {
             // Scroll to the first in-text article link, mark it, and click it as a reader would.
             web.postDelayed({
@@ -262,6 +270,7 @@ class ReaderActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        if (::listen.isInitialized) listen.shutdown()
         if (::web.isInitialized) web.destroy()
         super.onDestroy()
     }

@@ -150,6 +150,7 @@ class MainActivity : AppCompatActivity() {
             val b = Bundle()
             b.putBoolean("rh.contents", i.getBooleanExtra("rh.contents", false))
             b.putBoolean("rh.tapLink", i.getBooleanExtra("rh.tapLink", false))
+            b.putBoolean("rh.listen", i.getBooleanExtra("rh.listen", false))
             ReaderActivity.open(this, id, i.getStringExtra("rh.via") ?: "feed", null, null, b)
         }
         i.getStringExtra("rh.sheet")?.let { id -> Catalog.byId(this, id)?.let { ArticleSheet.show(this, it, "feed", null) } }

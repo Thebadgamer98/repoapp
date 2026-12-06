@@ -50,6 +50,16 @@
                 android:visibility="gone" />
 
             <TextView
+                android:id="@+id/btnListen"
+                android:layout_width="44dp"
+                android:layout_height="48dp"
+                android:contentDescription="Read aloud"
+                android:gravity="center"
+                android:text="🔊"
+                android:textColor="@color/ink"
+                android:textSize="19sp" />
+
+            <TextView
                 android:id="@+id/btnContents"
                 android:layout_width="44dp"
                 android:layout_height="48dp"
@@ -101,6 +111,90 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1" />
+
+        <LinearLayout
+            android:id="@+id/listenBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/panel"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/rule" />
+
+            <TextView
+                android:id="@+id/listenStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="16dp"
+                android:paddingTop="6dp"
+                android:textColor="@color/ink2"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingBottom="4dp">
+            <TextView
+                android:id="@+id/listenPrev"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:contentDescription="Previous paragraph"
+                android:gravity="center"
+                android:text="⏮"
+                android:textColor="@color/ink"
+                android:textSize="20sp" />
+            <TextView
+                android:id="@+id/listenPlay"
+                android:layout_width="56dp"
+                android:layout_height="48dp"
+                android:contentDescription="Play or pause"
+                android:gravity="center"
+                android:text="▶"
+                android:textColor="@color/ink"
+                android:textSize="26sp" />
+            <TextView
+                android:id="@+id/listenNext"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:contentDescription="Next paragraph"
+                android:gravity="center"
+                android:text="⏭"
+                android:textColor="@color/ink"
+                android:textSize="20sp" />
+            <TextView
+                android:id="@+id/listenSpeed"
+                android:layout_width="56dp"
+                android:layout_height="48dp"
+                android:contentDescription="Speed"
+                android:gravity="center"
+                android:text="1×"
+                android:textColor="@color/ink"
+                android:textSize="16sp" />
+            <TextView
+                android:id="@+id/listenVoice"
+                android:layout_width="64dp"
+                android:layout_height="48dp"
+                android:contentDescription="Choose voice"
+                android:gravity="center"
+                android:text="Voice"
+                android:textColor="@color/ink"
+                android:textSize="14sp" />
+
+                <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+            <TextView
+                android:id="@+id/listenClose"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:contentDescription="Close player"
+                android:gravity="center"
+                android:text="✕"
+                android:textColor="@color/ink"
+                android:textSize="18sp" />
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
 
     <!-- Contents drawer: the article's sections, opened from ☰ or by swiping in from the right edge. -->
