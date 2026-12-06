@@ -214,5 +214,30 @@
   "75",
   "83",
   "9"
+ ],
+ "events": [
+  {
+   "date": "1857-07-01",
+   "text": "The Cárdenas and Júcaro companies consolidate."
+  },
+  {
+   "date": "1863-07-01",
+   "text": "The Marianao railroad opens."
+  },
+  {
+   "date": "1885-08-07",
+   "text": "The Gibara–Holguín line opens."
+  },
+  {
+   "date": "1900-10-08",
+   "text": "Governor Wood tells William H. Carlson to inspect Cuba's railroads."
+  },
+  {
+   "date": "1901-02-28",
+   "text": "Carlson's railroad survey is dated at Havana."
+  }
+ ],
+ "facts": [
+  "Cuba's 1901 railroad survey began when Governor Leonard Wood told William H. Carlson on 8 October 1900 to inspect every railroad?"
  ]
 }

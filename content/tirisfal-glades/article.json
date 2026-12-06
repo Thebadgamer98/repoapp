@@ -7,8 +7,18 @@
  "region": "Fictional / what-if",
  "era": "1783–1899 (analogue years)",
  "kind": "What-if",
- "tags": ["fictional", "what-if", "light railways", "underground", "canals"],
- "categories": ["Fictional / what-if", "Fictional railways", "Railway economics"],
+ "tags": [
+  "fictional",
+  "what-if",
+  "light railways",
+  "underground",
+  "canals"
+ ],
+ "categories": [
+  "Fictional / what-if",
+  "Fictional railways",
+  "Railway economics"
+ ],
  "spatial": false,
  "coords": null,
  "hatnote": "This article describes an invented network. For the real lines it is calibrated against, see [[metropolitan-railway|Metropolitan Railway]] and [[light-railways-england|Light railways in England and Cornwall]].",
@@ -17,31 +27,90 @@
   "caption": "The invented Tirisfal network at the end of 1899. Railways dark, light railways green, tramways dashed, navigations blue; red marks the light railways of 1897. Schematic; the real zone has no railways.",
   "alt": "Invented map of Tirisfal Glades. Railways link Agamand Mills, Garren's Haunt, Brill, Deathknell, Nightmare Vale and the Undercity in a ring, with branches to the Scarlet Monastery and the Bulwark. A dotted blue navigation runs through Brightwater Lake, and red light railways lead to Cold Hearth Manor and from Balnir Farmstead to the Bulwark."
  },
- "related": ["metropolitan-railway", "light-railways-england", "british-ra-matrix"],
+ "related": [
+  "metropolitan-railway",
+  "light-railways-england",
+  "british-ra-matrix"
+ ],
  "see_also": [
-  {"id": "metropolitan-railway", "title": "Metropolitan Railway", "note": "the real model for the Undercity Underground"},
-  {"id": "light-railways-england", "title": "Light railways in England and Cornwall", "note": "the 1896 Act behind the invented light railways"},
-  {"id": "cornwall-first-railways", "title": "Early railways of Cornwall", "note": "a real county's tramroads, canals and railway mania"}
+  {
+   "id": "metropolitan-railway",
+   "title": "Metropolitan Railway",
+   "note": "the real model for the Undercity Underground"
+  },
+  {
+   "id": "light-railways-england",
+   "title": "Light railways in England and Cornwall",
+   "note": "the 1896 Act behind the invented light railways"
+  },
+  {
+   "id": "cornwall-first-railways",
+   "title": "Early railways of Cornwall",
+   "note": "a real county's tramroads, canals and railway mania"
+  }
  ],
  "ambox": [
-  {"class": "fiction", "title": "In-universe", "html": "This article describes a fictional what-if network set in Tirisfal Glades from <i>World of Warcraft Classic</i>. Every date, cost, fare and ridership figure for the network is invented {{F}}; only the British benchmarks it is calibrated against are real {{R}}. See <a href='#conflicts-and-open-points'>What is real and what is not</a>."}
+  {
+   "class": "fiction",
+   "title": "In-universe",
+   "html": "This article describes a fictional what-if network set in Tirisfal Glades from <i>World of Warcraft Classic</i>. Every date, cost, fare and ridership figure for the network is invented {{F}}; only the British benchmarks it is calibrated against are real {{R}}. See <a href='#conflicts-and-open-points'>What is real and what is not</a>."
+  }
  ],
  "infobox": {
   "title": "Railways of Tirisfal Glades",
   "sub": "Fictional network · English-analogue years",
   "rows": [
-   ["Setting", "Tirisfal Glades, <i>World of Warcraft Classic</i>"],
-   ["Real-world analogue", "Late-Victorian English industrial county"],
-   ["First line", "Agamand Navigation, 1783 {{F}}"],
-   ["First railway", "Lordaeron and Brill Railway, 1838 {{F}}"],
-   ["Scale", "0.9 mile per map unit {{D}}"],
-   ["#", "Network, end of 1899"],
-   ["Route miles", "198 mi {{D}}: 126 rail, 56 light, 15 tram; 47 mi of navigations"],
-   ["Capital", "£5.7M {{D}} in 11 live lines; £6.1M with canals"],
-   ["Journeys", "20.7M {{F}} (1899), 82% on the Underground"],
-   ["Net return", "3.9% {{D}}; UK railways 3.61% {{R}}"],
-   ["Busiest line", "Undercity–Brill, £8,615 gross per mile"]
+   [
+    "Setting",
+    "Tirisfal Glades, <i>World of Warcraft Classic</i>"
+   ],
+   [
+    "Real-world analogue",
+    "Late-Victorian English industrial county"
+   ],
+   [
+    "First line",
+    "Agamand Navigation, 1783 {{F}}"
+   ],
+   [
+    "First railway",
+    "Lordaeron and Brill Railway, 1838 {{F}}"
+   ],
+   [
+    "Scale",
+    "0.9 mile per map unit {{D}}"
+   ],
+   [
+    "#",
+    "Network, end of 1899"
+   ],
+   [
+    "Route miles",
+    "198 mi {{D}}: 126 rail, 56 light, 15 tram; 47 mi of navigations"
+   ],
+   [
+    "Capital",
+    "£5.7M {{D}} in 11 live lines; £6.1M with canals"
+   ],
+   [
+    "Journeys",
+    "20.7M {{F}} (1899), 82% on the Underground"
+   ],
+   [
+    "Net return",
+    "3.9% {{D}}; UK railways 3.61% {{R}}"
+   ],
+   [
+    "Busiest line",
+    "Undercity–Brill, £8,615 gross per mile"
+   ]
   ]
  },
- "footer": "Fictional network. Real benchmarks footnoted. Originally built with the Railway History toolkit; converted to encyclopedia format Dec 5, 2026."
+ "footer": "Fictional network. Real benchmarks footnoted. Originally built with the Railway History toolkit; converted to encyclopedia format Dec 5, 2026.",
+ "events": [
+  {
+   "date": "1863-01-10",
+   "text": "The real Metropolitan Railway opens, the inspiration for the Undercity Underground."
+  }
+ ]
 }

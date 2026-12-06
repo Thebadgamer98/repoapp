@@ -92,6 +92,11 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
 
         val focus = arguments?.getString("focus")?.let { id -> articles.firstOrNull { it.id == id } }
         if (focus != null) { map.focusArticle(focus, false); map.selectedId = focus.id } else map.fitArticles()
+        if (arguments?.getBoolean("street") == true) {
+            // Test: offline street-level map of San Francisco, for comparing with the coasts-and-borders basemap.
+            map.enableStreets()
+            map.focusPoint(37.775, -122.435, (arguments?.getFloat("z", 13.2f) ?: 13.2f).toDouble())
+        }
         setMode(arguments?.getString("mode") == "list")
         arguments?.getString("q")?.let { search.setText(it) }
         arguments?.getString("sheet")?.let { id -> articles.firstOrNull { it.id == id }?.let { map.focusArticle(it, false); showSheet(it, null, null) } }

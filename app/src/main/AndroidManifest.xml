@@ -12,6 +12,10 @@
     <!-- In-app updates: hands the new APK from the GitHub "latest" release to the system installer. -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
+    <queries>
+        <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH" /></intent>
+    </queries>
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -38,6 +42,10 @@
         <!-- Exported so the emulator screenshot job can open it; it only shows the map. -->
         <activity
             android:name=".PlacesActivity"
+            android:exported="true" />
+
+        <activity
+            android:name=".SettingsActivity"
             android:exported="true" />
 
         <activity

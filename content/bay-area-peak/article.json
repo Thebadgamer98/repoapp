@@ -204,5 +204,42 @@
    ]
   ]
  },
- "footer": "Summary of two interactive companion maps (pixel map and terrain map); figures tagged D are counted from the maps' own line data. Converted to encyclopedia format Dec 5, 2026."
+ "footer": "Summary of two interactive companion maps (pixel map and terrain map); figures tagged D are counted from the maps' own line data. Converted to encyclopedia format Dec 5, 2026.",
+ "events": [
+  {
+   "date": "1864-01-16",
+   "text": "The San Francisco and San Jose Railroad opens down the Peninsula."
+  },
+  {
+   "date": "1880-05-15",
+   "text": "Passengers reach Santa Cruz over the Santa Cruz Mountains line."
+  },
+  {
+   "date": "1903-08-21",
+   "text": "The Northwestern Pacific starts third-rail electric trains out of Sausalito."
+  },
+  {
+   "date": "1903-10-26",
+   "text": "The Key System begins transbay service from its Emeryville pier."
+  },
+  {
+   "date": "1907-12-08",
+   "text": "The Bayshore Cutoff opens."
+  },
+  {
+   "date": "1930-10-15",
+   "text": "The Martinez–Benicia bridge replaces the train ferry."
+  },
+  {
+   "date": "1939-01-15",
+   "text": "The Bay Bridge Railway opens."
+  },
+  {
+   "date": "1958-04-20",
+   "text": "Key System trains make their last run into the Transbay Terminal."
+  }
+ ],
+ "facts": [
+  "the Northwestern Pacific's third-rail trains out of Sausalito, from 21 August 1903, were the first third-rail electrification in California?"
+ ]
 }

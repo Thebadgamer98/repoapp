@@ -1,7 +1,10 @@
 package com.railhistory.app
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
+import android.speech.RecognizerIntent
+import androidx.activity.result.contract.ActivityResultContracts
 import android.os.Handler
 import android.os.Looper
 import android.text.Editable
@@ -61,6 +64,19 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
             } else false
         }
         clear.setOnClickListener { input.setText("") }
+        // Voice search: only offered when the device has a speech recognizer; asks for offline recognition.
+        val micIntent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
+            .putExtra(RecognizerIntent.EXTRA_PROMPT, "Search Railway History")
+        val mic = view.findViewById<View>(R.id.btnMic)
+        val micOk = requireContext().packageManager.queryIntentActivities(micIntent, 0).isNotEmpty()
+        mic.visibility = if (micOk) View.VISIBLE else View.GONE
+        val launcher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+            val said = r.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
+            if (!said.isNullOrBlank()) { input.setText(said); input.setSelection(said.length); remember() }
+        }
+        mic.setOnClickListener { runCatching { launcher.launch(micIntent) } }
         SearchIndex.ensure(requireContext()) { if (view.isAttachedToWindow) refresh() }
     }
 

@@ -205,5 +205,18 @@
    ]
   ]
  },
- "footer": "Originally prepared as two pages (a report and an animated explainer); merged and converted to encyclopedia format Dec 5, 2026."
+ "footer": "Originally prepared as two pages (a report and an animated explainer); merged and converted to encyclopedia format Dec 5, 2026.",
+ "events": [
+  {
+   "date": "1860-08-18",
+   "text": "The San Francisco and San Jose Railroad is incorporated."
+  },
+  {
+   "date": "1864-01-16",
+   "text": "The railroad opens throughout to San Jose."
+  }
+ ],
+ "facts": [
+  "the San Francisco and San Jose Railroad ran 49.5 miles and opened throughout on 16 January 1864?"
+ ]
 }

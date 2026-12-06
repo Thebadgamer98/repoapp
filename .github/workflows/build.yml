@@ -13,6 +13,12 @@ on:
       - "*.gradle.kts"
       - "gradle.properties"
       - ".github/workflows/build.yml"
+  # Pull requests are built and screenshotted too, but never published to "latest".
+  pull_request:
+    paths:
+      - "app/**"
+      - "ci/**"
+      - ".github/workflows/build.yml"
   workflow_dispatch:
 
 # Several threads push to main; publish one build at a time, newest wins.
@@ -44,7 +50,7 @@ jobs:
 
       - name: Deploy feedback relay (Cloudflare Worker)
         id: relay
-        if: env.HAS_RELAY == 'true'
+        if: env.HAS_RELAY == 'true' && github.event_name != 'pull_request'
         continue-on-error: true
         uses: cloudflare/wrangler-action@v4
         with:
@@ -84,6 +90,7 @@ jobs:
           path: RailwayHistory.apk
 
       - name: Publish to the "latest" release
+        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

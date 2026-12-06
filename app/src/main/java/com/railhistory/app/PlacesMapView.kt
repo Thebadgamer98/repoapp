@@ -43,6 +43,10 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
     private var cx = 0.3
     private var cy = 0.36
     private var zoom = 2.5
+    /** Street-level test mode (San Francisco only): extra zoom and the street layer. */
+    private var street: StreetLayer? = null
+    private val maxZoom get() = if (street != null) 17.0 else MAX_ZOOM
+    fun enableStreets() { StreetLayer.load(context) { street = it; invalidate() } }
     private var pins: List<Pin> = emptyList()
     private var dots: List<Dot> = emptyList()
     private var links: DoubleArray = DoubleArray(0)
@@ -148,7 +152,7 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
         val pad = 80 * dp
         val w = max(1.0, width - 2.0 * pad); val h = max(1.0, height - 2.0 * pad)
         val dx = max(x1 - x0, 1e-6); val dy = max(y1 - y0, 1e-6)
-        val z = min(min(log2(w / (256 * dx)), log2(h / (256 * dy))), maxZoom).coerceIn(minZoom(), MAX_ZOOM)
+        val z = min(min(log2(w / (256 * dx)), log2(h / (256 * dy))), maxZoom).coerceIn(minZoom(), maxZoom)
         if (animate) animateTo((x0 + x1) / 2, (y0 + y1) / 2, z) else { cx = (x0 + x1) / 2; cy = (y0 + y1) / 2; zoom = z; clamp(); invalidate() }
     }
 
@@ -158,13 +162,13 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
 
     private fun clamp() {
         cx = cx.coerceIn(0.0, 1.0); cy = cy.coerceIn(0.05, 0.95)
-        zoom = zoom.coerceIn(minZoom(), MAX_ZOOM)
+        zoom = zoom.coerceIn(minZoom(), maxZoom)
     }
 
     private fun zoomAbout(fx: Float, fy: Float, z: Double) {
         val s0 = scale()
         val wx = cx + (fx - width / 2.0) / s0; val wy = cy + (fy - height / 2.0) / s0
-        zoom = z.coerceIn(minZoom(), MAX_ZOOM)
+        zoom = z.coerceIn(minZoom(), maxZoom)
         val s1 = scale()
         cx = wx - (fx - width / 2.0) / s1; cy = wy - (fy - height / 2.0) / s1
         clamp(); invalidate()
@@ -173,7 +177,7 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
     fun animateTo(wx: Double, wy: Double, z: Double) {
         anim?.cancel()
         val x0 = cx; val y0 = cy; val z0 = zoom
-        val z1 = z.coerceIn(minZoom(), MAX_ZOOM)
+        val z1 = z.coerceIn(minZoom(), maxZoom)
         anim = ValueAnimator.ofFloat(0f, 1f).apply {
             duration = 380; interpolator = DecelerateInterpolator()
             addUpdateListener {
@@ -207,7 +211,7 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
                     val pts = it.pins.map { p -> doubleArrayOf(p.wx, p.wy) }
                     val spreadPx = pts.maxOf { a -> pts.maxOf { b -> max(abs(a[0] - b[0]), abs(a[1] - b[1])) } } * scale()
                     if (spreadPx < 12 * dp) animateTo(pts.map { p -> p[0] }.average(), pts.map { p -> p[1] }.average(), zoom + 2.5)
-                    else fit(pts, MAX_ZOOM, true)
+                    else fit(pts, maxZoom, true)
                 }
                 return
             }
@@ -241,6 +245,7 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
             shapes(c, b, false, sc); stroke.color = cBorder; stroke.strokeWidth = 0.9f * dp
             stroke.pathEffect = DashPathEffect(floatArrayOf(5 * dp, 3 * dp), 0f); c.drawPath(path, stroke); stroke.pathEffect = null
         }
+        street?.let { if (zoom >= 10.5) drawStreets(it, c, sc) }
         drawLinks(c, sc)
         if (zoom >= DOT_ZOOM) drawDots(c, sc)
         drawPins(c, sc)
@@ -270,6 +275,52 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
             }
             if (close) path.close()
         }
+    }
+
+    private val roadFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND }
+
+    private fun streetPath(l: StreetLayer.Layer, st: StreetLayer, sc: Double, close: Boolean) {
+        path.reset()
+        val hw = width / 2.0; val hh = height / 2.0
+        val x0 = (cx - hw / sc - st.ox).toFloat(); val x1 = (cx + hw / sc - st.ox).toFloat()
+        val y0 = (cy - hh / sc - st.oy).toFloat(); val y1 = (cy + hh / sc - st.oy).toFloat()
+        for (f in 0 until l.starts.size - 1) {
+            val b = f * 4
+            if (l.boxes[b + 2] < x0 || l.boxes[b] > x1 || l.boxes[b + 3] < y0 || l.boxes[b + 1] > y1) continue
+            var j = l.starts[f]; val end = l.starts[f + 1]
+            var lx = 0f; var ly = 0f; var first = true
+            while (j < end) {
+                val px = ((st.ox + l.pts[j] - cx) * sc + hw).toFloat(); val py = ((st.oy + l.pts[j + 1] - cy) * sc + hh).toFloat()
+                if (first) { path.moveTo(px, py); lx = px; ly = py; first = false }
+                else if (abs(px - lx) + abs(py - ly) >= 1f || j >= end - 2) { path.lineTo(px, py); lx = px; ly = py }
+                j += 2
+            }
+            if (close) path.close()
+        }
+    }
+
+    private fun drawStreets(st: StreetLayer, c: Canvas, sc: Double) {
+        val hw = width / 2.0; val hh = height / 2.0
+        // The area's own land, so the coarse coastline underneath does not show through.
+        val lx0 = ((st.west - cx) * sc + hw).toFloat(); val lx1 = ((st.east - cx) * sc + hw).toFloat()
+        val ly0 = ((st.north - cy) * sc + hh).toFloat(); val ly1 = ((st.south - cy) * sc + hh).toFloat()
+        fill.color = cLand; c.drawRect(lx0, ly0, lx1, ly1, fill)
+        fill.color = cOcean
+        streetPath(st.layers[StreetLayer.WATER], st, sc, true); c.drawPath(path, fill)
+        if (zoom >= 11.5) {
+            fill.color = if (night) 0xFF2B3226.toInt() else 0xFFD5E3C3.toInt()
+            streetPath(st.layers[StreetLayer.PARK], st, sc, true); c.drawPath(path, fill)
+        }
+        val z = (zoom - 11.0).coerceAtLeast(0.0).toFloat()
+        val wMajor = (1.4f + 0.9f * z) * dp; val wMid = (0.9f + 0.6f * z) * dp; val wMinor = (0.6f + 0.35f * z) * dp
+        val cRoad = if (night) 0xFF45423A.toInt() else 0xFFFFFFFF.toInt()
+        val cCase = if (night) 0xFF14130F.toInt() else 0xFFC9C1AE.toInt()
+        roadFill.pathEffect = null
+        if (zoom >= 13.0) { streetPath(st.layers[StreetLayer.MINOR], st, sc, false); roadFill.color = cCase; roadFill.strokeWidth = wMinor + 1.2f * dp; c.drawPath(path, roadFill); roadFill.color = cRoad; roadFill.strokeWidth = wMinor; c.drawPath(path, roadFill) }
+        streetPath(st.layers[StreetLayer.MID], st, sc, false); roadFill.color = cCase; roadFill.strokeWidth = wMid + 1.4f * dp; c.drawPath(path, roadFill); roadFill.color = cRoad; roadFill.strokeWidth = wMid; c.drawPath(path, roadFill)
+        streetPath(st.layers[StreetLayer.MAJOR], st, sc, false); roadFill.color = cCase; roadFill.strokeWidth = wMajor + 1.6f * dp; c.drawPath(path, roadFill)
+        roadFill.color = if (night) 0xFF8A6A3A.toInt() else 0xFFF4D58D.toInt(); roadFill.strokeWidth = wMajor; c.drawPath(path, roadFill)
+        streetPath(st.layers[StreetLayer.RAIL], st, sc, false); roadFill.color = cRail; roadFill.strokeWidth = (1.1f + 0.25f * z) * dp; c.drawPath(path, roadFill)
     }
 
     private fun drawLinks(c: Canvas, sc: Double) {
@@ -343,8 +394,11 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
     }
 
     private fun drawPin(c: Canvas, x: Float, y: Float, r: Float, a: Article, selected: Boolean) {
-        fill.color = 0x40000000; c.drawCircle(x, y + 1.5f * dp, r + 2.5f * dp, fill)
-        fill.color = if (selected) cRail else cRing; c.drawCircle(x, y, r + (if (selected) 4f else 2.5f) * dp, fill)
+        val ringW = if (selected) 4f else 2.5f
+        fill.color = 0x40000000; c.drawCircle(x, y + 1.5f * dp, r + (ringW + 1.5f) * dp, fill)
+        // Dark outer edge so pale thumbnails and the white ring stand out on the pale basemap.
+        fill.color = if (night) 0xFF8C887D.toInt() else 0xFF3A372F.toInt(); c.drawCircle(x, y, r + (ringW + 1.5f) * dp, fill)
+        fill.color = if (selected) cRail else cRing; c.drawCircle(x, y, r + ringW * dp, fill)
         val bmp = pinBitmap(a, r)
         if (bmp != null) c.drawBitmap(bmp, x - r, y - r, null)
         else {

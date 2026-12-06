@@ -7,55 +7,218 @@
  "region": "North Coast, California",
  "era": "1855–1998",
  "kind": "Line history",
- "tags": ["eureka", "northwestern pacific", "streetcars", "lumber", "dairy", "mail"],
- "categories": ["Rail transport in Humboldt County, California", "Northwestern Pacific Railroad", "Streetcars in California", "Logging railroads in the United States"],
- "coords": {"lat": 40.80, "lon": -124.16},
+ "tags": [
+  "eureka",
+  "northwestern pacific",
+  "streetcars",
+  "lumber",
+  "dairy",
+  "mail"
+ ],
+ "categories": [
+  "Rail transport in Humboldt County, California",
+  "Northwestern Pacific Railroad",
+  "Streetcars in California",
+  "Logging railroads in the United States"
+ ],
+ "coords": {
+  "lat": 40.8,
+  "lon": -124.16
+ },
  "places": [
-  {"name": "Eureka", "lat": 40.802, "lon": -124.164, "section": "case-study-eureka-s-streetcars-1888-to-1940"},
-  {"name": "Arcata", "lat": 40.867, "lon": -124.083, "section": "case-study-the-1896-freight-ledger"},
-  {"name": "Samoa", "lat": 40.818, "lon": -124.186, "section": "impact-on-eureka-and-its-industries"},
-  {"name": "Blue Lake", "lat": 40.883, "lon": -123.984, "section": "what-moved"},
-  {"name": "Korbel", "lat": 40.871, "lon": -123.963, "section": "network"},
-  {"name": "Trinidad", "lat": 41.059, "lon": -124.143, "section": "intercity-and-regional-passenger-service"},
-  {"name": "Fortuna", "lat": 40.598, "lon": -124.157, "section": "intercity-and-regional-passenger-service"},
-  {"name": "Fernbridge", "lat": 40.616, "lon": -124.205, "section": "what-moved"},
-  {"name": "Scotia", "lat": 40.483, "lon": -124.101, "section": "impact-on-eureka-and-its-industries"},
-  {"name": "Willits", "lat": 39.410, "lon": -123.355, "section": "case-study-trains-3-and-4-1955-to-1971"}
+  {
+   "name": "Eureka",
+   "lat": 40.802,
+   "lon": -124.164,
+   "section": "case-study-eureka-s-streetcars-1888-to-1940"
+  },
+  {
+   "name": "Arcata",
+   "lat": 40.867,
+   "lon": -124.083,
+   "section": "case-study-the-1896-freight-ledger"
+  },
+  {
+   "name": "Samoa",
+   "lat": 40.818,
+   "lon": -124.186,
+   "section": "impact-on-eureka-and-its-industries"
+  },
+  {
+   "name": "Blue Lake",
+   "lat": 40.883,
+   "lon": -123.984,
+   "section": "what-moved"
+  },
+  {
+   "name": "Korbel",
+   "lat": 40.871,
+   "lon": -123.963,
+   "section": "network"
+  },
+  {
+   "name": "Trinidad",
+   "lat": 41.059,
+   "lon": -124.143,
+   "section": "intercity-and-regional-passenger-service"
+  },
+  {
+   "name": "Fortuna",
+   "lat": 40.598,
+   "lon": -124.157,
+   "section": "intercity-and-regional-passenger-service"
+  },
+  {
+   "name": "Fernbridge",
+   "lat": 40.616,
+   "lon": -124.205,
+   "section": "what-moved"
+  },
+  {
+   "name": "Scotia",
+   "lat": 40.483,
+   "lon": -124.101,
+   "section": "impact-on-eureka-and-its-industries"
+  },
+  {
+   "name": "Willits",
+   "lat": 39.41,
+   "lon": -123.355,
+   "section": "case-study-trains-3-and-4-1955-to-1971"
+  }
  ],
  "companions": [
-  {"id": "humboldt-bay-map", "title": "Humboldt Bay rail map (interactive)", "blurb": "Full-screen interactive map of the Humboldt Bay railroads, companion to Railways of Humboldt Bay.", "kind": "Interactive map"}
+  {
+   "id": "humboldt-bay-map",
+   "title": "Humboldt Bay rail map (interactive)",
+   "blurb": "Full-screen interactive map of the Humboldt Bay railroads, companion to Railways of Humboldt Bay.",
+   "kind": "Interactive map"
+  }
  ],
  "leadImage": {
   "file": "lead.svg",
   "caption": "Humboldt Bay railroads in 1940: the NWP main line south from Eureka through Fortuna and Scotia, and lines to Samoa, Arcata, Blue Lake and Korbel; the Trinidad line had closed in 1933. Schematic.",
   "alt": "Schematic map of Humboldt Bay. A blue line runs south from Eureka through Fields Landing, Loleta, Fortuna and Alton to Scotia, and north around the bay to Arcata, Manila and Samoa, with a branch east to Blue Lake and Korbel. A dashed grey line runs north from Arcata to Trinidad."
  },
- "related": ["astoria-oregon", "petaluma-santa-rosa", "bay-area-freight", "san-jose-streetcars"],
+ "related": [
+  "astoria-oregon",
+  "petaluma-santa-rosa",
+  "bay-area-freight",
+  "san-jose-streetcars"
+ ],
  "see_also": [
-  {"id": "astoria-oregon", "title": "Astoria, Oregon (railways)", "note": "another Pacific timber and fishing port"},
-  {"id": "petaluma-santa-rosa", "title": "Petaluma and Santa Rosa Railway", "note": "a North Bay electric line"},
-  {"id": "san-jose-streetcars", "title": "Street railways of San Jose", "note": "a California streetcar system replaced by buses in the same years"}
+  {
+   "id": "astoria-oregon",
+   "title": "Astoria, Oregon (railways)",
+   "note": "another Pacific timber and fishing port"
+  },
+  {
+   "id": "petaluma-santa-rosa",
+   "title": "Petaluma and Santa Rosa Railway",
+   "note": "a North Bay electric line"
+  },
+  {
+   "id": "san-jose-streetcars",
+   "title": "Street railways of San Jose",
+   "note": "a California streetcar system replaced by buses in the same years"
+  }
  ],
  "ambox": [
-  {"title": "Missing data", "html": "No annual tonnage by commodity was found for Eureka or Humboldt County, and some figures come from OCR-damaged scans. See <a href='#conflicts-and-open-points'>Conflicts and open points</a>."}
+  {
+   "title": "Missing data",
+   "html": "No annual tonnage by commodity was found for Eureka or Humboldt County, and some figures come from OCR-damaged scans. See <a href='#conflicts-and-open-points'>Conflicts and open points</a>."
+  }
  ],
  "infobox": {
   "title": "Railways of Humboldt Bay",
   "sub": "Streetcars and railroads, Eureka, California",
   "rows": [
-   ["First lines", "Wharf and logging tramways, from 1855"],
-   ["Linked to SF Bay", "1914 (NWP)"],
-   ["#", "Eureka streetcars"],
-   ["Horsecars", "Aug 20, 1888"],
-   ["Electric", "Sept 1903 – Feb 20, 1940"],
-   ["Riders, 1923", "1,510,783 (about 1.51 million) {{R}}"],
-   ["#", "Passenger trains"],
-   ["Trains 3 and 4, 1962", "4,601 passengers {{R}}"],
-   ["Last train", "Apr 30, 1971"],
-   ["#", "Freight"],
-   ["Carloads, 1996/97", "6,853, 78% forest products {{R}}"],
-   ["Line closed", "Nov 22, 1998 (FRA order)"]
+   [
+    "First lines",
+    "Wharf and logging tramways, from 1855"
+   ],
+   [
+    "Linked to SF Bay",
+    "1914 (NWP)"
+   ],
+   [
+    "#",
+    "Eureka streetcars"
+   ],
+   [
+    "Horsecars",
+    "Aug 20, 1888"
+   ],
+   [
+    "Electric",
+    "Sept 1903 – Feb 20, 1940"
+   ],
+   [
+    "Riders, 1923",
+    "1,510,783 (about 1.51 million) {{R}}"
+   ],
+   [
+    "#",
+    "Passenger trains"
+   ],
+   [
+    "Trains 3 and 4, 1962",
+    "4,601 passengers {{R}}"
+   ],
+   [
+    "Last train",
+    "Apr 30, 1971"
+   ],
+   [
+    "#",
+    "Freight"
+   ],
+   [
+    "Carloads, 1996/97",
+    "6,853, 78% forest products {{R}}"
+   ],
+   [
+    "Line closed",
+    "Nov 22, 1998 (FRA order)"
+   ]
   ]
  },
- "footer": "Prepared Nov 5, 2026 from CPUC decisions and secondary sources; routes schematic. Converted to encyclopedia format Dec 5, 2026."
+ "footer": "Prepared Nov 5, 2026 from CPUC decisions and secondary sources; routes schematic. Converted to encyclopedia format Dec 5, 2026.",
+ "events": [
+  {
+   "date": "1888-08-20",
+   "text": "The Eureka Street Railroad runs its first car."
+  },
+  {
+   "date": "1903-07-28",
+   "text": "The company behind Eureka's electric streetcars is incorporated."
+  },
+  {
+   "date": "1911-07-01",
+   "text": "Northwestern Pacific trains begin running to Trinidad."
+  },
+  {
+   "date": "1940-02-20",
+   "text": "The last regular streetcar run in Eureka."
+  },
+  {
+   "date": "1940-02-23",
+   "text": "Eureka City Lines buses replace the streetcars."
+  },
+  {
+   "date": "1956-06-02",
+   "text": "Train service is cut to triweekly daytime runs."
+  },
+  {
+   "date": "1971-04-30",
+   "text": "The last regular Budd rail diesel car runs Willits–Eureka."
+  },
+  {
+   "date": "1998-11-22",
+   "text": "The line closes under FRA Emergency Order 21."
+  }
+ ],
+ "facts": [
+  "Eureka voters ended the streetcar system 4,933 to 2,597 in November 1939, and the last regular run was on 20 February 1940?"
+ ]
 }
