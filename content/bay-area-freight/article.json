@@ -162,5 +162,18 @@
   "16",
   "19",
   "10"
+ ],
+ "events": [
+  {
+   "date": "1849-02-28",
+   "text": "The Pacific Mail steamer California arrives."
+  },
+  {
+   "date": "1902-07-03",
+   "text": "The Richmond refinery starts operating at 10,000 barrels a day."
+  }
+ ],
+ "facts": [
+  "the Richmond refinery started operating on 3 July 1902 at 10,000 barrels a day and reached 65,000 barrels a day by 1914?"
  ]
 }

@@ -98,5 +98,51 @@
    ]
   ]
  },
- "footer": "Originally prepared Nov 8, 2026 (two pages: matrix and class leader histories); merged and converted to encyclopedia format Dec 5, 2026."
+ "footer": "Originally prepared Nov 8, 2026 (two pages: matrix and class leader histories); merged and converted to encyclopedia format Dec 5, 2026.",
+ "events": [
+  {
+   "date": "1869-06-23",
+   "text": "The Burry Port & Gwendraeth Valley line opens to Pontyberem."
+  },
+  {
+   "date": "1883-08-20",
+   "text": "The Wisbech & Upwell Tramway opens to Outwell Basin."
+  },
+  {
+   "date": "1884-09-08",
+   "text": "The Wisbech & Upwell Tramway opens to Upwell."
+  },
+  {
+   "date": "1927-12-31",
+   "text": "Buses end passenger services on the Wisbech & Upwell Tramway."
+  },
+  {
+   "date": "1953-09-19",
+   "text": "Passenger service ends on the Burry Port & Gwendraeth Valley line."
+  },
+  {
+   "date": "1961-01-06",
+   "text": "First Class 37 passenger turn, D6700 on the Fenman."
+  },
+  {
+   "date": "1966-05-23",
+   "text": "The Wisbech & Upwell Tramway closes in the Beeching cuts."
+  },
+  {
+   "date": "1989-03-03",
+   "text": "First Class 91 service, the 17:36 King's Cross to Peterborough."
+  },
+  {
+   "date": "1989-09-17",
+   "text": "91010 reaches 161.7 mph on Stoke Bank."
+  },
+  {
+   "date": "1996-03-29",
+   "text": "The last train runs to Cwmmawr on the Burry Port line."
+  }
+ ],
+ "facts": [
+  "on 26 September 1991 a Class 91 ran King's Cross to Edinburgh in 3 hours 29 minutes, averaging 112.5 mph?",
+  "the Wisbech & Upwell Tramway was the first line in Britain worked wholly by diesel?"
+ ]
 }

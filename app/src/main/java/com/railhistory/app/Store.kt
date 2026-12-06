@@ -55,4 +55,16 @@ class Store(ctx: Context) {
     }
 
     fun clearSearches() { sp.edit().remove("recentQ").apply() }
+
+    /** 0 follow the system, 1 light, 2 dark. */
+    var themeMode: Int
+        get() = sp.getInt("theme", 0)
+        set(v) { sp.edit().putInt("theme", v).apply() }
+
+    fun setBookmarks(ids: Set<String>) {
+        val now = System.currentTimeMillis()
+        val e = sp.edit().putStringSet("bm", HashSet(ids))
+        for (id in ids) if (sp.getLong("sat_$id", 0L) == 0L) e.putLong("sat_$id", now)
+        e.apply()
+    }
 }

@@ -7,51 +7,204 @@
  "region": "Scotland",
  "era": "1849–1969, 2015–",
  "kind": "Line history",
- "tags": ["scotland", "north british railway", "beeching", "closure", "reopening", "borders railway"],
- "categories": ["Closed railway lines in Scotland", "North British Railway", "Railway lines reopened in the United Kingdom", "Rail transport in the Scottish Borders"],
- "coords": {"lat": 55.6, "lon": -2.85},
+ "tags": [
+  "scotland",
+  "north british railway",
+  "beeching",
+  "closure",
+  "reopening",
+  "borders railway"
+ ],
+ "categories": [
+  "Closed railway lines in Scotland",
+  "North British Railway",
+  "Railway lines reopened in the United Kingdom",
+  "Rail transport in the Scottish Borders"
+ ],
+ "coords": {
+  "lat": 55.6,
+  "lon": -2.85
+ },
  "places": [
-  {"name": "Edinburgh Waverley", "lat": 55.952, "lon": -3.189, "section": "case-study-the-borders-railway-forecast-against-outturn"},
-  {"name": "Newtongrange", "lat": 55.867, "lon": -3.069, "section": "impact-on-towns-and-industries"},
-  {"name": "Galashiels", "lat": 55.617, "lon": -2.806, "section": "ridership"},
-  {"name": "Tweedbank", "lat": 55.606, "lon": -2.756, "section": "ridership"},
-  {"name": "Hawick", "lat": 55.423, "lon": -2.787, "section": "case-study-building-the-border-union-railway-1859-62"},
-  {"name": "Whitrope summit", "lat": 55.317, "lon": -2.706, "section": "case-study-building-the-border-union-railway-1859-62"},
-  {"name": "Riccarton Junction", "lat": 55.278, "lon": -2.715, "section": "route"},
-  {"name": "Newcastleton", "lat": 55.183, "lon": -2.811, "section": "route"},
-  {"name": "Carlisle", "lat": 54.891, "lon": -2.933, "section": "case-study-building-the-border-union-railway-1859-62"}
+  {
+   "name": "Edinburgh Waverley",
+   "lat": 55.952,
+   "lon": -3.189,
+   "section": "case-study-the-borders-railway-forecast-against-outturn"
+  },
+  {
+   "name": "Newtongrange",
+   "lat": 55.867,
+   "lon": -3.069,
+   "section": "impact-on-towns-and-industries"
+  },
+  {
+   "name": "Galashiels",
+   "lat": 55.617,
+   "lon": -2.806,
+   "section": "ridership"
+  },
+  {
+   "name": "Tweedbank",
+   "lat": 55.606,
+   "lon": -2.756,
+   "section": "ridership"
+  },
+  {
+   "name": "Hawick",
+   "lat": 55.423,
+   "lon": -2.787,
+   "section": "case-study-building-the-border-union-railway-1859-62"
+  },
+  {
+   "name": "Whitrope summit",
+   "lat": 55.317,
+   "lon": -2.706,
+   "section": "case-study-building-the-border-union-railway-1859-62"
+  },
+  {
+   "name": "Riccarton Junction",
+   "lat": 55.278,
+   "lon": -2.715,
+   "section": "route"
+  },
+  {
+   "name": "Newcastleton",
+   "lat": 55.183,
+   "lon": -2.811,
+   "section": "route"
+  },
+  {
+   "name": "Carlisle",
+   "lat": 54.891,
+   "lon": -2.933,
+   "section": "case-study-building-the-border-union-railway-1859-62"
+  }
  ],
  "leadImage": {
   "file": "lead.svg",
   "caption": "The Waverley Route from Edinburgh to Carlisle after 2015: the line closed in 1969 (dashed) and the 30-mile Borders Railway reopened to Tweedbank (red). Schematic.",
   "alt": "Schematic map of south-east Scotland. A red line runs south from Edinburgh through Eskbank, Newtongrange, Gorebridge, Stow and Galashiels to Tweedbank. A grey dashed line continues south through St Boswells, Hawick, Riccarton Junction and Newcastleton to Carlisle."
  },
- "related": ["plymouth-railways", "metropolitan-railway", "light-railways-england", "british-ra-matrix"],
+ "related": [
+  "plymouth-railways",
+  "metropolitan-railway",
+  "light-railways-england",
+  "british-ra-matrix"
+ ],
  "see_also": [
-  {"id": "plymouth-railways", "title": "Railways of Plymouth", "note": "another network shaped by company rivalry and 1960s closures"},
-  {"id": "light-railways-england", "title": "Light railways in England and Cornwall", "note": "cheaper rural lines of the same era"},
-  {"id": "british-ra-matrix", "title": "British locomotive route availability", "note": "the classes that worked such lines"}
+  {
+   "id": "plymouth-railways",
+   "title": "Railways of Plymouth",
+   "note": "another network shaped by company rivalry and 1960s closures"
+  },
+  {
+   "id": "light-railways-england",
+   "title": "Light railways in England and Cornwall",
+   "note": "cheaper rural lines of the same era"
+  },
+  {
+   "id": "british-ra-matrix",
+   "title": "British locomotive route availability",
+   "note": "the classes that worked such lines"
+  }
  ],
  "ambox": [
-  {"title": "Contested figures", "html": "Closure-era losses come from parliamentary debate, not railway accounts, and three different sums circulated. See <a href='#conflicts-and-open-points'>Conflicts and open points</a>."}
+  {
+   "title": "Contested figures",
+   "html": "Closure-era losses come from parliamentary debate, not railway accounts, and three different sums circulated. See <a href='#conflicts-and-open-points'>Conflicts and open points</a>."
+  }
  ],
  "infobox": {
   "title": "Waverley Route",
   "sub": "Main line, Edinburgh – Carlisle",
   "rows": [
-   ["Length", "98¼ mi {{R}}"],
-   ["Opened", "Edinburgh–Hawick 1849; to Carlisle 1 Jul 1862"],
-   ["Owner", "North British Railway; later British Rail"],
-   ["Summit", "Whitrope, 1,006 ft"],
-   ["#", "Closure"],
-   ["Passengers withdrawn", "6 Jan 1969"],
-   ["Loss argued", "£232k–£256k a year, 1966–68 {{R}}"],
-   ["#", "Borders Railway"],
-   ["Reopened", "6 Sep 2015, 30 mi to Tweedbank"],
-   ["Cost", "£294m (2012 prices) {{R}}"],
-   ["Year-1 trips", "1,267,599, −2.1% v forecast {{D}}"],
-   ["Benefit-cost ratio", "0.5 (0.7 with wider benefits)"]
+   [
+    "Length",
+    "98¼ mi {{R}}"
+   ],
+   [
+    "Opened",
+    "Edinburgh–Hawick 1849; to Carlisle 1 Jul 1862"
+   ],
+   [
+    "Owner",
+    "North British Railway; later British Rail"
+   ],
+   [
+    "Summit",
+    "Whitrope, 1,006 ft"
+   ],
+   [
+    "#",
+    "Closure"
+   ],
+   [
+    "Passengers withdrawn",
+    "6 Jan 1969"
+   ],
+   [
+    "Loss argued",
+    "£232k–£256k a year, 1966–68 {{R}}"
+   ],
+   [
+    "#",
+    "Borders Railway"
+   ],
+   [
+    "Reopened",
+    "6 Sep 2015, 30 mi to Tweedbank"
+   ],
+   [
+    "Cost",
+    "£294m (2012 prices) {{R}}"
+   ],
+   [
+    "Year-1 trips",
+    "1,267,599, −2.1% v forecast {{D}}"
+   ],
+   [
+    "Benefit-cost ratio",
+    "0.5 (0.7 with wider benefits)"
+   ]
   ]
  },
- "footer": "Built Nov 2026 from Hansard, Transport Scotland and secondary sources; route lines hand-digitized and schematic. Converted to encyclopedia format Dec 5, 2026."
+ "footer": "Built Nov 2026 from Hansard, Transport Scotland and secondary sources; route lines hand-digitized and schematic. Converted to encyclopedia format Dec 5, 2026.",
+ "events": [
+  {
+   "date": "1859-07-21",
+   "text": "The Border Union Act receives royal assent."
+  },
+  {
+   "date": "1859-09-07",
+   "text": "The first sod is cut at Hawick."
+  },
+  {
+   "date": "1861-10-28",
+   "text": "Passenger service begins at the Carlisle end."
+  },
+  {
+   "date": "1862-07-01",
+   "text": "The whole line opens to passengers."
+  },
+  {
+   "date": "1966-08-17",
+   "text": "The closure proposal is published."
+  },
+  {
+   "date": "1968-07-15",
+   "text": "Consent to closure is given."
+  },
+  {
+   "date": "1969-01-06",
+   "text": "Passenger service is withdrawn."
+  },
+  {
+   "date": "2015-09-06",
+   "text": "The northern 30 miles reopen as the Borders Railway."
+  }
+ ],
+ "facts": [
+  "the northern 30 miles of the Waverley Route reopened on 6 September 2015 as the Borders Railway, with seven new stations?"
+ ]
 }

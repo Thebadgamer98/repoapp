@@ -28,6 +28,7 @@ class MainActivity : AppCompatActivity() {
     private var leftForInstaller = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        SettingsActivity.applyTheme(Store(this).themeMode)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         store = Store(this)
