@@ -45,8 +45,9 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
     private var zoom = 2.5
     /** Street-level test mode (San Francisco only): extra zoom and the street layer. */
     private var street: StreetLayer? = null
-    private val maxZoom get() = if (street != null) 17.0 else MAX_ZOOM
-    fun enableStreets() { StreetLayer.load(context) { street = it; invalidate() } }
+    private var streetMode = false
+    private val maxZoom get() = if (streetMode) 17.0 else MAX_ZOOM
+    fun enableStreets() { streetMode = true; StreetLayer.load(context) { street = it; invalidate() } }
     private var pins: List<Pin> = emptyList()
     private var dots: List<Dot> = emptyList()
     private var links: DoubleArray = DoubleArray(0)
