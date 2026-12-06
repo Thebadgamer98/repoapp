@@ -119,7 +119,7 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
     private fun lineLike(ps: List<Place>): Boolean {
         if (ps.size < 3) return false
         val sweep = min(pathKm(ps.sortedBy { it.lat }), pathKm(ps.sortedBy { it.lon }))
-        return pathKm(ps) <= sweep * 1.25
+        return pathKm(ps) <= sweep * 1.03
     }
 
     fun setMe(lat: Double, lon: Double) { me = doubleArrayOf(mercX(lon), mercY(lat)); invalidate() }
