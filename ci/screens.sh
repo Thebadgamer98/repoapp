@@ -41,6 +41,7 @@ for mode in light dark; do
   shot "$mode-21-link-preview" 7
   start --es rh.open plymouth-railways --ez rh.contents true; shot "$mode-22-contents" 7
   start --es rh.open tacoma-rail;                            shot "$mode-23-reader" 6
+  start --es rh.open tacoma-rail --ez rh.listen true;        shot "$mode-24-read-aloud" 9
   adb shell input swipe 540 1700 540 900 600; sleep 20      # a little reading time for the log
   places;                                                    shot "$mode-10-places-map" 6
   places --es focus waverley-route;                          shot "$mode-11-places-focus" 6
@@ -57,5 +58,6 @@ adb logcat -c
 start --ez rh.logVisits true; sleep 3
 adb logcat -d -s RHVisits:I > "$OUT/visits.txt"
 cat "$OUT/visits.txt"
+adb logcat -d -s RHListen:I > "$OUT/listen.txt"; cat "$OUT/listen.txt"
 adb logcat -d '*:E' | grep -iE "railhistory|AndroidRuntime" > "$OUT/errors.txt" || true
 ls -la "$OUT"
