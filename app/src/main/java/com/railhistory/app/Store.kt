@@ -56,7 +56,21 @@ class Store(ctx: Context) {
 
     fun clearSearches() { sp.edit().remove("recentQ").apply() }
 
-    /** 0 follow the system, 1 light, 2 dark. */
+    /** Reading options (see Reading.kt). */
+    var font: Int
+        get() = sp.getInt("font", 0)
+        set(v) { sp.edit().putInt("font", v).apply() }
+    var lineSpacing: Int
+        get() = sp.getInt("lineSp", 1)
+        set(v) { sp.edit().putInt("lineSp", v).apply() }
+    var pageWidth: Int
+        get() = sp.getInt("pageW", 1)
+        set(v) { sp.edit().putInt("pageW", v).apply() }
+    var justify: Boolean
+        get() = sp.getBoolean("justify", false)
+        set(v) { sp.edit().putBoolean("justify", v).apply() }
+
+    /** 0 follow the system, 1 light, 2 dark, 3 sepia, 4 black (AMOLED). */
     var themeMode: Int
         get() = sp.getInt("theme", 0)
         set(v) { sp.edit().putInt("theme", v).apply() }

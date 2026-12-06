@@ -26,8 +26,8 @@ class SettingsActivity : AppCompatActivity() {
         private const val IMPORT = 12
         fun open(ctx: Context) = ctx.startActivity(Intent(ctx, SettingsActivity::class.java))
         fun applyTheme(mode: Int) = AppCompatDelegate.setDefaultNightMode(
-            when (mode) { 1 -> AppCompatDelegate.MODE_NIGHT_NO; 2 -> AppCompatDelegate.MODE_NIGHT_YES; else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM })
-        private val ZOOMS = intArrayOf(100, 115, 130, 150)
+            when (mode) { 1, 3 -> AppCompatDelegate.MODE_NIGHT_NO; 2, 4 -> AppCompatDelegate.MODE_NIGHT_YES; else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM })
+        private val ZOOMS = Reading.SIZES
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -54,6 +54,7 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun chips(labels: List<String>, selected: Int, onPick: (Int) -> Unit) {
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        val scroll = android.widget.HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(row) }
         labels.forEachIndexed { i, l ->
             row.addView(TextView(this).apply {
                 text = l; textSize = 14f; gravity = Gravity.CENTER
@@ -63,7 +64,26 @@ class SettingsActivity : AppCompatActivity() {
                 setOnClickListener { onPick(i) }
             }, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = (8 * dp).toInt() })
         }
-        body.addView(row)
+        body.addView(scroll)
+    }
+
+    private fun note(t: String) = body.addView(TextView(this).apply {
+        text = t; textSize = 12.5f; setTextColor(getColor(R.color.muted)); setPadding(0, (6 * dp).toInt(), 0, 0)
+    })
+
+    private fun preview() {
+        val mode = store.themeMode
+        val bg = when (mode) { 3 -> 0xFFF4ECD8.toInt(); 4 -> 0xFF000000.toInt(); else -> getColor(R.color.panel) }
+        val ink = when (mode) { 3 -> 0xFF3B2F1E.toInt(); 4 -> 0xFFECEBE6.toInt(); else -> getColor(R.color.ink) }
+        val face = when (store.font) { 1 -> "sans-serif"; 2, 3 -> "serif"; 4 -> "sans-serif-condensed"; 5 -> "monospace"; 6 -> "casual"; else -> "serif" }
+        body.addView(TextView(this).apply {
+            text = "The railway reached the bay in 1864, and within a decade the line carried more freight than the wagon roads it replaced."
+            setBackgroundColor(bg); setTextColor(ink); typeface = android.graphics.Typeface.create(face, android.graphics.Typeface.NORMAL)
+            textSize = 16f * store.textZoom / 100f
+            setLineSpacing(0f, Reading.SPACING[store.lineSpacing].second.toFloat() / 1.2f)
+            setPadding((14 * dp).toInt(), (12 * dp).toInt(), (14 * dp).toInt(), (12 * dp).toInt())
+            if (store.justify && android.os.Build.VERSION.SDK_INT >= 26) justificationMode = android.text.Layout.JUSTIFICATION_MODE_INTER_WORD
+        })
     }
 
     private fun action(title: String, sub: String, onClick: () -> Unit) {
@@ -78,10 +98,22 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun build() {
         body.removeAllViews()
-        header("Appearance")
-        chips(listOf("System", "Light", "Dark"), store.themeMode) { store.themeMode = it; applyTheme(it) }
-        header("Article text size")
-        chips(ZOOMS.map { "$it%" }, ZOOMS.indexOf(store.textZoom).coerceAtLeast(0)) { store.textZoom = ZOOMS[it]; build() }
+        header("Theme")
+        chips(Reading.THEMES, store.themeMode) { store.themeMode = it; applyTheme(it); build() }
+        note("Sepia is a warm paper look and Black is pure black for OLED screens. Both apply to articles; the rest of the app follows light or dark.")
+        header("Font")
+        chips(Reading.FONTS.map { it.first }, store.font) { store.font = it; build() }
+        note("Only fonts that come with Android can be used, so these are the system families.")
+        header("Text size")
+        chips(ZOOMS.map { "$it%" }, ZOOMS.indexOf(store.textZoom).coerceAtLeast(1)) { store.textZoom = ZOOMS[it]; build() }
+        header("Line spacing")
+        chips(Reading.SPACING.map { it.first }, store.lineSpacing) { store.lineSpacing = it; build() }
+        header("Page width")
+        chips(Reading.WIDTH.map { it.first }, store.pageWidth) { store.pageWidth = it; build() }
+        header("Alignment")
+        chips(listOf("Left", "Justified"), if (store.justify) 1 else 0) { store.justify = it == 1; build() }
+        header("Preview")
+        preview()
         header("Your data")
         action("Export saved articles and lists", "Save a small file you can keep or move to another device") {
             startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)

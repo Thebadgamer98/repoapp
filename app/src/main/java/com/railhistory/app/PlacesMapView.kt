@@ -278,50 +278,88 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
         }
     }
 
-    private val roadFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND }
+    // Street layer is drawn into a bitmap off the UI thread. While the user pans or zooms the last bitmap is
+    // moved and scaled with a matrix (cheap), and a fresh one is rendered in the background and swapped in.
+    private class StreetBmp(val bmp: Bitmap, val cx: Double, val cy: Double, val sc: Double, val zoom: Double)
+    @Volatile private var streetBmp: StreetBmp? = null
+    private val rendering = java.util.concurrent.atomic.AtomicBoolean(false)
+    private val bmpMatrix = android.graphics.Matrix()
+    private val bmpPaint = Paint(Paint.FILTER_BITMAP_FLAG)
+    private val streetPool = java.util.concurrent.Executors.newSingleThreadExecutor()
 
-    private fun streetPath(l: StreetLayer.Layer, st: StreetLayer, sc: Double, close: Boolean) {
+    private fun streetStale(b: StreetBmp?, sc: Double): Boolean =
+        b == null || abs(b.zoom - zoom) > 0.01 || abs(b.cx - cx) * sc > 4 || abs(b.cy - cy) * sc > 4
+
+    private fun requestStreets(st: StreetLayer, sc: Double) {
+        if (width == 0 || !rendering.compareAndSet(false, true)) return
+        val rcx = cx; val rcy = cy; val rz = zoom; val w = (width * 1.3f).toInt(); val h = (height * 1.3f).toInt()
+        streetPool.execute {
+            try {
+                val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+                renderStreets(st, Canvas(bmp), rcx, rcy, rz, sc, w, h)
+                streetBmp = StreetBmp(bmp, rcx, rcy, sc, rz)
+            } catch (_: Throwable) {}
+            rendering.set(false)
+            post { invalidate() }
+        }
+    }
+
+    private fun streetPath(path: Path, l: StreetLayer.Layer, st: StreetLayer, cx: Double, cy: Double, sc: Double, hw: Double, hh: Double, close: Boolean) {
         path.reset()
-        val hw = width / 2.0; val hh = height / 2.0
         val x0 = (cx - hw / sc - st.ox).toFloat(); val x1 = (cx + hw / sc - st.ox).toFloat()
         val y0 = (cy - hh / sc - st.oy).toFloat(); val y1 = (cy + hh / sc - st.oy).toFloat()
         for (f in 0 until l.starts.size - 1) {
             val b = f * 4
             if (l.boxes[b + 2] < x0 || l.boxes[b] > x1 || l.boxes[b + 3] < y0 || l.boxes[b + 1] > y1) continue
+            // Features smaller than a pixel add nothing but cost.
+            if ((l.boxes[b + 2] - l.boxes[b]) * sc < 1.0 && (l.boxes[b + 3] - l.boxes[b + 1]) * sc < 1.0) continue
             var j = l.starts[f]; val end = l.starts[f + 1]
             var lx = 0f; var ly = 0f; var first = true
             while (j < end) {
                 val px = ((st.ox + l.pts[j] - cx) * sc + hw).toFloat(); val py = ((st.oy + l.pts[j + 1] - cy) * sc + hh).toFloat()
                 if (first) { path.moveTo(px, py); lx = px; ly = py; first = false }
-                else if (abs(px - lx) + abs(py - ly) >= 1f || j >= end - 2) { path.lineTo(px, py); lx = px; ly = py }
+                else if (abs(px - lx) + abs(py - ly) >= 2f || j >= end - 2) { path.lineTo(px, py); lx = px; ly = py }
                 j += 2
             }
             if (close) path.close()
         }
     }
 
-    private fun drawStreets(st: StreetLayer, c: Canvas, sc: Double) {
-        val hw = width / 2.0; val hh = height / 2.0
+    private fun renderStreets(st: StreetLayer, c: Canvas, cx: Double, cy: Double, zoom: Double, sc: Double, w: Int, h: Int) {
+        val hw = w / 2.0; val hh = h / 2.0
+        val path = Path().apply { fillType = Path.FillType.EVEN_ODD }
+        val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
+        val roadFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND }
         // The area's own land, so the coarse coastline underneath does not show through.
         val lx0 = ((st.west - cx) * sc + hw).toFloat(); val lx1 = ((st.east - cx) * sc + hw).toFloat()
         val ly0 = ((st.north - cy) * sc + hh).toFloat(); val ly1 = ((st.south - cy) * sc + hh).toFloat()
         fill.color = cLand; c.drawRect(lx0, ly0, lx1, ly1, fill)
         fill.color = cOcean
-        streetPath(st.layers[StreetLayer.WATER], st, sc, true); c.drawPath(path, fill)
+        streetPath(path, st.layers[StreetLayer.WATER], st, cx, cy, sc, hw, hh, true); c.drawPath(path, fill)
         if (zoom >= 11.5) {
             fill.color = if (night) 0xFF2B3226.toInt() else 0xFFD5E3C3.toInt()
-            streetPath(st.layers[StreetLayer.PARK], st, sc, true); c.drawPath(path, fill)
+            streetPath(path, st.layers[StreetLayer.PARK], st, cx, cy, sc, hw, hh, true); c.drawPath(path, fill)
         }
         val z = (zoom - 11.0).coerceAtLeast(0.0).toFloat()
         val wMajor = (1.4f + 0.9f * z) * dp; val wMid = (0.9f + 0.6f * z) * dp; val wMinor = (0.6f + 0.35f * z) * dp
         val cRoad = if (night) 0xFF45423A.toInt() else 0xFFFFFFFF.toInt()
         val cCase = if (night) 0xFF14130F.toInt() else 0xFFC9C1AE.toInt()
-        roadFill.pathEffect = null
-        if (zoom >= 13.0) { streetPath(st.layers[StreetLayer.MINOR], st, sc, false); roadFill.color = cCase; roadFill.strokeWidth = wMinor + 1.2f * dp; c.drawPath(path, roadFill); roadFill.color = cRoad; roadFill.strokeWidth = wMinor; c.drawPath(path, roadFill) }
-        streetPath(st.layers[StreetLayer.MID], st, sc, false); roadFill.color = cCase; roadFill.strokeWidth = wMid + 1.4f * dp; c.drawPath(path, roadFill); roadFill.color = cRoad; roadFill.strokeWidth = wMid; c.drawPath(path, roadFill)
-        streetPath(st.layers[StreetLayer.MAJOR], st, sc, false); roadFill.color = cCase; roadFill.strokeWidth = wMajor + 1.6f * dp; c.drawPath(path, roadFill)
+        if (zoom >= 13.0) { streetPath(path, st.layers[StreetLayer.MINOR], st, cx, cy, sc, hw, hh, false); roadFill.color = cCase; roadFill.strokeWidth = wMinor + 1.2f * dp; c.drawPath(path, roadFill); roadFill.color = cRoad; roadFill.strokeWidth = wMinor; c.drawPath(path, roadFill) }
+        streetPath(path, st.layers[StreetLayer.MID], st, cx, cy, sc, hw, hh, false); roadFill.color = cCase; roadFill.strokeWidth = wMid + 1.4f * dp; c.drawPath(path, roadFill); roadFill.color = cRoad; roadFill.strokeWidth = wMid; c.drawPath(path, roadFill)
+        streetPath(path, st.layers[StreetLayer.MAJOR], st, cx, cy, sc, hw, hh, false); roadFill.color = cCase; roadFill.strokeWidth = wMajor + 1.6f * dp; c.drawPath(path, roadFill)
         roadFill.color = if (night) 0xFF8A6A3A.toInt() else 0xFFF4D58D.toInt(); roadFill.strokeWidth = wMajor; c.drawPath(path, roadFill)
-        streetPath(st.layers[StreetLayer.RAIL], st, sc, false); roadFill.color = cRail; roadFill.strokeWidth = (1.1f + 0.25f * z) * dp; c.drawPath(path, roadFill)
+        streetPath(path, st.layers[StreetLayer.RAIL], st, cx, cy, sc, hw, hh, false); roadFill.color = cRail; roadFill.strokeWidth = (1.1f + 0.25f * z) * dp; c.drawPath(path, roadFill)
+    }
+
+    private fun drawStreets(st: StreetLayer, c: Canvas, sc: Double) {
+        val b = streetBmp
+        if (streetStale(b, sc)) requestStreets(st, sc)
+        if (b == null) return
+        val k = (sc / b.sc).toFloat()
+        val tx = ((b.cx - cx) * sc + width / 2.0 - b.bmp.width / 2.0 * k).toFloat()
+        val ty = ((b.cy - cy) * sc + height / 2.0 - b.bmp.height / 2.0 * k).toFloat()
+        bmpMatrix.setScale(k, k); bmpMatrix.postTranslate(tx, ty)
+        c.drawBitmap(b.bmp, bmpMatrix, bmpPaint)
     }
 
     private fun drawLinks(c: Canvas, sc: Double) {

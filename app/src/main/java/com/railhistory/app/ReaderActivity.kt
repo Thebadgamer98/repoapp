@@ -32,7 +32,7 @@ class ReaderActivity : AppCompatActivity() {
     private lateinit var bar: ProgressBar
     private lateinit var drawer: DrawerLayout
     private lateinit var tocList: LinearLayout
-    private val zooms = intArrayOf(100, 115, 130, 150)
+    private val zooms = Reading.SIZES
     private var sections: List<Triple<Int, String, String>> = emptyList()
     private var visitRow = -1L
     private val clock = ReadingClock { SystemClock.elapsedRealtime() }
@@ -85,7 +85,7 @@ class ReaderActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.btnText).setOnClickListener {
             val next = zooms[(zooms.indexOf(store.textZoom).coerceAtLeast(0) + 1) % zooms.size]
             store.textZoom = next
-            web.settings.textZoom = next
+            Reading.apply(web, store)
         }
 
         listen = ReadAloud(this, web, findViewById(R.id.listenBar), findViewById(R.id.listenPlay),
@@ -111,7 +111,12 @@ class ReaderActivity : AppCompatActivity() {
                 return true
             }
 
+            override fun onPageStarted(view: WebView, url: String, favicon: android.graphics.Bitmap?) {
+                Reading.apply(view, store)
+            }
+
             override fun onPageFinished(view: WebView, url: String) {
+                Reading.apply(view, store)
                 if (loaded) return
                 loaded = true
                 loadSections()
@@ -262,6 +267,7 @@ class ReaderActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (::web.isInitialized) Reading.apply(web, store)
         if (::web.isInitialized) {
             web.onResume()
             clock.resume()
