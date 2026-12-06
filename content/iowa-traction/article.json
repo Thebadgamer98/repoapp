@@ -146,5 +146,22 @@
   "1986",
   "35063",
   "1240906"
+ ],
+ "events": [
+  {
+   "date": "1897-07-04",
+   "text": "Passenger service opens between Mason City and Clear Lake."
+  },
+  {
+   "date": "1936-08-30",
+   "text": "The Mason City trolley charter expires."
+  },
+  {
+   "date": "1987-04-13",
+   "text": "A local group buys the near-abandoned railroad."
+  }
+ ],
+ "facts": [
+  "the Iowa line from Mason City to Clear Lake is the last working interurban freight railroad in North America, still running on 600-volt DC overhead wire?"
  ]
 }

@@ -1,5 +1,6 @@
 package com.railhistory.app
 
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Bundle
@@ -51,18 +52,20 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
     private fun showMenu(anchor: View) {
         val m = PopupMenu(requireContext(), anchor)
-        listOf("Categories", "Random article", "Timeline", "Check for updates", "Send feedback", "About").forEachIndexed { i, t -> m.menu.add(0, i, i, t) }
+        listOf("Street map test (San Francisco)", "Settings", "Categories", "Random article", "Timeline", "Check for updates", "Send feedback", "About").forEachIndexed { i, t -> m.menu.add(0, i, i, t) }
         m.setOnMenuItemClickListener {
             when (it.itemId) {
-                0 -> CategoryActivity.open(requireContext(), null)
-                1 -> {
+                0 -> startActivity(Intent(requireContext(), PlacesActivity::class.java).putExtra("street", true).putExtra("focus", "sf-street-railway"))
+                1 -> SettingsActivity.open(requireContext())
+                2 -> CategoryActivity.open(requireContext(), null)
+                3 -> {
                     val all = Catalog.load(requireContext())
                     val pool = all.filter { a -> a.id != act.store.last() }.ifEmpty { all }
                     act.openArticle(pool.random(), "random")
                 }
-                2 -> act.selectTab(R.id.tab_activity)
-                3 -> act.checkForUpdates()
-                4 -> FeedbackActivity.open(requireContext())
+                4 -> act.selectTab(R.id.tab_activity)
+                5 -> act.checkForUpdates()
+                6 -> FeedbackActivity.open(requireContext())
                 else -> AlertDialog.Builder(requireContext())
                     .setTitle("Railway History")
                     .setMessage("Build ${Updater.installed}.\n\nEvery article is stored on your device and works offline. Your reading history, saved articles and lists never leave it.")
@@ -142,6 +145,20 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                     v.findViewById<TextView>(R.id.evText).text = e.text
                     v.findViewById<TextView>(R.id.evArticle).text =
                         (if (exact) "" else e.date.format(DateTimeFormatter.ofPattern("MMM d")) + " · ") + a.title
+                    v.setOnClickListener { act.openArticle(a, "feed") }
+                })
+            }
+        }
+
+        val facts = Facts.forDay(ctx, day.toLong())
+        if (facts.isNotEmpty()) {
+            rows.add(Row.Header("Did you know"))
+            for (f in facts) {
+                val a = Catalog.byId(ctx, f.article) ?: continue
+                rows.add(Row.Custom(R.layout.item_event) { v ->
+                    v.findViewById<TextView>(R.id.evYear).text = "…"
+                    v.findViewById<TextView>(R.id.evText).text = "that " + f.text
+                    v.findViewById<TextView>(R.id.evArticle).text = a.title
                     v.setOnClickListener { act.openArticle(a, "feed") }
                 })
             }

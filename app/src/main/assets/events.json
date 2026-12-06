@@ -1,8 +1,303 @@
 [
 {
+"date": "1394-04-28",
+"text": "John Stanley becomes Justice of Chester.",
+"article": "john-stanley-of-mann"
+},
+{
+"date": "1406-04-06",
+"text": "The Isle of Man is re-granted to Stanley and his heirs.",
+"article": "john-stanley-of-mann"
+},
+{
+"date": "1414-01-06",
+"text": "John Stanley dies at Ardee, County Louth.",
+"article": "john-stanley-of-mann"
+},
+{
+"date": "1824-06-17",
+"text": "The Redruth and Chasewater Railway is authorised.",
+"article": "cornwall-first-railways"
+},
+{
+"date": "1826-01-30",
+"text": "The Redruth and Chasewater Railway is officially opened.",
+"article": "cornwall-first-railways"
+},
+{
+"date": "1834-06-27",
+"text": "The Hayle Railway Act authorises the line.",
+"article": "cornwall-first-railways"
+},
+{
+"date": "1837-12-23",
+"text": "The Hayle Railway opens to Pool and Portreath.",
+"article": "cornwall-first-railways"
+},
+{
+"date": "1843-05-22",
+"text": "Passenger trains begin on the Hayle Railway.",
+"article": "cornwall-first-railways"
+},
+{
+"date": "1846-08-03",
+"text": "The Cornwall Railway Act and the West Cornwall Railway Act are passed.",
+"article": "cornwall-first-railways"
+},
+{
+"date": "1849-02-28",
+"text": "The Pacific Mail steamer California arrives.",
+"article": "bay-area-freight"
+},
+{
+"date": "1852-03-11",
+"text": "The rebuilt West Cornwall line reopens from Penzance to Redruth.",
+"article": "cornwall-first-railways"
+},
+{
+"date": "1857-07-01",
+"text": "The Cárdenas and Júcaro companies consolidate.",
+"article": "cuban-railroads"
+},
+{
+"date": "1858-09-24",
+"text": "The Lee Moor china-clay tramway opens.",
+"article": "plymouth-railways"
+},
+{
+"date": "1859-05-02",
+"text": "Brunel's Royal Albert Bridge opens.",
+"article": "cornwall-first-railways"
+},
+{
+"date": "1859-05-04",
+"text": "Trains run from Plymouth to Truro.",
+"article": "cornwall-first-railways"
+},
+{
+"date": "1859-07-21",
+"text": "The Border Union Act receives royal assent.",
+"article": "waverley-route"
+},
+{
+"date": "1859-09-07",
+"text": "The first sod is cut at Hawick.",
+"article": "waverley-route"
+},
+{
+"date": "1860-08-18",
+"text": "The San Francisco and San Jose Railroad is incorporated.",
+"article": "sf-sj-railroad"
+},
+{
+"date": "1861-10-28",
+"text": "Passenger service begins at the Carlisle end.",
+"article": "waverley-route"
+},
+{
+"date": "1862-02-11",
+"text": "Secretary of War Stanton gives Daniel C. McCallum control of the military railroads.",
+"article": "us-military-railroads"
+},
+{
+"date": "1862-07-01",
+"text": "The whole line opens to passengers.",
+"article": "waverley-route"
+},
+{
+"date": "1863-01-10",
+"text": "The Metropolitan Railway opens between Paddington and Farringdon Street.",
+"article": "metropolitan-railway"
+},
+{
+"date": "1863-01-10",
+"text": "The real Metropolitan Railway opens, the inspiration for the Undercity Underground.",
+"article": "tirisfal-glades"
+},
+{
+"date": "1863-07-01",
+"text": "The Marianao railroad opens.",
+"article": "cuban-railroads"
+},
+{
+"date": "1863-07-09",
+"text": "The army takes the Hanover Junction to Gettysburg line.",
+"article": "us-military-railroads"
+},
+{
+"date": "1863-08-24",
+"text": "The Falmouth branch opens.",
+"article": "cornwall-first-railways"
+},
+{
+"date": "1864-01-16",
+"text": "The San Francisco and San Jose Railroad opens down the Peninsula.",
+"article": "bay-area-peak"
+},
+{
+"date": "1864-01-16",
+"text": "The railroad opens throughout to San Jose.",
+"article": "sf-sj-railroad"
+},
+{
+"date": "1864-01-19",
+"text": "McCallum reaches Chattanooga.",
+"article": "us-military-railroads"
+},
+{
+"date": "1864-02-17",
+"text": "McCallum asks Grant's permission to finish the Chattanooga rolling mill.",
+"article": "us-military-railroads"
+},
+{
+"date": "1864-03-23",
+"text": "The Secretary of War orders locomotive builders to deliver engines to McCallum.",
+"article": "us-military-railroads"
+},
+{
+"date": "1865-01-30",
+"text": "A Virginia detachment lands at Newbern.",
+"article": "us-military-railroads"
+},
+{
+"date": "1865-04-01",
+"text": "The Chattanooga rolling mill begins running.",
+"article": "us-military-railroads"
+},
+{
+"date": "1868-01-27",
+"text": "A Great Northern freight train runs over the Met's King's Cross to Farringdon tracks.",
+"article": "metropolitan-railway"
+},
+{
+"date": "1868-09-23",
+"text": "The Aylesbury and Buckingham Railway opens.",
+"article": "metropolitan-railway"
+},
+{
+"date": "1868-11-01",
+"text": "The first San Jose horsecar runs.",
+"article": "san-jose-streetcars"
+},
+{
+"date": "1869-06-23",
+"text": "The Burry Port & Gwendraeth Valley line opens to Pontyberem.",
+"article": "british-ra-matrix"
+},
+{
+"date": "1880-05-15",
+"text": "Passengers reach Santa Cruz over the Santa Cruz Mountains line.",
+"article": "bay-area-peak"
+},
+{
+"date": "1883-07-02",
+"text": "Fire burns the waterfront business blocks between 14th and 17th streets, beginning at the Clatsop Mill.",
+"article": "astoria-oregon"
+},
+{
+"date": "1883-08-20",
+"text": "The Wisbech & Upwell Tramway opens to Outwell Basin.",
+"article": "british-ra-matrix"
+},
+{
+"date": "1884-09-08",
+"text": "The Wisbech & Upwell Tramway opens to Upwell.",
+"article": "british-ra-matrix"
+},
+{
+"date": "1885-08-07",
+"text": "The Gibara–Holguín line opens.",
+"article": "cuban-railroads"
+},
+{
+"date": "1888-08-20",
+"text": "The Eureka Street Railroad runs its first car.",
+"article": "humboldt-bay-rails"
+},
+{
+"date": "1891-07-01",
+"text": "The Met buys the Aylesbury and Buckingham company.",
+"article": "metropolitan-railway"
+},
+{
+"date": "1892-05-20",
+"text": "GWR broad gauge is removed.",
+"article": "plymouth-railways"
+},
+{
+"date": "1893-11-02",
+"text": "The Alum Rock Railway Company is formed.",
+"article": "san-jose-streetcars"
+},
+{
+"date": "1897-07-04",
+"text": "Passenger service opens between Mason City and Clear Lake.",
+"article": "iowa-traction"
+},
+{
+"date": "1898-04-03",
+"text": "The last spike goes in near Clatskanie.",
+"article": "astoria-oregon"
+},
+{
+"date": "1898-05-16",
+"text": "The first passenger train leaves Astoria.",
+"article": "astoria-oregon"
+},
+{
+"date": "1900-03-26",
+"text": "Freight begins on the Rother Valley line.",
+"article": "light-railways-england"
+},
+{
+"date": "1900-10-08",
+"text": "Governor Wood tells William H. Carlson to inspect Cuba's railroads.",
+"article": "cuban-railroads"
+},
+{
+"date": "1901-02-28",
+"text": "Carlson's railroad survey is dated at Havana.",
+"article": "cuban-railroads"
+},
+{
+"date": "1902-07-03",
+"text": "The Richmond refinery starts operating at 10,000 barrels a day.",
+"article": "bay-area-freight"
+},
+{
 "date": "1903-06-20",
 "text": "Petaluma and Santa Rosa Railway formed from four street railways.",
 "article": "petaluma-santa-rosa"
+},
+{
+"date": "1903-07-28",
+"text": "The company behind Eureka's electric streetcars is incorporated.",
+"article": "humboldt-bay-rails"
+},
+{
+"date": "1903-08-21",
+"text": "The Northwestern Pacific starts third-rail electric trains out of Sausalito.",
+"article": "bay-area-peak"
+},
+{
+"date": "1903-10-26",
+"text": "The Key System begins transbay service from its Emeryville pier.",
+"article": "bay-area-peak"
+},
+{
+"date": "1904-03-19",
+"text": "The San Jose–Los Gatos line opens.",
+"article": "san-jose-streetcars"
+},
+{
+"date": "1904-04-09",
+"text": "The LSWR liner station at Stonehouse Pool opens.",
+"article": "plymouth-railways"
+},
+{
+"date": "1904-05-02",
+"text": "The GWR starts a motor bus from Yealmpton to Modbury.",
+"article": "plymouth-railways"
 },
 {
 "date": "1904-12-01",
@@ -10,9 +305,59 @@
 "article": "petaluma-santa-rosa"
 },
 {
+"date": "1905-01-01",
+"text": "Electric multiple units begin running.",
+"article": "metropolitan-railway"
+},
+{
 "date": "1905-07-15",
 "text": "Forestville branch opens.",
 "article": "petaluma-santa-rosa"
+},
+{
+"date": "1905-09-24",
+"text": "The Inner Circle goes fully electric.",
+"article": "metropolitan-railway"
+},
+{
+"date": "1906-04-02",
+"text": "The Metropolitan and Great Central Joint Committee is formed.",
+"article": "metropolitan-railway"
+},
+{
+"date": "1906-07-01",
+"text": "An LSWR ocean special derails at Salisbury.",
+"article": "plymouth-railways"
+},
+{
+"date": "1907-12-08",
+"text": "The Bayshore Cutoff opens.",
+"article": "bay-area-peak"
+},
+{
+"date": "1909-10-06",
+"text": "The Stanford campus line from Palo Alto opens.",
+"article": "san-jose-streetcars"
+},
+{
+"date": "1910-05-28",
+"text": "The LSWR stops passenger use of Stonehouse Pool.",
+"article": "plymouth-railways"
+},
+{
+"date": "1911-03-07",
+"text": "The Alum Rock line is wrecked by a wall of water through the tunnel.",
+"article": "san-jose-streetcars"
+},
+{
+"date": "1911-07-01",
+"text": "Northwestern Pacific trains begin running to Trinidad.",
+"article": "humboldt-bay-rails"
+},
+{
+"date": "1912-12-28",
+"text": "Muni begins carrying passengers at a nickel.",
+"article": "sf-street-railway"
 },
 {
 "date": "1913-07-28",
@@ -25,14 +370,114 @@
 "article": "tacoma-rail"
 },
 {
+"date": "1922-12-08",
+"text": "A fire destroys about 32 blocks and 240 businesses.",
+"article": "astoria-oregon"
+},
+{
+"date": "1925-01-05",
+"text": "Electric trains reach Rickmansworth.",
+"article": "metropolitan-railway"
+},
+{
 "date": "1925-09-30",
 "text": "Two Rock branch loses its passenger trains.",
 "article": "petaluma-santa-rosa"
 },
 {
+"date": "1927-08-08",
+"text": "The Board of Supervisors resolves that every streetcar line should be municipally owned.",
+"article": "sf-street-railway"
+},
+{
+"date": "1927-11-01",
+"text": "The Wilcox survey is submitted to the City Attorney.",
+"article": "sf-street-railway"
+},
+{
+"date": "1927-12-31",
+"text": "Buses end passenger services on the Wisbech & Upwell Tramway.",
+"article": "british-ra-matrix"
+},
+{
+"date": "1929-02-17",
+"text": "California Street Cable franchises end.",
+"article": "sf-street-railway"
+},
+{
+"date": "1929-09-20",
+"text": "Market Street franchises expire.",
+"article": "sf-street-railway"
+},
+{
+"date": "1929-10-20",
+"text": "The Stanford campus line ends.",
+"article": "san-jose-streetcars"
+},
+{
+"date": "1930-07-07",
+"text": "Passengers are withdrawn from the Yealmpton branch.",
+"article": "plymouth-railways"
+},
+{
+"date": "1930-10-15",
+"text": "The Martinez–Benicia bridge replaces the train ferry.",
+"article": "bay-area-peak"
+},
+{
 "date": "1932-07-01",
 "text": "Trolley passenger service ends.",
 "article": "petaluma-santa-rosa"
+},
+{
+"date": "1933-07-01",
+"text": "The Met is absorbed into the London Passenger Transport Board.",
+"article": "metropolitan-railway"
+},
+{
+"date": "1934-09-30",
+"text": "The last interurban leaves Los Gatos for San Jose.",
+"article": "san-jose-streetcars"
+},
+{
+"date": "1935-11-30",
+"text": "The last train runs on the Waddesdon Manor branch.",
+"article": "metropolitan-railway"
+},
+{
+"date": "1936-08-30",
+"text": "The Mason City trolley charter expires.",
+"article": "iowa-traction"
+},
+{
+"date": "1938-04-10",
+"text": "The last electric car runs in San Jose.",
+"article": "san-jose-streetcars"
+},
+{
+"date": "1939-01-15",
+"text": "The Bay Bridge Railway opens.",
+"article": "bay-area-peak"
+},
+{
+"date": "1940-02-20",
+"text": "The last regular streetcar run in Eureka.",
+"article": "humboldt-bay-rails"
+},
+{
+"date": "1940-02-23",
+"text": "Eureka City Lines buses replace the streetcars.",
+"article": "humboldt-bay-rails"
+},
+{
+"date": "1940-09-14",
+"text": "The Calvert spur opens.",
+"article": "metropolitan-railway"
+},
+{
+"date": "1941-04-23",
+"text": "Millbay station closes to passengers after bombing.",
+"article": "plymouth-railways"
 },
 {
 "date": "1942-03-23",
@@ -45,8 +490,103 @@
 "article": "tacoma-rail"
 },
 {
+"date": "1953-09-19",
+"text": "Passenger service ends on the Burry Port & Gwendraeth Valley line.",
+"article": "british-ra-matrix"
+},
+{
+"date": "1956-06-02",
+"text": "Train service is cut to triweekly daytime runs.",
+"article": "humboldt-bay-rails"
+},
+{
+"date": "1958-04-20",
+"text": "Key System trains make their last run into the Transbay Terminal.",
+"article": "bay-area-peak"
+},
+{
+"date": "1961-01-06",
+"text": "First Class 37 passenger turn, D6700 on the Fenman.",
+"article": "british-ra-matrix"
+},
+{
+"date": "1961-09-09",
+"text": "The locomotive-hauled passenger era ends.",
+"article": "metropolitan-railway"
+},
+{
+"date": "1962-11-05",
+"text": "Work begins on the Astoria–Megler Bridge.",
+"article": "astoria-oregon"
+},
+{
+"date": "1966-05-23",
+"text": "The Wisbech & Upwell Tramway closes in the Beeching cuts.",
+"article": "british-ra-matrix"
+},
+{
+"date": "1966-07-28",
+"text": "The ferry runs its last scheduled trip.",
+"article": "astoria-oregon"
+},
+{
+"date": "1966-08-17",
+"text": "The closure proposal is published.",
+"article": "waverley-route"
+},
+{
+"date": "1966-08-27",
+"text": "The Astoria–Megler Bridge is dedicated by the governors of Oregon and Washington.",
+"article": "astoria-oregon"
+},
+{
+"date": "1968-07-15",
+"text": "Consent to closure is given.",
+"article": "waverley-route"
+},
+{
+"date": "1969-01-06",
+"text": "Passenger service is withdrawn.",
+"article": "waverley-route"
+},
+{
+"date": "1971-04-30",
+"text": "The last regular Budd rail diesel car runs Willits–Eureka.",
+"article": "humboldt-bay-rails"
+},
+{
 "date": "1985-10-01",
 "text": "Becomes a tariffed common carrier with Interstate Commerce Commission rates.",
 "article": "tacoma-rail"
+},
+{
+"date": "1987-04-13",
+"text": "A local group buys the near-abandoned railroad.",
+"article": "iowa-traction"
+},
+{
+"date": "1989-03-03",
+"text": "First Class 91 service, the 17:36 King's Cross to Peterborough.",
+"article": "british-ra-matrix"
+},
+{
+"date": "1989-09-17",
+"text": "91010 reaches 161.7 mph on Stoke Bank.",
+"article": "british-ra-matrix"
+},
+{
+"date": "1996-03-29",
+"text": "The last train runs to Cwmmawr on the Burry Port line.",
+"article": "british-ra-matrix"
+},
+{
+"date": "1998-11-22",
+"text": "The line closes under FRA Emergency Order 21.",
+"article": "humboldt-bay-rails"
+},
+{
+"date": "2015-09-06",
+"text": "The northern 30 miles reopen as the Borders Railway.",
+"article": "waverley-route"
 }
 ]

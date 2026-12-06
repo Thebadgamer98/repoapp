@@ -199,5 +199,38 @@
  "drop_ok": [
   "2027",
   "35556043849769"
+ ],
+ "events": [
+  {
+   "date": "1862-02-11",
+   "text": "Secretary of War Stanton gives Daniel C. McCallum control of the military railroads."
+  },
+  {
+   "date": "1863-07-09",
+   "text": "The army takes the Hanover Junction to Gettysburg line."
+  },
+  {
+   "date": "1864-01-19",
+   "text": "McCallum reaches Chattanooga."
+  },
+  {
+   "date": "1864-02-17",
+   "text": "McCallum asks Grant's permission to finish the Chattanooga rolling mill."
+  },
+  {
+   "date": "1864-03-23",
+   "text": "The Secretary of War orders locomotive builders to deliver engines to McCallum."
+  },
+  {
+   "date": "1865-01-30",
+   "text": "A Virginia detachment lands at Newbern."
+  },
+  {
+   "date": "1865-04-01",
+   "text": "The Chattanooga rolling mill begins running."
+  }
+ ],
+ "facts": [
+  "in 1865 the Army sold locomotives to southern railroads, and 164 of its 419 engines went that way?"
  ]
 }

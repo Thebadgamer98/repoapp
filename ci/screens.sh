@@ -49,6 +49,11 @@ for mode in light dark; do
   places --es mode list;                                     shot "$mode-13-places-list" 5
   places --es q gala;                                        shot "$mode-14-places-search" 5
   places --es focus sf-street-railway;                       shot "$mode-15-places-city" 6
+  places --ez street true --es focus sf-street-railway;      shot "$mode-16-street-sf" 8
+  places --ez street true --es focus sf-street-railway --ef z 15.2; shot "$mode-17-street-sf-close" 8
+  adb shell am force-stop $PKG; adb shell am start -W -n $PKG/com.railhistory.app.SettingsActivity >/dev/null; shot "$mode-18-settings" 3
+  start --es rh.tab search;                                  shot "$mode-19-search-mic" 3
+  start --ez rh.seed true; adb shell input swipe 540 1900 540 500 300; shot "$mode-24-home-did-you-know" 3
 done
 adb shell cmd uimode night no
 
