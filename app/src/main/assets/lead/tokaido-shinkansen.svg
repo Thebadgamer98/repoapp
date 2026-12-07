@@ -1,0 +1,32 @@
+<svg class="lead-svg" viewBox="0 0 330 330" role="img" aria-label="Schematic map of central Honshu with a red line from Tōkyō through Shin-Yokohama, Shizuoka, Nagoya and Kyōto to Shin-Ōsaka." xmlns="http://www.w3.org/2000/svg"><style>:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1c1b19; --ink2:#46433d; --muted:#6b675f; --rule:#dcd8cf; --wiki:#f3f1ea;
+  --accent:#8a3b12; --hot:#b3261e; --link:#1d4f91;
+  --s1:#2f5f8a; --s2:#b5651d; --s3:#4d7c4f; --s4:#7a4f8a; --s5:#8c8c3a;
+  --land:#ece6d3; --water:#cfe0e6; --river:#7fa8bd;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --serif:Georgia,"Times New Roman","DejaVu Serif",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#161614; --panel:#1f1e1b; --ink:#f0ede6; --ink2:#c9c5bb; --muted:#9c978c; --rule:#3a3832; --wiki:#23221e;
+  --accent:#e0905a; --hot:#ff8a80; --link:#8fb8ee;
+  --s1:#6ea3d1; --s2:#e0a15a; --s3:#86b988; --s4:#b98fcb; --s5:#c2c26a;
+  --land:#2a2820; --water:#1b2a30; --river:#4f7a90;}}
+svg text{font-family:var(--sans);fill:var(--ink2);font-size:12px}
+svg .lbl{fill:var(--ink)} svg .val,svg .axis{font-family:var(--mono);font-size:11px}
+svg .t-disp{font:700 15px var(--serif);fill:var(--ink)} svg .t-soft{fill:var(--muted);font-size:12px}
+svg .t-acc{fill:var(--accent);font-weight:700;font-size:12px;letter-spacing:.04em}
+.sm-water{fill:var(--water)} .sm-land{fill:var(--land);stroke:var(--rule);stroke-width:.6}
+.sm-lake{fill:var(--water);stroke:var(--river);stroke-width:.5} .sm-river{fill:none;stroke:var(--river);stroke-width:1}
+.sm-built{fill:none;stroke:var(--ink2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sm-new{fill:none;stroke:var(--hot);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.sm-closed{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:5 4;stroke-linecap:round}
+.sm-town{fill:var(--panel);stroke:var(--ink);stroke-width:1.6} .sm-name{font-size:11px;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.sm-title{font:700 14px var(--serif);fill:var(--ink)} .sm-sub{font-size:11px;fill:var(--muted)}
+.sm-edge{font-size:10px;fill:var(--muted);font-style:italic}
+.m-canal.sm-built,.m-canal.sm-new{stroke:var(--s1);stroke-dasharray:1 5;stroke-width:3}
+svg .lead-thick{stroke-width:2.6}
+svg .sm-key{font-size:11px;fill:var(--ink)}
+.sm-failed{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:1 5;stroke-linecap:round;opacity:.7}
+.sm-prop{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-dasharray:1 5;stroke-linecap:round}
+.sm-built.m-tram,.sm-new.m-tram{stroke-width:2.3;stroke-dasharray:2 4}
+svg text{font-family:sans-serif}</style><rect width="330" height="330" fill="var(--land)" stroke="var(--rule)"/><polyline points="284.0,119.6 275.7,145.7 249.9,183.4 245.5,206.4 236.2,203.0 207.1,226.2 170.6,266.4 151.0,257.6 123.0,196.3 112.1,174.5 90.0,174.7 60.4,224.1 46.0,262.0" class="sm-built"><title>Tōkaidō Shinkansen, 1964</title></polyline><circle cx="284.0" cy="119.6" r="4" class="sm-town"/><text x="277.0" y="115.6" text-anchor="end" class="sm-name" style="font-weight:700">Tōkyō</text><circle cx="275.7" cy="145.7" r="4" class="sm-town"/><text x="268.7" y="163.7" text-anchor="end" class="sm-name">Shin-Yokohama</text><circle cx="249.9" cy="183.4" r="4" class="sm-town"/><text x="242.9" y="201.4" text-anchor="end" class="sm-name">Odawara</text><circle cx="207.1" cy="226.2" r="4" class="sm-town"/><text x="214.1" y="220.2" text-anchor="start" class="sm-name">Shizuoka</text><circle cx="170.6" cy="266.4" r="4" class="sm-town"/><text x="177.6" y="284.4" text-anchor="start" class="sm-name">Hamamatsu</text><circle cx="123.0" cy="196.3" r="4" class="sm-town"/><text x="130.0" y="190.3" text-anchor="start" class="sm-name" style="font-weight:700">Nagoya</text><circle cx="90.0" cy="174.7" r="4" class="sm-town"/><text x="83.0" y="168.7" text-anchor="end" class="sm-name">Maibara</text><circle cx="60.4" cy="224.1" r="4" class="sm-town"/><text x="67.4" y="218.1" text-anchor="start" class="sm-name">Kyōto</text><circle cx="46.0" cy="262.0" r="4" class="sm-town"/><text x="39.0" y="280.0" text-anchor="end" class="sm-name" style="font-weight:700">Shin-Ōsaka</text><g transform="translate(10,10)"><rect x="-4" y="-4" width="230" height="26" fill="var(--panel)" stroke="var(--rule)" opacity=".92"/><line x1="0" x2="22" y1="8" y2="8" class="sm-built"/><text x="28" y="12" class="sm-key">Tōkaidō Shinkansen, opened 1 October 1964</text></g><text x="322" y="325" text-anchor="end" class="sm-sub">Schematic · north–south scale exaggerated</text></svg>

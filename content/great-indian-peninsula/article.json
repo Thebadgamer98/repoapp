@@ -1,0 +1,207 @@
+{
+ "id": "great-indian-peninsula",
+ "title": "Great Indian Peninsula Railway",
+ "shortDesc": "Bombay's first railway and its trunk lines, 1849–1900",
+ "kicker": "Railway History · India",
+ "blurb": "The guaranteed railway that ran India's first passenger train in 1853, climbed the Western Ghats and linked Bombay to Calcutta and Madras by 1871, until the state bought it in 1900.",
+ "region": "India",
+ "era": "1849–1951",
+ "kind": "Main line railway",
+ "tags": [
+  "india",
+  "bombay",
+  "guaranteed-railway",
+  "ghat",
+  "cotton",
+  "british-india"
+ ],
+ "categories": [
+  "Railway companies of British India",
+  "Railway lines opened in 1853",
+  "Broad gauge railways in India",
+  "Rail transport in Maharashtra"
+ ],
+ "coords": {
+  "lat": 19.7,
+  "lon": 74.5
+ },
+ "places": [
+  {
+   "name": "Bori Bunder, Bombay",
+   "lat": 18.9398,
+   "lon": 72.8355,
+   "section": "history"
+  },
+  {
+   "name": "Thane",
+   "lat": 19.186,
+   "lon": 72.9759,
+   "section": "history"
+  },
+  {
+   "name": "Kalyan Junction",
+   "lat": 19.2354,
+   "lon": 73.1305,
+   "section": "network"
+  },
+  {
+   "name": "Bhor Ghat incline",
+   "lat": 18.7557,
+   "lon": 73.3688,
+   "section": "case-study-the-bhor-ghat"
+  },
+  {
+   "name": "Thal Ghat incline",
+   "lat": 19.6483,
+   "lon": 73.4744,
+   "section": "network"
+  },
+  {
+   "name": "Bhusawal Junction",
+   "lat": 21.0455,
+   "lon": 75.7851,
+   "section": "case-study-bhusawal-and-berar-cotton"
+  },
+  {
+   "name": "Jubbulpore",
+   "lat": 23.1667,
+   "lon": 79.9501,
+   "section": "network"
+  },
+  {
+   "name": "Nagpur",
+   "lat": 21.1528,
+   "lon": 79.0882,
+   "section": "network"
+  },
+  {
+   "name": "Raichur",
+   "lat": 16.2008,
+   "lon": 77.3556,
+   "section": "network"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The GIPR's main lines as completed by 1871: from Bombay to Kalyan, then north-east to Jubbulpore and Nagpur and south-east to Raichur. Positions are approximate and tracks are simplified.",
+  "alt": "Schematic map of western India with a red line from Bombay to Kalyan and black lines running to Jubbulpore, Nagpur and Raichur."
+ },
+ "related": [
+  "central-pacific",
+  "canadian-pacific"
+ ],
+ "see_also": [
+  {
+   "id": "central-pacific",
+   "title": "Central Pacific Railroad",
+   "note": "another subsidised trunk railway of the same decade"
+  },
+  {
+   "id": "canadian-pacific",
+   "title": "Canadian Pacific Railway (1881–1890s)",
+   "note": "an imperial railway with a state bargain"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "About the figures",
+   "html": "This article is built from a research dossier. Annual traffic tables for 1860 to 1900 were not found, so the only full year of finances is 1870, and the cost of construction is known only through the 1900 purchase price. Figures carry reported, derived or secondary tags."
+  }
+ ],
+ "infobox": {
+  "title": "Great Indian Peninsula Railway",
+  "sub": "GIPR, Bombay",
+  "rows": [
+   [
+    "Incorporated",
+    "1 August 1849 {{R}}"
+   ],
+   [
+    "First train",
+    "16 April 1853, Bombay–Thana, 21 miles {{R}}"
+   ],
+   [
+    "Gauge",
+    "5 ft 6 in {{R}}"
+   ],
+   [
+    "Guarantee",
+    "5% for 99 years; rupee fixed at 1s. 10d. {{R}}"
+   ],
+   [
+    "Bombay–Calcutta link",
+    "7 March 1870 {{R}}"
+   ],
+   [
+    "Bombay–Madras link",
+    "1 May 1871 {{R}}"
+   ],
+   [
+    "State purchase",
+    "30 June 1900, £34,859,217 17s. 6d. {{R}}"
+   ],
+   [
+    "Route length",
+    "about 1,562 miles at purchase {{S}}"
+   ],
+   [
+    "Successor",
+    "Central Railway, 5 November 1951 {{R}}"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "1849-08-01",
+   "text": "The Great Indian Peninsula Railway Company is incorporated by Act of Parliament."
+  },
+  {
+   "date": "1849-08-17",
+   "text": "The East India Company signs the 5% guarantee contract with the GIPR."
+  },
+  {
+   "date": "1850-07-04",
+   "text": "Lord Dalhousie's Minute sets 5 ft 6 in as India's standard gauge."
+  },
+  {
+   "date": "1853-04-16",
+   "text": "India's first passenger train runs from Bombay to Thane."
+  },
+  {
+   "date": "1861-01-01",
+   "text": "The line opens from Kalyan to Kasara at the foot of the Thal Ghat."
+  },
+  {
+   "date": "1863-04-01",
+   "text": "The Bhor Ghat incline opens to traffic."
+  },
+  {
+   "date": "1865-01-01",
+   "text": "The Thal Ghat incline opens."
+  },
+  {
+   "date": "1870-03-07",
+   "text": "The line reaches Jubbulpore, completing the first Bombay–Calcutta rail link."
+  },
+  {
+   "date": "1871-05-01",
+   "text": "The line reaches Raichur, linking Bombay with Madras."
+  },
+  {
+   "date": "1899-08-18",
+   "text": "The government serves notice to buy the GIPR."
+  },
+  {
+   "date": "1900-06-30",
+   "text": "The state buys the GIPR for £34,859,217 17s. 6d."
+  }
+ ],
+ "facts": [
+  "India's first passenger train, on 16 April 1853, took 1 hour 15 minutes to cover 21 miles from Bombay to Thane?",
+  "the GIPR's guaranteed return was 5% a year for 99 years, with the rupee fixed at 1s. 10d.?",
+  "the Bhor Ghat incline had 25 tunnels and 8 viaducts on a ruling gradient of 1 in 37?",
+  "the GIPR's 1870 net revenue was £627,317, up 30.4% on 1869?",
+  "cotton from Berar that took about three months by bullock cart could reach Bombay in 24 hours by rail?"
+ ],
+ "footer": "Converted from a research dossier, Dec 2026. Figures are tagged reported, derived, secondary or estimated; source numbers match the dossier."
+}

@@ -2755,5 +2755,271 @@
    "hero": "lead/bart-hero.jpg",
    "heroDark": "lead/bart-hero-dark.jpg"
   }
+ },
+ {
+  "id": "great-indian-peninsula",
+  "title": "Great Indian Peninsula Railway",
+  "shortDesc": "Bombay's first railway and its trunk lines, 1849–1900",
+  "blurb": "The guaranteed railway that ran India's first passenger train in 1853, climbed the Western Ghats and linked Bombay to Calcutta and Madras by 1871, until the state bought it in 1900.",
+  "region": "India",
+  "era": "1849–1951",
+  "kind": "Main line railway",
+  "tags": [
+   "india",
+   "bombay",
+   "guaranteed-railway",
+   "ghat",
+   "cotton",
+   "british-india"
+  ],
+  "coords": {
+   "lat": 19.7,
+   "lon": 74.5
+  },
+  "places": [
+   {
+    "name": "Bori Bunder, Bombay",
+    "lat": 18.9398,
+    "lon": 72.8355,
+    "section": "history"
+   },
+   {
+    "name": "Thane",
+    "lat": 19.186,
+    "lon": 72.9759,
+    "section": "history"
+   },
+   {
+    "name": "Kalyan Junction",
+    "lat": 19.2354,
+    "lon": 73.1305,
+    "section": "network"
+   },
+   {
+    "name": "Bhor Ghat incline",
+    "lat": 18.7557,
+    "lon": 73.3688,
+    "section": "case-study-the-bhor-ghat"
+   },
+   {
+    "name": "Thal Ghat incline",
+    "lat": 19.6483,
+    "lon": 73.4744,
+    "section": "network"
+   },
+   {
+    "name": "Bhusawal Junction",
+    "lat": 21.0455,
+    "lon": 75.7851,
+    "section": "case-study-bhusawal-and-berar-cotton"
+   },
+   {
+    "name": "Jubbulpore",
+    "lat": 23.1667,
+    "lon": 79.9501,
+    "section": "network"
+   },
+   {
+    "name": "Nagpur",
+    "lat": 21.1528,
+    "lon": 79.0882,
+    "section": "network"
+   },
+   {
+    "name": "Raichur",
+    "lat": 16.2008,
+    "lon": 77.3556,
+    "section": "network"
+   }
+  ],
+  "related": [
+   "central-pacific",
+   "canadian-pacific"
+  ],
+  "categories": [
+   "Railway companies of British India",
+   "Railway lines opened in 1853",
+   "Broad gauge railways in India",
+   "Rail transport in Maharashtra"
+  ],
+  "sizeKb": 35,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/great-indian-peninsula.svg",
+   "caption": "The GIPR's main lines as completed by 1871: from Bombay to Kalyan, then north-east to Jubbulpore and Nagpur and south-east to Raichur. Positions are approximate and tracks are simplified.",
+   "alt": "Schematic map of western India with a red line from Bombay to Kalyan and black lines running to Jubbulpore, Nagpur and Raichur.",
+   "thumb": "lead/great-indian-peninsula.png",
+   "thumbDark": "lead/great-indian-peninsula-dark.png",
+   "hero": "lead/great-indian-peninsula-hero.jpg",
+   "heroDark": "lead/great-indian-peninsula-hero-dark.jpg"
+  }
+ },
+ {
+  "id": "tokaido-shinkansen",
+  "title": "Tōkaidō Shinkansen",
+  "shortDesc": "Japan's first high-speed line and JNR's debts, 1958–87",
+  "blurb": "The 515-km line from Tokyo to Osaka that opened in 1964 at nearly twice its approved budget and became the model for high-speed rail, within the national railway's slide into debt.",
+  "region": "Japan",
+  "era": "1958–1987",
+  "kind": "High-speed railway",
+  "tags": [
+   "japan",
+   "shinkansen",
+   "jnr",
+   "high-speed",
+   "tokyo",
+   "osaka",
+   "world-bank"
+  ],
+  "coords": {
+   "lat": 35.1,
+   "lon": 137.6
+  },
+  "places": [
+   {
+    "name": "Tōkyō Station",
+    "lat": 35.6812,
+    "lon": 139.7671,
+    "section": "network"
+   },
+   {
+    "name": "Shin-Yokohama",
+    "lat": 35.5075,
+    "lon": 139.6176,
+    "section": "case-study-shin-yokohama-and-k-hoku-ward"
+   },
+   {
+    "name": "New Tanna Tunnel",
+    "lat": 35.1036,
+    "lon": 139.0077,
+    "section": "network"
+   },
+   {
+    "name": "Nagoya",
+    "lat": 35.1709,
+    "lon": 136.8815,
+    "section": "network"
+   },
+   {
+    "name": "Gifu-Hashima",
+    "lat": 35.3156,
+    "lon": 136.6856,
+    "section": "network"
+   },
+   {
+    "name": "Kyōto",
+    "lat": 34.9858,
+    "lon": 135.7588,
+    "section": "network"
+   },
+   {
+    "name": "Shin-Ōsaka",
+    "lat": 34.7335,
+    "lon": 135.5003,
+    "section": "network"
+   }
+  ],
+  "related": [
+   "gotthardbahn",
+   "central-pacific"
+  ],
+  "categories": [
+   "High-speed railway lines in Japan",
+   "Railway lines opened in 1964",
+   "Standard gauge railways in Japan",
+   "Japanese National Railways"
+  ],
+  "sizeKb": 41,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/tokaido-shinkansen.svg",
+   "caption": "The Tōkaidō Shinkansen as opened on 1 October 1964, from Tōkyō to Shin-Ōsaka. The map is schematic and stretched north to south.",
+   "alt": "Schematic map of central Honshu with a red line from Tōkyō through Shin-Yokohama, Shizuoka, Nagoya and Kyōto to Shin-Ōsaka.",
+   "thumb": "lead/tokaido-shinkansen.png",
+   "thumbDark": "lead/tokaido-shinkansen-dark.png",
+   "hero": "lead/tokaido-shinkansen-hero.jpg",
+   "heroDark": "lead/tokaido-shinkansen-hero-dark.jpg"
+  }
+ },
+ {
+  "id": "uganda-railway",
+  "title": "Uganda Railway",
+  "shortDesc": "Mombasa to Lake Victoria, built 1896–1901",
+  "blurb": "The 584-mile British state railway from Mombasa to Kisumu, built with about 32,000 Indian labourers at a cost of £5.5 million, and the cause of Nairobi's founding.",
+  "region": "East Africa",
+  "era": "1896–1926",
+  "kind": "Main line railway",
+  "tags": [
+   "kenya",
+   "uganda",
+   "mombasa",
+   "nairobi",
+   "kisumu",
+   "indian-labour",
+   "british-empire"
+  ],
+  "coords": {
+   "lat": -1.29,
+   "lon": 36.82
+  },
+  "places": [
+   {
+    "name": "Mombasa and Kilindini",
+    "lat": -4.05,
+    "lon": 39.6667,
+    "section": "network"
+   },
+   {
+    "name": "Tsavo River bridge",
+    "lat": -2.9833,
+    "lon": 38.4667,
+    "section": "case-study-the-tsavo-lions-and-the-labour-force"
+   },
+   {
+    "name": "Nairobi",
+    "lat": -1.2921,
+    "lon": 36.8219,
+    "section": "case-study-nairobi-1899-to-1914"
+   },
+   {
+    "name": "Mau Summit",
+    "lat": -0.1667,
+    "lon": 35.6833,
+    "section": "network"
+   },
+   {
+    "name": "Nakuru",
+    "lat": -0.2833,
+    "lon": 36.0667,
+    "section": "network"
+   },
+   {
+    "name": "Kisumu (Port Florence)",
+    "lat": -0.1,
+    "lon": 34.75,
+    "section": "history"
+   }
+  ],
+  "related": [
+   "gotthardbahn",
+   "great-indian-peninsula"
+  ],
+  "categories": [
+   "Railway lines opened in 1901",
+   "Metre gauge railways in Kenya",
+   "Rail transport in Kenya",
+   "History of Kenya"
+  ],
+  "sizeKb": 36,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/uganda-railway.svg",
+   "caption": "The Uganda Railway as built from 1896 to 1901: Mombasa to Nairobi by 1899, then up the Kikuyu and Mau escarpments to Port Florence (Kisumu) on Lake Victoria. Positions are approximate.",
+   "alt": "Schematic map of Kenya with a black line from Mombasa on the coast to Nairobi, then a red line climbing to Nakuru and ending at Kisumu on Lake Victoria.",
+   "thumb": "lead/uganda-railway.png",
+   "thumbDark": "lead/uganda-railway-dark.png",
+   "hero": "lead/uganda-railway-hero.jpg",
+   "heroDark": "lead/uganda-railway-hero-dark.jpg"
+  }
  }
 ]
