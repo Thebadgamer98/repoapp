@@ -60,14 +60,14 @@
                 android:textSize="19sp" />
 
             <TextView
-                android:id="@+id/btnContents"
+                android:id="@+id/btnFind"
                 android:layout_width="44dp"
                 android:layout_height="48dp"
-                android:contentDescription="Contents"
+                android:contentDescription="Find in page"
                 android:gravity="center"
-                android:text="☰"
+                android:text="🔍"
                 android:textColor="@color/ink"
-                android:textSize="21sp" />
+                android:textSize="19sp" />
 
             <TextView
                 android:id="@+id/btnText"
@@ -106,11 +106,97 @@
             android:layout_height="3dp"
             android:max="1000" />
 
-        <WebView
-            android:id="@+id/web"
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1" />
+            android:layout_weight="1">
+
+            <WebView
+                android:id="@+id/web"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <LinearLayout
+                android:id="@+id/findBar"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@color/panel"
+                android:elevation="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:visibility="gone">
+
+                <EditText
+                    android:id="@+id/findInput"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="Find in page"
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:textColor="@color/ink"
+                    android:textColorHint="@color/ink2"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/findCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp"
+                    android:textColor="@color/ink2"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/findPrev"
+                    android:layout_width="44dp"
+                    android:layout_height="48dp"
+                    android:contentDescription="Previous match"
+                    android:gravity="center"
+                    android:text="▲"
+                    android:textColor="@color/ink"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/findNext"
+                    android:layout_width="44dp"
+                    android:layout_height="48dp"
+                    android:contentDescription="Next match"
+                    android:gravity="center"
+                    android:text="▼"
+                    android:textColor="@color/ink"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/findClose"
+                    android:layout_width="44dp"
+                    android:layout_height="48dp"
+                    android:contentDescription="Close find"
+                    android:gravity="center"
+                    android:text="✕"
+                    android:textColor="@color/ink"
+                    android:textSize="18sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnContents"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_gravity="bottom|end"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/fab_bg"
+                android:contentDescription="Contents"
+                android:elevation="6dp"
+                android:gravity="center"
+                android:text="☰"
+                android:textColor="#FFFFFF"
+                android:textSize="24sp"
+                android:visibility="gone" />
+        </FrameLayout>
 
         <LinearLayout
             android:id="@+id/listenBar"
