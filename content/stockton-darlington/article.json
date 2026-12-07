@@ -1,0 +1,190 @@
+{
+ "id": "stockton-darlington",
+ "title": "Stockton and Darlington Railway",
+ "shortDesc": "First public steam railway, County Durham, 1825",
+ "kicker": "Railway History · County Durham and North Yorkshire, England",
+ "blurb": "The Quaker-financed coal line that opened in 1825 with Locomotion No. 1, founded Middlesbrough and ran until absorbed by the North Eastern Railway in 1863.",
+ "region": "United Kingdom",
+ "era": "1821–1863",
+ "kind": "Line history",
+ "tags": [
+  "england",
+  "durham",
+  "coal",
+  "1825",
+  "steam",
+  "quaker"
+ ],
+ "categories": [
+  "Early railways",
+  "Railways in England",
+  "Coal railways",
+  "Railway companies of the United Kingdom"
+ ],
+ "coords": {
+  "lat": 54.58,
+  "lon": -1.5
+ },
+ "places": [
+  {
+   "name": "Witton Park",
+   "lat": 54.6715,
+   "lon": -1.751,
+   "section": "network"
+  },
+  {
+   "name": "Shildon",
+   "lat": 54.6248,
+   "lon": -1.6352,
+   "section": "network"
+  },
+  {
+   "name": "Darlington",
+   "lat": 54.5364,
+   "lon": -1.5533,
+   "section": "network"
+  },
+  {
+   "name": "Stockton-on-Tees",
+   "lat": 54.5585,
+   "lon": -1.3125,
+   "section": "network"
+  },
+  {
+   "name": "Middlesbrough",
+   "lat": 54.5785,
+   "lon": -1.232,
+   "section": "case-study-middlesbrough-a-railway-born-port"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The Stockton and Darlington Railway: the 25-mile main line of 1825 from Witton Park to Stockton and the 4-mile extension to Middlesbrough opened in 1830. Schematic, drawn from the dossier's station coordinates; not to survey accuracy.",
+  "alt": "Schematic map of the north-east of England. A heavy line runs south-east from Witton Park through Shildon and Darlington to Stockton-on-Tees, with a red branch from Eaglescliffe to Middlesbrough on the River Tees."
+ },
+ "related": [
+  "liverpool-manchester",
+  "waverley-route",
+  "metropolitan-railway"
+ ],
+ "see_also": [
+  {
+   "id": "liverpool-manchester",
+   "title": "Liverpool and Manchester Railway",
+   "note": "the first inter-city line, five years later, run by locomotives alone"
+  },
+  {
+   "id": "waverley-route",
+   "title": "Waverley Route",
+   "note": "another British line that reached its peak and closure under the same successor companies"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "About the figures",
+   "html": "This article is built from a research dossier compiled from the sources listed under References. The operating series for 1833, 1845 and 1850 and the first-year estimates are attributed in the dossier to Parliamentary returns and company reports, and were not re-checked against those publications. Source links are omitted. See <a href=\"#conflicts-and-open-points\">Conflicts and open points</a>."
+  }
+ ],
+ "infobox": {
+  "title": "Stockton and Darlington Railway",
+  "sub": "Company 1821–1863",
+  "rows": [
+   [
+    "Locale",
+    "County Durham and North Riding of Yorkshire, England"
+   ],
+   [
+    "Opened",
+    "27 September 1825 {{R}}"
+   ],
+   [
+    "Amalgamated",
+    "13 July 1863, into the North Eastern Railway {{R}}"
+   ],
+   [
+    "Length",
+    "25 mi main line (1825); 30.25 mi with Middlesbrough branch (1830) {{S}}"
+   ],
+   [
+    "Gauge",
+    "4 ft 8 in at opening, later eased to 4 ft 8½ in {{S}}"
+   ],
+   [
+    "Capital",
+    "£82,000 authorised (1821); about £125,000 spent by opening {{S}}"
+   ],
+   [
+    "Traction",
+    "Locomotives, stationary engines on two inclines, horses {{S}}"
+   ],
+   [
+    "#",
+    "Results"
+   ],
+   [
+    "Traffic 1833",
+    "71,942 passengers; 538,412 tons {{R}}"
+   ],
+   [
+    "Gross revenue",
+    "£60,782 (1833); £183,902 (1850) {{R}}"
+   ],
+   [
+    "Dividend",
+    "0% (1826), 5% (1827), 14–15% (1838–40) {{R}}"
+   ],
+   [
+    "Bankruptcy",
+    "None in 42 years {{S}}"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "1821-04-19",
+   "text": "Royal Assent for the Stockton and Darlington Railway Act, authorising £82,000 of capital."
+  },
+  {
+   "date": "1822-05-23",
+   "text": "First rail laid at St John's Well, Stockton."
+  },
+  {
+   "date": "1823-05-23",
+   "text": "An amending Act explicitly authorises locomotives and passenger carriage."
+  },
+  {
+   "date": "1825-09-27",
+   "text": "Opening day: Locomotion No. 1 hauls a train of 36 vehicles from Shildon to Stockton."
+  },
+  {
+   "date": "1825-10-10",
+   "text": "Regular passenger service begins with the horse-drawn coach Experiment."
+  },
+  {
+   "date": "1830-12-27",
+   "text": "The 4-mile extension across the Tees to Middlesbrough opens."
+  },
+  {
+   "date": "1833-09-07",
+   "text": "The company buys out private coach operators and runs all passenger trains itself."
+  },
+  {
+   "date": "1842-01-10",
+   "text": "Shildon Tunnel opens, bypassing the Brusselton inclines."
+  },
+  {
+   "date": "1861-05-18",
+   "text": "The Stainmore line across the Pennines to Tebay opens under S&DR working."
+  },
+  {
+   "date": "1863-07-13",
+   "text": "Amalgamation Act merges the company into the North Eastern Railway."
+  }
+ ],
+ "facts": [
+  "after the Stockton and Darlington opened, retail coal in Stockton fell from 18s to 8s 6d a ton, a drop of 52.8%?",
+  "Middlesbrough grew from about four dwellings in 1821 to 18,892 people in 1861?",
+  "the Stockton and Darlington never went bankrupt and received no government subsidy in its 42 years?"
+ ],
+ "footer": "Converted from a research dossier, Dec 2026. Figures are tagged reported, derived, secondary or estimated; source numbers match the dossier."
+}
