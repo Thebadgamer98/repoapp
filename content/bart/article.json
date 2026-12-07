@@ -1,0 +1,219 @@
+{
+ "id": "bart",
+ "title": "Bay Area Rapid Transit, 1972 to 1976",
+ "shortDesc": "San Francisco Bay Area's first rapid transit years, 1972–76",
+ "kicker": "Railway History · San Francisco Bay Area",
+ "blurb": "How BART went from a 1962 bond vote to a 71.5-mile, 33-station system by 1974, at about $1.6 billion and with ridership well under its forecast.",
+ "region": "San Francisco Bay Area",
+ "era": "1951–1976",
+ "kind": "Rapid transit",
+ "tags": [
+  "bart",
+  "rapid-transit",
+  "transbay-tube",
+  "oakland",
+  "san-francisco",
+  "contra-costa"
+ ],
+ "categories": [
+  "Rapid transit in California",
+  "Railways in the San Francisco Bay Area",
+  "Railway lines opened in 1972",
+  "Broad gauge railways in the United States"
+ ],
+ "coords": {
+  "lat": 37.8,
+  "lon": -122.27
+ },
+ "places": [
+  {
+   "name": "Transbay Tube (Embarcadero to West Oakland)",
+   "lat": 37.796,
+   "lon": -122.38,
+   "section": "history"
+  },
+  {
+   "name": "12th Street Oakland City Center",
+   "lat": 37.8038,
+   "lon": -122.2714,
+   "section": "network"
+  },
+  {
+   "name": "Montgomery Street, San Francisco",
+   "lat": 37.7894,
+   "lon": -122.4011,
+   "section": "network"
+  },
+  {
+   "name": "Walnut Creek",
+   "lat": 37.9055,
+   "lon": -122.0675,
+   "section": "case-study-walnut-creek-and-the-central-contra-costa-corridor"
+  },
+  {
+   "name": "Fremont",
+   "lat": 37.5575,
+   "lon": -121.9766,
+   "section": "network"
+  },
+  {
+   "name": "Daly City",
+   "lat": 37.7061,
+   "lon": -122.4691,
+   "section": "network"
+  },
+  {
+   "name": "Richmond",
+   "lat": 37.9369,
+   "lon": -122.3531,
+   "section": "network"
+  },
+  {
+   "name": "Concord",
+   "lat": 37.9737,
+   "lon": -122.0291,
+   "section": "network"
+  },
+  {
+   "name": "Diablo test track, Concord",
+   "lat": 37.965,
+   "lon": -122.05,
+   "section": "history"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "BART as opened between 1972 and 1974: the four branches from Oakland and the San Francisco line joined by the Transbay Tube. Station positions are approximate and the tracks are simplified.",
+  "alt": "Schematic map of the Bay Area with lines from Daly City and San Francisco under the bay to Oakland, then branching to Richmond, Concord and Fremont."
+ },
+ "related": [
+  "key-system",
+  "sf-street-railway"
+ ],
+ "see_also": [
+  {
+   "id": "key-system",
+   "title": "Key System",
+   "note": "the East Bay transbay trains BART replaced"
+  },
+  {
+   "id": "sf-street-railway",
+   "title": "San Francisco street railways, 1927",
+   "note": "the older rail network of the city"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "About the figures",
+   "html": "This article is built from a research dossier covering 1951 to 1976. Annual figures are rounded in the dossier and several come from one 1976 evaluation by Melvin Webber, so they are tagged secondary or derived. Station coordinates are approximate, and exact annual-report totals were not found."
+  }
+ ],
+ "infobox": {
+  "title": "Bay Area Rapid Transit",
+  "sub": "San Francisco Bay Area Rapid Transit District (SFBARTD)",
+  "rows": [
+   [
+    "Locale",
+    "Alameda, Contra Costa and San Francisco counties"
+   ],
+   [
+    "District created",
+    "11 September 1957 {{R}}"
+   ],
+   [
+    "Bond vote",
+    "6 November 1962, 61.2% yes {{R}}"
+   ],
+   [
+    "First service",
+    "11 September 1972 (Fremont–MacArthur) {{R}}"
+   ],
+   [
+    "Transbay Tube opened",
+    "16 September 1974 {{R}}"
+   ],
+   [
+    "Length",
+    "71.5 miles, 33 stations in 1974 {{R}}"
+   ],
+   [
+    "Gauge and power",
+    "5 ft 6 in; 1,000 V DC third rail {{R}}"
+   ],
+   [
+    "Fleet",
+    "450 Rohr cars (176 A, 274 B) {{R}}"
+   ],
+   [
+    "Capital cost",
+    "about $1.6 billion against a $996 million estimate {{S}}"
+   ],
+   [
+    "Freight",
+    "none"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "1957-09-11",
+   "text": "The San Francisco Bay Area Rapid Transit District Act takes effect."
+  },
+  {
+   "date": "1961-12-12",
+   "text": "San Mateo County supervisors vote 4–1 to leave the BART district."
+  },
+  {
+   "date": "1962-11-06",
+   "text": "Voters in three counties approve the $792 million Proposition A bond."
+  },
+  {
+   "date": "1964-06-19",
+   "text": "President Johnson presides at BART's groundbreaking in Concord."
+  },
+  {
+   "date": "1969-04-03",
+   "text": "The last section of the Transbay Tube is lowered into place."
+  },
+  {
+   "date": "1969-04-08",
+   "text": "A half-cent sales tax is signed to raise $150 million for the capital shortfall."
+  },
+  {
+   "date": "1972-09-11",
+   "text": "BART opens between Fremont and MacArthur."
+  },
+  {
+   "date": "1972-10-02",
+   "text": "A train overruns the end of the track at Fremont."
+  },
+  {
+   "date": "1973-01-29",
+   "text": "Service opens to Richmond."
+  },
+  {
+   "date": "1973-05-21",
+   "text": "Service opens to Concord."
+  },
+  {
+   "date": "1973-11-05",
+   "text": "The San Francisco line opens from Montgomery Street to Daly City."
+  },
+  {
+   "date": "1974-09-16",
+   "text": "The Transbay Tube opens and the four lines join."
+  },
+  {
+   "date": "1975-11-03",
+   "text": "BART raises fares for the first time."
+  }
+ ],
+ "facts": [
+  "BART's builders planned for 258,496 weekday trips in 1975, but the system carried about 131,400 a day in spring 1976?",
+  "BART was built to a 5 ft 6 in gauge, which the dossier calls Indian gauge?",
+  "Berkeley voters approved a $20.5 million bond in 1966, with 82.2% in favour, to put BART underground through the city?",
+  "the Transbay Tube was assembled from 57 sections laid in a dredged trench up to 135 ft below the bay?",
+  "a BART train overran the end of the line at Fremont on 2 October 1972, injuring five people?"
+ ],
+ "footer": "Converted from a research dossier, Dec 2026. Figures are tagged reported, derived, secondary or estimated; source numbers match the dossier."
+}

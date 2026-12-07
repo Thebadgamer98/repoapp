@@ -1,0 +1,195 @@
+{
+ "id": "key-system",
+ "title": "Key System",
+ "shortDesc": "East Bay transbay electric trains and buses, 1903–1960",
+ "kicker": "Railway History · San Francisco Bay Area",
+ "blurb": "The Oakland and Berkeley interurban built by Francis M. Smith, which ran ferries and then trains over the Bay Bridge until 1958 and buses until AC Transit took over in 1960.",
+ "region": "San Francisco Bay Area",
+ "era": "1902–1960",
+ "kind": "Street railway",
+ "tags": [
+  "oakland",
+  "berkeley",
+  "interurban",
+  "bay-bridge",
+  "ferry",
+  "transbay"
+ ],
+ "categories": [
+  "Interurban railways",
+  "Street railways of California",
+  "Railways in the San Francisco Bay Area",
+  "Public transport in Oakland"
+ ],
+ "coords": {
+  "lat": 37.82,
+  "lon": -122.29
+ },
+ "places": [
+  {
+   "name": "Transbay Terminal, San Francisco",
+   "lat": 37.7897,
+   "lon": -122.3964,
+   "section": "network"
+  },
+  {
+   "name": "Yerba Buena Island tunnel",
+   "lat": 37.81,
+   "lon": -122.366,
+   "section": "network"
+  },
+  {
+   "name": "26th Street junction, Oakland",
+   "lat": 37.8215,
+   "lon": -122.303,
+   "section": "network"
+  },
+  {
+   "name": "Claremont",
+   "lat": 37.8585,
+   "lon": -122.245,
+   "section": "case-study-claremont-and-the-realty-syndicate"
+  },
+  {
+   "name": "Berkeley, Shattuck and Solano",
+   "lat": 37.8716,
+   "lon": -122.268,
+   "section": "network"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The Key System in its Bay Bridge era, 1939 to 1958: the lower-deck railway from the San Francisco Transbay Terminal to the East Bay junction near 26th Street, and the lines to Oakland, Piedmont, Claremont and Berkeley. Schematic; branches are drawn straight, from the dossier's stop coordinates.",
+  "alt": "Schematic map of San Francisco Bay with a red line from the Transbay Terminal in San Francisco through Yerba Buena Island to an Oakland junction, and black lines fanning out to Oakland, Piedmont, Claremont and Berkeley."
+ },
+ "related": [
+  "san-jose-streetcars",
+  "sf-street-railway",
+  "bart"
+ ],
+ "see_also": [
+  {
+   "id": "sf-street-railway",
+   "title": "San Francisco street railways, 1927",
+   "note": "the street railway system on the other side of the bay"
+  },
+  {
+   "id": "san-jose-streetcars",
+   "title": "Street railways of San Jose",
+   "note": "another Bay Area electric railway story"
+  },
+  {
+   "id": "bart",
+   "title": "Bay Area Rapid Transit",
+   "note": "the rapid transit system that later served the same transbay market"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "About the figures",
+   "html": "This article is built from a research dossier. The dossier gives operating figures for only a few years (1907–1911 and 1915), and its 1911 combined revenue was back-calculated from a printed percentage and does not square with the 1915 figure. Several statements come from a 2026 news article and an encyclopedia entry. Source links are omitted. See <a href=\"#conflicts-and-open-points\">Conflicts and open points</a>."
+  }
+ ],
+ "infobox": {
+  "title": "Key System",
+  "sub": "San Francisco, Oakland and San Jose Railway and successors",
+  "rows": [
+   [
+    "Locale",
+    "Oakland, Berkeley, Piedmont, Alameda and San Francisco"
+   ],
+   [
+    "Incorporated",
+    "13 June 1902 {{R}}"
+   ],
+   [
+    "First transbay train",
+    "26 October 1903 {{S}}"
+   ],
+   [
+    "Gauge and power",
+    "4 ft 8½ in; 600 V DC overhead {{R}}"
+   ],
+   [
+    "Bay Bridge service",
+    "15 January 1939 to 20 April 1958 {{R}}"
+   ],
+   [
+    "Rail track",
+    "Over 66 mi in the 1940s {{S}}"
+   ],
+   [
+    "Fleet, 1948",
+    "88 Bridge Units; 137 streetcars; 425 buses {{S}}"
+   ],
+   [
+    "Peak ridership",
+    "26,500,000 in 1945, about 102,000 a day {{R}}"
+   ],
+   [
+    "Reorganised",
+    "1913 (trustees), 1923, 1930 {{R}}"
+   ],
+   [
+    "Controlled",
+    "64% bought by National City Lines, May 1946 {{R}}"
+   ],
+   [
+    "Succeeded",
+    "AC Transit, 1 October 1960 {{R}}"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "1902-06-13",
+   "text": "The San Francisco, Oakland and San Jose Railway is incorporated."
+  },
+  {
+   "date": "1903-10-26",
+   "text": "The first transbay electric train and ferry service opens."
+  },
+  {
+   "date": "1906-04-18",
+   "text": "The San Francisco earthquake and fire sends a surge of residents to the East Bay."
+  },
+  {
+   "date": "1912-03-21",
+   "text": "San Francisco-Oakland Terminal Railways is incorporated."
+  },
+  {
+   "date": "1913-05-07",
+   "text": "Trustees are appointed for United Properties Company of California."
+  },
+  {
+   "date": "1933-05-01",
+   "text": "A fire and explosion destroy the Key System Pier ferry terminal."
+  },
+  {
+   "date": "1939-01-14",
+   "text": "The Bay Bridge railway opens ceremonially; 30,000 people ride on opening morning."
+  },
+  {
+   "date": "1939-01-15",
+   "text": "Regular transbay rail service across the Bay Bridge begins."
+  },
+  {
+   "date": "1948-11-28",
+   "text": "The last local East Bay streetcar lines are replaced by buses."
+  },
+  {
+   "date": "1958-04-20",
+   "text": "The last Key System trains cross the Bay Bridge."
+  },
+  {
+   "date": "1960-10-01",
+   "text": "AC Transit takes over from Key System Transit Lines."
+  }
+ ],
+ "facts": [
+  "the Key System ran trains over the Bay Bridge's lower deck from 1939 to 1958, and the last month it took in over $1 million in fares was February 1953?",
+  "the Key System Pier reached about 3.25 to 3.6 miles into San Francisco Bay from Emeryville?",
+  "Key System ridership peaked at 26,500,000 passengers in 1945, about 102,000 a day?"
+ ],
+ "footer": "Converted from a research dossier, Dec 2026. Figures are tagged reported, derived, secondary or estimated; source numbers match the dossier."
+}

@@ -2366,5 +2366,394 @@
    "hero": "lead/gotthardbahn-hero.jpg",
    "heroDark": "lead/gotthardbahn-hero-dark.jpg"
   }
+ },
+ {
+  "id": "canadian-pacific",
+  "title": "Canadian Pacific Railway (1881–1890s)",
+  "shortDesc": "Canada's first transcontinental railway, built 1881–85",
+  "blurb": "How a private syndicate built the 2,550-mile line from Callander to the Pacific on a $25 million subsidy and 25 million acres, and survived two financial crises before the last spike of 1885.",
+  "region": "Canada",
+  "era": "1871–1897",
+  "kind": "Line history",
+  "tags": [
+   "canada",
+   "transcontinental",
+   "prairies",
+   "rockies",
+   "subsidy",
+   "chinese-labour"
+  ],
+  "coords": {
+   "lat": 51.2,
+   "lon": -116.0
+  },
+  "places": [
+   {
+    "name": "Craigellachie",
+    "lat": 50.9753,
+    "lon": -118.724,
+    "section": "case-study-the-1884-loan-and-the-1885-relief-act"
+   },
+   {
+    "name": "Winnipeg",
+    "lat": 49.8951,
+    "lon": -97.1384,
+    "section": "impact-on-towns-and-industries"
+   },
+   {
+    "name": "Calgary",
+    "lat": 51.0447,
+    "lon": -114.0719,
+    "section": "network"
+   },
+   {
+    "name": "Vancouver",
+    "lat": 49.2827,
+    "lon": -123.1207,
+    "section": "case-study-vancouver-the-railway-terminus"
+   },
+   {
+    "name": "Montreal",
+    "lat": 45.5017,
+    "lon": -73.5673,
+    "section": "network"
+   }
+  ],
+  "related": [
+   "central-pacific",
+   "gotthardbahn"
+  ],
+  "categories": [
+   "Transcontinental railroads",
+   "Railways in Canada",
+   "Railway companies of Canada",
+   "Railway finance"
+  ],
+  "sizeKb": 49,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/canadian-pacific.svg",
+   "caption": "The Canadian Pacific main line from Montreal to Port Moody (2,893 miles in 1886), extended to Vancouver in 1887. Schematic, drawn from the dossier's divisional-point coordinates, with the north-south scale exaggerated.",
+   "alt": "Schematic map of Canada's transcontinental line running west from Montreal through Sudbury, Thunder Bay, Winnipeg, Regina, Calgary and Craigellachie to Vancouver, with a short red extension at the Pacific end.",
+   "thumb": "lead/canadian-pacific.png",
+   "thumbDark": "lead/canadian-pacific-dark.png",
+   "hero": "lead/canadian-pacific-hero.jpg",
+   "heroDark": "lead/canadian-pacific-hero-dark.jpg"
+  }
+ },
+ {
+  "id": "central-pacific",
+  "title": "Central Pacific Railroad",
+  "shortDesc": "Western half of the first transcontinental railroad",
+  "blurb": "The Sacramento to Promontory line that crossed the Sierra Nevada and met the Union Pacific on 10 May 1869, financed by federal bonds and the Big Four's construction company.",
+  "region": "Western United States",
+  "era": "1861–1885",
+  "kind": "Line history",
+  "tags": [
+   "california",
+   "nevada",
+   "utah",
+   "transcontinental",
+   "sierra",
+   "big-four"
+  ],
+  "coords": {
+   "lat": 39.3,
+   "lon": -120.3
+  },
+  "places": [
+   {
+    "name": "Sacramento",
+    "lat": 38.5816,
+    "lon": -121.505,
+    "section": "history"
+   },
+   {
+    "name": "Donner Summit",
+    "lat": 39.3168,
+    "lon": -120.3266,
+    "section": "case-study-the-sierra-nevada-and-the-snowsheds"
+   },
+   {
+    "name": "Reno",
+    "lat": 39.5296,
+    "lon": -119.8138,
+    "section": "case-study-reno-a-railroad-town"
+   },
+   {
+    "name": "Promontory Summit",
+    "lat": 41.6186,
+    "lon": -112.5475,
+    "section": "network"
+   },
+   {
+    "name": "Ogden",
+    "lat": 41.223,
+    "lon": -111.9738,
+    "section": "network"
+   }
+  ],
+  "related": [
+   "us-military-railroads",
+   "gotthardbahn",
+   "liverpool-manchester"
+  ],
+  "categories": [
+   "Transcontinental railroads",
+   "Railways in California",
+   "Railway companies of the United States",
+   "Pacific Railway Acts"
+  ],
+  "sizeKb": 49,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/central-pacific.svg",
+   "caption": "The Central Pacific main line from Sacramento over the Sierra Nevada to Promontory Summit, with the Western Pacific link to the bay and the Promontory–Ogden segment. Schematic, drawn from the dossier's station coordinates.",
+   "alt": "Schematic map of northern California, Nevada and Utah. A red line runs from Sacramento east through Donner Summit, Reno, Winnemucca and Elko to Promontory, with grey lines from Sacramento to Oakland and from Promontory to Ogden.",
+   "thumb": "lead/central-pacific.png",
+   "thumbDark": "lead/central-pacific-dark.png",
+   "hero": "lead/central-pacific-hero.jpg",
+   "heroDark": "lead/central-pacific-hero-dark.jpg"
+  }
+ },
+ {
+  "id": "panama-railroad",
+  "title": "Panama Railroad",
+  "shortDesc": "47-mile railroad across the Isthmus of Panama, 1855",
+  "blurb": "The Atlantic-to-Pacific line that carried California gold-rush traffic from 1855, cost $8 million to build, paid a 44% dividend in 1868 and was sold to the French canal company in 1881.",
+  "region": "Caribbean",
+  "era": "1849–1912",
+  "kind": "Line history",
+  "tags": [
+   "panama",
+   "gold-rush",
+   "isthmus",
+   "steamship",
+   "canal"
+  ],
+  "coords": {
+   "lat": 9.15,
+   "lon": -79.72
+  },
+  "places": [
+   {
+    "name": "Colón (Aspinwall)",
+    "lat": 9.359,
+    "lon": -79.901,
+    "section": "case-study-aspinwall-and-col-n"
+   },
+   {
+    "name": "Barbacoas bridge",
+    "lat": 9.132,
+    "lon": -79.761,
+    "section": "construction-and-finance"
+   },
+   {
+    "name": "Culebra summit",
+    "lat": 9.035,
+    "lon": -79.642,
+    "section": "network"
+   },
+   {
+    "name": "Panama City",
+    "lat": 8.958,
+    "lon": -79.541,
+    "section": "network"
+   }
+  ],
+  "related": [
+   "cuban-railroads",
+   "central-pacific"
+  ],
+  "categories": [
+   "Railways in Panama",
+   "Gold Rush",
+   "Railway companies of the United States",
+   "Panama Canal"
+  ],
+  "sizeKb": 41,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/panama-railroad.svg",
+   "caption": "The Panama Rail Road in its 1855 alignment, 47.57 miles from Aspinwall (Colón) on the Caribbean to Panama City on the Pacific. Schematic, drawn from the dossier's station coordinates; the stations between Gatun and Frijoles were later submerged by Gatun Lake.",
+   "alt": "Schematic map of the Isthmus of Panama with a red line running from Aspinwall on the Caribbean coast south and east along the Chagres valley past Barbacoas, Gorgona and Culebra summit to Panama City on the Pacific.",
+   "thumb": "lead/panama-railroad.png",
+   "thumbDark": "lead/panama-railroad-dark.png",
+   "hero": "lead/panama-railroad-hero.jpg",
+   "heroDark": "lead/panama-railroad-hero-dark.jpg"
+  }
+ },
+ {
+  "id": "key-system",
+  "title": "Key System",
+  "shortDesc": "East Bay transbay electric trains and buses, 1903–1960",
+  "blurb": "The Oakland and Berkeley interurban built by Francis M. Smith, which ran ferries and then trains over the Bay Bridge until 1958 and buses until AC Transit took over in 1960.",
+  "region": "San Francisco Bay Area",
+  "era": "1902–1960",
+  "kind": "Street railway",
+  "tags": [
+   "oakland",
+   "berkeley",
+   "interurban",
+   "bay-bridge",
+   "ferry",
+   "transbay"
+  ],
+  "coords": {
+   "lat": 37.82,
+   "lon": -122.29
+  },
+  "places": [
+   {
+    "name": "Transbay Terminal, San Francisco",
+    "lat": 37.7897,
+    "lon": -122.3964,
+    "section": "network"
+   },
+   {
+    "name": "Yerba Buena Island tunnel",
+    "lat": 37.81,
+    "lon": -122.366,
+    "section": "network"
+   },
+   {
+    "name": "26th Street junction, Oakland",
+    "lat": 37.8215,
+    "lon": -122.303,
+    "section": "network"
+   },
+   {
+    "name": "Claremont",
+    "lat": 37.8585,
+    "lon": -122.245,
+    "section": "case-study-claremont-and-the-realty-syndicate"
+   },
+   {
+    "name": "Berkeley, Shattuck and Solano",
+    "lat": 37.8716,
+    "lon": -122.268,
+    "section": "network"
+   }
+  ],
+  "related": [
+   "san-jose-streetcars",
+   "sf-street-railway",
+   "bart"
+  ],
+  "categories": [
+   "Interurban railways",
+   "Street railways of California",
+   "Railways in the San Francisco Bay Area",
+   "Public transport in Oakland"
+  ],
+  "sizeKb": 43,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/key-system.svg",
+   "caption": "The Key System in its Bay Bridge era, 1939 to 1958: the lower-deck railway from the San Francisco Transbay Terminal to the East Bay junction near 26th Street, and the lines to Oakland, Piedmont, Claremont and Berkeley. Schematic; branches are drawn straight, from the dossier's stop coordinates.",
+   "alt": "Schematic map of San Francisco Bay with a red line from the Transbay Terminal in San Francisco through Yerba Buena Island to an Oakland junction, and black lines fanning out to Oakland, Piedmont, Claremont and Berkeley.",
+   "thumb": "lead/key-system.png",
+   "thumbDark": "lead/key-system-dark.png",
+   "hero": "lead/key-system-hero.jpg",
+   "heroDark": "lead/key-system-hero-dark.jpg"
+  }
+ },
+ {
+  "id": "bart",
+  "title": "Bay Area Rapid Transit, 1972 to 1976",
+  "shortDesc": "San Francisco Bay Area's first rapid transit years, 1972–76",
+  "blurb": "How BART went from a 1962 bond vote to a 71.5-mile, 33-station system by 1974, at about $1.6 billion and with ridership well under its forecast.",
+  "region": "San Francisco Bay Area",
+  "era": "1951–1976",
+  "kind": "Rapid transit",
+  "tags": [
+   "bart",
+   "rapid-transit",
+   "transbay-tube",
+   "oakland",
+   "san-francisco",
+   "contra-costa"
+  ],
+  "coords": {
+   "lat": 37.8,
+   "lon": -122.27
+  },
+  "places": [
+   {
+    "name": "Transbay Tube (Embarcadero to West Oakland)",
+    "lat": 37.796,
+    "lon": -122.38,
+    "section": "history"
+   },
+   {
+    "name": "12th Street Oakland City Center",
+    "lat": 37.8038,
+    "lon": -122.2714,
+    "section": "network"
+   },
+   {
+    "name": "Montgomery Street, San Francisco",
+    "lat": 37.7894,
+    "lon": -122.4011,
+    "section": "network"
+   },
+   {
+    "name": "Walnut Creek",
+    "lat": 37.9055,
+    "lon": -122.0675,
+    "section": "case-study-walnut-creek-and-the-central-contra-costa-corridor"
+   },
+   {
+    "name": "Fremont",
+    "lat": 37.5575,
+    "lon": -121.9766,
+    "section": "network"
+   },
+   {
+    "name": "Daly City",
+    "lat": 37.7061,
+    "lon": -122.4691,
+    "section": "network"
+   },
+   {
+    "name": "Richmond",
+    "lat": 37.9369,
+    "lon": -122.3531,
+    "section": "network"
+   },
+   {
+    "name": "Concord",
+    "lat": 37.9737,
+    "lon": -122.0291,
+    "section": "network"
+   },
+   {
+    "name": "Diablo test track, Concord",
+    "lat": 37.965,
+    "lon": -122.05,
+    "section": "history"
+   }
+  ],
+  "related": [
+   "key-system",
+   "sf-street-railway"
+  ],
+  "categories": [
+   "Rapid transit in California",
+   "Railways in the San Francisco Bay Area",
+   "Railway lines opened in 1972",
+   "Broad gauge railways in the United States"
+  ],
+  "sizeKb": 40,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/bart.svg",
+   "caption": "BART as opened between 1972 and 1974: the four branches from Oakland and the San Francisco line joined by the Transbay Tube. Station positions are approximate and the tracks are simplified.",
+   "alt": "Schematic map of the Bay Area with lines from Daly City and San Francisco under the bay to Oakland, then branching to Richmond, Concord and Fremont.",
+   "thumb": "lead/bart.png",
+   "thumbDark": "lead/bart-dark.png",
+   "hero": "lead/bart-hero.jpg",
+   "heroDark": "lead/bart-hero-dark.jpg"
+  }
  }
 ]
