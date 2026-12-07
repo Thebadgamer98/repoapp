@@ -1,0 +1,186 @@
+{
+ "id": "panama-railroad",
+ "title": "Panama Railroad",
+ "shortDesc": "47-mile railroad across the Isthmus of Panama, 1855",
+ "kicker": "Railway History · Isthmus of Panama",
+ "blurb": "The Atlantic-to-Pacific line that carried California gold-rush traffic from 1855, cost $8 million to build, paid a 44% dividend in 1868 and was sold to the French canal company in 1881.",
+ "region": "Caribbean",
+ "era": "1849–1912",
+ "kind": "Line history",
+ "tags": [
+  "panama",
+  "gold-rush",
+  "isthmus",
+  "steamship",
+  "canal"
+ ],
+ "categories": [
+  "Railways in Panama",
+  "Gold Rush",
+  "Railway companies of the United States",
+  "Panama Canal"
+ ],
+ "coords": {
+  "lat": 9.15,
+  "lon": -79.72
+ },
+ "places": [
+  {
+   "name": "Colón (Aspinwall)",
+   "lat": 9.359,
+   "lon": -79.901,
+   "section": "case-study-aspinwall-and-col-n"
+  },
+  {
+   "name": "Barbacoas bridge",
+   "lat": 9.132,
+   "lon": -79.761,
+   "section": "construction-and-finance"
+  },
+  {
+   "name": "Culebra summit",
+   "lat": 9.035,
+   "lon": -79.642,
+   "section": "network"
+  },
+  {
+   "name": "Panama City",
+   "lat": 8.958,
+   "lon": -79.541,
+   "section": "network"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The Panama Rail Road in its 1855 alignment, 47.57 miles from Aspinwall (Colón) on the Caribbean to Panama City on the Pacific. Schematic, drawn from the dossier's station coordinates; the stations between Gatun and Frijoles were later submerged by Gatun Lake.",
+  "alt": "Schematic map of the Isthmus of Panama with a red line running from Aspinwall on the Caribbean coast south and east along the Chagres valley past Barbacoas, Gorgona and Culebra summit to Panama City on the Pacific."
+ },
+ "related": [
+  "cuban-railroads",
+  "central-pacific"
+ ],
+ "see_also": [
+  {
+   "id": "central-pacific",
+   "title": "Central Pacific Railroad",
+   "note": "the overland railroad that took its passengers in 1869"
+  },
+  {
+   "id": "cuban-railroads",
+   "title": "Cuban railroads, 1901",
+   "note": "another Caribbean railway study"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "About the figures",
+   "html": "This article is built from a research dossier. Year-by-year operating figures for 1855–1880 were not found; the early series is cumulative to 1859 and the detailed series covers 1908–1910. Worker death counts differ by a factor of ten between sources. Source links are omitted. See <a href=\"#conflicts-and-open-points\">Conflicts and open points</a>."
+  }
+ ],
+ "infobox": {
+  "title": "Panama Railroad",
+  "sub": "Panama Rail Road Company, 1849 onward",
+  "rows": [
+   [
+    "Locale",
+    "Isthmus of Panama (then New Granada)"
+   ],
+   [
+    "Chartered",
+    "7 April 1849, New York {{R}}"
+   ],
+   [
+    "Opened",
+    "28 January 1855, ocean to ocean {{R}}"
+   ],
+   [
+    "Length",
+    "47.57 mi (47 mi 3,020 ft) {{R}}"
+   ],
+   [
+    "Gauge",
+    "5 ft; 4 ft 8½ in from 2000 {{S}}"
+   ],
+   [
+    "Construction cost",
+    "$6,564,553 at opening; $8,000,000 at closing in 1859 {{R}}"
+   ],
+   [
+    "Estimate (1849)",
+    "$1,000,000 {{R}}"
+   ],
+   [
+    "Dividends",
+    "10% (1852), 12% (1855–60), 44% (1868) {{R}}"
+   ],
+   [
+    "Fare 1855–75",
+    "$25 first class; $10 second {{R}}"
+   ],
+   [
+    "Sold",
+    "June 1881 to the French canal company; 1904 to the US {{R}}"
+   ],
+   [
+    "Workforce",
+    "about 5,000–7,000 at peak {{R}}{{E}}"
+   ],
+   [
+    "Deaths",
+    "293 white employees; 835 on hospital rolls; 5,000–12,000 estimated {{R}}{{E}}"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "1848-12-28",
+   "text": "Isthmian transit concession signed in Bogotá with Aspinwall, Stephens and Chauncey."
+  },
+  {
+   "date": "1849-04-07",
+   "text": "The New York legislature incorporates the Panama Rail Road Company with $1,000,000 of capital."
+  },
+  {
+   "date": "1850-04-15",
+   "text": "New Granada ratifies a 49-year concession with a grant of 250,000 acres."
+  },
+  {
+   "date": "1851-10-01",
+   "text": "The first 7 miles open from Aspinwall to Gatun."
+  },
+  {
+   "date": "1852-10-10",
+   "text": "Company president John Lloyd Stephens dies in New York."
+  },
+  {
+   "date": "1855-01-27",
+   "text": "The last rail is laid near Culebra summit."
+  },
+  {
+   "date": "1855-01-28",
+   "text": "The first train runs from ocean to ocean."
+  },
+  {
+   "date": "1856-04-15",
+   "text": "The Watermelon War riot in Panama City kills 15 to 17 US citizens."
+  },
+  {
+   "date": "1867-08-16",
+   "text": "A new concession extends the monopoly for 99 years."
+  },
+  {
+   "date": "1869-05-10",
+   "text": "The first transcontinental railroad is completed in Utah, diverting California traffic."
+  },
+  {
+   "date": "1904-05-04",
+   "text": "The US government acquires 68,887 of 70,000 shares."
+  }
+ ],
+ "facts": [
+  "the Panama Railroad opened in 1855 with a cost of $6.56 million, 6.5 times its first $1 million estimate?",
+  "the Panama Railroad paid a 44% dividend in 1868 on $7 million of stock?",
+  "the Panama Railroad carried over $300 million in gold and silver between 1855 and 1860 without losing any?"
+ ],
+ "footer": "Converted from a research dossier, Dec 2026. Figures are tagged reported, derived, secondary or estimated; source numbers match the dossier."
+}

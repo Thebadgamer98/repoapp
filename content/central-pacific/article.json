@@ -1,0 +1,198 @@
+{
+ "id": "central-pacific",
+ "title": "Central Pacific Railroad",
+ "shortDesc": "Western half of the first transcontinental railroad",
+ "kicker": "Railway History · California, Nevada and Utah",
+ "blurb": "The Sacramento to Promontory line that crossed the Sierra Nevada and met the Union Pacific on 10 May 1869, financed by federal bonds and the Big Four's construction company.",
+ "region": "Western United States",
+ "era": "1861–1885",
+ "kind": "Line history",
+ "tags": [
+  "california",
+  "nevada",
+  "utah",
+  "transcontinental",
+  "sierra",
+  "big-four"
+ ],
+ "categories": [
+  "Transcontinental railroads",
+  "Railways in California",
+  "Railway companies of the United States",
+  "Pacific Railway Acts"
+ ],
+ "coords": {
+  "lat": 39.3,
+  "lon": -120.3
+ },
+ "places": [
+  {
+   "name": "Sacramento",
+   "lat": 38.5816,
+   "lon": -121.505,
+   "section": "history"
+  },
+  {
+   "name": "Donner Summit",
+   "lat": 39.3168,
+   "lon": -120.3266,
+   "section": "case-study-the-sierra-nevada-and-the-snowsheds"
+  },
+  {
+   "name": "Reno",
+   "lat": 39.5296,
+   "lon": -119.8138,
+   "section": "case-study-reno-a-railroad-town"
+  },
+  {
+   "name": "Promontory Summit",
+   "lat": 41.6186,
+   "lon": -112.5475,
+   "section": "network"
+  },
+  {
+   "name": "Ogden",
+   "lat": 41.223,
+   "lon": -111.9738,
+   "section": "network"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The Central Pacific main line from Sacramento over the Sierra Nevada to Promontory Summit, with the Western Pacific link to the bay and the Promontory–Ogden segment. Schematic, drawn from the dossier's station coordinates.",
+  "alt": "Schematic map of northern California, Nevada and Utah. A red line runs from Sacramento east through Donner Summit, Reno, Winnemucca and Elko to Promontory, with grey lines from Sacramento to Oakland and from Promontory to Ogden."
+ },
+ "related": [
+  "us-military-railroads",
+  "gotthardbahn",
+  "liverpool-manchester"
+ ],
+ "see_also": [
+  {
+   "id": "us-military-railroads",
+   "title": "United States Military Railroads",
+   "note": "the other great Civil War era railway enterprise"
+  },
+  {
+   "id": "gotthardbahn",
+   "title": "Gotthard Railway",
+   "note": "another mountain line built over its estimate with state subsidy"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "About the figures",
+   "html": "This article is built from a research dossier. Most figures come from company ledgers quoted in the 1887 Pacific Railway Commission, whose construction accounts were disputed, so the ledger cost and cash cost differ by about $11 million. Passenger, freight and wage series were largely not found. Source links are omitted. See <a href=\"#conflicts-and-open-points\">Conflicts and open points</a>."
+  }
+ ],
+ "infobox": {
+  "title": "Central Pacific Railroad",
+  "sub": "Company 1861–1885 (leased to Southern Pacific)",
+  "rows": [
+   [
+    "Locale",
+    "California, Nevada and Utah Territory"
+   ],
+   [
+    "Incorporated",
+    "28 June 1861 {{R}}"
+   ],
+   [
+    "Main line",
+    "Sacramento–Promontory, 690 mi (743 mi to Ogden) {{R}}"
+   ],
+   [
+    "Gauge",
+    "4 ft 8½ in {{R}}"
+   ],
+   [
+    "Completed",
+    "10 May 1869 at Promontory Summit {{R}}"
+   ],
+   [
+    "Ledger cost",
+    "$46,989,320 main line; about $36 million cash {{R}}{{E}}"
+   ],
+   [
+    "Federal bonds",
+    "$25,885,120 on the main line {{R}}"
+   ],
+   [
+    "Gross earnings",
+    "$8,862,054 (1871); $25,662,757 (1882) {{R}}"
+   ],
+   [
+    "Dividends",
+    "$34,308,055 paid, 1873–Jan 1884 {{R}}"
+   ],
+   [
+    "Leased",
+    "1 April 1885, 99 years to Southern Pacific Co. {{R}}"
+   ],
+   [
+    "Peak workforce",
+    "11,000–13,500, 80–90% Chinese {{R}}"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "1861-06-28",
+   "text": "The Central Pacific Rail Road Company of California is incorporated with $8,500,000 of capital stock."
+  },
+  {
+   "date": "1862-07-01",
+   "text": "President Lincoln signs the Pacific Railway Act of 1862."
+  },
+  {
+   "date": "1863-01-08",
+   "text": "Groundbreaking at the foot of K Street, Sacramento."
+  },
+  {
+   "date": "1863-10-26",
+   "text": "First rail laid in Sacramento."
+  },
+  {
+   "date": "1864-07-02",
+   "text": "Congress doubles the land grants in the Pacific Railway Act of 1864."
+  },
+  {
+   "date": "1865-09-01",
+   "text": "Track opens to Colfax, 54 miles from Sacramento."
+  },
+  {
+   "date": "1866-11-09",
+   "text": "Track reaches Cisco, 92 miles from Sacramento, as winter halts surface work."
+  },
+  {
+   "date": "1867-11-30",
+   "text": "Track is laid through the 1,659 ft Summit Tunnel."
+  },
+  {
+   "date": "1868-06-18",
+   "text": "The first construction train reaches Reno, Nevada."
+  },
+  {
+   "date": "1869-04-28",
+   "text": "Crews lay 10 miles and 56 feet of track in one day west of Promontory."
+  },
+  {
+   "date": "1869-05-10",
+   "text": "Central Pacific and Union Pacific rails join at Promontory Summit."
+  },
+  {
+   "date": "1878-05-07",
+   "text": "The Thurman Act requires 25% of net earnings to go into a sinking fund."
+  },
+  {
+   "date": "1885-04-01",
+   "text": "The Central Pacific is leased for 99 years to the Southern Pacific Company."
+  }
+ ],
+ "facts": [
+  "Central Pacific crews laid 10 miles and 56 feet of track in a single day on 28 April 1869?",
+  "about 37 miles of timber snowsheds, costing over $2 million, were built to keep the Sierra line open?",
+  "80% to 90% of the Central Pacific's peak construction workforce of 11,000 to 13,500 men were Chinese laborers?"
+ ],
+ "footer": "Converted from a research dossier, Dec 2026. Figures are tagged reported, derived, secondary or estimated; source numbers match the dossier."
+}

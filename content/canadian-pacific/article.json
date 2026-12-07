@@ -1,0 +1,201 @@
+{
+ "id": "canadian-pacific",
+ "title": "Canadian Pacific Railway (1881–1890s)",
+ "shortDesc": "Canada's first transcontinental railway, built 1881–85",
+ "kicker": "Railway History · Canada",
+ "blurb": "How a private syndicate built the 2,550-mile line from Callander to the Pacific on a $25 million subsidy and 25 million acres, and survived two financial crises before the last spike of 1885.",
+ "region": "Canada",
+ "era": "1871–1897",
+ "kind": "Line history",
+ "tags": [
+  "canada",
+  "transcontinental",
+  "prairies",
+  "rockies",
+  "subsidy",
+  "chinese-labour"
+ ],
+ "categories": [
+  "Transcontinental railroads",
+  "Railways in Canada",
+  "Railway companies of Canada",
+  "Railway finance"
+ ],
+ "coords": {
+  "lat": 51.2,
+  "lon": -116.0
+ },
+ "places": [
+  {
+   "name": "Craigellachie",
+   "lat": 50.9753,
+   "lon": -118.724,
+   "section": "case-study-the-1884-loan-and-the-1885-relief-act"
+  },
+  {
+   "name": "Winnipeg",
+   "lat": 49.8951,
+   "lon": -97.1384,
+   "section": "impact-on-towns-and-industries"
+  },
+  {
+   "name": "Calgary",
+   "lat": 51.0447,
+   "lon": -114.0719,
+   "section": "network"
+  },
+  {
+   "name": "Vancouver",
+   "lat": 49.2827,
+   "lon": -123.1207,
+   "section": "case-study-vancouver-the-railway-terminus"
+  },
+  {
+   "name": "Montreal",
+   "lat": 45.5017,
+   "lon": -73.5673,
+   "section": "network"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The Canadian Pacific main line from Montreal to Port Moody (2,893 miles in 1886), extended to Vancouver in 1887. Schematic, drawn from the dossier's divisional-point coordinates, with the north-south scale exaggerated.",
+  "alt": "Schematic map of Canada's transcontinental line running west from Montreal through Sudbury, Thunder Bay, Winnipeg, Regina, Calgary and Craigellachie to Vancouver, with a short red extension at the Pacific end."
+ },
+ "related": [
+  "central-pacific",
+  "gotthardbahn"
+ ],
+ "see_also": [
+  {
+   "id": "central-pacific",
+   "title": "Central Pacific Railroad",
+   "note": "the American mountain crossing built sixteen years earlier"
+  },
+  {
+   "id": "gotthardbahn",
+   "title": "Gotthard Railway",
+   "note": "another subsidised crossing of a mountain range with a cost crisis"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "About the figures",
+   "html": "This article is built from a research dossier. Only 1885–87 have fuller traffic figures; other years were not found, and several 1887–88 numbers differ between OCR copies of the same contemporary periodical. Source links are omitted. See <a href=\"#conflicts-and-open-points\">Conflicts and open points</a>."
+  }
+ ],
+ "infobox": {
+  "title": "Canadian Pacific Railway",
+  "sub": "Company incorporated 1881",
+  "rows": [
+   [
+    "Locale",
+    "Quebec, Ontario, Manitoba, North-West Territories and British Columbia"
+   ],
+   [
+    "Charter",
+    "Royal Assent 15 February 1881 {{R}}"
+   ],
+   [
+    "Charter main line",
+    "Callander to Port Moody, about 2,550 mi {{R}}"
+   ],
+   [
+    "System operated",
+    "4,464 mi (1886); 4,960 mi (1888) {{R}}"
+   ],
+   [
+    "Gauge",
+    "4 ft 8½ in {{R}}"
+   ],
+   [
+    "Last spike",
+    "7 November 1885, Craigellachie, B.C. {{R}}"
+   ],
+   [
+    "Subsidy",
+    "$25,000,000 cash and 25,000,000 acres {{R}}"
+   ],
+   [
+    "Gross earnings",
+    "$10,081,804 (1886); $20,209,282 (1891) {{R}}"
+   ],
+   [
+    "Chinese labourers",
+    "about 15,000 in B.C.; more than 600 deaths documented {{S}}"
+   ],
+   [
+    "#",
+    "Traffic, 1887"
+   ],
+   [
+    "Passengers",
+    "2,057,089; 174.7 million passenger-miles {{R}}"
+   ],
+   [
+    "Freight",
+    "2,144,327 tons; 687.8 million ton-miles {{R}}"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "1871-07-20",
+   "text": "British Columbia joins Confederation on a promise of a Pacific railway within ten years."
+  },
+  {
+   "date": "1881-02-15",
+   "text": "Royal Assent to the Act respecting the Canadian Pacific Railway."
+  },
+  {
+   "date": "1881-05-02",
+   "text": "Construction begins west of Winnipeg and at Bonfield and Callander."
+  },
+  {
+   "date": "1882-01-01",
+   "text": "William Cornelius Van Horne becomes general manager."
+  },
+  {
+   "date": "1883-08-15",
+   "text": "Track-laying reaches Calgary."
+  },
+  {
+   "date": "1884-03-05",
+   "text": "Parliament authorises a $22,500,000 loan to the company."
+  },
+  {
+   "date": "1885-03-26",
+   "text": "The North-West Rebellion begins; troops are moved west over the unfinished line."
+  },
+  {
+   "date": "1885-07-20",
+   "text": "The CPR Relief Act reorganises the company's debt."
+  },
+  {
+   "date": "1885-11-07",
+   "text": "Donald A. Smith drives the last spike at Craigellachie, British Columbia."
+  },
+  {
+   "date": "1886-06-28",
+   "text": "The first scheduled transcontinental passenger train leaves Montreal."
+  },
+  {
+   "date": "1886-07-04",
+   "text": "The first through train reaches Port Moody after 139 hours."
+  },
+  {
+   "date": "1887-05-23",
+   "text": "The line opens from Port Moody to Vancouver."
+  },
+  {
+   "date": "1897-09-06",
+   "text": "The Crow's Nest Pass Agreement is signed."
+  }
+ ],
+ "facts": [
+  "the first scheduled transcontinental train, in 1886, took 139 hours to cover the 2,893 miles from Montreal to Port Moody?",
+  "the CPR moved more than 3,000 militia troops west in nine days in 1885, over unfinished gaps in the Lake Superior line?",
+  "rock cuts on the north shore of Lake Superior cost $500,000 to $700,000 a mile?"
+ ],
+ "footer": "Converted from a research dossier, Dec 2026. Figures are tagged reported, derived, secondary or estimated; source numbers match the dossier."
+}

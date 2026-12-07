@@ -1,0 +1,32 @@
+<svg class="lead-svg" viewBox="0 0 330 330" role="img" aria-label="Schematic map of San Francisco Bay with a red line from the Transbay Terminal in San Francisco through Yerba Buena Island to an Oakland junction, and black lines fanning out to Oakland, Piedmont, Claremont and Berkeley." xmlns="http://www.w3.org/2000/svg"><style>:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1c1b19; --ink2:#46433d; --muted:#6b675f; --rule:#dcd8cf; --wiki:#f3f1ea;
+  --accent:#8a3b12; --hot:#b3261e; --link:#1d4f91;
+  --s1:#2f5f8a; --s2:#b5651d; --s3:#4d7c4f; --s4:#7a4f8a; --s5:#8c8c3a;
+  --land:#ece6d3; --water:#cfe0e6; --river:#7fa8bd;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --serif:Georgia,"Times New Roman","DejaVu Serif",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#161614; --panel:#1f1e1b; --ink:#f0ede6; --ink2:#c9c5bb; --muted:#9c978c; --rule:#3a3832; --wiki:#23221e;
+  --accent:#e0905a; --hot:#ff8a80; --link:#8fb8ee;
+  --s1:#6ea3d1; --s2:#e0a15a; --s3:#86b988; --s4:#b98fcb; --s5:#c2c26a;
+  --land:#2a2820; --water:#1b2a30; --river:#4f7a90;}}
+svg text{font-family:var(--sans);fill:var(--ink2);font-size:12px}
+svg .lbl{fill:var(--ink)} svg .val,svg .axis{font-family:var(--mono);font-size:11px}
+svg .t-disp{font:700 15px var(--serif);fill:var(--ink)} svg .t-soft{fill:var(--muted);font-size:12px}
+svg .t-acc{fill:var(--accent);font-weight:700;font-size:12px;letter-spacing:.04em}
+.sm-water{fill:var(--water)} .sm-land{fill:var(--land);stroke:var(--rule);stroke-width:.6}
+.sm-lake{fill:var(--water);stroke:var(--river);stroke-width:.5} .sm-river{fill:none;stroke:var(--river);stroke-width:1}
+.sm-built{fill:none;stroke:var(--ink2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sm-new{fill:none;stroke:var(--hot);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.sm-closed{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:5 4;stroke-linecap:round}
+.sm-town{fill:var(--panel);stroke:var(--ink);stroke-width:1.6} .sm-name{font-size:11px;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.sm-title{font:700 14px var(--serif);fill:var(--ink)} .sm-sub{font-size:11px;fill:var(--muted)}
+.sm-edge{font-size:10px;fill:var(--muted);font-style:italic}
+.m-canal.sm-built,.m-canal.sm-new{stroke:var(--s1);stroke-dasharray:1 5;stroke-width:3}
+svg .lead-thick{stroke-width:2.6}
+svg .sm-key{font-size:11px;fill:var(--ink)}
+.sm-failed{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:1 5;stroke-linecap:round;opacity:.7}
+.sm-prop{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-dasharray:1 5;stroke-linecap:round}
+.sm-built.m-tram,.sm-new.m-tram{stroke-width:2.3;stroke-dasharray:2 4}
+svg text{font-family:sans-serif}</style><rect width="330" height="330" fill="var(--land)" stroke="var(--rule)"/><text x="120.5" y="179.6" text-anchor="middle" class="sm-sub" font-style="italic">San Francisco Bay</text><polyline points="50.0,237.9 78.3,221.4 96.2,198.9 191.9,176.8" class="sm-new"><title>Bay Bridge lower-deck railway, 1939–1958</title></polyline><polyline points="191.9,176.8 239.7,212.3" class="sm-built"><title></title></polyline><polyline points="191.9,176.8 245.1,196.0" class="sm-built"><title></title></polyline><polyline points="191.9,176.8 224.6,158.1 267.1,171.0" class="sm-built"><title></title></polyline><polyline points="191.9,176.8 224.6,158.1 280.0,105.6" class="sm-built"><title></title></polyline><polyline points="191.9,176.8 224.6,158.1 245.1,80.4" class="sm-built"><title></title></polyline><polyline points="224.6,158.1 225.3,68.1" class="sm-closed"><title>Line H, closed 1941</title></polyline><circle cx="50.0" cy="237.9" r="4" class="sm-town"/><text x="43.0" y="233.9" text-anchor="end" class="sm-name" style="font-weight:700">SF Transbay Terminal</text><circle cx="239.7" cy="212.3" r="4" class="sm-town"/><text x="246.7" y="230.3" text-anchor="start" class="sm-name" style="font-weight:700">Oakland (12th St)</text><circle cx="245.1" cy="196.0" r="4" class="sm-town"/><text x="252.1" y="210.0" text-anchor="start" class="sm-name">Line B</text><circle cx="267.1" cy="171.0" r="4" class="sm-town"/><text x="274.1" y="179.0" text-anchor="start" class="sm-name">Piedmont</text><circle cx="280.0" cy="105.6" r="4" class="sm-town"/><text x="287.0" y="109.6" text-anchor="start" class="sm-name">Claremont</text><circle cx="245.1" cy="80.4" r="4" class="sm-town"/><text x="238.1" y="78.4" text-anchor="end" class="sm-name" style="font-weight:700">Berkeley</text><circle cx="96.2" cy="198.9" r="4" class="sm-town"/><text x="103.2" y="194.9" text-anchor="start" class="sm-name">Yerba Buena Is.</text><g transform="translate(10,250)"><rect x="-4" y="-4" width="190" height="66" fill="var(--panel)" stroke="var(--rule)" opacity=".92"/><line x1="0" x2="22" y1="8" y2="8" class="sm-new"/><text x="28" y="12" class="sm-key">Bay Bridge railway, 1939–58</text><line x1="0" x2="22" y1="28" y2="28" class="sm-built"/><text x="28" y="32" class="sm-key">East Bay lines A, B, C, E, F</text><line x1="0" x2="22" y1="48" y2="48" class="sm-closed"/><text x="28" y="52" class="sm-key">Line H, closed 1941</text></g><text x="322" y="325" text-anchor="end" class="sm-sub">Schematic · lines drawn straight</text></svg>
