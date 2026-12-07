@@ -2138,5 +2138,233 @@
   "kind": "Explainer",
   "companionOf": "sf-sj-railroad",
   "sizeKb": 10
+ },
+ {
+  "id": "stockton-darlington",
+  "title": "Stockton and Darlington Railway",
+  "shortDesc": "First public steam railway, County Durham, 1825",
+  "blurb": "The Quaker-financed coal line that opened in 1825 with Locomotion No. 1, founded Middlesbrough and ran until absorbed by the North Eastern Railway in 1863.",
+  "region": "United Kingdom",
+  "era": "1821–1863",
+  "kind": "Line history",
+  "tags": [
+   "england",
+   "durham",
+   "coal",
+   "1825",
+   "steam",
+   "quaker"
+  ],
+  "coords": {
+   "lat": 54.58,
+   "lon": -1.5
+  },
+  "places": [
+   {
+    "name": "Witton Park",
+    "lat": 54.6715,
+    "lon": -1.751,
+    "section": "network"
+   },
+   {
+    "name": "Shildon",
+    "lat": 54.6248,
+    "lon": -1.6352,
+    "section": "network"
+   },
+   {
+    "name": "Darlington",
+    "lat": 54.5364,
+    "lon": -1.5533,
+    "section": "network"
+   },
+   {
+    "name": "Stockton-on-Tees",
+    "lat": 54.5585,
+    "lon": -1.3125,
+    "section": "network"
+   },
+   {
+    "name": "Middlesbrough",
+    "lat": 54.5785,
+    "lon": -1.232,
+    "section": "case-study-middlesbrough-a-railway-born-port"
+   }
+  ],
+  "related": [
+   "liverpool-manchester",
+   "waverley-route",
+   "metropolitan-railway"
+  ],
+  "categories": [
+   "Early railways",
+   "Railways in England",
+   "Coal railways",
+   "Railway companies of the United Kingdom"
+  ],
+  "sizeKb": 42,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/stockton-darlington.svg",
+   "caption": "The Stockton and Darlington Railway: the 25-mile main line of 1825 from Witton Park to Stockton and the 4-mile extension to Middlesbrough opened in 1830. Schematic, drawn from the dossier's station coordinates; not to survey accuracy.",
+   "alt": "Schematic map of the north-east of England. A heavy line runs south-east from Witton Park through Shildon and Darlington to Stockton-on-Tees, with a red branch from Eaglescliffe to Middlesbrough on the River Tees.",
+   "thumb": "lead/stockton-darlington.png",
+   "thumbDark": "lead/stockton-darlington-dark.png",
+   "hero": "lead/stockton-darlington-hero.jpg",
+   "heroDark": "lead/stockton-darlington-hero-dark.jpg"
+  }
+ },
+ {
+  "id": "liverpool-manchester",
+  "title": "Liverpool and Manchester Railway",
+  "shortDesc": "First inter-city railway, run by steam, 1830",
+  "blurb": "The 31-mile line between Liverpool and Manchester that opened in 1830 after the Rainhill Trials, and was merged into the Grand Junction in 1845.",
+  "region": "United Kingdom",
+  "era": "1826–1845",
+  "kind": "Line history",
+  "tags": [
+   "england",
+   "lancashire",
+   "1830",
+   "rocket",
+   "inter-city",
+   "cotton"
+  ],
+  "coords": {
+   "lat": 53.44,
+   "lon": -2.6
+  },
+  "places": [
+   {
+    "name": "Liverpool Lime Street",
+    "lat": 53.4076,
+    "lon": -2.9773,
+    "section": "network"
+   },
+   {
+    "name": "Rainhill",
+    "lat": 53.4162,
+    "lon": -2.7641,
+    "section": "case-study-rainhill-and-the-choice-of-steam"
+   },
+   {
+    "name": "Chat Moss",
+    "lat": 53.462,
+    "lon": -2.52,
+    "section": "construction-and-finance"
+   },
+   {
+    "name": "Earlestown",
+    "lat": 53.4439,
+    "lon": -2.6375,
+    "section": "case-study-newton-le-willows-and-earlestown"
+   },
+   {
+    "name": "Manchester Liverpool Road",
+    "lat": 53.4773,
+    "lon": -2.2571,
+    "section": "network"
+   }
+  ],
+  "related": [
+   "stockton-darlington",
+   "metropolitan-railway"
+  ],
+  "categories": [
+   "Early railways",
+   "Railways in England",
+   "Railway companies of the United Kingdom",
+   "Rainhill Trials"
+  ],
+  "sizeKb": 45,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/liverpool-manchester.svg",
+   "caption": "The Liverpool and Manchester Railway, about 31 miles: Liverpool (Lime Street from 1836) to Manchester (Liverpool Road, with the 1844 Hunt's Bank extension to Victoria). Schematic, from the dossier's station coordinates.",
+   "alt": "Schematic map of the line from Liverpool east through Edge Hill, Rainhill, Earlestown and Eccles to Manchester, with a short red extension to Victoria station and a dashed goods tunnel at Wapping.",
+   "thumb": "lead/liverpool-manchester.png",
+   "thumbDark": "lead/liverpool-manchester-dark.png",
+   "hero": "lead/liverpool-manchester-hero.jpg",
+   "heroDark": "lead/liverpool-manchester-hero-dark.jpg"
+  }
+ },
+ {
+  "id": "gotthardbahn",
+  "title": "Gotthard Railway",
+  "shortDesc": "Swiss Alpine railway through the Gotthard Tunnel, 1882",
+  "blurb": "The international Alpine line from Immensee to Chiasso, built by a private company on Swiss, Italian and German subsidies, opened through the 15 km Gotthard Tunnel in 1882 and nationalised in 1909.",
+  "region": "Switzerland",
+  "era": "1863–1909",
+  "kind": "Line history",
+  "tags": [
+   "switzerland",
+   "alps",
+   "tunnel",
+   "transit",
+   "subsidy"
+  ],
+  "coords": {
+   "lat": 46.65,
+   "lon": 8.6
+  },
+  "places": [
+   {
+    "name": "Göschenen",
+    "lat": 46.6661,
+    "lon": 8.5864,
+    "section": "case-study-the-1876-cost-crisis"
+   },
+   {
+    "name": "Airolo",
+    "lat": 46.5275,
+    "lon": 8.6086,
+    "section": "network"
+   },
+   {
+    "name": "Wassen",
+    "lat": 46.7075,
+    "lon": 8.6008,
+    "section": "network"
+   },
+   {
+    "name": "Bellinzona",
+    "lat": 46.1956,
+    "lon": 9.0294,
+    "section": "impact-on-towns-and-industries"
+   },
+   {
+    "name": "Chiasso",
+    "lat": 45.8322,
+    "lon": 9.0314,
+    "section": "network"
+   },
+   {
+    "name": "Lucerne",
+    "lat": 47.0502,
+    "lon": 8.3093,
+    "section": "impact-on-towns-and-industries"
+   }
+  ],
+  "related": [
+   "liverpool-manchester",
+   "stockton-darlington"
+  ],
+  "categories": [
+   "Mountain railways",
+   "Railways in Switzerland",
+   "International railways",
+   "Railway tunnels"
+  ],
+  "sizeKb": 44,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/gotthardbahn.svg",
+   "caption": "The Gotthard Railway main line from Immensee to Chiasso (206 km), with the 15 km Gotthard Tunnel between Göschenen and Airolo. Schematic, drawn from the dossier's station coordinates.",
+   "alt": "Schematic map of Switzerland's Gotthard line running south from Immensee near Lucerne through Flüelen, Erstfeld, Wassen, Göschenen, a red tunnel to Airolo, then Biasca, Bellinzona, Lugano and Chiasso on the Italian border.",
+   "thumb": "lead/gotthardbahn.png",
+   "thumbDark": "lead/gotthardbahn-dark.png",
+   "hero": "lead/gotthardbahn-hero.jpg",
+   "heroDark": "lead/gotthardbahn-hero-dark.jpg"
+  }
  }
 ]

@@ -15,9 +15,39 @@
 "article": "john-stanley-of-mann"
 },
 {
+"date": "1821-04-19",
+"text": "Royal Assent for the Stockton and Darlington Railway Act, authorising £82,000 of capital.",
+"article": "stockton-darlington"
+},
+{
+"date": "1822-05-23",
+"text": "First rail laid at St John's Well, Stockton.",
+"article": "stockton-darlington"
+},
+{
+"date": "1823-05-23",
+"text": "An amending Act explicitly authorises locomotives and passenger carriage.",
+"article": "stockton-darlington"
+},
+{
 "date": "1824-06-17",
 "text": "The Redruth and Chasewater Railway is authorised.",
 "article": "cornwall-first-railways"
+},
+{
+"date": "1824-10-29",
+"text": "First prospectus issued, proposing £400,000 of capital.",
+"article": "liverpool-manchester"
+},
+{
+"date": "1825-09-27",
+"text": "Opening day: Locomotion No. 1 hauls a train of 36 vehicles from Shildon to Stockton.",
+"article": "stockton-darlington"
+},
+{
+"date": "1825-10-10",
+"text": "Regular passenger service begins with the horse-drawn coach Experiment.",
+"article": "stockton-darlington"
 },
 {
 "date": "1826-01-30",
@@ -25,9 +55,54 @@
 "article": "cornwall-first-railways"
 },
 {
+"date": "1826-05-05",
+"text": "Royal Assent for the Liverpool and Manchester Railway Act.",
+"article": "liverpool-manchester"
+},
+{
+"date": "1829-10-06",
+"text": "The Rainhill Trials begin; Rocket wins the £500 prize.",
+"article": "liverpool-manchester"
+},
+{
+"date": "1830-09-15",
+"text": "Opening day; William Huskisson MP is fatally injured at Parkside.",
+"article": "liverpool-manchester"
+},
+{
+"date": "1830-09-16",
+"text": "Regular passenger service begins.",
+"article": "liverpool-manchester"
+},
+{
+"date": "1830-12-04",
+"text": "Regular merchandise service begins, first train hauled by Planet.",
+"article": "liverpool-manchester"
+},
+{
+"date": "1830-12-27",
+"text": "The 4-mile extension across the Tees to Middlesbrough opens.",
+"article": "stockton-darlington"
+},
+{
+"date": "1833-09-07",
+"text": "The company buys out private coach operators and runs all passenger trains itself.",
+"article": "stockton-darlington"
+},
+{
 "date": "1834-06-27",
 "text": "The Hayle Railway Act authorises the line.",
 "article": "cornwall-first-railways"
+},
+{
+"date": "1836-08-15",
+"text": "Lime Street station and tunnel open in Liverpool.",
+"article": "liverpool-manchester"
+},
+{
+"date": "1837-07-04",
+"text": "The Grand Junction Railway opens, joining the line at Newton Junction.",
+"article": "liverpool-manchester"
 },
 {
 "date": "1837-12-23",
@@ -35,9 +110,24 @@
 "article": "cornwall-first-railways"
 },
 {
+"date": "1842-01-10",
+"text": "Shildon Tunnel opens, bypassing the Brusselton inclines.",
+"article": "stockton-darlington"
+},
+{
 "date": "1843-05-22",
 "text": "Passenger trains begin on the Hayle Railway.",
 "article": "cornwall-first-railways"
+},
+{
+"date": "1844-05-04",
+"text": "Hunt's Bank extension opens to Manchester Victoria.",
+"article": "liverpool-manchester"
+},
+{
+"date": "1845-08-08",
+"text": "Amalgamation Act merges the company into the Grand Junction Railway.",
+"article": "liverpool-manchester"
 },
 {
 "date": "1846-08-03",
@@ -90,6 +180,11 @@
 "article": "sf-sj-railroad"
 },
 {
+"date": "1861-05-18",
+"text": "The Stainmore line across the Pennines to Tebay opens under S&DR working.",
+"article": "stockton-darlington"
+},
+{
 "date": "1861-10-28",
 "text": "Passenger service begins at the Carlisle end.",
 "article": "waverley-route"
@@ -123,6 +218,16 @@
 "date": "1863-07-09",
 "text": "The army takes the Hanover Junction to Gettysburg line.",
 "article": "us-military-railroads"
+},
+{
+"date": "1863-07-13",
+"text": "Amalgamation Act merges the company into the North Eastern Railway.",
+"article": "stockton-darlington"
+},
+{
+"date": "1863-08-07",
+"text": "The Gotthard Association is formed in Lucerne to promote an Alpine rail crossing.",
+"article": "gotthardbahn"
 },
 {
 "date": "1863-08-24",
@@ -185,9 +290,59 @@
 "article": "british-ra-matrix"
 },
 {
+"date": "1869-10-15",
+"text": "Switzerland and Italy sign the Gotthard State Treaty in Bern.",
+"article": "gotthardbahn"
+},
+{
+"date": "1871-12-06",
+"text": "The Gotthardbahn-Gesellschaft is constituted in Lucerne with Alfred Escher as president.",
+"article": "gotthardbahn"
+},
+{
+"date": "1872-09-13",
+"text": "Excavation of the Gotthard Tunnel begins at Airolo.",
+"article": "gotthardbahn"
+},
+{
+"date": "1874-12-20",
+"text": "The Lugano–Chiasso section opens.",
+"article": "gotthardbahn"
+},
+{
+"date": "1875-07-27",
+"text": "Italian tunnel miners strike at Göschenen; four workers are killed when the militia intervenes.",
+"article": "gotthardbahn"
+},
+{
+"date": "1878-03-12",
+"text": "Supplementary treaty adds CHF 28 million in subsidies.",
+"article": "gotthardbahn"
+},
+{
+"date": "1879-07-19",
+"text": "Contractor Louis Favre dies inside the Gotthard Tunnel.",
+"article": "gotthardbahn"
+},
+{
+"date": "1880-02-29",
+"text": "The Gotthard Tunnel breakthrough is achieved at 11:15.",
+"article": "gotthardbahn"
+},
+{
 "date": "1880-05-15",
 "text": "Passengers reach Santa Cruz over the Santa Cruz Mountains line.",
 "article": "bay-area-peak"
+},
+{
+"date": "1882-01-01",
+"text": "The Gotthard Tunnel opens for regular service.",
+"article": "gotthardbahn"
+},
+{
+"date": "1882-06-01",
+"text": "Through traffic begins on the Immensee–Chiasso main line.",
+"article": "gotthardbahn"
 },
 {
 "date": "1883-07-02",
@@ -333,6 +488,11 @@
 "date": "1907-12-08",
 "text": "The Bayshore Cutoff opens.",
 "article": "bay-area-peak"
+},
+{
+"date": "1909-05-01",
+"text": "The Swiss Confederation takes the Gotthardbahn into the SBB.",
+"article": "gotthardbahn"
 },
 {
 "date": "1909-10-06",

@@ -1,0 +1,198 @@
+{
+ "id": "gotthardbahn",
+ "title": "Gotthard Railway",
+ "shortDesc": "Swiss Alpine railway through the Gotthard Tunnel, 1882",
+ "kicker": "Railway History · Switzerland and Italy",
+ "blurb": "The international Alpine line from Immensee to Chiasso, built by a private company on Swiss, Italian and German subsidies, opened through the 15 km Gotthard Tunnel in 1882 and nationalised in 1909.",
+ "region": "Switzerland",
+ "era": "1863–1909",
+ "kind": "Line history",
+ "tags": [
+  "switzerland",
+  "alps",
+  "tunnel",
+  "transit",
+  "subsidy"
+ ],
+ "categories": [
+  "Mountain railways",
+  "Railways in Switzerland",
+  "International railways",
+  "Railway tunnels"
+ ],
+ "coords": {
+  "lat": 46.65,
+  "lon": 8.6
+ },
+ "places": [
+  {
+   "name": "Göschenen",
+   "lat": 46.6661,
+   "lon": 8.5864,
+   "section": "case-study-the-1876-cost-crisis"
+  },
+  {
+   "name": "Airolo",
+   "lat": 46.5275,
+   "lon": 8.6086,
+   "section": "network"
+  },
+  {
+   "name": "Wassen",
+   "lat": 46.7075,
+   "lon": 8.6008,
+   "section": "network"
+  },
+  {
+   "name": "Bellinzona",
+   "lat": 46.1956,
+   "lon": 9.0294,
+   "section": "impact-on-towns-and-industries"
+  },
+  {
+   "name": "Chiasso",
+   "lat": 45.8322,
+   "lon": 9.0314,
+   "section": "network"
+  },
+  {
+   "name": "Lucerne",
+   "lat": 47.0502,
+   "lon": 8.3093,
+   "section": "impact-on-towns-and-industries"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The Gotthard Railway main line from Immensee to Chiasso (206 km), with the 15 km Gotthard Tunnel between Göschenen and Airolo. Schematic, drawn from the dossier's station coordinates.",
+  "alt": "Schematic map of Switzerland's Gotthard line running south from Immensee near Lucerne through Flüelen, Erstfeld, Wassen, Göschenen, a red tunnel to Airolo, then Biasca, Bellinzona, Lugano and Chiasso on the Italian border."
+ },
+ "related": [
+  "liverpool-manchester",
+  "stockton-darlington"
+ ],
+ "see_also": [
+  {
+   "id": "liverpool-manchester",
+   "title": "Liverpool and Manchester Railway",
+   "note": "a private line built with far less public money"
+  },
+  {
+   "id": "stockton-darlington",
+   "title": "Stockton and Darlington Railway",
+   "note": "an early line also built mostly by private capital"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "About the figures",
+   "html": "This article is built from a research dossier. Operating figures are mostly available for 1883 only; commodity, staff and wage series were not found. Stage costs and death counts differ between sources. Source links are omitted. See <a href=\"#conflicts-and-open-points\">Conflicts and open points</a>."
+  }
+ ],
+ "infobox": {
+  "title": "Gotthard Railway",
+  "sub": "Gotthardbahn-Gesellschaft 1871–1909",
+  "rows": [
+   [
+    "Locale",
+    "Cantons of Lucerne, Zug, Schwyz, Uri and Ticino, Switzerland; border at Chiasso"
+   ],
+   [
+    "Main line",
+    "Immensee–Chiasso, 206 km {{S}}"
+   ],
+   [
+    "Network",
+    "263 km conceded; 240 km open in 1882 {{S}}"
+   ],
+   [
+    "Tunnel",
+    "Göschenen–Airolo, 14,998 m {{R}}"
+   ],
+   [
+    "Gauge",
+    "1,435 mm {{R}}"
+   ],
+   [
+    "Opened",
+    "1874 (Ticino sections); 1 January 1882 (tunnel); 1 June 1882 (through service) {{R}}"
+   ],
+   [
+    "Traction",
+    "Steam to 1920; 15 kV 16⅔ Hz AC from 1920–22 {{R}}"
+   ],
+   [
+    "Cost to 1882",
+    "CHF 238 million (1869 estimate 187 million) {{S}}"
+   ],
+   [
+    "Subsidies",
+    "CHF 113 million from Italy, Germany and Switzerland {{R}}"
+   ],
+   [
+    "Nationalised",
+    "1 May 1909, into SBB/CFF/FFS {{R}}"
+   ],
+   [
+    "Tunnel deaths",
+    "177 in the tunnel; 199 with access ramps {{R}}"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "1863-08-07",
+   "text": "The Gotthard Association is formed in Lucerne to promote an Alpine rail crossing."
+  },
+  {
+   "date": "1869-10-15",
+   "text": "Switzerland and Italy sign the Gotthard State Treaty in Bern."
+  },
+  {
+   "date": "1871-12-06",
+   "text": "The Gotthardbahn-Gesellschaft is constituted in Lucerne with Alfred Escher as president."
+  },
+  {
+   "date": "1872-09-13",
+   "text": "Excavation of the Gotthard Tunnel begins at Airolo."
+  },
+  {
+   "date": "1874-12-20",
+   "text": "The Lugano–Chiasso section opens."
+  },
+  {
+   "date": "1875-07-27",
+   "text": "Italian tunnel miners strike at Göschenen; four workers are killed when the militia intervenes."
+  },
+  {
+   "date": "1878-03-12",
+   "text": "Supplementary treaty adds CHF 28 million in subsidies."
+  },
+  {
+   "date": "1879-07-19",
+   "text": "Contractor Louis Favre dies inside the Gotthard Tunnel."
+  },
+  {
+   "date": "1880-02-29",
+   "text": "The Gotthard Tunnel breakthrough is achieved at 11:15."
+  },
+  {
+   "date": "1882-01-01",
+   "text": "The Gotthard Tunnel opens for regular service."
+  },
+  {
+   "date": "1882-06-01",
+   "text": "Through traffic begins on the Immensee–Chiasso main line."
+  },
+  {
+   "date": "1909-05-01",
+   "text": "The Swiss Confederation takes the Gotthardbahn into the SBB."
+  }
+ ],
+ "facts": [
+  "the Gotthard Tunnel was 14,998 m long and cost CHF 66.7 million, against a contract cap of CHF 50 million?",
+  "a Gotthard Tunnel survey estimate of CHF 187 million grew to CHF 238 million by the 1882 opening?",
+  "crossing the Gotthard fell from 14 to 16 hours by stagecoach to about 2.5 hours by train?"
+ ],
+ "footer": "Converted from a research dossier, Dec 2026. Figures are tagged reported, derived, secondary or estimated; source numbers match the dossier."
+}

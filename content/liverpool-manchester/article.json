@@ -1,0 +1,193 @@
+{
+ "id": "liverpool-manchester",
+ "title": "Liverpool and Manchester Railway",
+ "shortDesc": "First inter-city railway, run by steam, 1830",
+ "kicker": "Railway History · Lancashire, England",
+ "blurb": "The 31-mile line between Liverpool and Manchester that opened in 1830 after the Rainhill Trials, and was merged into the Grand Junction in 1845.",
+ "region": "United Kingdom",
+ "era": "1826–1845",
+ "kind": "Line history",
+ "tags": [
+  "england",
+  "lancashire",
+  "1830",
+  "rocket",
+  "inter-city",
+  "cotton"
+ ],
+ "categories": [
+  "Early railways",
+  "Railways in England",
+  "Railway companies of the United Kingdom",
+  "Rainhill Trials"
+ ],
+ "coords": {
+  "lat": 53.44,
+  "lon": -2.6
+ },
+ "places": [
+  {
+   "name": "Liverpool Lime Street",
+   "lat": 53.4076,
+   "lon": -2.9773,
+   "section": "network"
+  },
+  {
+   "name": "Rainhill",
+   "lat": 53.4162,
+   "lon": -2.7641,
+   "section": "case-study-rainhill-and-the-choice-of-steam"
+  },
+  {
+   "name": "Chat Moss",
+   "lat": 53.462,
+   "lon": -2.52,
+   "section": "construction-and-finance"
+  },
+  {
+   "name": "Earlestown",
+   "lat": 53.4439,
+   "lon": -2.6375,
+   "section": "case-study-newton-le-willows-and-earlestown"
+  },
+  {
+   "name": "Manchester Liverpool Road",
+   "lat": 53.4773,
+   "lon": -2.2571,
+   "section": "network"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The Liverpool and Manchester Railway, about 31 miles: Liverpool (Lime Street from 1836) to Manchester (Liverpool Road, with the 1844 Hunt's Bank extension to Victoria). Schematic, from the dossier's station coordinates.",
+  "alt": "Schematic map of the line from Liverpool east through Edge Hill, Rainhill, Earlestown and Eccles to Manchester, with a short red extension to Victoria station and a dashed goods tunnel at Wapping."
+ },
+ "related": [
+  "stockton-darlington",
+  "metropolitan-railway"
+ ],
+ "see_also": [
+  {
+   "id": "stockton-darlington",
+   "title": "Stockton and Darlington Railway",
+   "note": "the earlier coal line that used locomotives only in part"
+  },
+  {
+   "id": "metropolitan-railway",
+   "title": "Metropolitan Railway",
+   "note": "a later company that also grew by extensions and joined a larger system"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "About the figures",
+   "html": "This article is built from a research dossier compiled from the sources listed under References. The 1831–35 operating series and dividends are attributed in the dossier to Porter and Donaghy and were not re-checked against those books. Source links are omitted. See <a href=\"#conflicts-and-open-points\">Conflicts and open points</a>."
+  }
+ ],
+ "infobox": {
+  "title": "Liverpool and Manchester Railway",
+  "sub": "Company 1826–1845",
+  "rows": [
+   [
+    "Locale",
+    "Lancashire, England"
+   ],
+   [
+    "Opened",
+    "15 September 1830 {{R}}"
+   ],
+   [
+    "Merged",
+    "8 August 1845, into the Grand Junction Railway {{R}}"
+   ],
+   [
+    "Length",
+    "30.825 mi (1830); 31.30 mi (1836); 31.75 mi (1844) {{R}}"
+   ],
+   [
+    "Gauge",
+    "4 ft 8½ in, double track {{R}}"
+   ],
+   [
+    "Capital",
+    "£510,000 authorised (1826); £1,774,331 incl. debt by 1845 {{R}}"
+   ],
+   [
+    "Cost to 31 May 1830",
+    "£739,165 {{R}}"
+   ],
+   [
+    "Traction",
+    "Steam locomotives; stationary engines on two inclines {{R}}"
+   ],
+   [
+    "#",
+    "Results"
+   ],
+   [
+    "1835",
+    "473,849 passengers; 346,875 tons {{R}}"
+   ],
+   [
+    "Gross revenue",
+    "£155,704 (1831); £217,390 (1835) {{R}}"
+   ],
+   [
+    "Dividend",
+    "9–10% in most years 1831–44 {{R}}"
+   ],
+   [
+    "Bankruptcy",
+    "None {{R}}"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "1824-10-29",
+   "text": "First prospectus issued, proposing £400,000 of capital."
+  },
+  {
+   "date": "1826-05-05",
+   "text": "Royal Assent for the Liverpool and Manchester Railway Act."
+  },
+  {
+   "date": "1829-10-06",
+   "text": "The Rainhill Trials begin; Rocket wins the £500 prize."
+  },
+  {
+   "date": "1830-09-15",
+   "text": "Opening day; William Huskisson MP is fatally injured at Parkside."
+  },
+  {
+   "date": "1830-09-16",
+   "text": "Regular passenger service begins."
+  },
+  {
+   "date": "1830-12-04",
+   "text": "Regular merchandise service begins, first train hauled by Planet."
+  },
+  {
+   "date": "1836-08-15",
+   "text": "Lime Street station and tunnel open in Liverpool."
+  },
+  {
+   "date": "1837-07-04",
+   "text": "The Grand Junction Railway opens, joining the line at Newton Junction."
+  },
+  {
+   "date": "1844-05-04",
+   "text": "Hunt's Bank extension opens to Manchester Victoria."
+  },
+  {
+   "date": "1845-08-08",
+   "text": "Amalgamation Act merges the company into the Grand Junction Railway."
+  }
+ ],
+ "facts": [
+  "Chat Moss, a 4.75-mile peat bog up to 34 ft deep, was crossed on a bed of hurdles, heather and ballast?",
+  "the Marquess of Stafford, owner of the rival Bridgewater Canal, took 1,000 shares in the Liverpool and Manchester worth £100,000?",
+  "the Liverpool and Manchester cut passenger journey time between the two cities from 4 to 4.5 hours to 1.5 to 2 hours?"
+ ],
+ "footer": "Converted from a research dossier, Dec 2026. Figures are tagged reported, derived, secondary or estimated; source numbers match the dossier."
+}
