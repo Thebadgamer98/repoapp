@@ -13,6 +13,9 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
+import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
@@ -71,6 +74,7 @@ class ReaderActivity : AppCompatActivity() {
         })
 
         web = findViewById(R.id.web)
+        setupFind()
         val s = web.settings
         s.javaScriptEnabled = true
         s.domStorageEnabled = true
@@ -132,6 +136,7 @@ class ReaderActivity : AppCompatActivity() {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 when {
+                    findViewById<View>(R.id.findBar).visibility == View.VISIBLE -> closeFind()
                     drawer.isDrawerOpen(GravityCompat.END) -> drawer.closeDrawer(GravityCompat.END)
                     web.canGoBack() -> web.goBack()
                     else -> finish()
@@ -143,6 +148,49 @@ class ReaderActivity : AppCompatActivity() {
         visitRow = Visits.get(this).start(article.id, intent.getStringExtra("via") ?: "feed", intent.getStringExtra("detail"))
         val anchor = intent.getStringExtra("anchor")
         web.loadUrl(if (anchor.isNullOrEmpty()) article.url else article.url + "#" + anchor)
+    }
+
+    // ---- Find in page ----
+
+    private fun setupFind() {
+        val bar = findViewById<View>(R.id.findBar)
+        val input = findViewById<EditText>(R.id.findInput)
+        val count = findViewById<TextView>(R.id.findCount)
+        findViewById<TextView>(R.id.btnFind).setOnClickListener { if (bar.visibility == View.VISIBLE) closeFind() else openFind() }
+        findViewById<TextView>(R.id.findClose).setOnClickListener { closeFind() }
+        findViewById<TextView>(R.id.findNext).setOnClickListener { web.findNext(true) }
+        findViewById<TextView>(R.id.findPrev).setOnClickListener { web.findNext(false) }
+        input.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun afterTextChanged(s: android.text.Editable?) {
+                val q = s?.toString().orEmpty()
+                if (q.isEmpty()) { web.clearMatches(); count.text = "" } else web.findAllAsync(q)
+            }
+        })
+        input.setOnEditorActionListener { _, id, _ ->
+            if (id == EditorInfo.IME_ACTION_SEARCH) { web.findNext(true); true } else false
+        }
+        web.setFindListener { active, total, done ->
+            if (!done) return@setFindListener
+            count.text = if (input.text.isNullOrEmpty()) "" else if (total == 0) "0" else "${active + 1}/$total"
+        }
+    }
+
+    private fun openFind(query: String? = null) {
+        findViewById<View>(R.id.findBar).visibility = View.VISIBLE
+        val input = findViewById<EditText>(R.id.findInput)
+        if (query != null) input.setText(query)
+        input.requestFocus()
+        (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).showSoftInput(input, 0)
+    }
+
+    private fun closeFind() {
+        val input = findViewById<EditText>(R.id.findInput)
+        (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).hideSoftInputFromWindow(input.windowToken, 0)
+        input.setText("")
+        web.clearMatches()
+        findViewById<View>(R.id.findBar).visibility = View.GONE
     }
 
     // ---- Contents drawer ----
@@ -226,6 +274,7 @@ class ReaderActivity : AppCompatActivity() {
                 web.postDelayed({ openContents() }, 600)
             }, 800)
         }
+        intent.getStringExtra("rh.find")?.let { q -> web.postDelayed({ openFind(q) }, 1000) }
         if (intent.getBooleanExtra("rh.listen", false)) web.postDelayed({ listen.toggle() }, 1200)
         if (intent.getBooleanExtra("rh.tapLink", false)) {
             // Scroll to the first in-text article link, mark it, and click it as a reader would.

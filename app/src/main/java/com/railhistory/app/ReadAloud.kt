@@ -39,6 +39,7 @@ class ReadAloud(
     private var ready = false
     private var paras: List<String> = emptyList()
     private var index = 0
+    private var chunkStarts: List<Int> = emptyList()
     private var playing = false
     private val prefs = ctx.getSharedPreferences("readaloud", Context.MODE_PRIVATE)
     private val speeds = floatArrayOf(0.8f, 1f, 1.2f, 1.5f, 1.8f)
@@ -80,7 +81,7 @@ class ReadAloud(
     fun close() {
         stopSpeaking(); playing = false
         bar.visibility = View.GONE
-        web.evaluateJavascript("(function(){var e=document.querySelector('.rh-speaking');if(e)e.classList.remove('rh-speaking');})()", null)
+        web.evaluateJavascript("(function(){var e=document.querySelector('.rh-speaking');if(e)e.classList.remove('rh-speaking');if(window.CSS&&CSS.highlights)CSS.highlights.clear();})()", null)
     }
 
     fun shutdown() { tts?.stop(); tts?.shutdown(); tts = null }
@@ -89,6 +90,14 @@ class ReadAloud(
         val t = tts ?: return
         t.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
             override fun onStart(id: String) {}
+            // Word-level progress (API 26+; only engines that report it, e.g. Google's, will drive this).
+            override fun onRangeStart(id: String, start: Int, end: Int, frame: Int) {
+                val parts = id.removePrefix("p").substringBefore("_last").split("_")
+                val n = parts.getOrNull(0)?.toIntOrNull() ?: return
+                val k = parts.getOrNull(1)?.toIntOrNull() ?: return
+                val base = chunkStarts.getOrNull(k) ?: return
+                runOnUi(Runnable { if (playing && n == index) markWord(n, base + start, base + end) })
+            }
             override fun onDone(id: String) {
                 val n = id.removePrefix("p").substringBefore("_").toIntOrNull() ?: return
                 // Long paragraphs are queued as several chunks; only the last one advances.
@@ -130,7 +139,7 @@ class ReadAloud(
               if(t.length<2)continue;
               e.setAttribute('data-rh-tts',n++);out.push(t);}
             if(!document.getElementById('rh-tts-style')){var s=document.createElement('style');s.id='rh-tts-style';
-              s.textContent='.rh-speaking{background:rgba(201,150,60,.28);box-shadow:-6px 0 0 rgba(201,150,60,.28),6px 0 0 rgba(201,150,60,.28);border-radius:3px}';
+              s.textContent='.rh-speaking{background:rgba(201,150,60,.28);box-shadow:-6px 0 0 rgba(201,150,60,.28),6px 0 0 rgba(201,150,60,.28);border-radius:3px}::highlight(rh-word){background-color:#e0902a;color:#000}';
               document.head.appendChild(s);}
             return JSON.stringify(out);})()"""
         web.evaluateJavascript(js) { res ->
@@ -167,6 +176,8 @@ class ReadAloud(
         highlight()
         Log.i("RHListen", "speak #$index: ${paras[index].take(50)}")
         val chunks = split(paras[index])
+        var pos = 0
+        chunkStarts = chunks.map { c -> val i = paras[index].indexOf(c, pos).coerceAtLeast(pos); pos = i + c.length; i }
         t.stop()
         chunks.forEachIndexed { k, c ->
             val id = "p${index}_${k}" + if (k == chunks.size - 1) "_last" else ""
@@ -186,10 +197,25 @@ class ReadAloud(
         return out
     }
 
+    // Highlights the spoken word (offsets into the normalised paragraph text) using the CSS Custom Highlight API.
+    private fun markWord(n: Int, s: Int, e: Int) {
+        web.evaluateJavascript(
+            """(function(n,s,e){var el=document.querySelector('[data-rh-tts="'+n+'"]');if(!el||!window.CSS||!CSS.highlights)return;
+            var skip='sup,.infobox,.toc,figure,table,svg,.ambox,.ib-cap,.legend,.backrefs,script,style';
+            var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),m=[],prev=true,t;
+            while(t=w.nextNode()){var p=t.parentElement;if(p&&p.closest(skip))continue;var d=t.data;
+              for(var i=0;i<d.length;i++){if(/\s/.test(d[i])){if(!prev){m.push([t,i]);prev=true;}}else{m.push([t,i]);prev=false;}}}
+            if(s>=m.length)return;e=Math.min(e,m.length);if(e<=s)return;
+            var r=document.createRange();r.setStart(m[s][0],m[s][1]);r.setEnd(m[e-1][0],m[e-1][1]+1);
+            CSS.highlights.set('rh-word',new Highlight(r));
+            var b=r.getBoundingClientRect();if(b.top<90||b.bottom>innerHeight-90)window.scrollBy({top:b.top-innerHeight/2,behavior:'smooth'});
+            })($n,$s,$e)""", null)
+    }
+
     private fun highlight() {
         status.text = "Paragraph ${index + 1} of ${paras.size}"
         web.evaluateJavascript(
-            "(function(){var o=document.querySelector('.rh-speaking');if(o)o.classList.remove('rh-speaking');" +
+            "(function(){var o=document.querySelector('.rh-speaking');if(o)o.classList.remove('rh-speaking');if(window.CSS&&CSS.highlights)CSS.highlights.clear();" +
                 "var e=document.querySelector('[data-rh-tts=\"$index\"]');if(e){e.classList.add('rh-speaking');" +
                 "e.scrollIntoView({block:'center',behavior:'smooth'});}})()", null)
     }
@@ -204,7 +230,7 @@ class ReadAloud(
             val q = when { v.quality >= Voice.QUALITY_VERY_HIGH -> "very high"; v.quality >= Voice.QUALITY_HIGH -> "high"; else -> "normal" }
             "${v.name}  ·  ${v.locale.displayCountry.ifEmpty { v.locale.language }}, $q, " + if (v.isNetworkConnectionRequired) "needs internet" else "offline"
         }.toTypedArray()
-        AlertDialog.Builder(ctx).setTitle("Voice")
+        AlertDialog.Builder(ctx).setTitle("Voice (best offline first)")
             .setSingleChoiceItems(labels, vs.indexOfFirst { it.name == cur }) { d, i ->
                 runCatching { t.voice = vs[i] }
                 prefs.edit().putString("voice", vs[i].name).apply()

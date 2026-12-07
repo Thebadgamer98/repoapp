@@ -42,6 +42,7 @@ for mode in light dark; do
   start --es rh.open plymouth-railways --ez rh.contents true; shot "$mode-22-contents" 7
   start --es rh.open tacoma-rail;                            shot "$mode-23-reader" 6
   start --es rh.open tacoma-rail --ez rh.listen true;        shot "$mode-24-read-aloud" 9
+  start --es rh.open tacoma-rail --es rh.find railroad;      shot "$mode-25-find" 8
   adb shell input swipe 540 1700 540 900 600; sleep 20      # a little reading time for the log
   places;                                                    shot "$mode-10-places-map" 6
   places --es focus waverley-route;                          shot "$mode-11-places-focus" 6
