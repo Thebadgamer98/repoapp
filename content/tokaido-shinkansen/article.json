@@ -1,0 +1,196 @@
+{
+ "id": "tokaido-shinkansen",
+ "title": "Tōkaidō Shinkansen",
+ "shortDesc": "Japan's first high-speed line and JNR's debts, 1958–87",
+ "kicker": "Railway History · Japan",
+ "blurb": "The 515-km line from Tokyo to Osaka that opened in 1964 at nearly twice its approved budget and became the model for high-speed rail, within the national railway's slide into debt.",
+ "region": "Japan",
+ "era": "1958–1987",
+ "kind": "High-speed railway",
+ "tags": [
+  "japan",
+  "shinkansen",
+  "jnr",
+  "high-speed",
+  "tokyo",
+  "osaka",
+  "world-bank"
+ ],
+ "categories": [
+  "High-speed railway lines in Japan",
+  "Railway lines opened in 1964",
+  "Standard gauge railways in Japan",
+  "Japanese National Railways"
+ ],
+ "coords": {
+  "lat": 35.1,
+  "lon": 137.6
+ },
+ "places": [
+  {
+   "name": "Tōkyō Station",
+   "lat": 35.6812,
+   "lon": 139.7671,
+   "section": "network"
+  },
+  {
+   "name": "Shin-Yokohama",
+   "lat": 35.5075,
+   "lon": 139.6176,
+   "section": "case-study-shin-yokohama-and-k-hoku-ward"
+  },
+  {
+   "name": "New Tanna Tunnel",
+   "lat": 35.1036,
+   "lon": 139.0077,
+   "section": "network"
+  },
+  {
+   "name": "Nagoya",
+   "lat": 35.1709,
+   "lon": 136.8815,
+   "section": "network"
+  },
+  {
+   "name": "Gifu-Hashima",
+   "lat": 35.3156,
+   "lon": 136.6856,
+   "section": "network"
+  },
+  {
+   "name": "Kyōto",
+   "lat": 34.9858,
+   "lon": 135.7588,
+   "section": "network"
+  },
+  {
+   "name": "Shin-Ōsaka",
+   "lat": 34.7335,
+   "lon": 135.5003,
+   "section": "network"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The Tōkaidō Shinkansen as opened on 1 October 1964, from Tōkyō to Shin-Ōsaka. The map is schematic and stretched north to south.",
+  "alt": "Schematic map of central Honshu with a red line from Tōkyō through Shin-Yokohama, Shizuoka, Nagoya and Kyōto to Shin-Ōsaka."
+ },
+ "related": [
+  "gotthardbahn",
+  "central-pacific"
+ ],
+ "see_also": [
+  {
+   "id": "gotthardbahn",
+   "title": "Gotthard Railway",
+   "note": "another line whose cost rose far above its estimate"
+  },
+  {
+   "id": "central-pacific",
+   "title": "Central Pacific Railroad",
+   "note": "a pioneering line built with public help"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "About the figures",
+   "html": "This article is built from a research dossier. Money is in nominal yen. The dossier found only benchmark years for ridership and for Japanese National Railways (JNR) finances, and JNR figures are system-wide, not for the Shinkansen alone."
+  }
+ ],
+ "infobox": {
+  "title": "Tōkaidō Shinkansen",
+  "sub": "Japanese National Railways",
+  "rows": [
+   [
+    "Opened",
+    "1 October 1964 {{R}}"
+   ],
+   [
+    "Length",
+    "515.4 km built; 552.6 km tariff distance {{R}}"
+   ],
+   [
+    "Gauge and power",
+    "1,435 mm; 25 kV 60 Hz AC {{R}}"
+   ],
+   [
+    "Stations at opening",
+    "12 (Mishima added 1969) {{R}}"
+   ],
+   [
+    "Approved budget",
+    "¥194.8 billion, 1958 {{S}}"
+   ],
+   [
+    "Final cost",
+    "about ¥380 billion {{S}}"
+   ],
+   [
+    "World Bank loan",
+    "US$80 million, 1961 {{R}}"
+   ],
+   [
+    "Tunnels",
+    "66, about 68–69 km {{S}}"
+   ],
+   [
+    "Operator since 1987",
+    "JR Central {{R}}"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "1949-06-01",
+   "text": "Japanese National Railways is established as a public corporation."
+  },
+  {
+   "date": "1958-12-01",
+   "text": "The Diet approves the New Tōkaidō Line and an initial ¥194.8 billion budget."
+  },
+  {
+   "date": "1959-04-20",
+   "text": "Groundbreaking at the Atami portal of the New Tanna Tunnel."
+  },
+  {
+   "date": "1961-05-02",
+   "text": "The World Bank signs an US$80 million loan with JNR."
+  },
+  {
+   "date": "1963-03-30",
+   "text": "A prototype train reaches 256 km/h on the Kamonomiya test section."
+  },
+  {
+   "date": "1964-10-01",
+   "text": "The Tōkaidō Shinkansen opens between Tokyo and Shin-Osaka."
+  },
+  {
+   "date": "1965-11-01",
+   "text": "The Hikari journey is cut from four hours to 3 hours 10 minutes."
+  },
+  {
+   "date": "1969-04-25",
+   "text": "Mishima station opens."
+  },
+  {
+   "date": "1972-03-15",
+   "text": "The Sanyō Shinkansen opens as far as Okayama."
+  },
+  {
+   "date": "1976-11-01",
+   "text": "JNR shelves ¥2.54 trillion of debt and fares rise about 50%."
+  },
+  {
+   "date": "1987-04-01",
+   "text": "JNR is divided; JR Central takes over the Tōkaidō Shinkansen."
+  }
+ ],
+ "facts": [
+  "the Tōkaidō Shinkansen opened on 1 October 1964, nine days before the Tokyo Olympics?",
+  "the line cost about ¥380 billion, 95.1% more than the ¥194.8 billion the Diet approved?",
+  "a World Bank loan of US$80 million for the line, signed in 1961, was fully repaid in 1982?",
+  "the first Hikari trains took four hours between Tokyo and Shin-Osaka, cut to 3 hours 10 minutes in November 1965?",
+  "Japan's national railway recorded its first net loss in 1964, the year the Shinkansen opened?"
+ ],
+ "footer": "Converted from a research dossier, Dec 2026. Figures are tagged reported, derived, secondary or estimated; source numbers match the dossier."
+}

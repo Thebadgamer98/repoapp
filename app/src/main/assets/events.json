@@ -150,9 +150,24 @@
 "article": "panama-railroad"
 },
 {
+"date": "1849-08-01",
+"text": "The Great Indian Peninsula Railway Company is incorporated by Act of Parliament.",
+"article": "great-indian-peninsula"
+},
+{
+"date": "1849-08-17",
+"text": "The East India Company signs the 5% guarantee contract with the GIPR.",
+"article": "great-indian-peninsula"
+},
+{
 "date": "1850-04-15",
 "text": "New Granada ratifies a 49-year concession with a grant of 250,000 acres.",
 "article": "panama-railroad"
+},
+{
+"date": "1850-07-04",
+"text": "Lord Dalhousie's Minute sets 5 ft 6 in as India's standard gauge.",
+"article": "great-indian-peninsula"
 },
 {
 "date": "1851-10-01",
@@ -168,6 +183,11 @@
 "date": "1852-10-10",
 "text": "Company president John Lloyd Stephens dies in New York.",
 "article": "panama-railroad"
+},
+{
+"date": "1853-04-16",
+"text": "India's first passenger train runs from Bombay to Thane.",
+"article": "great-indian-peninsula"
 },
 {
 "date": "1855-01-27",
@@ -220,6 +240,11 @@
 "article": "sf-sj-railroad"
 },
 {
+"date": "1861-01-01",
+"text": "The line opens from Kalyan to Kasara at the foot of the Thal Ghat.",
+"article": "great-indian-peninsula"
+},
+{
 "date": "1861-05-18",
 "text": "The Stainmore line across the Pennines to Tebay opens under S&DR working.",
 "article": "stockton-darlington"
@@ -263,6 +288,11 @@
 "date": "1863-01-10",
 "text": "The real Metropolitan Railway opens, the inspiration for the Undercity Underground.",
 "article": "tirisfal-glades"
+},
+{
+"date": "1863-04-01",
+"text": "The Bhor Ghat incline opens to traffic.",
+"article": "great-indian-peninsula"
 },
 {
 "date": "1863-07-01",
@@ -323,6 +353,11 @@
 "date": "1864-07-02",
 "text": "Congress doubles the land grants in the Pacific Railway Act of 1864.",
 "article": "central-pacific"
+},
+{
+"date": "1865-01-01",
+"text": "The Thal Ghat incline opens.",
+"article": "great-indian-peninsula"
 },
 {
 "date": "1865-01-30",
@@ -398,6 +433,16 @@
 "date": "1869-10-15",
 "text": "Switzerland and Italy sign the Gotthard State Treaty in Bern.",
 "article": "gotthardbahn"
+},
+{
+"date": "1870-03-07",
+"text": "The line reaches Jubbulpore, completing the first Bombay–Calcutta rail link.",
+"article": "great-indian-peninsula"
+},
+{
+"date": "1871-05-01",
+"text": "The line reaches Raichur, linking Bombay with Madras.",
+"article": "great-indian-peninsula"
 },
 {
 "date": "1871-07-20",
@@ -560,6 +605,21 @@
 "article": "san-jose-streetcars"
 },
 {
+"date": "1896-01-24",
+"text": "The first 350 Indian labourers land at Mombasa.",
+"article": "uganda-railway"
+},
+{
+"date": "1896-05-30",
+"text": "The first rail is laid at Kilindini, Mombasa.",
+"article": "uganda-railway"
+},
+{
+"date": "1896-08-14",
+"text": "The Uganda Railway Act receives Royal Assent with £3,000,000 authorised.",
+"article": "uganda-railway"
+},
+{
 "date": "1897-07-04",
 "text": "Passenger service opens between Mason City and Clear Lake.",
 "article": "iowa-traction"
@@ -568,6 +628,11 @@
 "date": "1897-09-06",
 "text": "The Crow's Nest Pass Agreement is signed.",
 "article": "canadian-pacific"
+},
+{
+"date": "1897-12-15",
+"text": "Changamwe, the first mainland station, opens.",
+"article": "uganda-railway"
 },
 {
 "date": "1898-04-03",
@@ -580,9 +645,34 @@
 "article": "astoria-oregon"
 },
 {
+"date": "1898-12-09",
+"text": "Lieutenant-Colonel Patterson shoots the first of the Tsavo man-eating lions.",
+"article": "uganda-railway"
+},
+{
+"date": "1899-05-30",
+"text": "The railhead reaches Nairobi.",
+"article": "uganda-railway"
+},
+{
+"date": "1899-08-18",
+"text": "The government serves notice to buy the GIPR.",
+"article": "great-indian-peninsula"
+},
+{
 "date": "1900-03-26",
 "text": "Freight begins on the Rother Valley line.",
 "article": "light-railways-england"
+},
+{
+"date": "1900-06-25",
+"text": "A second Act lifts the grant to £4,930,000.",
+"article": "uganda-railway"
+},
+{
+"date": "1900-06-30",
+"text": "The state buys the GIPR for £34,859,217 17s. 6d.",
+"article": "great-indian-peninsula"
 },
 {
 "date": "1900-10-08",
@@ -595,6 +685,11 @@
 "article": "cuban-railroads"
 },
 {
+"date": "1901-12-20",
+"text": "The last key is driven at Port Florence (Kisumu) on Lake Victoria.",
+"article": "uganda-railway"
+},
+{
 "date": "1902-06-13",
 "text": "The San Francisco, Oakland and San Jose Railway is incorporated.",
 "article": "key-system"
@@ -603,6 +698,11 @@
 "date": "1902-07-03",
 "text": "The Richmond refinery starts operating at 10,000 barrels a day.",
 "article": "bay-area-freight"
+},
+{
+"date": "1902-12-18",
+"text": "A third Act raises the ceiling to £5,550,000.",
+"article": "uganda-railway"
 },
 {
 "date": "1903-06-20",
@@ -618,6 +718,11 @@
 "date": "1903-08-21",
 "text": "The Northwestern Pacific starts third-rail electric trains out of Sausalito.",
 "article": "bay-area-peak"
+},
+{
+"date": "1903-10-01",
+"text": "The line passes to the East Africa Protectorate administration.",
+"article": "uganda-railway"
 },
 {
 "date": "1903-10-26",
@@ -715,6 +820,11 @@
 "article": "humboldt-bay-rails"
 },
 {
+"date": "1912-01-01",
+"text": "The Busoga Railway opens in Uganda.",
+"article": "uganda-railway"
+},
+{
 "date": "1912-03-21",
 "text": "San Francisco-Oakland Terminal Railways is incorporated.",
 "article": "key-system"
@@ -753,6 +863,11 @@
 "date": "1925-09-30",
 "text": "Two Rock branch loses its passenger trains.",
 "article": "petaluma-santa-rosa"
+},
+{
+"date": "1925-11-01",
+"text": "The last Treasury annuity payment clears the construction debt.",
+"article": "uganda-railway"
 },
 {
 "date": "1927-08-08",
@@ -880,6 +995,11 @@
 "article": "key-system"
 },
 {
+"date": "1949-06-01",
+"text": "Japanese National Railways is established as a public corporation.",
+"article": "tokaido-shinkansen"
+},
+{
 "date": "1953-09-19",
 "text": "Passenger service ends on the Burry Port & Gwendraeth Valley line.",
 "article": "british-ra-matrix"
@@ -905,6 +1025,16 @@
 "article": "key-system"
 },
 {
+"date": "1958-12-01",
+"text": "The Diet approves the New Tōkaidō Line and an initial ¥194.8 billion budget.",
+"article": "tokaido-shinkansen"
+},
+{
+"date": "1959-04-20",
+"text": "Groundbreaking at the Atami portal of the New Tanna Tunnel.",
+"article": "tokaido-shinkansen"
+},
+{
 "date": "1960-10-01",
 "text": "AC Transit takes over from Key System Transit Lines.",
 "article": "key-system"
@@ -913,6 +1043,11 @@
 "date": "1961-01-06",
 "text": "First Class 37 passenger turn, D6700 on the Fenman.",
 "article": "british-ra-matrix"
+},
+{
+"date": "1961-05-02",
+"text": "The World Bank signs an US$80 million loan with JNR.",
+"article": "tokaido-shinkansen"
 },
 {
 "date": "1961-09-09",
@@ -935,9 +1070,24 @@
 "article": "bart"
 },
 {
+"date": "1963-03-30",
+"text": "A prototype train reaches 256 km/h on the Kamonomiya test section.",
+"article": "tokaido-shinkansen"
+},
+{
 "date": "1964-06-19",
 "text": "President Johnson presides at BART's groundbreaking in Concord.",
 "article": "bart"
+},
+{
+"date": "1964-10-01",
+"text": "The Tōkaidō Shinkansen opens between Tokyo and Shin-Osaka.",
+"article": "tokaido-shinkansen"
+},
+{
+"date": "1965-11-01",
+"text": "The Hikari journey is cut from four hours to 3 hours 10 minutes.",
+"article": "tokaido-shinkansen"
 },
 {
 "date": "1966-05-23",
@@ -980,9 +1130,19 @@
 "article": "bart"
 },
 {
+"date": "1969-04-25",
+"text": "Mishima station opens.",
+"article": "tokaido-shinkansen"
+},
+{
 "date": "1971-04-30",
 "text": "The last regular Budd rail diesel car runs Willits–Eureka.",
 "article": "humboldt-bay-rails"
+},
+{
+"date": "1972-03-15",
+"text": "The Sanyō Shinkansen opens as far as Okayama.",
+"article": "tokaido-shinkansen"
 },
 {
 "date": "1972-09-11",
@@ -1020,9 +1180,19 @@
 "article": "bart"
 },
 {
+"date": "1976-11-01",
+"text": "JNR shelves ¥2.54 trillion of debt and fares rise about 50%.",
+"article": "tokaido-shinkansen"
+},
+{
 "date": "1985-10-01",
 "text": "Becomes a tariffed common carrier with Interstate Commerce Commission rates.",
 "article": "tacoma-rail"
+},
+{
+"date": "1987-04-01",
+"text": "JNR is divided; JR Central takes over the Tōkaidō Shinkansen.",
+"article": "tokaido-shinkansen"
 },
 {
 "date": "1987-04-13",

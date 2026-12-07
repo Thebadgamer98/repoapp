@@ -1,0 +1,194 @@
+{
+ "id": "uganda-railway",
+ "title": "Uganda Railway",
+ "shortDesc": "Mombasa to Lake Victoria, built 1896–1901",
+ "kicker": "Railway History · East Africa",
+ "blurb": "The 584-mile British state railway from Mombasa to Kisumu, built with about 32,000 Indian labourers at a cost of £5.5 million, and the cause of Nairobi's founding.",
+ "region": "East Africa",
+ "era": "1896–1926",
+ "kind": "Main line railway",
+ "tags": [
+  "kenya",
+  "uganda",
+  "mombasa",
+  "nairobi",
+  "kisumu",
+  "indian-labour",
+  "british-empire"
+ ],
+ "categories": [
+  "Railway lines opened in 1901",
+  "Metre gauge railways in Kenya",
+  "Rail transport in Kenya",
+  "History of Kenya"
+ ],
+ "coords": {
+  "lat": -1.29,
+  "lon": 36.82
+ },
+ "places": [
+  {
+   "name": "Mombasa and Kilindini",
+   "lat": -4.05,
+   "lon": 39.6667,
+   "section": "network"
+  },
+  {
+   "name": "Tsavo River bridge",
+   "lat": -2.9833,
+   "lon": 38.4667,
+   "section": "case-study-the-tsavo-lions-and-the-labour-force"
+  },
+  {
+   "name": "Nairobi",
+   "lat": -1.2921,
+   "lon": 36.8219,
+   "section": "case-study-nairobi-1899-to-1914"
+  },
+  {
+   "name": "Mau Summit",
+   "lat": -0.1667,
+   "lon": 35.6833,
+   "section": "network"
+  },
+  {
+   "name": "Nakuru",
+   "lat": -0.2833,
+   "lon": 36.0667,
+   "section": "network"
+  },
+  {
+   "name": "Kisumu (Port Florence)",
+   "lat": -0.1,
+   "lon": 34.75,
+   "section": "history"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The Uganda Railway as built from 1896 to 1901: Mombasa to Nairobi by 1899, then up the Kikuyu and Mau escarpments to Port Florence (Kisumu) on Lake Victoria. Positions are approximate.",
+  "alt": "Schematic map of Kenya with a black line from Mombasa on the coast to Nairobi, then a red line climbing to Nakuru and ending at Kisumu on Lake Victoria."
+ },
+ "related": [
+  "gotthardbahn",
+  "great-indian-peninsula"
+ ],
+ "see_also": [
+  {
+   "id": "great-indian-peninsula",
+   "title": "Great Indian Peninsula Railway",
+   "note": "the Indian railway whose labour and metre-gauge stock served East Africa"
+  },
+  {
+   "id": "canadian-pacific",
+   "title": "Canadian Pacific Railway (1881–1890s)",
+   "note": "another imperial railway built to hold a territory"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "About the figures",
+   "html": "This article is built from a research dossier. Money is in nominal pounds sterling; the railway's own accounts were kept in rupees at 15 to the pound. Annual traffic figures were found only for a few years, and station dates and distances in the middle of the line are secondary."
+  }
+ ],
+ "infobox": {
+  "title": "Uganda Railway",
+  "sub": "later Kenya and Uganda Railway",
+  "rows": [
+   [
+    "Act",
+    "14 August 1896 {{R}}"
+   ],
+   [
+    "Route",
+    "Mombasa to Port Florence (Kisumu), 584 miles {{R}}"
+   ],
+   [
+    "Gauge",
+    "Metre (1,000 mm) {{R}}"
+   ],
+   [
+    "Railhead at Lake Victoria",
+    "19–20 December 1901 {{R}}"
+   ],
+   [
+    "Final cost",
+    "£5,502,592 {{R}}"
+   ],
+   [
+    "Indian labourers",
+    "31,983 imported; 2,493 died {{R}}"
+   ],
+   [
+    "Highest point",
+    "Mau Summit, 8,322 ft {{R}}"
+   ],
+   [
+    "Debt cleared",
+    "November 1925; £7,909,295 paid in all {{R}}"
+   ],
+   [
+    "Owner",
+    "British Treasury; Protectorate from 1 Oct 1903 {{R}}"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "1896-01-24",
+   "text": "The first 350 Indian labourers land at Mombasa."
+  },
+  {
+   "date": "1896-05-30",
+   "text": "The first rail is laid at Kilindini, Mombasa."
+  },
+  {
+   "date": "1896-08-14",
+   "text": "The Uganda Railway Act receives Royal Assent with £3,000,000 authorised."
+  },
+  {
+   "date": "1897-12-15",
+   "text": "Changamwe, the first mainland station, opens."
+  },
+  {
+   "date": "1898-12-09",
+   "text": "Lieutenant-Colonel Patterson shoots the first of the Tsavo man-eating lions."
+  },
+  {
+   "date": "1899-05-30",
+   "text": "The railhead reaches Nairobi."
+  },
+  {
+   "date": "1900-06-25",
+   "text": "A second Act lifts the grant to £4,930,000."
+  },
+  {
+   "date": "1901-12-20",
+   "text": "The last key is driven at Port Florence (Kisumu) on Lake Victoria."
+  },
+  {
+   "date": "1902-12-18",
+   "text": "A third Act raises the ceiling to £5,550,000."
+  },
+  {
+   "date": "1903-10-01",
+   "text": "The line passes to the East Africa Protectorate administration."
+  },
+  {
+   "date": "1912-01-01",
+   "text": "The Busoga Railway opens in Uganda."
+  },
+  {
+   "date": "1925-11-01",
+   "text": "The last Treasury annuity payment clears the construction debt."
+  }
+ ],
+ "facts": [
+  "the Uganda Railway cost £5,502,592, 83.4% over the £3,000,000 first authorised in 1896?",
+  "31,983 Indian labourers were brought to build the Uganda Railway, and 2,493 of them died?",
+  "Nairobi was an empty grazing swamp before the railway made it a depot in 1899?",
+  "Mau Summit, at 8,322 ft, was the highest point on the British Empire's railways when the line opened?",
+  "27 steel viaducts on the Mau descent were made in the United States because of British engineering strikes?"
+ ],
+ "footer": "Converted from a research dossier, Dec 2026. Figures are tagged reported, derived, secondary or estimated; source numbers match the dossier."
+}
