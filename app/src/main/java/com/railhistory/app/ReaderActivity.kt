@@ -69,12 +69,12 @@ class ReaderActivity : AppCompatActivity() {
         tocList = findViewById(R.id.tocList)
         drawer.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)  // unlocked once sections are known
         findViewById<TextView>(R.id.btnContents).setOnClickListener { openContents() }
-        setupFind()
         drawer.addDrawerListener(object : DrawerLayout.SimpleDrawerListener() {
             override fun onDrawerOpened(drawerView: View) { highlightCurrent() }
         })
 
         web = findViewById(R.id.web)
+        setupFind()
         val s = web.settings
         s.javaScriptEnabled = true
         s.domStorageEnabled = true
