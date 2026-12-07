@@ -1,48 +1,58 @@
 package com.railhistory.app
 
-import com.sun.net.httpserver.HttpServer
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
 import java.io.File
-import java.net.InetSocketAddress
+import java.net.InetAddress
+import java.net.ServerSocket
+import java.net.Socket
 import java.nio.file.Files
 import java.util.Random
 
 class KokoroDownloaderTest {
-    private lateinit var server: HttpServer
     private lateinit var dir: File
     private val data = ByteArray(3_000_000).also { Random(7).nextBytes(it) }
     private val sha = KokoroDownloader.sha256(data.inputStream())
-    private var hits = 0
-    private var rangeSeen: String? = null
-    private var corrupt = false
+    @Volatile private var hits = 0
+    @Volatile private var rangeSeen: String? = null
+    @Volatile private var corrupt = false
 
-    private fun url(path: String) = "http://127.0.0.1:${server.address.port}$path"
     private fun pack(url: String = url("/f.bin")) = listOf(PackFile("f.bin", url, sha, data.size.toLong()))
+
+    // A tiny HTTP server on a plain ServerSocket (Android's unit-test classpath has no com.sun.net.httpserver).
+    private lateinit var ss: ServerSocket
+    private val port get() = ss.localPort
+    private fun url(path: String) = "http://127.0.0.1:$port$path"
 
     @Before fun up() {
         dir = Files.createTempDirectory("kokoro").toFile()
-        server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
-        server.createContext("/f.bin") { ex ->
-            hits++
-            val range = ex.requestHeaders.getFirst("Range"); rangeSeen = range
-            val body = if (corrupt) data.copyOf().also { it[10] = (it[10] + 1).toByte() } else data
-            if (range != null) {
-                val from = range.removePrefix("bytes=").removeSuffix("-").toInt()
-                ex.sendResponseHeaders(206, (body.size - from).toLong())
-                ex.responseBody.use { it.write(body, from, body.size - from) }
-            } else {
-                ex.sendResponseHeaders(200, body.size.toLong())
-                ex.responseBody.use { it.write(body) }
+        ss = ServerSocket(0, 50, InetAddress.getByName("127.0.0.1"))
+        Thread {
+            while (!ss.isClosed) {
+                val c = try { ss.accept() } catch (e: Exception) { break }
+                Thread { try { serve(c) } catch (_: Exception) {} finally { c.close() } }.start()
             }
-        }
-        server.createContext("/redir") { ex -> ex.responseHeaders.add("Location", "/f.bin"); ex.sendResponseHeaders(302, -1); ex.close() }
-        server.start()
+        }.start()
     }
 
-    @After fun down() { server.stop(0); dir.deleteRecursively() }
+    private fun serve(c: Socket) {
+        val rd = c.getInputStream().bufferedReader(Charsets.ISO_8859_1)
+        val line = rd.readLine() ?: return
+        var range: String? = null
+        while (true) { val h = rd.readLine() ?: break; if (h.isEmpty()) break; if (h.startsWith("Range:", true)) range = h.substringAfter(":").trim() }
+        val out = c.getOutputStream()
+        if (line.contains("/redir")) { out.write("HTTP/1.1 302 Found\r\nLocation: /f.bin\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray()); out.flush(); return }
+        hits++; rangeSeen = range
+        val body = if (corrupt) data.copyOf().also { it[10] = (it[10] + 1).toByte() } else data
+        val from = range?.removePrefix("bytes=")?.removeSuffix("-")?.toInt() ?: 0
+        val status = if (range != null) "206 Partial Content" else "200 OK"
+        out.write("HTTP/1.1 $status\r\nContent-Length: ${body.size - from}\r\nConnection: close\r\n\r\n".toByteArray())
+        out.write(body, from, body.size - from); out.flush()
+    }
+
+    @After fun down() { ss.close(); dir.deleteRecursively() }
 
     @Test fun downloadsVerifiesAndSkipsWhenPresent() {
         val d = KokoroDownloader(dir, pack())
