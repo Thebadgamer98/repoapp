@@ -65,5 +65,13 @@ start --ez rh.logVisits true; sleep 3
 adb logcat -d -s RHVisits:I > "$OUT/visits.txt"
 cat "$OUT/visits.txt"
 adb logcat -d -s RHListen:I > "$OUT/listen.txt"; cat "$OUT/listen.txt"
+
+# Kokoro neural voice smoke test: real download (needs network), checksum verify, skip on re-run,
+# load, one synthesis. Emulator speed says little about phone speed. Logged under RHKokoro.
+adb shell svc data enable || true; adb shell svc wifi enable || true; sleep 8
+adb logcat -c
+start --ez rh.kokoroSmoke true
+for _ in $(seq 1 60); do sleep 5; adb logcat -d -s RHKokoro:I RHKokoro:E | grep -qE "synth |smoke failed|download result=(Failed|Cancelled)" && break; done
+adb logcat -d -s RHKokoro:I RHKokoro:E > "$OUT/kokoro.txt"; cat "$OUT/kokoro.txt"
 adb logcat -d '*:E' | grep -iE "railhistory|AndroidRuntime" > "$OUT/errors.txt" || true
 ls -la "$OUT"

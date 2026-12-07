@@ -3,6 +3,8 @@ package com.railhistory.app
 import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
+import android.net.ConnectivityManager
+import java.io.File
 import android.os.Bundle
 import android.util.Log
 import android.provider.Settings
@@ -35,6 +37,12 @@ class ReadAloud(
     private val status: TextView,
     private val runOnUi: (Runnable) -> Unit,
 ) {
+    // Optional on-device neural voice (Kokoro). The pack is downloaded once into filesDir/kokoro, never bundled.
+    private val pack = KokoroDownloader(File(ctx.filesDir, "kokoro"), KokoroPack.files)
+    private var kokoro: KokoroEngine? = null
+    private var kplayer: KokoroPlayer? = null
+    private var kMode = false
+    @Volatile private var downloading = false
     private var tts: TextToSpeech? = null
     private var ready = false
     private var paras: List<String> = emptyList()
@@ -65,6 +73,20 @@ class ReadAloud(
 
     private fun open() {
         bar.visibility = View.VISIBLE
+        if (prefs.getString("engine", "system") == "kokoro") {
+            status.text = "Checking neural voice…"
+            Thread {
+                val ok = pack.isReady()
+                runOnUi(Runnable {
+                    if (ok) startKokoro()
+                    else { prefs.edit().putString("engine", "system").apply(); openSystem() }
+                })
+            }.start()
+        } else openSystem()
+    }
+
+    private fun openSystem() {
+        kMode = false
         status.text = "Preparing voice…"
         if (tts == null) {
             tts = TextToSpeech(ctx) { code ->
@@ -79,12 +101,16 @@ class ReadAloud(
     }
 
     fun close() {
-        stopSpeaking(); playing = false
+        stopSpeaking(); playing = false; updatePlay()
         bar.visibility = View.GONE
         web.evaluateJavascript("(function(){var e=document.querySelector('.rh-speaking');if(e)e.classList.remove('rh-speaking');if(window.CSS&&CSS.highlights)CSS.highlights.clear();})()", null)
     }
 
-    fun shutdown() { tts?.stop(); tts?.shutdown(); tts = null }
+    fun shutdown() {
+        tts?.stop(); tts?.shutdown(); tts = null
+        kplayer?.stop(); kokoro?.let { e -> Thread { e.close() }.start() }; kokoro = null; kplayer = null
+        pack.cancel()
+    }
 
     private fun setup() {
         val t = tts ?: return
@@ -152,7 +178,7 @@ class ReadAloud(
     }
 
     private fun play() {
-        if (!ready || paras.isEmpty()) return
+        if (paras.isEmpty() || (!kMode && !ready)) return
         playing = true; updatePlay(); speakCurrent()
     }
 
@@ -164,13 +190,15 @@ class ReadAloud(
         if (playing) speakCurrent() else highlight()
     }
 
-    private fun restartCurrent() { if (playing) speakCurrent() }
+    // A speed change keeps Kokoro on the same sentence; the system engine restarts the paragraph.
+    private fun restartCurrent() { if (playing) { if (kMode) speakKokoro(kplayer?.takeIf { it.para == index }?.charPos ?: 0) else speakCurrent() } }
 
-    private fun stopSpeaking() { tts?.stop() }
+    private fun stopSpeaking() { tts?.stop(); kplayer?.stop() }
 
     private fun updatePlay() { btnPlay.text = if (playing) "⏸" else "▶" }
 
     private fun speakCurrent() {
+        if (kMode) { speakKokoro(0); return }
         val t = tts ?: return
         if (index >= paras.size) { playing = false; index = paras.size - 1; updatePlay(); status.text = "Finished"; return }
         highlight()
@@ -221,6 +249,138 @@ class ReadAloud(
     }
 
     private fun pickVoice() {
+        if (downloading) { askCancelDownload(); return }
+        val present = pack.looksPresent()
+        val items = arrayOf(
+            (if (!kMode) "✓ " else "") + "Phone voice (system speech engine)",
+            (if (kMode) "✓ " else "") + "Neural voice (Kokoro, runs on this phone)" + if (present) "" else " – one-time ${KokoroPack.totalBytes / 1_000_000} MB download",
+            "Choose a voice…",
+        ) + (if (present) arrayOf("Remove downloaded neural voice") else emptyArray())
+        AlertDialog.Builder(ctx).setTitle("Read-aloud voice").setItems(items) { _, i ->
+            when (i) {
+                0 -> if (kMode) switchEngine(false) else pickSystemVoice()
+                1 -> if (kMode) pickKokoroVoice() else if (present) switchEngine(true) else confirmDownload()
+                2 -> if (kMode) pickKokoroVoice() else pickSystemVoice()
+                3 -> removePack()
+            }
+        }.setNegativeButton("Cancel", null).show()
+    }
+
+    private fun switchEngine(kok: Boolean) {
+        stopSpeaking(); val was = playing; playing = false; updatePlay()
+        prefs.edit().putString("engine", if (kok) "kokoro" else "system").apply()
+        if (kok) startKokoro() else {
+            kMode = false
+            if (tts == null) openSystem() else { status.text = "Phone voice"; if (was) play() }
+        }
+    }
+
+    // ---- Kokoro neural voice ----------------------------------------------------------------
+
+    private fun confirmDownload() {
+        val mb = KokoroPack.totalBytes / 1_000_000
+        val cm = ctx.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val online = cm.activeNetwork != null
+        val metered = cm.isActiveNetworkMetered
+        if (!online) { Toast.makeText(ctx, "No internet connection. Connect and try again.", Toast.LENGTH_LONG).show(); return }
+        AlertDialog.Builder(ctx).setTitle("Download neural voice?")
+            .setMessage("Kokoro is a natural-sounding voice that runs entirely on your phone. It needs a one-time download of about $mb MB, kept in the app's private storage (it is not part of the app itself).\n\n" +
+                (if (metered) "You are on mobile data (or a metered connection), so this will use $mb MB of it." else "You are on an unmetered connection.") +
+                "\n\nIt resumes if interrupted. Keep the app open while it downloads.")
+            .setPositiveButton(if (metered) "Download on mobile data" else "Download") { _, _ -> startDownload() }
+            .setNegativeButton("Not now", null).show()
+    }
+
+    private fun startDownload() {
+        downloading = true
+        val total = KokoroPack.totalBytes
+        var lastPct = -1
+        status.text = "Downloading neural voice… 0%"
+        Thread {
+            val r = pack.download { done, _ ->
+                val pct = (done * 100 / total).toInt()
+                if (pct != lastPct) { lastPct = pct; runOnUi(Runnable { status.text = "Downloading neural voice… $pct% (${done / 1_000_000} of ${total / 1_000_000} MB)" }) }
+            }
+            runOnUi(Runnable {
+                downloading = false
+                when (r) {
+                    is DownloadResult.Ready -> { Toast.makeText(ctx, "Neural voice downloaded and verified", Toast.LENGTH_SHORT).show(); switchEngine(true) }
+                    is DownloadResult.Cancelled -> status.text = "Download paused. Tap the voice button to resume."
+                    is DownloadResult.Failed -> {
+                        status.text = "Neural voice download failed"
+                        AlertDialog.Builder(ctx).setTitle("Download failed").setMessage(r.message)
+                            .setPositiveButton(if (r.canRetry) "Retry" else "OK") { _, _ -> if (r.canRetry) confirmDownload() }
+                            .setNegativeButton("Close", null).show()
+                    }
+                }
+            })
+        }.start()
+    }
+
+    private fun askCancelDownload() {
+        AlertDialog.Builder(ctx).setTitle("Downloading neural voice").setMessage("Pause the download? What is already downloaded is kept and resumed next time.")
+            .setPositiveButton("Pause") { _, _ -> pack.cancel() }.setNegativeButton("Keep downloading", null).show()
+    }
+
+    private fun removePack() {
+        AlertDialog.Builder(ctx).setTitle("Remove neural voice?").setMessage("Frees about ${KokoroPack.totalBytes / 1_000_000} MB. You can download it again later.")
+            .setPositiveButton("Remove") { _, _ ->
+                stopSpeaking(); playing = false; updatePlay()
+                kokoro?.let { e -> Thread { e.close() }.start() }; kokoro = null; kplayer = null
+                pack.remove(); prefs.edit().putString("engine", "system").apply()
+                kMode = false; if (tts == null) openSystem() else status.text = "Phone voice"
+            }.setNegativeButton("Cancel", null).show()
+    }
+
+    private fun startKokoro() {
+        kMode = true
+        status.text = "Loading neural voice…"
+        loadParagraphs {
+            val e = kokoro ?: KokoroEngine(File(ctx.filesDir, "kokoro")).also { kokoro = it }
+            Thread {
+                val err = runCatching { e.load() }.exceptionOrNull()
+                runOnUi(Runnable {
+                    if (err != null) {
+                        Log.e("RHKokoro", "load failed", err)
+                        status.text = "Neural voice failed to load; using phone voice"
+                        prefs.edit().putString("engine", "system").apply(); kokoro = null
+                        kMode = false; if (tts == null) openSystem() else Unit
+                    } else { kplayer = KokoroPlayer(e, runOnUi); play() }
+                })
+            }.start()
+        }
+    }
+
+    private fun kokoroVoice(e: KokoroEngine): String {
+        val saved = prefs.getString("kvoice", "af_heart")!!
+        return if (saved in e.voiceNames) saved else e.voiceNames.firstOrNull() ?: "af_heart"
+    }
+
+    private fun speakKokoro(fromChar: Int) {
+        val e = kokoro ?: return; val pl = kplayer ?: return
+        if (index >= paras.size) { playing = false; updatePlay(); status.text = "Finished"; return }
+        highlight()
+        status.text = "Paragraph ${index + 1} of ${paras.size} · neural voice"
+        pl.start(paras, index, fromChar, kokoroVoice(e), speeds[speedIx],
+            onSentence = { p, s, en ->
+                if (p != index) { index = p; highlight(); status.text = "Paragraph ${index + 1} of ${paras.size} · neural voice" }
+                markWord(p, s, en) // Kokoro gives no word timings, so this marks the whole sentence
+            },
+            onFinished = { playing = false; updatePlay(); status.text = "Finished" },
+            onError = { m -> Log.e("RHKokoro", "playback error: $m"); playing = false; updatePlay(); status.text = "Neural voice error: $m" })
+    }
+
+    private fun pickKokoroVoice() {
+        val e = kokoro ?: run { Toast.makeText(ctx, "Neural voice is still loading", Toast.LENGTH_SHORT).show(); return }
+        val opts = KokoroEngine.featured.filter { it.first in e.voiceNames }
+        val cur = kokoroVoice(e)
+        AlertDialog.Builder(ctx).setTitle("Neural voice")
+            .setSingleChoiceItems(opts.map { it.second }.toTypedArray(), opts.indexOfFirst { it.first == cur }) { d, i ->
+                prefs.edit().putString("kvoice", opts[i].first).apply(); d.dismiss(); restartCurrent()
+            }.setNegativeButton("Cancel", null).show()
+    }
+
+    private fun pickSystemVoice() {
         val t = tts
         if (t == null) { Toast.makeText(ctx, "Start read-aloud first", Toast.LENGTH_SHORT).show(); return }
         val vs = englishVoices()

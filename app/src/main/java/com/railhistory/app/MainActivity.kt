@@ -162,6 +162,7 @@ class MainActivity : AppCompatActivity() {
             Log.i("RHVisits", "seconds this week: ${v.secondsSince(week)}")
             v.recent(20).forEach { Log.i("RHVisits", "${it.openedAt} ${it.article} ${it.seconds}s via=${it.via} detail=${it.detail ?: ""}") }
         }
-        for (k in listOf("rh.open", "rh.sheet", "rh.logVisits", "rh.tab", "rh.seed")) i.removeExtra(k)
+        if (i.getBooleanExtra("rh.kokoroSmoke", false)) KokoroSmoke.run(this)
+        for (k in listOf("rh.open", "rh.sheet", "rh.logVisits", "rh.tab", "rh.seed", "rh.kokoroSmoke")) i.removeExtra(k)
     }
 }
