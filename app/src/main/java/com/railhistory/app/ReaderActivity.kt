@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.graphics.Typeface
+import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.Gravity
@@ -95,7 +96,14 @@ class ReaderActivity : AppCompatActivity() {
         listen = ReadAloud(this, web, findViewById(R.id.listenBar), findViewById(R.id.listenPlay),
             findViewById(R.id.listenPrev), findViewById(R.id.listenNext), findViewById(R.id.listenSpeed),
             findViewById(R.id.listenVoice), findViewById(R.id.listenStatus)) { runOnUiThread(it) }
-        findViewById<TextView>(R.id.btnListen).setOnClickListener { listen.toggle() }
+        listen.articleId = article.id; listen.articleTitle = article.title
+        findViewById<TextView>(R.id.btnListen).setOnClickListener {
+            // Android 13+: the lock-screen / shade media card needs notification permission; playback works without it.
+            if (Build.VERSION.SDK_INT >= 33 && !listen.isOpen &&
+                checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED)
+                requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 77)
+            listen.toggle()
+        }
         findViewById<TextView>(R.id.listenClose).setOnClickListener { listen.close() }
 
         web.webViewClient = object : WebViewClient() {
