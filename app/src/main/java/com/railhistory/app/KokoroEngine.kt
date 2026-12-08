@@ -6,6 +6,7 @@ import ai.onnxruntime.OrtSession
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
+import android.util.Log
 import android.util.JsonReader
 import android.util.JsonToken
 import java.io.File
@@ -45,7 +46,13 @@ class KokoroEngine(private val dir: File) {
         }
         session = e.createSession(File(dir, "kokoro-v1.0.int8.onnx").path, opts)
         env = e
+        // Warm-up: the first run pays one-off allocation/kernel-selection costs; do it here, not on the first paragraph.
+        val t0 = System.currentTimeMillis()
+        runCatching { style(voiceNames.firstOrNull { it == "af_heart" } ?: voiceNames.first()); synth("Hello there.", voiceNames.firstOrNull { it == "af_heart" } ?: voiceNames.first(), 1f) }
+        android.util.Log.i("RHKokoro", "warm-up synth ${System.currentTimeMillis() - t0} ms")
     }
+
+    private val runLock = Any()
 
     // misaki dictionaries: word -> phonemes, or word -> {DEFAULT: phonemes, VERB: ...}. We take DEFAULT.
     private fun readDict(f: File, into: HashMap<String, String>) {
@@ -82,7 +89,9 @@ class KokoroEngine(private val dir: File) {
     }
 
     /** 24 kHz mono 16-bit samples for [text], or null if nothing in it can be spoken. */
-    fun synth(text: String, voice: String, speed: Float): ShortArray? {
+    fun synth(text: String, voice: String, speed: Float): ShortArray? = synchronized(runLock) { synthLocked(text, voice, speed) }
+
+    private fun synthLocked(text: String, voice: String, speed: Float): ShortArray? {
         val s = session ?: return null; val e = env ?: return null
         val ph = g2p?.phonemize(text) ?: return null
         val ids = ph.mapNotNull { KokoroVocab.map[it] }.take(MAX_TOKENS)
@@ -112,14 +121,18 @@ class KokoroEngine(private val dir: File) {
         val featured = listOf(
             "af_heart" to "Heart (US, female)", "af_bella" to "Bella (US, female)", "af_nicole" to "Nicole (US, female)",
             "am_michael" to "Michael (US, male)", "am_fenrir" to "Fenrir (US, male)",
-            "bf_emma" to "Emma (British, female)", "bm_george" to "George (British, male)", "bm_fable" to "Fable (British, male)",
+            "bf_emma" to "Emma (British, female)", "bf_isabella" to "Isabella (British, female)",
+            "bf_alice" to "Alice (British, female)", "bf_lily" to "Lily (British, female)", "bm_george" to "George (British, male)", "bm_fable" to "Fable (British, male)",
         )
     }
 }
 
 /**
- * Speaks a list of paragraphs sentence by sentence. A worker synthesises one sentence ahead of the
- * one being played, so playback is gap-free when the phone is fast enough (and pauses when it isn't).
+ * Speaks a list of paragraphs sentence by sentence. A producer thread synthesises ahead of the
+ * sentence being played (up to [LOOKAHEAD] pieces, across paragraph boundaries), a consumer thread
+ * feeds the AudioTrack. Finished audio is kept in a small cache so pause/resume, prev/next and speed
+ * round trips do not synthesise the same sentence twice. Every path (empty pieces, synthesis errors,
+ * stalled audio) advances the chain; only a failed audio device stops it.
  * Kokoro reports no word timings, so callers get sentence ranges, not words.
  */
 class KokoroPlayer(private val engine: KokoroEngine, private val ui: (Runnable) -> Unit) {
@@ -129,9 +142,27 @@ class KokoroPlayer(private val engine: KokoroEngine, private val ui: (Runnable) 
     private var threads: List<Thread> = emptyList()
     @Volatile private var track: AudioTrack? = null
 
+    private val cache = object : LinkedHashMap<String, ShortArray>(64, 0.75f, true) {
+        override fun removeEldestEntry(e: MutableMap.MutableEntry<String, ShortArray>) = size > CACHE_ITEMS
+    }
+
     /** Current position, so pause/resume and speed changes continue from the same sentence. */
     @Volatile var para = 0; private set
     @Volatile var charPos = 0; private set
+
+    private fun synthCached(text: String, voice: String, speed: Float): ShortArray? {
+        val key = "$voice|$speed|$text"
+        synchronized(cache) { cache[key]?.let { return it } }
+        val t0 = System.currentTimeMillis()
+        val pcm = engine.synth(text, voice, speed)
+        if (pcm != null) {
+            val ms = System.currentTimeMillis() - t0
+            val secs = pcm.size / KokoroEngine.SAMPLE_RATE.toDouble()
+            Log.i("RHKokoro", "synth ${text.length} chars: $ms ms for %.1f s audio (rtf %.2f)".format(secs, ms / 1000.0 / secs.coerceAtLeast(0.001)))
+            synchronized(cache) { cache[key] = pcm }
+        }
+        return pcm
+    }
 
     fun start(
         paras: List<String>, fromPara: Int, fromChar: Int, voice: String, speed: Float,
@@ -139,46 +170,68 @@ class KokoroPlayer(private val engine: KokoroEngine, private val ui: (Runnable) 
     ) {
         stop()
         val my = gen.incrementAndGet()
-        val q = LinkedBlockingQueue<Item>(2)
+        val tStart = System.currentTimeMillis()
+        val q = LinkedBlockingQueue<Item>(LOOKAHEAD)
         val producer = Thread {
             try {
-                var p = fromPara
-                while (p < paras.size && gen.get() == my) {
-                    val ranges = KokoroText.pieces(paras[p]).filter { p != fromPara || it.last >= fromChar }
-                    for ((k, r) in ranges.withIndex()) {
+                // Build the list of pieces first (cheap), so we always know which piece is the very last one.
+                class Piece(val p: Int, val r: IntRange, val endPara: Boolean)
+                val pieces = ArrayList<Piece>()
+                for (p in fromPara until paras.size) {
+                    var rs = KokoroText.pieces(paras[p]).filter { p != fromPara || it.last >= fromChar }
+                    if (rs.isNotEmpty() && pieces.isEmpty()) rs = KokoroText.quickStart(paras[p], rs[0]) + rs.drop(1) // short first chunk = fast first audio
+                    rs.forEachIndexed { k, r -> pieces.add(Piece(p, r, k == rs.lastIndex)) }
+                }
+                if (pieces.isEmpty()) { ui(Runnable { if (gen.get() == my) onFinished() }); return@Thread }
+                for ((n, pc) in pieces.withIndex()) {
+                    if (gen.get() != my) return@Thread
+                    val text = KokoroText.speakable(paras[pc.p].substring(pc.r.first, pc.r.last + 1))
+                    val pcm = try { synthCached(text, voice, speed) } catch (e: Exception) {
                         if (gen.get() != my) return@Thread
-                        val pcm = engine.synth(paras[p].substring(r.first, r.last + 1), voice, speed)
-                        val endPara = k == ranges.lastIndex
-                        val lastItem = endPara && p == paras.size - 1
-                        while (gen.get() == my && !q.offer(Item(p, r, pcm, endPara, lastItem), 200, TimeUnit.MILLISECONDS)) { }
+                        Log.e("RHKokoro", "skipping piece after synth error: ${e.message}"); null // keep going
                     }
-                    p++
+                    val item = Item(pc.p, pc.r, pcm, pc.endPara, n == pieces.lastIndex)
+                    while (gen.get() == my && !q.offer(item, 200, TimeUnit.MILLISECONDS)) { }
                 }
             } catch (e: InterruptedException) {
             } catch (e: Throwable) { if (gen.get() == my) ui(Runnable { onError(e.message ?: e.javaClass.simpleName) }) }
-        }
+        }.apply { priority = Thread.NORM_PRIORITY + 1; name = "kokoro-synth" }
         val consumer = Thread {
             var tr: AudioTrack? = null
             var written = 0L
+            var first = true
             try {
                 val min = AudioTrack.getMinBufferSize(KokoroEngine.SAMPLE_RATE, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT)
-                tr = AudioTrack.Builder()
+                val at = AudioTrack.Builder()
                     .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
                     .setAudioFormat(AudioFormat.Builder().setSampleRate(KokoroEngine.SAMPLE_RATE).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
                     .setBufferSizeInBytes(maxOf(min * 2, KokoroEngine.SAMPLE_RATE / 2 * 2))
                     .setTransferMode(AudioTrack.MODE_STREAM).build()
-                track = tr; tr.play()
+                tr = at; track = at; at.play()
+                // Non-blocking writes: a blocking write() on a stalled/paused track can hang this thread forever.
+                fun feed(buf: ShortArray) {
+                    var off = 0; var stalled = 0
+                    while (off < buf.size && gen.get() == my) {
+                        val n = at.write(buf, off, buf.size - off, AudioTrack.WRITE_NON_BLOCKING)
+                        if (n < 0) throw IllegalStateException("audio write failed ($n)")
+                        if (n == 0) {
+                            Thread.sleep(15); stalled += 15
+                            if (stalled > 8000 && at.playState != AudioTrack.PLAYSTATE_PLAYING) { at.play(); stalled = 0 }
+                        } else { off += n; stalled = 0 }
+                    }
+                    written += buf.size
+                }
                 while (gen.get() == my) {
                     val it = q.poll(200, TimeUnit.MILLISECONDS) ?: continue
                     para = it.para; charPos = it.range.first
+                    if (first) { first = false; Log.i("RHKokoro", "time to first audio ${System.currentTimeMillis() - tStart} ms") }
                     ui(Runnable { if (gen.get() == my) onSentence(it.para, it.range.first, it.range.last + 1) })
-                    it.pcm?.let { pcm -> tr.write(pcm, 0, pcm.size); written += pcm.size } // blocks while the buffer is full
-                    val gap = ShortArray(KokoroEngine.SAMPLE_RATE * (if (it.endOfPara) 320 else 140) / 1000)
-                    tr.write(gap, 0, gap.size); written += gap.size
+                    it.pcm?.let { pcm -> feed(pcm) }
+                    feed(ShortArray(KokoroEngine.SAMPLE_RATE * (if (it.endOfPara) 320 else 140) / 1000))
                     if (it.last) {
                         // let the buffered tail play out before reporting we are done
                         var waited = 0
-                        while (gen.get() == my && tr.playbackHeadPosition < written && waited < 4000) { Thread.sleep(50); waited += 50 }
+                        while (gen.get() == my && at.playbackHeadPosition < written && waited < 4000) { Thread.sleep(50); waited += 50 }
                         if (gen.get() == my) ui(Runnable { onFinished() })
                         break
                     }
@@ -186,15 +239,20 @@ class KokoroPlayer(private val engine: KokoroEngine, private val ui: (Runnable) 
             } catch (e: InterruptedException) {
             } catch (e: Throwable) { if (gen.get() == my) ui(Runnable { onError(e.message ?: e.javaClass.simpleName) }) }
             finally { runCatching { tr?.pause(); tr?.flush(); tr?.release() }; if (track === tr) track = null }
-        }
+        }.apply { name = "kokoro-audio" }
         threads = listOf(producer, consumer)
         producer.start(); consumer.start()
     }
 
     fun stop() {
         gen.incrementAndGet()
-        runCatching { track?.pause(); track?.flush() } // unblocks a pending write()
+        runCatching { track?.pause(); track?.flush() }
         threads.forEach { it.interrupt() }
         threads = emptyList()
+    }
+
+    private companion object {
+        const val LOOKAHEAD = 4
+        const val CACHE_ITEMS = 40
     }
 }
