@@ -1,6 +1,12 @@
 package com.railhistory.app
 
 import android.app.AlertDialog
+import android.content.BroadcastReceiver
+import android.content.IntentFilter
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
+import androidx.core.content.ContextCompat
 import android.content.Context
 import android.content.Intent
 import android.net.ConnectivityManager
@@ -37,6 +43,35 @@ class ReadAloud(
     private val status: TextView,
     private val runOnUi: (Runnable) -> Unit,
 ) {
+    /** Shown on the lock screen / shade media card. Set by the reader. */
+    var articleId: String = ""
+    var articleTitle: String = "Railway History"
+
+    private val audio = ctx.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+    private var focusReq: AudioFocusRequest? = null
+    private var resumeOnGain = false
+    private var noisyRegistered = false
+    private val noisy = object : BroadcastReceiver() {
+        override fun onReceive(c: Context?, i: Intent?) { if (playing) runOnUi(Runnable { pause() }) } // headphones unplugged / Bluetooth lost
+    }
+    private val focusListener = AudioManager.OnAudioFocusChangeListener { change ->
+        runOnUi(Runnable {
+            when (change) {
+                AudioManager.AUDIOFOCUS_GAIN -> if (resumeOnGain && !playing) { resumeOnGain = false; play() }
+                AudioManager.AUDIOFOCUS_LOSS -> { resumeOnGain = false; if (playing) pause() }
+                else -> if (playing) { resumeOnGain = true; pause() } // transient loss or "duck": pause, resume when it ends
+            }
+        })
+    }
+    // Card buttons, earbud clicks and the shade controls all arrive here (on the main thread).
+    private val controls = object : PlaybackBridge.Controls {
+        override fun onPlay() { if (isOpen && !playing) play() }
+        override fun onPause() { if (playing) pause() }
+        override fun onNext() { if (isOpen) jump(1) }
+        override fun onPrev() { if (isOpen) jump(-1) }
+        override fun onStop() { if (isOpen) close() }
+    }
+
     // Optional on-device neural voice (Kokoro). The pack is downloaded once into filesDir/kokoro, never bundled.
     private val pack = KokoroDownloader(File(ctx.filesDir, "kokoro"), KokoroPack.files)
     private var kokoro: KokoroEngine? = null
@@ -66,6 +101,8 @@ class ReadAloud(
         applySpeed()
     }
 
+    private val mediaAttrs = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
+
     val isOpen get() = bar.visibility == View.VISIBLE
 
     /** Shows or hides the player; starts reading from the top of the visible page when shown. */
@@ -73,6 +110,7 @@ class ReadAloud(
 
     private fun open() {
         bar.visibility = View.VISIBLE
+        PlaybackBridge.controls = controls
         if (prefs.getString("engine", "system") == "kokoro") {
             status.text = "Checking neural voice…"
             Thread {
@@ -101,12 +139,15 @@ class ReadAloud(
     }
 
     fun close() {
-        stopSpeaking(); playing = false; updatePlay()
+        stopSpeaking(); playing = false; resumeOnGain = false; updatePlay()
+        PlaybackService.quit(ctx)
+        if (PlaybackBridge.controls === controls) PlaybackBridge.controls = null
         bar.visibility = View.GONE
         web.evaluateJavascript("(function(){var e=document.querySelector('.rh-speaking');if(e)e.classList.remove('rh-speaking');if(window.CSS&&CSS.highlights)CSS.highlights.clear();})()", null)
     }
 
     fun shutdown() {
+        if (isOpen) close()
         tts?.stop(); tts?.shutdown(); tts = null
         kplayer?.stop(); kokoro?.let { e -> Thread { e.close() }.start() }; kokoro = null; kplayer = null
         pack.cancel()
@@ -138,6 +179,7 @@ class ReadAloud(
         val voices = englishVoices()
         val v = voices.firstOrNull { it.name == saved } ?: voices.firstOrNull { !it.isNetworkConnectionRequired } ?: voices.firstOrNull()
         if (v != null) runCatching { t.voice = v } else t.language = Locale.US
+        t.setAudioAttributes(mediaAttrs)
         applySpeed()
     }
 
@@ -195,7 +237,26 @@ class ReadAloud(
 
     private fun stopSpeaking() { tts?.stop(); kplayer?.stop() }
 
-    private fun updatePlay() { btnPlay.text = if (playing) "⏸" else "▶" }
+    private fun updatePlay() {
+        btnPlay.text = if (playing) "⏸" else "▶"
+        if (playing) {
+            if (focusReq == null) {
+                focusReq = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN).setAudioAttributes(mediaAttrs)
+                    .setOnAudioFocusChangeListener(focusListener).build()
+                audio.requestAudioFocus(focusReq!!)
+            }
+            if (!noisyRegistered) { ContextCompat.registerReceiver(ctx, noisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), ContextCompat.RECEIVER_NOT_EXPORTED); noisyRegistered = true }
+        } else {
+            if (!resumeOnGain) focusReq?.let { audio.abandonAudioFocusRequest(it); focusReq = null }
+            if (noisyRegistered) { runCatching { ctx.unregisterReceiver(noisy) }; noisyRegistered = false }
+        }
+        publish()
+    }
+
+    private fun publish() {
+        if (!isOpen || paras.isEmpty()) return
+        PlaybackService.publish(ctx, PlaybackBridge.State(articleId, articleTitle, "Paragraph ${index + 1} of ${paras.size}", playing))
+    }
 
     private fun speakCurrent() {
         if (kMode) { speakKokoro(0); return }
@@ -242,6 +303,7 @@ class ReadAloud(
 
     private fun highlight() {
         status.text = "Paragraph ${index + 1} of ${paras.size}"
+        publish()
         web.evaluateJavascript(
             "(function(){var o=document.querySelector('.rh-speaking');if(o)o.classList.remove('rh-speaking');if(window.CSS&&CSS.highlights)CSS.highlights.clear();" +
                 "var e=document.querySelector('[data-rh-tts=\"$index\"]');if(e){e.classList.add('rh-speaking');" +

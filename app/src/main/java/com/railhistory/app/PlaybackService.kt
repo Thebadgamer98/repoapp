@@ -1,0 +1,146 @@
+package com.railhistory.app
+
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ServiceInfo
+import android.media.MediaMetadata
+import android.media.session.MediaSession
+import android.media.session.PlaybackState
+import android.os.Build
+import android.os.IBinder
+
+/** What read-aloud tells the media card. [controls] is how card buttons, earbuds and the shade reach ReadAloud. */
+object PlaybackBridge {
+    interface Controls { fun onPlay(); fun onPause(); fun onNext(); fun onPrev(); fun onStop() }
+
+    data class State(val articleId: String, val title: String, val detail: String, val playing: Boolean)
+
+    @Volatile var state: State? = null
+    @Volatile var controls: Controls? = null
+}
+
+/**
+ * Foreground media service for read-aloud. It owns the MediaSession (lock screen card, shade / quick
+ * settings media panel, headset and earbud buttons, Bluetooth transport controls) and the media-style
+ * notification. The speech itself still runs in ReadAloud; this keeps the process alive and routes controls.
+ */
+class PlaybackService : Service() {
+    private var session: MediaSession? = null
+    private var foreground = false
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onCreate() {
+        super.onCreate()
+        val nm = getSystemService(NotificationManager::class.java)
+        nm.createNotificationChannel(NotificationChannel(CHANNEL, "Read-aloud", NotificationManager.IMPORTANCE_LOW).apply {
+            description = "Controls for article read-aloud"; setShowBadge(false)
+        })
+        session = MediaSession(this, "RailwayHistoryReadAloud").apply {
+            setCallback(object : MediaSession.Callback() {
+                override fun onPlay() { PlaybackBridge.controls?.onPlay() }
+                override fun onPause() { PlaybackBridge.controls?.onPause() }
+                override fun onSkipToNext() { PlaybackBridge.controls?.onNext() }
+                override fun onSkipToPrevious() { PlaybackBridge.controls?.onPrev() }
+                override fun onStop() { PlaybackBridge.controls?.onStop() }
+            })
+            isActive = true
+        }
+    }
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        when (intent?.action) {
+            ACT_PLAY -> PlaybackBridge.controls?.onPlay()
+            ACT_PAUSE -> PlaybackBridge.controls?.onPause()
+            ACT_NEXT -> PlaybackBridge.controls?.onNext()
+            ACT_PREV -> PlaybackBridge.controls?.onPrev()
+            ACT_STOP -> PlaybackBridge.controls?.onStop()
+            ACT_QUIT -> { shutDown(); return START_NOT_STICKY }
+        }
+        val st = PlaybackBridge.state
+        if (st == null) { shutDown(); return START_NOT_STICKY }
+        render(st)
+        return START_NOT_STICKY
+    }
+
+    private fun render(st: PlaybackBridge.State) {
+        val s = session ?: return
+        s.setMetadata(MediaMetadata.Builder()
+            .putString(MediaMetadata.METADATA_KEY_TITLE, st.title)
+            .putString(MediaMetadata.METADATA_KEY_ARTIST, st.detail)
+            .putString(MediaMetadata.METADATA_KEY_ALBUM, "Railway History")
+            .build())
+        val actions = PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE or
+            PlaybackState.ACTION_SKIP_TO_NEXT or PlaybackState.ACTION_SKIP_TO_PREVIOUS or PlaybackState.ACTION_STOP
+        s.setPlaybackState(PlaybackState.Builder().setActions(actions)
+            .setState(if (st.playing) PlaybackState.STATE_PLAYING else PlaybackState.STATE_PAUSED, PlaybackState.PLAYBACK_POSITION_UNKNOWN, if (st.playing) 1f else 0f)
+            .build())
+        val n = build(st, s)
+        val nm = getSystemService(NotificationManager::class.java)
+        if (st.playing) {
+            if (Build.VERSION.SDK_INT >= 29) startForeground(ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK) else startForeground(ID, n)
+            foreground = true
+        } else {
+            // Paused: keep the card (so earbuds / the card can resume) but let the system reclaim the service.
+            if (foreground) { stopForeground(STOP_FOREGROUND_DETACH); foreground = false }
+            nm.notify(ID, n)
+        }
+    }
+
+    private fun act(action: String, code: Int): PendingIntent =
+        PendingIntent.getService(this, code, Intent(this, PlaybackService::class.java).setAction(action), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+
+    private fun build(st: PlaybackBridge.State, s: MediaSession): Notification {
+        val open = PendingIntent.getActivity(this, 0,
+            Intent(this, ReaderActivity::class.java).putExtra("id", st.articleId).putExtra("via", "media")
+                .addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        fun a(icon: Int, label: String, pi: PendingIntent) = Notification.Action.Builder(android.graphics.drawable.Icon.createWithResource(this, icon), label, pi).build()
+        return Notification.Builder(this, CHANNEL)
+            .setSmallIcon(R.drawable.ic_stat_listen)
+            .setContentTitle(st.title).setContentText(st.detail)
+            .setContentIntent(open).setDeleteIntent(act(ACT_STOP, 5))
+            .setVisibility(Notification.VISIBILITY_PUBLIC)
+            .setOnlyAlertOnce(true).setShowWhen(false).setOngoing(st.playing)
+            .addAction(a(android.R.drawable.ic_media_previous, "Previous paragraph", act(ACT_PREV, 1)))
+            .addAction(if (st.playing) a(android.R.drawable.ic_media_pause, "Pause", act(ACT_PAUSE, 2)) else a(android.R.drawable.ic_media_play, "Play", act(ACT_PLAY, 3)))
+            .addAction(a(android.R.drawable.ic_media_next, "Next paragraph", act(ACT_NEXT, 4)))
+            .setStyle(Notification.MediaStyle().setMediaSession(s.sessionToken).setShowActionsInCompactView(0, 1, 2))
+            .build()
+    }
+
+    private fun shutDown() {
+        stopForeground(STOP_FOREGROUND_REMOVE); foreground = false
+        getSystemService(NotificationManager::class.java).cancel(ID)
+        stopSelf()
+    }
+
+    override fun onDestroy() {
+        session?.run { isActive = false; release() }; session = null
+        super.onDestroy()
+    }
+
+    companion object {
+        private const val CHANNEL = "readaloud"
+        private const val ID = 4107
+        const val ACT_PLAY = "rh.media.play"; const val ACT_PAUSE = "rh.media.pause"; const val ACT_NEXT = "rh.media.next"
+        const val ACT_PREV = "rh.media.prev"; const val ACT_STOP = "rh.media.stop"; const val ACT_QUIT = "rh.media.quit"
+
+        /** Pushes the latest state to the card. Starts the service as a foreground one while playing. */
+        fun publish(ctx: Context, st: PlaybackBridge.State) {
+            PlaybackBridge.state = st
+            val i = Intent(ctx, PlaybackService::class.java)
+            try { if (st.playing) ctx.startForegroundService(i) else ctx.startService(i) } catch (_: Exception) {}
+        }
+
+        fun quit(ctx: Context) {
+            PlaybackBridge.state = null
+            try { ctx.startService(Intent(ctx, PlaybackService::class.java).setAction(ACT_QUIT)) } catch (_: Exception) {}
+        }
+    }
+}

@@ -42,6 +42,12 @@ for mode in light dark; do
   start --es rh.open plymouth-railways --ez rh.contents true; shot "$mode-22-contents" 7
   start --es rh.open tacoma-rail;                            shot "$mode-23-reader" 6
   start --es rh.open tacoma-rail --ez rh.listen true;        shot "$mode-24-read-aloud" 9
+  # Media session check (emulator can only prove the session and key routing, not lock screen or real earbuds).
+  { echo "== $mode: after start"; adb shell dumpsys media_session | grep -A12 "RailwayHistoryReadAloud" | grep -E "RailwayHistoryReadAloud|state=|metadata:|active=" | head -6
+    adb shell cmd media_session dispatch pause; sleep 2; echo "== $mode: after KEY pause"; adb shell dumpsys media_session | grep -A12 "RailwayHistoryReadAloud" | grep -E "state=" | head -2
+    adb shell cmd media_session dispatch play; sleep 2; echo "== $mode: after KEY play"; adb shell dumpsys media_session | grep -A12 "RailwayHistoryReadAloud" | grep -E "state=" | head -2
+    adb shell cmd media_session dispatch next; sleep 2; echo "== $mode: after KEY next"; adb shell dumpsys media_session | grep -E "metadata:|description=" | head -4
+    echo "== notifications"; adb shell dumpsys notification --noredact | grep -E "pkg=$PKG|Railway History|actions=" | head -6; } >> "$OUT/media.txt" 2>&1
   start --es rh.open tacoma-rail --es rh.find railroad;      shot "$mode-25-find" 8
   adb shell input swipe 540 1700 540 900 600; sleep 20      # a little reading time for the log
   places;                                                    shot "$mode-10-places-map" 6
@@ -65,6 +71,7 @@ start --ez rh.logVisits true; sleep 3
 adb logcat -d -s RHVisits:I > "$OUT/visits.txt"
 cat "$OUT/visits.txt"
 adb logcat -d -s RHListen:I > "$OUT/listen.txt"; cat "$OUT/listen.txt"
+cat "$OUT/media.txt" 2>/dev/null
 
 # Kokoro neural voice smoke test: real download (needs network), checksum verify, skip on re-run,
 # load, one synthesis. Emulator speed says little about phone speed. Logged under RHKokoro.
