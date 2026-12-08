@@ -73,5 +73,15 @@ adb logcat -c
 start --ez rh.kokoroSmoke true
 for _ in $(seq 1 60); do sleep 5; adb logcat -d -s RHKokoro:I RHKokoro:E | grep -qE "synth |smoke failed|download result=(Failed|Cancelled)" && break; done
 adb logcat -d -s RHKokoro:I RHKokoro:E > "$OUT/kokoro.txt"; cat "$OUT/kokoro.txt"
+# Live Wikipedia: link preview card, full article, search section (needs the network enabled above).
+for mode in light dark; do
+  if [ $mode = dark ]; then adb shell cmd uimode night yes; else adb shell cmd uimode night no; fi
+  sleep 2
+  start --es rh.open bay-area-freight --ez rh.tapWiki true --es rh.via search; shot "$mode-30-wiki-preview" 14
+  start --es rh.wikiOpen "Caltrain";                         shot "$mode-31-wiki-article" 16
+  adb shell input swipe 540 1700 540 600 300;               shot "$mode-32-wiki-article-scrolled" 2
+  start --es rh.tab search; sleep 3; adb shell input tap 540 160; adb shell input text "Caltrain"; shot "$mode-33-wiki-search" 14
+done
+adb shell cmd uimode night no
 adb logcat -d '*:E' | grep -iE "railhistory|AndroidRuntime" > "$OUT/errors.txt" || true
 ls -la "$OUT"

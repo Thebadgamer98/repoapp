@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- Only used for feedback and the update check; articles stay fully offline. -->
+    <!-- Feedback, the update check and live Wikipedia pages; converted articles stay fully offline. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Places: only used when you tap the locate button; the map itself is fully offline. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
@@ -46,6 +46,12 @@
 
         <activity
             android:name=".SettingsActivity"
+            android:exported="true" />
+
+        <!-- Full Wikipedia article (live, cached 24 h). Exported only so the screenshot job can open it. -->
+        <activity
+            android:name=".WikiActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
             android:exported="true" />
 
         <activity

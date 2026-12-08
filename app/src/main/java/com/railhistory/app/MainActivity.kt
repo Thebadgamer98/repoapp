@@ -153,9 +153,12 @@ class MainActivity : AppCompatActivity() {
             b.putBoolean("rh.tapLink", i.getBooleanExtra("rh.tapLink", false))
             b.putBoolean("rh.listen", i.getBooleanExtra("rh.listen", false))
             i.getStringExtra("rh.find")?.let { b.putString("rh.find", it) }
+            b.putBoolean("rh.tapWiki", i.getBooleanExtra("rh.tapWiki", false))
             ReaderActivity.open(this, id, i.getStringExtra("rh.via") ?: "feed", null, null, b)
         }
         i.getStringExtra("rh.sheet")?.let { id -> Catalog.byId(this, id)?.let { ArticleSheet.show(this, it, "feed", null) } }
+        i.getStringExtra("rh.wikiSheet")?.let { WikiSheet.show(this, it) }
+        i.getStringExtra("rh.wikiOpen")?.let { WikiActivity.open(this, it) }
         if (i.getBooleanExtra("rh.logVisits", false)) {
             val v = Visits.get(this)
             val week = System.currentTimeMillis() - 7L * 24 * 3600 * 1000
@@ -163,6 +166,6 @@ class MainActivity : AppCompatActivity() {
             v.recent(20).forEach { Log.i("RHVisits", "${it.openedAt} ${it.article} ${it.seconds}s via=${it.via} detail=${it.detail ?: ""}") }
         }
         if (i.getBooleanExtra("rh.kokoroSmoke", false)) KokoroSmoke.run(this)
-        for (k in listOf("rh.open", "rh.sheet", "rh.logVisits", "rh.tab", "rh.seed", "rh.kokoroSmoke")) i.removeExtra(k)
+        for (k in listOf("rh.open", "rh.sheet", "rh.logVisits", "rh.tab", "rh.seed", "rh.kokoroSmoke", "rh.wikiSheet", "rh.wikiOpen")) i.removeExtra(k)
     }
 }
