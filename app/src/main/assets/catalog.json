@@ -3021,5 +3021,47 @@
    "hero": "lead/uganda-railway-hero.jpg",
    "heroDark": "lead/uganda-railway-hero-dark.jpg"
   }
+ },
+ {
+  "id": "gray-iron-rail-way",
+  "title": "Gray's General Iron Rail-way",
+  "shortDesc": "Thomas Gray's 1825 plan for a national railway",
+  "blurb": "A 1825 book proposing one tolled, steam-hauled national railway from London. Fifteen of its eighteen corridors were built; its cog-rails, six tracks and £12 million price were not.",
+  "region": "United Kingdom",
+  "era": "1820–1825",
+  "kind": "Book review",
+  "tags": [
+   "england",
+   "scotland",
+   "ireland",
+   "1825",
+   "thomas gray",
+   "national railway",
+   "plan"
+  ],
+  "places": [],
+  "related": [
+   "stockton-darlington",
+   "liverpool-manchester",
+   "waverley-route",
+   "metropolitan-railway"
+  ],
+  "categories": [
+   "Early railways",
+   "Railways in England",
+   "Proposed railways in the United Kingdom",
+   "Transport books"
+  ],
+  "sizeKb": 70,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/gray-iron-rail-way.svg",
+   "caption": "Gray's 1822 plan (red) over today's main routes (grey). Schematic: his straight lines are laid between the real positions of the towns he named.",
+   "alt": "Schematic map of Great Britain. Heavy red straight lines radiate from London to Edinburgh, Glasgow, Holyhead, Bristol, Plymouth and the south-east ports, with thinner grey lines for today's main railways nearby.",
+   "thumb": "lead/gray-iron-rail-way.png",
+   "thumbDark": "lead/gray-iron-rail-way-dark.png",
+   "hero": "lead/gray-iron-rail-way-hero.jpg",
+   "heroDark": "lead/gray-iron-rail-way-hero-dark.jpg"
+  }
  }
 ]
