@@ -3063,5 +3063,71 @@
    "hero": "lead/gray-iron-rail-way-hero.jpg",
    "heroDark": "lead/gray-iron-rail-way-hero-dark.jpg"
   }
+ },
+ {
+  "id": "brill-tramway",
+  "title": "Brill Tramway",
+  "shortDesc": "Rural Buckinghamshire branch of the Metropolitan Railway",
+  "blurb": "An estate tramway built by the Duke of Buckingham in 1871, rebuilt for an Oxford line that never came, run by the Metropolitan Railway from 1899 and closed in 1935.",
+  "region": "United Kingdom",
+  "era": "1870–1935",
+  "kind": "Line history",
+  "tags": [
+   "england",
+   "buckinghamshire",
+   "tramway",
+   "light railway",
+   "metropolitan railway",
+   "duke of buckingham",
+   "1871"
+  ],
+  "coords": {
+   "lat": 51.84,
+   "lon": -0.96
+  },
+  "places": [
+   {
+    "name": "Quainton Road",
+    "lat": 51.861,
+    "lon": -0.924,
+    "section": "route-gauge-length-and-key-stations"
+   },
+   {
+    "name": "Wotton Underwood",
+    "lat": 51.845,
+    "lon": -0.968,
+    "section": "route-gauge-length-and-key-stations"
+   },
+   {
+    "name": "Brill",
+    "lat": 51.82,
+    "lon": -1.0,
+    "section": "route-gauge-length-and-key-stations"
+   }
+  ],
+  "related": [
+   "metropolitan-railway",
+   "light-railways-england",
+   "waverley-route"
+  ],
+  "categories": [
+   "Railway lines in South East England",
+   "Metropolitan Railway",
+   "Closed railway lines in South East England",
+   "Rail transport in Buckinghamshire",
+   "Estate railways",
+   "Standard gauge railways in England"
+  ],
+  "sizeKb": 63,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/brill-tramway.svg",
+   "caption": "The Brill Tramway from Quainton Road to Brill, with the Kingswood branch and the Westcott gasworks siding. Schematic: stations are placed by milepost along an approximate course, not surveyed.",
+   "alt": "Schematic map of a single heavy line running southwest from Quainton Road through Waddesdon Road, Westcott, Wotton, Church Siding and Wood Siding to Brill, with short branches at Westcott and Wotton.",
+   "thumb": "lead/brill-tramway.png",
+   "thumbDark": "lead/brill-tramway-dark.png",
+   "hero": "lead/brill-tramway-hero.jpg",
+   "heroDark": "lead/brill-tramway-hero-dark.jpg"
+  }
  }
 ]

@@ -1,0 +1,194 @@
+{
+ "id": "brill-tramway",
+ "title": "Brill Tramway",
+ "shortDesc": "Rural Buckinghamshire branch of the Metropolitan Railway",
+ "kicker": "Railway History · Aylesbury Vale, Buckinghamshire, England",
+ "blurb": "An estate tramway built by the Duke of Buckingham in 1871, rebuilt for an Oxford line that never came, run by the Metropolitan Railway from 1899 and closed in 1935.",
+ "region": "United Kingdom",
+ "era": "1870–1935",
+ "kind": "Line history",
+ "tags": [
+  "england",
+  "buckinghamshire",
+  "tramway",
+  "light railway",
+  "metropolitan railway",
+  "duke of buckingham",
+  "1871"
+ ],
+ "categories": [
+  "Railway lines in South East England",
+  "Metropolitan Railway",
+  "Closed railway lines in South East England",
+  "Rail transport in Buckinghamshire",
+  "Estate railways",
+  "Standard gauge railways in England"
+ ],
+ "coords": {
+  "lat": 51.84,
+  "lon": -0.96
+ },
+ "places": [
+  {
+   "name": "Quainton Road",
+   "lat": 51.861,
+   "lon": -0.924,
+   "section": "route-gauge-length-and-key-stations"
+  },
+  {
+   "name": "Wotton Underwood",
+   "lat": 51.845,
+   "lon": -0.968,
+   "section": "route-gauge-length-and-key-stations"
+  },
+  {
+   "name": "Brill",
+   "lat": 51.82,
+   "lon": -1.0,
+   "section": "route-gauge-length-and-key-stations"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The Brill Tramway from Quainton Road to Brill, with the Kingswood branch and the Westcott gasworks siding. Schematic: stations are placed by milepost along an approximate course, not surveyed.",
+  "alt": "Schematic map of a single heavy line running southwest from Quainton Road through Waddesdon Road, Westcott, Wotton, Church Siding and Wood Siding to Brill, with short branches at Westcott and Wotton."
+ },
+ "related": [
+  "metropolitan-railway",
+  "light-railways-england",
+  "waverley-route"
+ ],
+ "see_also": [
+  {
+   "id": "metropolitan-railway",
+   "title": "Metropolitan Railway",
+   "note": "the operator from 1899, with a case study of this line"
+  },
+  {
+   "id": "light-railways-england",
+   "title": "Light railways in England",
+   "note": "other rural lines of the same kind"
+  },
+  {
+   "id": "waverley-route",
+   "title": "Waverley Route",
+   "note": "another line closed after main-line competition"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "About this article",
+   "html": "Built from a pasted research dossier whose text ends mid-sentence in the finance section; no figures were added to fill the gap. Source discrepancies are kept; see <a href=\"#conflicts-and-open-points\">Conflicts and open points</a>."
+  }
+ ],
+ "infobox": {
+  "title": "Brill Tramway",
+  "sub": "Estate tramway, later Metropolitan Railway branch",
+  "rows": [
+   [
+    "Locale",
+    "Aylesbury Vale, Buckinghamshire, England"
+   ],
+   [
+    "Termini",
+    "Quainton Road and Brill"
+   ],
+   [
+    "Opened",
+    "1 April 1871 (goods); March 1872 (to Brill) {{R}}"
+   ],
+   [
+    "Closed",
+    "30 November 1935 {{R}}"
+   ],
+   [
+    "Length",
+    "6 mi 18 ch (10.02 km) {{R}}"
+   ],
+   [
+    "Gauge",
+    "4 ft 8½ in (1,435 mm)"
+   ],
+   [
+    "Builder",
+    "3rd Duke of Buckingham and Chandos"
+   ],
+   [
+    "Operators",
+    "Wotton Tramway; Oxford &amp; Aylesbury Tramroad (1894); Metropolitan Railway (1899); LPTB (1933)"
+   ],
+   [
+    "#",
+    "Operations"
+   ],
+   [
+    "Rent from MR",
+    "£600 a year {{R}}"
+   ],
+   [
+    "Trains in 1900s",
+    "4 each way, weekdays {{S}}"
+   ],
+   [
+    "End-to-end time",
+    "35–43 min {{S}}"
+   ],
+   [
+    "Fatal accidents",
+    "One, 8 March 1883 {{R}}"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "1871-04-01",
+   "text": "Quainton Road to Wotton and the Kingswood spur open for horse-drawn goods."
+  },
+  {
+   "date": "1871-10-20",
+   "text": "Estate manager R. A. Jones recommends buying steam locomotives."
+  },
+  {
+   "date": "1883-03-08",
+   "text": "Ellen Maria Nickalls is killed near Church Siding, the line's only fatal accident."
+  },
+  {
+   "date": "1883-08-20",
+   "text": "Royal Assent for the Oxford, Aylesbury and Metropolitan Junction Railway Act."
+  },
+  {
+   "date": "1888-08-07",
+   "text": "Oxford and Aylesbury Tramroad Act incorporates the company that will rebuild the line."
+  },
+  {
+   "date": "1889-03-26",
+   "text": "The 3rd Duke of Buckingham and Chandos dies."
+  },
+  {
+   "date": "1894-04-01",
+   "text": "The Oxford & Aylesbury Tramroad Company takes over the Wotton Tramway."
+  },
+  {
+   "date": "1895-09-23",
+   "text": "The two Aveling & Porter locomotives are sold to the Heyford Iron Company."
+  },
+  {
+   "date": "1899-12-01",
+   "text": "The Metropolitan Railway starts working the line for £600 a year."
+  },
+  {
+   "date": "1933-07-01",
+   "text": "The Metropolitan Railway passes to the London Passenger Transport Board."
+  },
+  {
+   "date": "1935-11-30",
+   "text": "The last trains run on the Brill branch."
+  }
+ ],
+ "facts": [
+  "the Brill Tramway, built by a duke to move bricks and coal, ended up as the northwestern tip of the London Underground?",
+  "the Brill Tramway had one fatal accident in 64 years, on 8 March 1883?",
+  "the Brill Tramway's two first steam engines were nicknamed Old Chainey for their noisy drive chains?"
+ ],
+ "footer": "Converted from a pasted research dossier, Dec 2026. Figures follow the dossier; the source text ends mid-sentence in the finance section."
+}
