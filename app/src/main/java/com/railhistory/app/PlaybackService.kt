@@ -12,6 +12,9 @@ import android.media.MediaMetadata
 import android.media.session.MediaSession
 import android.media.session.PlaybackState
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.view.KeyEvent
 import android.os.IBinder
 
 /** What read-aloud tells the media card. [controls] is how card buttons, earbuds and the shade reach ReadAloud. */
@@ -32,6 +35,14 @@ object PlaybackBridge {
 class PlaybackService : Service() {
     private var session: MediaSession? = null
     private var foreground = false
+    private val main = Handler(Looper.getMainLooper())
+    private var taps = 0
+    private val tapDone = Runnable {
+        val n = taps; taps = 0
+        val c = PlaybackBridge.controls ?: return@Runnable
+        // Earbud taps: 1 or 2 = play/pause, 3 = next paragraph, 4+ = previous paragraph.
+        when { n >= 4 -> c.onPrev(); n == 3 -> c.onNext(); else -> if (PlaybackBridge.state?.playing == true) c.onPause() else c.onPlay() }
+    }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -43,6 +54,16 @@ class PlaybackService : Service() {
         })
         session = MediaSession(this, "RailwayHistoryReadAloud").apply {
             setCallback(object : MediaSession.Callback() {
+                override fun onMediaButtonEvent(i: Intent): Boolean {
+                    val e = if (Build.VERSION.SDK_INT >= 33) i.getParcelableExtra(Intent.EXTRA_KEY_EVENT, KeyEvent::class.java) else @Suppress("DEPRECATION") i.getParcelableExtra<KeyEvent>(Intent.EXTRA_KEY_EVENT)
+                    if (e != null && (e.keyCode == KeyEvent.KEYCODE_HEADSETHOOK || e.keyCode == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)) {
+                        if (e.action == KeyEvent.ACTION_DOWN && e.repeatCount == 0) {
+                            taps++; main.removeCallbacks(tapDone); main.postDelayed(tapDone, 400)
+                        }
+                        return true
+                    }
+                    return super.onMediaButtonEvent(i)
+                }
                 override fun onPlay() { PlaybackBridge.controls?.onPlay() }
                 override fun onPause() { PlaybackBridge.controls?.onPause() }
                 override fun onSkipToNext() { PlaybackBridge.controls?.onNext() }
@@ -121,6 +142,7 @@ class PlaybackService : Service() {
     }
 
     override fun onDestroy() {
+        main.removeCallbacks(tapDone)
         session?.run { isActive = false; release() }; session = null
         super.onDestroy()
     }
