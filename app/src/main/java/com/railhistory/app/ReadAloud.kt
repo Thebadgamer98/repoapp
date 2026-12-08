@@ -438,8 +438,29 @@ class ReadAloud(
         val cur = kokoroVoice(e)
         AlertDialog.Builder(ctx).setTitle("Neural voice")
             .setSingleChoiceItems(opts.map { it.second }.toTypedArray(), opts.indexOfFirst { it.first == cur }) { d, i ->
-                prefs.edit().putString("kvoice", opts[i].first).apply(); d.dismiss(); restartCurrent()
+                val v = opts[i].first; d.dismiss()
+                if (v.startsWith("b") && !e.hasBritish) confirmBritish(e, v) else { prefs.edit().putString("kvoice", v).apply(); restartCurrent() }
             }.setNegativeButton("Cancel", null).show()
+    }
+
+    // British voices sound best with British pronunciation; offer the small extra download once.
+    private fun confirmBritish(e: KokoroEngine, voice: String) {
+        val mb = KokoroPack.britishBytes / 1_000_000
+        fun use() { prefs.edit().putString("kvoice", voice).apply(); restartCurrent() }
+        AlertDialog.Builder(ctx).setTitle("British pronunciation?")
+            .setMessage("British voices use a small extra pronunciation dictionary (about $mb MB, one time). Without it they still work but pronounce words the American way.")
+            .setPositiveButton("Download") { _, _ ->
+                status.text = "Downloading British pronunciation…"
+                Thread {
+                    val r = KokoroDownloader(File(ctx.filesDir, "kokoro"), KokoroPack.britishFiles).download { _, _ -> }
+                    if (r is DownloadResult.Ready) runCatching { e.loadBritish() }
+                    runOnUi(Runnable {
+                        if (r !is DownloadResult.Ready) Toast.makeText(ctx, "British dictionary download failed; using American pronunciation", Toast.LENGTH_LONG).show()
+                        use()
+                    })
+                }.start()
+            }
+            .setNegativeButton("Not now") { _, _ -> use() }.show()
     }
 
     private fun pickSystemVoice() {
