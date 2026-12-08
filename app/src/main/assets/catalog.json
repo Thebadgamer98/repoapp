@@ -3129,5 +3129,53 @@
    "hero": "lead/brill-tramway-hero.jpg",
    "heroDark": "lead/brill-tramway-hero-dark.jpg"
   }
+ },
+ {
+  "id": "passenger-train-motor-age",
+  "title": "The Passenger Train in the Motor Age",
+  "shortDesc": "Thompson's 1993 study of California's rail decline",
+  "blurb": "A 1993 business history of why California's Southern Pacific and Santa Fe lost money on passenger trains while Pacific Greyhound earned 30 percent on buses. Blame falls on cost ignorance, tare weight and neglected main routes, not on regulation or a General Motors plot.",
+  "region": "United States",
+  "era": "1910–1941",
+  "kind": "Book review",
+  "tags": [
+   "california",
+   "southern pacific",
+   "santa fe",
+   "pacific greyhound",
+   "greyhound",
+   "1910-1941",
+   "passenger trains",
+   "buses",
+   "streamliners",
+   "daylight",
+   "santa fe case",
+   "thompson"
+  ],
+  "places": [],
+  "related": [
+   "central-pacific",
+   "key-system",
+   "san-jose-streetcars",
+   "bart"
+  ],
+  "categories": [
+   "Rail transport in California",
+   "Passenger rail transport in the United States",
+   "Bus transport in the United States",
+   "Southern Pacific Transportation Company",
+   "Transport books"
+  ],
+  "sizeKb": 233,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/passenger-train-motor-age.svg",
+   "caption": "The corridor at the heart of the book: two Southern Pacific rail routes (dark) and the state highway across Tejon Pass (red) between San Francisco and Los Angeles. Schematic.",
+   "alt": "Schematic map of California from San Francisco to Los Angeles. Two thin dark rail lines wind through the Coast and San Joaquin routes, and a heavy red state-highway line cuts straight across the mountains between Bakersfield and Los Angeles.",
+   "thumb": "lead/passenger-train-motor-age.png",
+   "thumbDark": "lead/passenger-train-motor-age-dark.png",
+   "hero": "lead/passenger-train-motor-age-hero.jpg",
+   "heroDark": "lead/passenger-train-motor-age-hero-dark.jpg"
+  }
  }
 ]

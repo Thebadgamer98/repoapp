@@ -895,9 +895,24 @@
 "article": "petaluma-santa-rosa"
 },
 {
+"date": "1914-02-11",
+"text": "The Justice Department sues the Southern Pacific to separate it from the Central Pacific; it will not win its case against the suit until 1923.",
+"article": "passenger-train-motor-age"
+},
+{
+"date": "1918-01-06",
+"text": "The Santa Fe’s overnight Saint and Angel San Francisco–Los Angeles trains make their last run.",
+"article": "passenger-train-motor-age"
+},
+{
 "date": "1919-01-01",
 "text": "The City of Tacoma becomes owner and operator of the trolleys and freight switching.",
 "article": "tacoma-rail"
+},
+{
+"date": "1920-03-01",
+"text": "US railroads return to private control after federal operation.",
+"article": "passenger-train-motor-age"
 },
 {
 "date": "1922-12-08",
@@ -920,6 +935,11 @@
 "article": "uganda-railway"
 },
 {
+"date": "1927-05-29",
+"text": "The Southern Pacific first replaces rail service with buses, on the Santa Cruz–Felton and Felton–Boulder Creek branches.",
+"article": "passenger-train-motor-age"
+},
+{
 "date": "1927-08-08",
 "text": "The Board of Supervisors resolves that every streetcar line should be municipally owned.",
 "article": "sf-street-railway"
@@ -933,6 +953,11 @@
 "date": "1927-12-31",
 "text": "Buses end passenger services on the Wisbech & Upwell Tramway.",
 "article": "british-ra-matrix"
+},
+{
+"date": "1929-01-01",
+"text": "Greyhound, Pickwick and the Southern Pacific formally agree to form Pacific Greyhound Lines.",
+"article": "passenger-train-motor-age"
 },
 {
 "date": "1929-02-17",
@@ -980,6 +1005,11 @@
 "article": "metropolitan-railway"
 },
 {
+"date": "1933-12-01",
+"text": "The western coach fare falls from 3.6 to 2.0 cents a mile.",
+"article": "passenger-train-motor-age"
+},
+{
 "date": "1934-09-30",
 "text": "The last interurban leaves Los Gatos for San Jose.",
 "article": "san-jose-streetcars"
@@ -995,6 +1025,11 @@
 "article": "metropolitan-railway"
 },
 {
+"date": "1936-07-01",
+"text": "Pacific Greyhound cuts its San Francisco–Los Angeles bus fare from $8.00 to $6.25.",
+"article": "passenger-train-motor-age"
+},
+{
 "date": "1936-08-30",
 "text": "The Mason City trolley charter expires.",
 "article": "iowa-traction"
@@ -1003,6 +1038,11 @@
 "date": "1938-04-10",
 "text": "The last electric car runs in San Jose.",
 "article": "san-jose-streetcars"
+},
+{
+"date": "1938-07-01",
+"text": "The Santa Fe starts coordinated bus and rail service between Los Angeles and San Francisco at 1.5 cents a mile.",
+"article": "passenger-train-motor-age"
 },
 {
 "date": "1939-01-14",
