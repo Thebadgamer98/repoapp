@@ -76,7 +76,9 @@ object WikiSheet {
                     } }
                     (s.original ?: s.thumb)?.let { Wiki.fileOf(it) }?.let { f ->
                         Wiki.credits(act, listOf(f)) { cr ->
-                            (cr as? Wiki.Res.Ok)?.v?.firstOrNull()?.let { WikiUi.linkify(credit, WikiUi.creditLine(it)) }
+                            val c = (cr as? Wiki.Res.Ok)?.v?.firstOrNull()
+                                ?: Wiki.Credit(f, "see the file page", "Image details", "https://commons.wikimedia.org/wiki/" + android.net.Uri.encode("File:" + f.replace(' ', '_'), "_(),:'"))
+                            WikiUi.linkify(credit, WikiUi.creditLine(c))
                         }
                     }
                 }

@@ -92,14 +92,23 @@ object Wiki {
         }
     }
 
-    /** Author and licence for Wikimedia Commons / Wikipedia files, by file name ("Foo.jpg"). */
+    /** Author and licence for Wikimedia files, by file name ("Foo.jpg"): Commons first, then files local to English Wikipedia. */
     fun credits(ctx: Context, files: List<String>, cb: (Res<List<Credit>>) -> Unit) = async(cb) {
         val names = files.distinct().take(20)
         if (names.isEmpty()) return@async Res.Ok(emptyList<Credit>())
+        val first = creditsAt(ctx, "https://commons.wikimedia.org", names)
+        if (first !is Res.Ok) return@async first
+        val missing = names.filter { n -> first.v.none { it.file.replace('_', ' ') == n.replace('_', ' ') } }
+        if (missing.isEmpty()) return@async first
+        val second = (creditsAt(ctx, HOST, missing) as? Res.Ok)?.v ?: emptyList()
+        Res.Ok(first.v + second, first.stale)
+    }
+
+    private fun creditsAt(ctx: Context, host: String, names: List<String>): Res<List<Credit>> {
         val titles = names.joinToString("|") { "File:$it" }
-        val url = "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=extmetadata%7Curl" +
+        val url = "$host/w/api.php?action=query&format=json&prop=imageinfo&iiprop=extmetadata%7Curl" +
             "&iiextmetadatafilter=Artist%7CLicenseShortName%7CCredit&origin=*&titles=" + Uri.encode(titles)
-        get(ctx, url).map { j ->
+        return get(ctx, url).map { j ->
             val pages = JSONObject(j).optJSONObject("query")?.optJSONObject("pages") ?: return@map emptyList<Credit>()
             val out = ArrayList<Credit>()
             for (k in pages.keys()) {
@@ -110,7 +119,7 @@ object Wiki {
                 val file = p.optString("title").removePrefix("File:")
                 out.add(Credit(file, f("Artist").ifBlank { f("Credit") }.ifBlank { "Unknown author" },
                     f("LicenseShortName").ifBlank { "See file page" },
-                    "https://commons.wikimedia.org/wiki/" + Uri.encode("File:" + file.replace(' ', '_'), "_(),:'")))
+                    "$host/wiki/" + Uri.encode("File:" + file.replace(' ', '_'), "_(),:'")))
             }
             out
         }
