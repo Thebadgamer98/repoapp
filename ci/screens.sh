@@ -78,7 +78,7 @@ cat "$OUT/media.txt" 2>/dev/null
 adb shell svc data enable || true; adb shell svc wifi enable || true; sleep 8
 adb logcat -c
 start --ez rh.kokoroSmoke true
-for _ in $(seq 1 60); do sleep 5; adb logcat -d -s RHKokoro:I RHKokoro:E | grep -qE "pipeline finished|pipeline error|HANG|smoke failed|download result=(Failed|Cancelled)" && break; done
-adb logcat -d -s RHKokoro:I RHKokoro:E > "$OUT/kokoro.txt"; cat "$OUT/kokoro.txt"
+for _ in $(seq 1 60); do sleep 5; adb logcat -d -s RHKokoro:I | grep -qE "pipeline finished|pipeline error|HANG|smoke failed|download result=(Failed|Cancelled)" && break; done
+adb logcat -d -s RHKokoro:I > "$OUT/kokoro.txt"; cat "$OUT/kokoro.txt"
 adb logcat -d '*:E' | grep -iE "railhistory|AndroidRuntime" > "$OUT/errors.txt" || true
 ls -la "$OUT"
