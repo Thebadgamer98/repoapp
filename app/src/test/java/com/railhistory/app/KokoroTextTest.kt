@@ -59,4 +59,19 @@ class KokoroTextTest {
         assertTrue(ps.all { it.last + 1 - it.first <= KokoroText.MAX_CHARS })
         assertEquals(t.replace(" ", ""), ps.joinToString("") { t.substring(it.first, it.last + 1) }.replace(" ", ""))
     }
+
+    @Test fun quickStartSplitsLongFirstSentenceOnly() {
+        val t = "The Stockton and Darlington Railway, which opened in 1825 between Shildon and Stockton-on-Tees, was the first public railway to use steam locomotives."
+        val r = 0 until t.length
+        val parts = KokoroText.quickStart(t, r)
+        assertEquals(2, parts.size)
+        assertTrue(parts[0].last + 1 - parts[0].first < 100)
+        assertEquals(t.replace(" ", ""), parts.joinToString("") { t.substring(it.first, it.last + 1) }.replace(" ", ""))
+        assertEquals(listOf(0 until 20), KokoroText.quickStart("Short sentence here.", 0 until 20))
+    }
+
+    @Test fun headingsGetAClosingStop() {
+        assertEquals("Early history.", KokoroText.speakable("Early history"))
+        assertEquals("Done!", KokoroText.speakable("Done!"))
+    }
 }

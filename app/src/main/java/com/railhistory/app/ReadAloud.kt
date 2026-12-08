@@ -229,7 +229,7 @@ class ReadAloud(
     private fun jump(d: Int) {
         if (paras.isEmpty()) return
         index = (index + d).coerceIn(0, paras.size - 1)
-        if (playing) speakCurrent() else highlight()
+        if (playing) { highlight(true); speakCurrent() } else highlight(true)
     }
 
     // A speed change keeps Kokoro on the same sentence; the system engine restarts the paragraph.
@@ -297,17 +297,17 @@ class ReadAloud(
             if(s>=m.length)return;e=Math.min(e,m.length);if(e<=s)return;
             var r=document.createRange();r.setStart(m[s][0],m[s][1]);r.setEnd(m[e-1][0],m[e-1][1]+1);
             CSS.highlights.set('rh-word',new Highlight(r));
-            var b=r.getBoundingClientRect();if(b.top<90||b.bottom>innerHeight-90)window.scrollBy({top:b.top-innerHeight/2,behavior:'smooth'});
             })($n,$s,$e)""", null)
     }
 
-    private fun highlight() {
+    // Scrolls only when [scroll] is true (explicit prev/next/start); audio advancing never moves the page.
+    private fun highlight(scroll: Boolean = false) {
         status.text = "Paragraph ${index + 1} of ${paras.size}"
         publish()
         web.evaluateJavascript(
             "(function(){var o=document.querySelector('.rh-speaking');if(o)o.classList.remove('rh-speaking');if(window.CSS&&CSS.highlights)CSS.highlights.clear();" +
                 "var e=document.querySelector('[data-rh-tts=\"$index\"]');if(e){e.classList.add('rh-speaking');" +
-                "e.scrollIntoView({block:'center',behavior:'smooth'});}})()", null)
+                (if (scroll) "e.scrollIntoView({block:'center',behavior:'smooth'});" else "") + "}})()", null)
     }
 
     private fun pickVoice() {
@@ -421,11 +421,11 @@ class ReadAloud(
     private fun speakKokoro(fromChar: Int) {
         val e = kokoro ?: return; val pl = kplayer ?: return
         if (index >= paras.size) { playing = false; updatePlay(); status.text = "Finished"; return }
-        highlight()
-        status.text = "Paragraph ${index + 1} of ${paras.size} · neural voice"
+        if (fromChar == 0) highlight(false)
+        status.text = "Paragraph ${index + 1} of ${paras.size} · neural voice · preparing…"
         pl.start(paras, index, fromChar, kokoroVoice(e), speeds[speedIx],
             onSentence = { p, s, en ->
-                if (p != index) { index = p; highlight(); status.text = "Paragraph ${index + 1} of ${paras.size} · neural voice" }
+                if (p != index || status.text.endsWith("preparing…")) { index = p; highlight(); status.text = "Paragraph ${index + 1} of ${paras.size} · neural voice" }
                 markWord(p, s, en) // Kokoro gives no word timings, so this marks the whole sentence
             },
             onFinished = { playing = false; updatePlay(); status.text = "Finished" },
