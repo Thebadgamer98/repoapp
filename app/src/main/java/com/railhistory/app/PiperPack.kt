@@ -43,11 +43,14 @@ class PiperStore(private val root: File) {
         val d = downloader(dl, v.archive)
         val r = d.download(progress)
         if (r != DownloadResult.Ready) return r
-        android.util.Log.i("RHPiper", "downloaded ${v.id}, unpacking")
+        log("downloaded ${v.id}, unpacking")
         val t0 = System.currentTimeMillis()
-        return try { unpack(v, File(dl, v.archive.name)); dl.deleteRecursively(); android.util.Log.i("RHPiper", "unpacked in ${System.currentTimeMillis() - t0} ms"); DownloadResult.Ready }
+        return try { unpack(v, File(dl, v.archive.name)); dl.deleteRecursively(); log("unpacked in ${System.currentTimeMillis() - t0} ms"); DownloadResult.Ready }
         catch (e: IOException) { DownloadResult.Failed("Couldn't unpack ${v.label}: ${e.message}") }
     }
+
+    // android.util.Log isn't available in plain JVM unit tests.
+    private fun log(m: String) { runCatching { android.util.Log.i("RHPiper", m) } }
 
     fun remove(v: PiperVoice) { voiceDir(v).deleteRecursively() }
     fun removeAll() { root.deleteRecursively() }
