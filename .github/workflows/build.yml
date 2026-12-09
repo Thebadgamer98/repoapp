@@ -21,23 +21,46 @@ on:
       - ".github/workflows/build.yml"
   workflow_dispatch:
 
-# Several threads push to main; publish one build at a time, newest wins.
-concurrency:
-  group: build-latest
-  cancel-in-progress: false
-
 permissions:
   contents: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Several threads push to main: publish one build at a time. Only this job is serialised,
+    # so the slow emulator job below never holds up the next publish. A newer queued push
+    # replaces an older queued one (newest wins). PR builds just cancel their own older runs.
+    concurrency:
+      group: ${{ github.event_name == 'pull_request' && format('build-pr-{0}', github.ref) || 'build-latest' }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    outputs:
+      code: ${{ steps.changes.outputs.code }}
+      voice: ${{ steps.changes.outputs.voice }}
     env:
       # The no-login feedback relay (relay/) is deployed only once these secrets exist.
       HAS_RELAY: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.FEEDBACK_ISSUES_TOKEN != '' && 'true' || '' }}
       FEEDBACK_RELAY_URL: ${{ vars.FEEDBACK_RELAY_URL }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Decide how much emulator testing this change deserves (see docs/CI-GUIDELINES.md).
+      - name: Classify the change
+        id: changes
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.sha }}
+        run: |
+          code=true; voice=true
+          if [ "$EVENT" != workflow_dispatch ] && [ -n "$BASE" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            files=$(git diff --name-only "$BASE" "$HEAD")
+            echo "$files" | grep -qE '^(app/src/(main/java|main/res|main/AndroidManifest)|app/.*\.kts|ci/|\.github/workflows/build\.yml|.*\.gradle\.kts|gradle\.properties)' || code=false
+            echo "$files" | grep -qE '(Kokoro|Piper|Tts|Sherpa|Speech)|\.kts$|^ci/|build\.yml' || voice=false
+          fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"; echo "voice=$voice" >> "$GITHUB_OUTPUT"
+          echo "Emulator screenshots: $code. Voice smoke tests: $voice." >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/setup-java@v4
         with:
@@ -119,10 +142,15 @@ jobs:
   # Installs the APK just built on an Android emulator and captures the main screens in
   # light and dark (ci/screens.sh), so each phase can be reviewed from real screenshots.
   # Results: the "screens" artifact and the run summary. Never blocks the release above.
+  # Skipped for content-only pushes (assets); a newer push to the same ref cancels it.
   screens:
     needs: build
+    if: needs.build.outputs.code == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
+    concurrency:
+      group: screens-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
 
@@ -136,16 +164,39 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Screenshots on a Pixel-sized emulator
+      - name: Cache the emulator image
+        id: avd-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.android/avd/*
+            ~/.android/adb*
+          key: avd-api34-x86_64-pixel6-v1
+
+      - name: Create the emulator snapshot (first run only)
+        if: steps.avd-cache.outputs.cache-hit != 'true'
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
           target: google_apis
           arch: x86_64
           profile: pixel_6
-          disable-animations: true
+          force-avd-creation: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash ci/screens.sh RailwayHistory.apk screens
+          disable-animations: false
+          script: echo "AVD snapshot generated"
+
+      - name: Screenshots on a Pixel-sized emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          force-avd-creation: false
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: SMOKE_VOICE=${{ needs.build.outputs.voice }} bash ci/screens.sh RailwayHistory.apk screens
 
       - name: Summary
         if: always()
