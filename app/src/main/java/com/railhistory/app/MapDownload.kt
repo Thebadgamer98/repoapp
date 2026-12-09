@@ -92,7 +92,7 @@ object MapDownload {
         val req = OneTimeWorkRequestBuilder<MapDownloadWorker>()
             .setConstraints(Constraints.Builder().setRequiredNetworkType(net).build())
             // Expedited so Android lets it show a foreground notification and start promptly even from the background.
-            .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST_IF_QUOTA_EXCEEDED)
+            .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
             .setBackoffCriteria(BackoffPolicy.LINEAR, 15, TimeUnit.SECONDS)
             .build()
         WorkManager.getInstance(app).enqueueUniqueWork(WORK, if (replace) ExistingWorkPolicy.REPLACE else ExistingWorkPolicy.KEEP, req)
