@@ -83,6 +83,7 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
         tabList.setOnClickListener { setMode(true) }
         v.findViewById<View>(R.id.btnLocate).setOnClickListener { locate() }
         v.findViewById<View>(R.id.btnInfo).setOnClickListener { showInfo() }
+        MapTiles.onNeedStorage = { askStorage() }
         v.findViewById<View>(R.id.btnLayers).apply { visibility = View.VISIBLE; setOnClickListener { showLayers() } }
         clear.setOnClickListener { search.setText(""); hideKeyboard() }
         search.addTextChangedListener(object : TextWatcher {
@@ -170,6 +171,27 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
         dlg.setOnDismissListener { map.selectedId = null }
     }
 
+    override fun onResume() {
+        super.onResume()
+        MapTiles.migrate(requireContext())
+    }
+
+    /** Offers once to keep map data in a folder that survives reinstalling (needs "All files access"). */
+    private fun askStorage() {
+        val ctx = context ?: return
+        if (android.os.Build.VERSION.SDK_INT < 30 || MapTiles.persistent()) return
+        val sp = ctx.getSharedPreferences("rh", android.content.Context.MODE_PRIVATE)
+        if (sp.getBoolean("maps_asked", false)) return
+        sp.edit().putBoolean("maps_asked", true).apply()
+        AlertDialog.Builder(ctx).setTitle("Keep map data if you reinstall?")
+            .setMessage("Map data is downloaded once per area. To keep it in a RailwayHistory folder on your phone, so a reinstall never needs a new download:\n\n1. Tap Open settings.\n2. Turn on \"Allow access to manage all files\" for Railway History.\n3. Press Back.\n\nNothing else needs doing. You can skip this; maps still work.")
+            .setPositiveButton("Open settings") { _, _ ->
+                runCatching { startActivity(android.content.Intent(android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, android.net.Uri.parse("package:" + ctx.packageName))) }
+                    .onFailure { startActivity(android.content.Intent(android.provider.Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)) }
+            }
+            .setNegativeButton("Not now", null).show()
+    }
+
     private fun showLayers() {
         val names = arrayOf("Other railway lines", "Roads", "Rivers and canals", "Built-up areas", "Population density")
         AlertDialog.Builder(requireContext()).setTitle("Map layers")
@@ -180,7 +202,7 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
     private fun showInfo() {
         val none = Catalog.load(requireContext()).filter { it.lat == null }.filter { it.companionOf == null }.map { it.title }
         val msg = "Map data: Natural Earth (public domain), bundled in the app, so the map works offline. It shows coasts and borders, not streets.\n\n" +
-            "Zoom in far enough (about the size of a state) and the detailed world map appears: railways, roads, rivers, canals, built-up areas and towns from OpenStreetMap contributors via Overture Maps Foundation (ODbL), simplified. It is downloaded for each 10-degree area the first time you look at it (about 2 to 4 MB) and then works offline. The layers button turns each kind of data on or off, including population density (optional) from the High Resolution Settlement Layer by Meta and CIESIN (CC BY 4.0), shown in about 1.7 km cells where that dataset has coverage.\n\n" +
+            "Zoom in far enough (about the size of a state) and the detailed world map appears: railways, roads, rivers, canals, built-up areas and towns from OpenStreetMap contributors via Overture Maps Foundation (ODbL), simplified. It is downloaded for each 10-degree area the first time you look at it (about 2 to 4 MB) and then works offline. Saved in: " + MapTiles.where() + ". The layers button turns each kind of data on or off, including population density (optional) from the High Resolution Settlement Layer by Meta and CIESIN (CC BY 4.0), shown in about 1.7 km cells where that dataset has coverage.\n\n" +
             (if (map.hasRegion) "The red line is this article's historic route traced along today's railway lines, so it is approximate and may differ from the original alignment.\n\n" else "") +
             "Dashed lines join neighbouring places named in an article. They are schematic, not surveyed routes.\n\n" +
             "Pins are articles; small dots are places named inside them (tap one to jump to that section). " +

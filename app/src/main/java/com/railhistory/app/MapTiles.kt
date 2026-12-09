@@ -1,9 +1,11 @@
 package com.railhistory.app
 
 import android.content.Context
+import android.os.Build
+import android.os.Environment
 import android.os.Handler
 import android.os.Looper
-import android.widget.Toast
+import android.util.Log
 import org.json.JSONObject
 import java.io.File
 import java.net.HttpURLConnection
@@ -18,7 +20,7 @@ import java.util.concurrent.Executors
 object MapTiles {
     private const val BASE = "https://github.com/Thebadgamer98/repoapp/releases/download/mapdata/"
     /** Start downloading tiles at this zoom; draw them from DRAW_ZOOM (fewer tiles are in view when zoomed in). */
-    const val MIN_ZOOM = 7.5
+    const val MIN_ZOOM = 7.0
     const val DRAW_ZOOM = 6.0
     private const val KEEP = 10                 // tiles kept in memory
 
@@ -31,9 +33,47 @@ object MapTiles {
     }
     private var index: Map<String, Long>? = null
     private var indexTried = 0L
-    private var told = false
+    private val retryAfter = HashMap<String, Long>()
+    private var asked = false
 
-    fun dir(ctx: Context) = File(ctx.applicationContext.filesDir, "maps").apply { mkdirs() }
+    // Short message drawn on the map (progress or error); expires by itself.
+    @Volatile private var statusText: String? = null
+    @Volatile private var statusUntil = 0L
+    var onStatus: (() -> Unit)? = null
+    var onNeedStorage: (() -> Unit)? = null
+    fun status(): String? = if (System.currentTimeMillis() < statusUntil) statusText else null
+    private fun say(t: String?, ms: Long = 8000) {
+        Log.i("RHMap", t ?: "(status cleared)")
+        statusText = t; statusUntil = if (t == null) 0 else System.currentTimeMillis() + ms
+        main.post { onStatus?.invoke() }
+    }
+
+    /** True when "All files access" is on, so tiles live in /sdcard/RailwayHistory/maps and survive uninstalling. */
+    fun persistent(): Boolean = Build.VERSION.SDK_INT >= 30 && Environment.isExternalStorageManager()
+
+    fun dir(ctx: Context): File {
+        if (persistent()) {
+            val d = File(Environment.getExternalStorageDirectory(), "RailwayHistory/maps")
+            if (d.isDirectory || d.mkdirs()) return d
+        }
+        return File(ctx.applicationContext.filesDir, "maps").apply { mkdirs() }
+    }
+
+    /** Where map data is kept, for the info dialog. */
+    fun where(): String = if (persistent()) "Internal storage > RailwayHistory > maps (kept if the app is uninstalled)" else "app storage (deleted if the app is uninstalled)"
+
+    /** After "All files access" is granted: moves tiles downloaded so far into the shared folder. */
+    fun migrate(ctx: Context) {
+        if (!persistent()) return
+        pool.execute {
+            runCatching {
+                val from = File(ctx.applicationContext.filesDir, "maps"); val to = dir(ctx)
+                if (from.canonicalPath == to.canonicalPath) return@runCatching
+                from.listFiles()?.forEach { f -> val t = File(to, f.name); if (!t.exists()) f.copyTo(t); f.delete() }
+                Log.i("RHMap", "migrated map data to " + to.path)
+            }
+        }
+    }
 
     /** Tiles touching the view (west, south, east, north in degrees), nearest the centre first, at most 6. */
     fun tilesFor(w: Double, s: Double, e: Double, n: Double, cLon: Double, cLat: Double): List<String> {
@@ -60,6 +100,7 @@ object MapTiles {
         for (k in keys) {
             synchronized(this) {
                 if (mem.containsKey(k) || busy.contains(k) || absent.contains(k)) return@synchronized
+                if ((retryAfter[k] ?: 0L) > System.currentTimeMillis()) return@synchronized
                 busy.add(k)
                 pool.execute { try { if (fetch(app, k)) main.post(changed) } finally { synchronized(this) { busy.remove(k) } } }
             }
@@ -70,16 +111,24 @@ object MapTiles {
         val f = File(dir(app), "$key.bin")
         if (!f.exists()) {
             val idx = loadIndex(app)
-            if (idx == null) return false                       // offline and no index yet: try again later
-            if (!idx.containsKey(key)) { synchronized(this) { absent.add(key) }; return false }
-            if (!told) { told = true; main.post { Toast.makeText(app, "Downloading map data for this area (about " + ((idx[key] ?: 0L) / 1048576 + 1) + " MB)…", Toast.LENGTH_LONG).show() } }
+            if (idx == null) { fail(key, "Can't download map data: no internet connection?"); return false }
+            if (!idx.containsKey(key)) { synchronized(this) { absent.add(key) }; say("No downloadable detail for this area (yet)"); return false }
+            if (!asked && !persistent()) { asked = true; main.post { onNeedStorage?.invoke() } }
             val part = File(dir(app), "$key.part")
-            if (!download(BASE + "$key.bin", part)) { part.delete(); return false }
-            part.renameTo(f)
+            val mb = (idx[key] ?: 0L) / 1048576.0
+            say("Downloading map data… 0% (%.1f MB)".format(mb), 60000)
+            if (!download(BASE + "$key.bin", part) { pct -> say("Downloading map data… $pct% (%.1f MB)".format(mb), 60000) }) { part.delete(); fail(key, "Map data download failed. Will retry shortly."); return false }
+            if (!part.renameTo(f)) { part.copyTo(f, true); part.delete() }
         }
-        val layer = StreetLayer.parseFile(f) ?: run { f.delete(); return false }
+        val layer = StreetLayer.parseFile(f) ?: run { f.delete(); fail(key, "Map data file was damaged; will download it again."); return false }
         synchronized(mem) { mem[key] = layer }
+        say("Map data loaded", 1500)
         return true
+    }
+
+    private fun fail(key: String, msg: String) {
+        synchronized(this) { retryAfter[key] = System.currentTimeMillis() + 30_000L }
+        say(msg, 12000)
     }
 
     private fun loadIndex(app: Context): Map<String, Long>? {
@@ -99,13 +148,23 @@ object MapTiles {
         }.getOrNull()?.also { index = it }
     }
 
-    private fun download(url: String, to: File): Boolean = runCatching {
+    private fun download(url: String, to: File, progress: ((Int) -> Unit)? = null): Boolean = try {
         val c = URL(url).openConnection() as HttpURLConnection
         c.connectTimeout = 15000; c.readTimeout = 30000; c.instanceFollowRedirects = true
-        if (c.responseCode != 200) return false
-        c.inputStream.use { i -> to.outputStream().use { o -> i.copyTo(o) } }
-        true
-    }.getOrDefault(false)
+        if (c.responseCode != 200) { Log.w("RHMap", "HTTP " + c.responseCode + " for " + url); false }
+        else {
+            val total = c.contentLengthLong
+            c.inputStream.use { i -> to.outputStream().use { o ->
+                val buf = ByteArray(64 * 1024); var done = 0L; var last = -1
+                while (true) {
+                    val n = i.read(buf); if (n < 0) break
+                    o.write(buf, 0, n); done += n
+                    if (progress != null && total > 0) { val p = (done * 100 / total).toInt(); if (p != last && p % 5 == 0) { last = p; progress(p) } }
+                }
+            } }
+            true
+        }
+    } catch (e: Exception) { Log.w("RHMap", "download failed: " + e); false }
 
     /** Size of downloaded map data in bytes. */
     fun usedBytes(ctx: Context): Long = dir(ctx).listFiles()?.filter { it.name.startsWith("t_") }?.sumOf { it.length() } ?: 0L
@@ -113,7 +172,7 @@ object MapTiles {
     fun deleteAll(ctx: Context) {
         dir(ctx).listFiles()?.forEach { it.delete() }
         synchronized(mem) { mem.clear() }
-        synchronized(this) { absent.clear() }
+        synchronized(this) { absent.clear(); retryAfter.clear() }
         index = null
     }
 }

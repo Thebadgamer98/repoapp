@@ -13,6 +13,7 @@ Workflow: `.github/workflows/build.yml`. Keep this page short and update it when
 | Pull request touching `app/`, `ci/` or the workflow | build only, never published | yes | same rules as above |
 | Manual run (workflow_dispatch) | yes | yes | yes |
 | Commit message (push) or PR title containing `[skip-screens]` | yes | no | no |
+| Same, containing `[skip-voice]` | yes | per rules above | no |
 
 ## Target times
 
