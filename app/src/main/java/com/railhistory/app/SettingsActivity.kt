@@ -96,6 +96,14 @@ class SettingsActivity : AppCompatActivity() {
         })
     }
 
+    private fun askServer() {
+        val et = android.widget.EditText(this).apply { setText(MapTiles.server(context)); hint = "https://example.com/maps/"; inputType = android.text.InputType.TYPE_TEXT_VARIATION_URI or android.text.InputType.TYPE_CLASS_TEXT; setSingleLine() }
+        androidx.appcompat.app.AlertDialog.Builder(this).setTitle("Map data server").setMessage("Web address of a folder holding index.json and the t_*.bin tiles. Empty = default.")
+            .setView(et).setPositiveButton("Save") { _, _ -> MapTiles.setServer(this, et.text.toString()); build() }
+            .setNeutralButton("Use default") { _, _ -> MapTiles.setServer(this, ""); build() }
+            .setNegativeButton("Cancel", null).show()
+    }
+
     private fun build() {
         body.removeAllViews()
         header("Theme")
@@ -114,6 +122,9 @@ class SettingsActivity : AppCompatActivity() {
         chips(listOf("Left", "Justified"), if (store.justify) 1 else 0) { store.justify = it == 1; build() }
         header("Preview")
         preview()
+        header("Map and article data")
+        action("Data server", MapTiles.server(this).ifEmpty { "Default (GitHub). Tap to use your own server." }) { askServer() }
+        note("Advanced. Point the app at a web server (for example on a NAS) that hosts the map tiles, in the same layout as the default. Leave empty for GitHub.")
         header("Your data")
         action("Export saved articles and lists", "Save a small file you can keep or move to another device") {
             startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)

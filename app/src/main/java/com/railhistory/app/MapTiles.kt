@@ -18,7 +18,21 @@ import java.util.concurrent.Executors
  * `mapdata` release. Tiles are downloaded the first time the map is zoomed into them and kept in filesDir/maps.
  */
 object MapTiles {
-    private const val BASE = "https://github.com/Thebadgamer98/repoapp/releases/download/mapdata/"
+    const val DEFAULT_BASE = "https://github.com/Thebadgamer98/repoapp/releases/download/mapdata/"
+    /** Where tiles and index.json come from. Settings > Data server can point this at your own server (same file layout). */
+    @Volatile private var BASE = DEFAULT_BASE
+    private const val PREFS = "rh_data"
+    fun server(ctx: Context): String = ctx.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("server", "") ?: ""
+    /** Empty = default (GitHub). Clears the cached index so the new server is asked afresh. */
+    fun setServer(ctx: Context, url: String) {
+        val u = url.trim()
+        ctx.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("server", u).apply()
+        BASE = if (u.isEmpty()) DEFAULT_BASE else if (u.endsWith("/")) u else "$u/"
+        File(dir(ctx), "index.json").delete()
+        synchronized(this) { index = null; absent.clear(); retryAfter.clear(); indexTried = 0L }
+    }
+    private var baseLoaded = false
+    private fun loadBase(ctx: Context) { if (!baseLoaded) { baseLoaded = true; val u = server(ctx); if (u.isNotEmpty()) BASE = if (u.endsWith("/")) u else "$u/" } }
     /** Start downloading tiles at this zoom; draw them from DRAW_ZOOM (fewer tiles are in view when zoomed in). */
     const val MIN_ZOOM = 7.0
     const val DRAW_ZOOM = 6.0
@@ -98,6 +112,7 @@ object MapTiles {
     /** Makes sure these tiles are in memory, downloading any that are missing; [changed] runs after each one arrives. */
     fun ensure(ctx: Context, keys: List<String>, changed: () -> Unit) {
         val app = ctx.applicationContext
+        loadBase(app)
         lead = keys.firstOrNull()
         for (k in keys) {
             synchronized(this) {
@@ -112,9 +127,17 @@ object MapTiles {
     private fun fetch(app: Context, key: String): Boolean {
         val f = File(dir(app), "$key.bin")
         if (!f.exists()) {
-            val idx = loadIndex(app)
-            if (idx == null) { fail(key, "Can't download map data: no internet connection?"); return false }
-            if (!idx.containsKey(key)) { synchronized(this) { absent.add(key) }; if (key == lead) say("No downloadable detail for this area (yet)"); return false }
+            var idx = loadIndex(app)
+            if (idx == null) { fail(key, "Can't reach the map data server. Check your internet connection."); return false }
+            if (!idx.containsKey(key)) {
+                // The saved list of tiles may be out of date (new tiles are published now and then): ask for a fresh one before giving up.
+                idx = loadIndex(app, force = true) ?: idx
+                if (!idx.containsKey(key)) {
+                    synchronized(this) { absent.add(key) }
+                    if (key == lead) say(if (indexFresh) "No map detail has been published for this area (open sea, polar or empty land)" else "Couldn't check the server for map data for this area. Will retry.", 10000)
+                    return false
+                }
+            }
             if (!asked && !persistent()) { asked = true; main.post { onNeedStorage?.invoke() } }
             val part = File(dir(app), "$key.part")
             val mb = (idx[key] ?: 0L) / 1048576.0
@@ -135,15 +158,18 @@ object MapTiles {
         main.postDelayed({ onStatus?.invoke() }, 31_000L)   // redraw, which retries
     }
 
-    private fun loadIndex(app: Context): Map<String, Long>? {
-        index?.let { return it }
+    @Volatile private var indexFresh = false     // true when the list of tiles was fetched from the server in the last hour
+
+    private fun loadIndex(app: Context, force: Boolean = false): Map<String, Long>? {
+        if (!force) index?.let { return it }
         val f = File(dir(app), "index.json")
-        val stale = !f.exists() || System.currentTimeMillis() - f.lastModified() > 24 * 3600_000L
-        if (stale && System.currentTimeMillis() - indexTried > 5 * 60_000L) {
+        val stale = force || !f.exists() || System.currentTimeMillis() - f.lastModified() > 3600_000L
+        if (stale && System.currentTimeMillis() - indexTried > (if (force) 60_000L else 5 * 60_000L)) {
             indexTried = System.currentTimeMillis()
             val part = File(dir(app), "index.part")
-            if (download(BASE + "index.json", part)) { part.renameTo(f); synchronized(this) { absent.clear() } } else part.delete()
+            if (download(BASE + "index.json", part)) { part.renameTo(f); synchronized(this) { absent.clear() }; indexFresh = true } else part.delete()
         }
+        if (System.currentTimeMillis() - f.lastModified() < 3600_000L && f.exists()) indexFresh = true
         if (!f.exists()) return null
         return runCatching {
             val t = JSONObject(f.readText()).getJSONObject("tiles")

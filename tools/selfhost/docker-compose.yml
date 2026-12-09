@@ -1,0 +1,7 @@
+# Serves ./maps over plain HTTP on port 8080: http://<nas-ip>:8080/index.json
+services:
+  maps:
+    image: nginx:alpine
+    ports: ["8080:80"]
+    volumes: ["./maps:/usr/share/nginx/html:ro"]
+    restart: unless-stopped
