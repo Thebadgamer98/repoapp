@@ -19,6 +19,7 @@ lg() { adb logcat -d -s RHMapDl:I | tail -${1:-3} | tee -a "$R"; }
 pid() { adb shell pidof $PKG | tr -d '\r'; }
 
 adb wait-for-device
+adb root >/dev/null 2>&1; adb wait-for-device
 adb shell settings put global hide_error_dialogs 1
 adb install -r -g "$APK" >/dev/null
 adb shell appops set --uid $PKG MANAGE_EXTERNAL_STORAGE allow || true
@@ -74,7 +75,13 @@ tapnote() {  # tapnote LABEL: opens the shade, finds the action button with that
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   local b; b=$(adb shell cat /sdcard/ui.xml | sed 's/<node/\n<node/g' | sed -n "s/.*text=\"$1\"[^>]*bounds=\"\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]\".*/\1 \2 \3 \4/Ip" | head -1)
   adb exec-out screencap -p > "$OUT/mapdl-shade-$1.png"
-  if [ -z "$b" ]; then log "no '$1' button found in the shade"; adb shell cmd statusbar collapse; return 1; fi
+  if [ -z "$b" ]; then
+    log "no '$1' button found in the shade; shade text: $(adb shell cat /sdcard/ui.xml | grep -oE '(text|content-desc)="[^"]{3,60}"' | sort -u | head -25 | tr '\n' ' ')"
+    adb shell cmd statusbar collapse
+    # Fall back to sending the same broadcast the button sends (needs root, which this emulator image allows).
+    adb shell am broadcast -n $PKG/com.railhistory.app.MapDownloadReceiver -a "$(echo "$1" | tr 'A-Z' 'a-z')" 2>&1 | tail -1 | tee -a "$R"
+    return 1
+  fi
   local x1 y1 x2 y2; read -r x1 y1 x2 y2 <<< "$b"
   adb shell input tap $(( (x1+x2)/2 )) $(( (y1+y2)/2 )); log "tapped '$1' at $(( (x1+x2)/2 )),$(( (y1+y2)/2 ))"; sleep 2
   adb shell cmd statusbar collapse
