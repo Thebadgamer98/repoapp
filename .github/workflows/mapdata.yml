@@ -41,7 +41,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install pyarrow shapely rasterio numpy s3fs
+      - run: pip install pyarrow shapely rasterio numpy s3fs scipy
       - name: Build tiles
         env:
           COL: ${{ matrix.col }}

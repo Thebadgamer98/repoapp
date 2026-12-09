@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Zoomable real-map pack for one article region, from Overture Maps (OpenStreetMap-derived) over public S3.
 
-Usage: python3 tools/region.py great-indian-peninsula      (needs: pip install pyarrow shapely rasterio numpy s3fs)
+Usage: python3 tools/region.py great-indian-peninsula      (needs: pip install pyarrow shapely rasterio numpy s3fs scipy)
 Writes app/src/main/assets/region-<id>.bin. Spec per article lives in SPECS below.
 Layers (v2, zlib): magic 'RH2\\n'; int32 west,south,east,north *1e5 (origin = SW corner); layers urban, water(polygons), river, canal, road1, road2, rail,
 route(highlighted historic line, found by routing along the rail network between waypoints; empty in world tiles); then labels:
 varint count, each: zigzag lon/lat delta (1e-5 deg from previous, first from origin), rank byte (0 city,1 town), varint len + utf8 name.
+After the population grid: a 9th polygon layer, parks (same encoding), ignored by readers that predate it.
 Geometry layers: varint feature count, then per feature varint point count, zigzag-varint deltas (first relative to origin).
 """
 import sys, re, zlib, struct, heapq, math, pathlib, collections, urllib.request
@@ -32,71 +33,79 @@ SPECS = {
 REL = "overturemaps-us-west-2/release/2026-11-18.0/theme=%s/type=%s/"
 fs = pf.S3FileSystem(anonymous=True, region="us-west-2")
 
-BUILT_USE = ["residential", "developed", "construction", "institutional", "medical", "education"]
-BUILT_DENS = 1000      # people / km2 (HRSL) that counts as built up where land-use polygons are missing
-_HR = None
+# Built-up area = ESA WorldCover 2021 (10 m, Sentinel-1/2) class 50 "built-up", public on AWS (no key). Per ~80 m cell we take the
+# share of built-up pixels, smooth it, keep cells >= BUILT_MIN, close small gaps (streets, yards), fill holes smaller than ~0.8 km2
+# (so a park inside a town does not punch a hole, but Hyde Park or a bay does) and drop specks. The result is one filled
+# "urban footprint" polygon layer that follows real towns and cities and ignores hills, bays and farmland.
+WC_URL = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_%s%02d%s%03d_Map.tif"
+BUILT_F = 8            # 10 m pixels per cell edge -> ~80 m cells
+BUILT_MIN = 0.2        # smoothed built-up share a cell needs
+BUILT_HOLE = 120       # cells; holes smaller than this are filled (~0.8 km2)
+BUILT_SPECK = 40       # cells; separate patches smaller than this are dropped (~0.25 km2)
+OVERLAP = 0.0006       # polygons run this far past the tile edge so neighbouring tiles never show a seam
 
-def _hrsl_density(W, S, E, N, fine=0.000277778 * 8):
-    """People per km2 on a ~220 m grid for the bbox, or None when HRSL has no data there."""
-    global _HR
-    if _HR is None:
-        b = "https://dataforgood-fb-data.s3.amazonaws.com/hrsl-cogs/hrsl_general/"
-        v = urllib.request.urlopen(b + "hrsl_general-latest.vrt").read().decode()
-        _HR = (b, re.findall(r'(v[0-9.]+/cog_globallat_-?\d+_lon_-?\d+_general[^<]*)', v))
-    b, tiles = _HR
-    nx = round((E - W) / fine); ny = round((N - S) / fine); a0 = np.zeros((ny, nx), np.float32); got = False
-    for t in tiles:
-        m = re.search(r'lat_(-?\d+)_lon_(-?\d+)', t); la, lo = int(m[1]), int(m[2])
-        if not (la - 10 < N and la + 20 > S and lo - 10 < E and lo + 20 > W): continue
-        with rasterio.open(b + t) as r:
-            bb = r.bounds; w0, s0, e0, n0 = max(W, bb.left), max(S, bb.bottom), min(E, bb.right), min(N, bb.top)
-            if w0 >= e0 or s0 >= n0: continue
-            c0 = round((w0 - W) / fine); c1 = round((e0 - W) / fine); r0 = round((N - n0) / fine); r1 = round((N - s0) / fine)
-            if c1 <= c0 or r1 <= r0: continue
-            a = r.read(1, window=from_bounds(w0, s0, e0, n0, r.transform), out_shape=(r1 - r0, c1 - c0), resampling=Resampling.average, boundless=False)
-            sub = a0[r0:r1, c0:c1]; np.maximum(sub, np.nan_to_num(a).astype(np.float32), out=sub); got = True
-    if not got: return None
-    lats = N - (np.arange(ny) + 0.5) * fine
-    km2 = (fine * 111.32 * np.cos(np.radians(lats))) * (fine * 110.57)
-    return a0 / km2[:, None]
+def _wc_share(W, S, E, N):
+    """Built-up share per cell on a grid covering bbox; (array, cell size in degrees) or None when WorldCover has no land here."""
+    c = BUILT_F / 12000.0
+    nx = max(1, round((E - W) / c)); ny = max(1, round((N - S) / c)); out = np.zeros((ny, nx), np.float32); got = False
+    for la in range(math.floor(S / 3) * 3, math.ceil(N / 3) * 3, 3):
+        for lo in range(math.floor(W / 3) * 3, math.ceil(E / 3) * 3, 3):
+            try: r = rasterio.open(WC_URL % ("N" if la >= 0 else "S", abs(la), "E" if lo >= 0 else "W", abs(lo)))
+            except Exception: continue          # ocean-only 3-degree squares have no file
+            with r:
+                w0, s0, e0, n0 = max(W, lo), max(S, la), min(E, lo + 3), min(N, la + 3)
+                c0 = round((w0 - W) / c); c1 = round((e0 - W) / c); r0 = round((N - n0) / c); r1 = round((N - s0) / c)
+                if c1 <= c0 or r1 <= r0: continue
+                for y in range(r0, r1, 128):
+                    y1 = min(y + 128, r1)
+                    a = r.read(1, window=from_bounds(w0, N - y1 * c, e0, N - y * c, r.transform), out_shape=((y1 - y) * BUILT_F, (c1 - c0) * BUILT_F))
+                    out[y:y1, c0:c1] = (a == 50).reshape(y1 - y, BUILT_F, c1 - c0, BUILT_F).mean((1, 3)); got = True
+    return (out, c) if got else None
+
+def _footprint_mask(f):
+    from scipy import ndimage as ndi
+    m = ndi.gaussian_filter(f, 1.0) >= BUILT_MIN
+    m = ndi.binary_closing(np.pad(m, 3), structure=np.ones((3, 3)), iterations=3)[3:-3, 3:-3]
+    lab, n = ndi.label(~m)
+    if n:
+        sz = ndi.sum(~m, lab, range(1, n + 1)); m |= np.isin(lab, [i + 1 for i, s in enumerate(sz) if s < BUILT_HOLE])
+    lab, n = ndi.label(m)
+    if n:
+        sz = ndi.sum(m, lab, range(1, n + 1)); m = np.isin(lab, [i + 1 for i, s in enumerate(sz) if s >= BUILT_SPECK])
+    return m
 
 def builtup(BB, chunk=2.0):
-    """Built-up footprint (shapely geometry) = OSM land-use polygons (residential, commercial, industrial, ...) joined with
-    HRSL cells >= BUILT_DENS people/km2, closed over ~100 m gaps. Overture base/land_cover 'urban' is NOT used: it is a coarse
-    raster product that misses most cities and fills bays."""
-    W, S, E, N = BB; parts_ = []; d = 0.001
+    """Built-up footprint (shapely geometry) for bbox BB, from WorldCover; chunked so a 10-degree tile stays small in memory."""
+    W, S, E, N = BB; parts_ = []; mg = 0.05
     lon = W
     while lon < E - 1e-9:
         lat = S
         while lat < N - 1e-9:
-            cb = (lon, lat, min(lon + chunk, E), min(lat + chunk, N)); m = 0.01
-            xb = (cb[0] - m, cb[1] - m, cb[2] + m, cb[3] + m)
-            f = ((pc.field("bbox","xmax")>xb[0])&(pc.field("bbox","xmin")<xb[2])&(pc.field("bbox","ymax")>xb[1])&(pc.field("bbox","ymin")<xb[3])&pc.field("subtype").isin(BUILT_USE))
-            rs = ds.dataset(REL % ("base", "land_use"), filesystem=fs, format="parquet").to_table(columns=["geometry"], filter=f).to_pylist()
-            gs = []
-            for r in rs:
-                g = wkb.loads(r["geometry"])
-                if g.geom_type in ("Polygon", "MultiPolygon"): gs.append(g.buffer(d))
-            try: dens = _hrsl_density(*xb)
-            except Exception as e: print("no HRSL for chunk", cb, e); dens = None
-            if dens is not None:
-                mask = (dens >= BUILT_DENS).astype(np.uint8)
-                if mask.any():
-                    tr = rasterio.transform.from_bounds(*xb, mask.shape[1], mask.shape[0])
-                    gs += [shape(g).buffer(0.0015) for g, v in shapes(mask, mask=mask > 0, transform=tr)]
-            if gs:
-                u = unary_union(gs).buffer(-d).intersection(box(*cb))
-                if not u.is_empty: parts_.append(u)
+            cb = (lon, lat, min(lon + chunk, E), min(lat + chunk, N))
+            xb = (cb[0] - mg, cb[1] - mg, cb[2] + mg, cb[3] + mg)
+            got = _wc_share(*xb)
+            if got is not None:
+                f, c = got
+                if f.max() > BUILT_MIN:
+                    m = _footprint_mask(f)
+                    if m.any():
+                        from scipy import ndimage as ndi
+                        up = ndi.zoom(ndi.gaussian_filter(m.astype(np.float32), 1.0), 2, order=1) >= 0.5   # rounded outline, 40 m steps
+                        tr = rasterio.transform.from_origin(xb[0], xb[3], c / 2, c / 2)
+                        gs = [shape(g).buffer(0) for g, v in shapes(up.astype(np.uint8), mask=up, transform=tr)]
+                        u = unary_union(gs).simplify(1.0e-4)
+                        u = u.intersection(box(cb[0] - OVERLAP, cb[1] - OVERLAP, cb[2] + OVERLAP, cb[3] + OVERLAP))
+                        if not u.is_empty: parts_.append(u)
             lat += chunk
         lon += chunk
     if not parts_: return Polygon()
-    u = unary_union(parts_).simplify(4e-4)
-    gs = [p for p in (u.geoms if hasattr(u, "geoms") else [u]) if isinstance(p, Polygon) and p.area > 1.5e-5]
+    u = unary_union(parts_)
+    gs = [p for p in (u.geoms if hasattr(u, "geoms") else [u]) if isinstance(p, Polygon) and p.area > 1e-5]
     return MultiPolygon(gs) if gs else Polygon()
 
 def build(BB, routes, dest, label=""):
     """Writes one pack (bbox = west, south, east, north) to dest; returns False when the area has no content."""
-    S = {"routes": routes}; CLIP = box(*BB)
+    S = {"routes": routes}; CLIP = box(*BB); PCLIP = box(BB[0]-OVERLAP, BB[1]-OVERLAP, BB[2]+OVERLAP, BB[3]+OVERLAP)
     flt = ((pc.field("bbox","xmax")>BB[0])&(pc.field("bbox","xmin")<BB[2])&(pc.field("bbox","ymax")>BB[1])&(pc.field("bbox","ymin")<BB[3]))
     def rows(theme, typ, cols, extra=None):
         f = flt if extra is None else flt & extra
@@ -136,13 +145,19 @@ def build(BB, routes, dest, label=""):
             for l in (m.geoms if m.geom_type == "MultiLineString" else [m]):
                 l = l.intersection(CLIP)
                 if l.length > (0.04 if k == "road2" else 0.02): L[k] += parts(l.simplify(5e-4 if k == "road1" else 7e-4), False)
-    L["urban"] += parts(builtup(BB), True)
+    L["urban"] += parts(builtup(BB).intersection(box(BB[0]-OVERLAP, BB[1]-OVERLAP, BB[2]+OVERLAP, BB[3]+OVERLAP)), True)
+    # Parks and public green space (Overture land_use: park, recreation ground); drawn green. Stored after the population grid so older apps ignore it.
+    park = []
+    for r in rows("base","land_use",["geometry","subtype","class"], (pc.field("subtype") == "park") | (pc.field("class") == "recreation_ground")):
+        g = wkb.loads(r["geometry"])
+        if g.geom_type in ("Polygon","MultiPolygon") and g.area > 4e-6:
+            park += parts(g.intersection(PCLIP).simplify(6e-5), True)
     for r in rows("base","water",["geometry","class"]):
         g = wkb.loads(r["geometry"]); c = r["class"]
         if g.geom_type in ("Polygon","MultiPolygon"):
-            if c == "ocean": L["water"] += parts(g.intersection(CLIP).simplify(2.5e-4), True)
-            elif c in ("lake","reservoir","basin") and g.area > 1.2e-4:
-                L["water"] += parts(g.intersection(CLIP).simplify(1.5e-4), True)
+            if c == "ocean": L["water"] += parts(g.intersection(PCLIP).simplify(2.5e-4), True)
+            elif (c in ("lake","reservoir","basin") and g.area > 1.2e-4) or (c == "river" and g.area > 8e-6):
+                L["water"] += parts(g.intersection(PCLIP).simplify(1.5e-4), True)
         elif c == "canal" and g.length > 0.12:
             L["canal"] += parts(g.intersection(CLIP).simplify(6e-4), False)
         elif c == "river" and g.length > 0.1:
@@ -216,6 +231,14 @@ def build(BB, routes, dest, label=""):
     except Exception as e:
         print("no population grid:", e); w = h = 0; lev = b""
     vi(w, out); vi(h, out); out += lev
+    park = [f for f in park if len(f) >= 3]
+    vi(len(park), out)
+    for f in park:
+        vi(len(f), out); px, py = ox, oy
+        for x, y in f:
+            qx, qy = round(x*1e5), round(y*1e5)
+            vi(zz(qx-px), out); vi(zz(qy-py), out); px, py = qx, qy
+    print("park", len(park), "features")
     if not any(L[k] for k in ("rail", "road1", "road2", "urban", "river", "canal")) and not any(lev):
         print("empty tile", label); return False
     pathlib.Path(dest).write_bytes(zlib.compress(bytes(out), 9))

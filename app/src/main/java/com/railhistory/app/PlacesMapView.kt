@@ -16,6 +16,8 @@ import android.view.ScaleGestureDetector
 import android.view.View
 import android.view.animation.DecelerateInterpolator
 import kotlin.math.abs
+import kotlin.math.ceil
+import kotlin.math.floor
 import kotlin.math.ln
 import kotlin.math.max
 import kotlin.math.min
@@ -117,6 +119,8 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
     private val cState = if (night) 0xFF38352E.toInt() else 0xFFD3CCBC.toInt()
     private val cRail = if (night) 0xFFE0905A.toInt() else 0xFF8A3B12.toInt()
     private val cRing = if (night) 0xFF1F1E1B.toInt() else 0xFFFFFFFF.toInt()
+    private val cPark = if (night) 0xFF2F4A2E.toInt() else 0xFFC9E0B0.toInt()
+    private val cUrban = if (night) 0xFF4A4334.toInt() else 0xFFE6DAC2.toInt()
     private val cText = if (night) 0xFFE9E5DC.toInt() else 0xFF3A372F.toInt()
 
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
@@ -363,7 +367,10 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
         streetPool.execute {
             try {
                 val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-                for (st in sts) renderStreets(st, Canvas(bmp), rcx, rcy, rz, sc, w, h)
+                // All land first, then each tile's features, so tile edges never show a seam.
+                val cv = Canvas(bmp)
+                for (st in sts) if (st.region && st !== region) regionLand(st, cv, rcx, rcy, sc, w, h)
+                for (st in sts) renderStreets(st, cv, rcx, rcy, rz, sc, w, h)
                 streetBmp = StreetBmp(bmp, rcx, rcy, sc, rz, gen)
             } catch (_: Throwable) {}
             rendering.set(false)
@@ -392,6 +399,14 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
         }
     }
 
+    private fun regionLand(st: StreetLayer, c: Canvas, cx: Double, cy: Double, sc: Double, w: Int, h: Int) {
+        val hw = w / 2.0; val hh = h / 2.0
+        val f = Paint().apply { style = Paint.Style.FILL; color = cLand }
+        // Rounded outwards so neighbouring tiles overlap by a pixel instead of leaving a hairline.
+        c.drawRect(floor(((st.west - cx) * sc + hw)).toFloat() - 1f, floor(((st.north - cy) * sc + hh)).toFloat() - 1f,
+            ceil(((st.east - cx) * sc + hw)).toFloat() + 1f, ceil(((st.south - cy) * sc + hh)).toFloat() + 1f, f)
+    }
+
     private fun renderRegion(st: StreetLayer, c: Canvas, cx: Double, cy: Double, zoom: Double, sc: Double, w: Int, h: Int) {
         val hw = w / 2.0; val hh = h / 2.0
         val path = Path().apply { fillType = Path.FillType.EVEN_ODD }
@@ -399,11 +414,15 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
         val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND }
         val lx0 = ((st.west - cx) * sc + hw).toFloat(); val lx1 = ((st.east - cx) * sc + hw).toFloat()
         val ly0 = ((st.north - cy) * sc + hh).toFloat(); val ly1 = ((st.south - cy) * sc + hh).toFloat()
-        fill.color = cLand; c.drawRect(lx0, ly0, lx1, ly1, fill)
+        if (st === region) { fill.color = cLand; c.drawRect(lx0, ly0, lx1, ly1, fill) }   // the article's own pack replaces the tiles under it
         // Built-up areas first, then water over them.
         if (showUrban) {
-            fill.color = if (night) 0xFF5E5340.toInt() else 0xFFE4D9C3.toInt()
+            fill.color = cUrban
             streetPath(path, st.layers[StreetLayer.R_URBAN], st, cx, cy, sc, hw, hh, true); c.drawPath(path, fill)
+        }
+        if (showUrban && zoom >= 9.0) {
+            fill.color = cPark
+            streetPath(path, st.layers[StreetLayer.R_PARK], st, cx, cy, sc, hw, hh, true); c.drawPath(path, fill)
         }
         if (showPop) popBitmap(st)?.let { pb ->
             val mt = android.graphics.Matrix()
@@ -442,6 +461,36 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
         val rw = (1.8f + 0.25f * (zoom - 5.0).coerceAtLeast(0.0).toFloat()) * dp
         line.color = if (night) 0xFF14130F.toInt() else 0xFFFFFFFF.toInt(); line.strokeWidth = rw + 1.6f * dp; c.drawPath(path, line)
         line.color = if (night) 0xFFFF8A5C.toInt() else 0xFFB3341B.toInt(); line.strokeWidth = rw; c.drawPath(path, line)
+    }
+
+    /** Everything the legend explains, with the colours this renderer really uses (light or dark). */
+    fun legend(): List<LegendRow> {
+        val cCase = if (night) 0xFF14130F.toInt() else 0xFFC9C1AE.toInt()
+        val grey = if (night) 0xFF8A8678.toInt() else 0xFF9C9482.toInt()
+        val route = if (night) 0xFFFF8A5C.toInt() else 0xFFB3341B.toInt()
+        val canal = if (night) 0xFF2E5A74.toInt() else 0xFF7FAFCB.toInt()
+        val L = LegendRow
+        return listOf(
+            LegendRow(L.HEAD, 0, 0, "Land and water"),
+            LegendRow(L.FILL, cUrban, 0, "Built-up area", "Towns and cities seen from satellite"),
+            LegendRow(L.FILL, cPark, 0, "Park or green space", "Shown from city-level zoom"),
+            LegendRow(L.FILL, cLand, 0, "Open land", "Fields, woods, hills"),
+            LegendRow(L.FILL, cOcean, 0, "Sea, lakes, reservoirs"),
+            LegendRow(L.LINE, cOcean, 0, "River"),
+            LegendRow(L.LINE, canal, 0, "Canal"),
+            LegendRow(L.HEAD, 0, 0, "Roads and railways"),
+            LegendRow(L.CASED, if (night) 0xFF8A6A3A.toInt() else 0xFFF4D58D.toInt(), cCase, "Motorway or trunk road", "Zoom in to about city level"),
+            LegendRow(L.CASED, if (night) 0xFF5C5646.toInt() else 0xFFFFFFFF.toInt(), cCase, "Primary road"),
+            LegendRow(L.LINE, grey, 0, "Railway line", "Present-day tracks"),
+            LegendRow(L.CASED, route, if (night) 0xFF14130F.toInt() else 0xFFFFFFFF.toInt(), "Historic route (article)", "Traced along today's tracks, approximate"),
+            LegendRow(L.DASH, cRail, 0, "Dashed link", "Joins places named in an article"),
+            LegendRow(L.HEAD, 0, 0, "Markers"),
+            LegendRow(L.PIN, 0, cRing, "Article", "Tap to open"),
+            LegendRow(L.CLUSTER, if (night) 0xFF8C887D.toInt() else 0xFF6B675F.toInt(), cRing, "Several articles", "Tap to zoom in"),
+            LegendRow(L.DOT, cRail, cRing, "Place named in an article", "Tap to jump to that section"),
+            LegendRow(L.DOT, cText, cLand, "Town or city name"),
+            LegendRow(L.ME, 0, 0, "Your location")
+        )
     }
 
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.LEFT }
