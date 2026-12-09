@@ -3721,5 +3721,148 @@
    "hero": "lead/george-stephenson-hero.jpg",
    "heroDark": "lead/george-stephenson-hero-dark.jpg"
   }
+ },
+ {
+  "id": "great-western-railway",
+  "title": "Great Western Railway",
+  "shortDesc": "Brunel’s broad-gauge railway, London to the West, 1835–1947",
+  "blurb": "Founded by Bristol merchants and engineered by Brunel, the GWR built a fast broad-gauge route to the West, lost the gauge war, and became the only “Big Four” company to keep its name until nationalisation in 1948.",
+  "region": "United Kingdom",
+  "era": "1833–1948",
+  "kind": "Company history",
+  "tags": [
+   "england",
+   "wales",
+   "great western railway",
+   "gwr",
+   "brunel",
+   "broad gauge",
+   "gauge war",
+   "swindon",
+   "box tunnel",
+   "gooch",
+   "churchward",
+   "collett",
+   "cornish riviera",
+   "1835",
+   "1948"
+  ],
+  "coords": {
+   "lat": 51.4492,
+   "lon": -2.5811
+  },
+  "places": [
+   {
+    "name": "London Paddington",
+    "lat": 51.5154,
+    "lon": -0.1755,
+    "section": "brunel-s-main-line"
+   },
+   {
+    "name": "Wharncliffe Viaduct",
+    "lat": 51.5094,
+    "lon": -0.3436,
+    "section": "brunel-s-main-line"
+   },
+   {
+    "name": "Maidenhead Railway Bridge",
+    "lat": 51.5212,
+    "lon": -0.701,
+    "section": "brunel-s-main-line"
+   },
+   {
+    "name": "Sonning Cutting",
+    "lat": 51.4626,
+    "lon": -0.9084,
+    "section": "brunel-s-main-line"
+   },
+   {
+    "name": "Swindon Works",
+    "lat": 51.5631,
+    "lon": -1.7944,
+    "section": "swindon-and-the-locomotives"
+   },
+   {
+    "name": "Box Tunnel, west portal",
+    "lat": 51.4167,
+    "lon": -2.2481,
+    "section": "brunel-s-main-line"
+   },
+   {
+    "name": "Bristol Temple Meads",
+    "lat": 51.4492,
+    "lon": -2.5811,
+    "section": "brunel-s-main-line"
+   },
+   {
+    "name": "Severn Tunnel, Sudbrook",
+    "lat": 51.5847,
+    "lon": -2.7253,
+    "section": "west-to-cornwall-and-wales"
+   },
+   {
+    "name": "Dawlish sea wall",
+    "lat": 50.5806,
+    "lon": -3.4644,
+    "section": "west-to-cornwall-and-wales"
+   },
+   {
+    "name": "Royal Albert Bridge, Saltash",
+    "lat": 50.4078,
+    "lon": -4.2036,
+    "section": "west-to-cornwall-and-wales"
+   },
+   {
+    "name": "Penzance",
+    "lat": 50.1219,
+    "lon": -5.5325,
+    "section": "west-to-cornwall-and-wales"
+   },
+   {
+    "name": "Didcot Railway Centre",
+    "lat": 51.6131,
+    "lon": -1.2464,
+    "section": "legacy"
+   },
+   {
+    "name": "Shipton-on-Cherwell",
+    "lat": 51.8442,
+    "lon": -1.3008,
+    "section": "accidents"
+   },
+   {
+    "name": "Norton Fitzwarren",
+    "lat": 51.0233,
+    "lon": -3.1494,
+    "section": "accidents"
+   }
+  ],
+  "related": [
+   "cornwall-first-railways",
+   "plymouth-railways",
+   "light-railways-england",
+   "liverpool-manchester"
+  ],
+  "categories": [
+   "Great Western Railway",
+   "Pre-grouping British railway companies",
+   "Railway companies established in 1835",
+   "Railway companies disestablished in 1948",
+   "Isambard Kingdom Brunel",
+   "Broad gauge railways",
+   "Rail transport in England",
+   "Rail transport in Wales"
+  ],
+  "sizeKb": 71,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/great-western-railway.svg",
+   "caption": "The Great Western Railway’s principal routes: London to Bristol (1838–41), the West of England and Cornwall (1844–67), South Wales and the Midlands. Schematic, drawn through approximate station positions.",
+   "alt": "Schematic map of the Great Western Railway: a main line from Paddington through Reading, Swindon and Box Tunnel to Bristol, a line west through Exeter and Saltash to Penzance, a line to Cardiff and Swansea through the Severn Tunnel, and a line from Didcot to Oxford and Birmingham.",
+   "thumb": "lead/great-western-railway.png",
+   "thumbDark": "lead/great-western-railway-dark.png",
+   "hero": "lead/great-western-railway-hero.jpg",
+   "heroDark": "lead/great-western-railway-hero-dark.jpg"
+  }
  }
 ]
