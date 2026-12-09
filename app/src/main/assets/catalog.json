@@ -3264,5 +3264,95 @@
    "hero": "lead/liverpool-overhead-railway-hero.jpg",
    "heroDark": "lead/liverpool-overhead-railway-hero-dark.jpg"
   }
+ },
+ {
+  "id": "portugal-railways",
+  "title": "Railways of Portugal",
+  "shortDesc": "National network and Lisbon and Porto local rail",
+  "blurb": "From the 36.5 km Lisbon–Carregado line of 1856 to the Linha do Norte, the Lisbon and Porto metros and the planned high-speed line: Portuguese rail told through its trunk route, two metropolitan systems and a decade of fare cuts.",
+  "region": "Portugal",
+  "era": "1853–present",
+  "kind": "National network",
+  "tags": [
+   "portugal",
+   "lisbon",
+   "porto",
+   "linha-do-norte",
+   "cp",
+   "metro",
+   "fares",
+   "high-speed"
+  ],
+  "coords": {
+   "lat": 39.46,
+   "lon": -8.47
+  },
+  "places": [
+   {
+    "name": "Lisboa-Santa Apolónia",
+    "lat": 38.7139,
+    "lon": -9.1225,
+    "section": "linha-do-norte"
+   },
+   {
+    "name": "Carregado",
+    "lat": 39.0186,
+    "lon": -8.9669,
+    "section": "history"
+   },
+   {
+    "name": "Entroncamento",
+    "lat": 39.4628,
+    "lon": -8.4728,
+    "section": "linha-do-norte"
+   },
+   {
+    "name": "Albergaria tunnel",
+    "lat": 39.7764,
+    "lon": -8.5442,
+    "section": "construction-and-finance"
+   },
+   {
+    "name": "Coimbra-B",
+    "lat": 40.2244,
+    "lon": -8.4408,
+    "section": "linha-do-norte"
+   },
+   {
+    "name": "Ponte D. Maria Pia and Vila Nova de Gaia",
+    "lat": 41.1328,
+    "lon": -8.6186,
+    "section": "case-study-vila-nova-de-gaia-and-the-douro-crossings"
+   },
+   {
+    "name": "Porto-Campanhã",
+    "lat": 41.1489,
+    "lon": -8.5856,
+    "section": "linha-do-norte"
+   }
+  ],
+  "related": [
+   "metropolitan-railway",
+   "canadian-pacific"
+  ],
+  "categories": [
+   "Rail transport in Portugal",
+   "Railway lines opened in 1856",
+   "Iberian gauge railways",
+   "Lisbon Metro",
+   "Metro do Porto",
+   "History of rail transport in Portugal"
+  ],
+  "sizeKb": 60,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/portugal-railways.svg",
+   "caption": "The Linha do Norte, Portugal's main trunk, joining Lisbon to Porto over 336 km. Station positions are from the dossier; the track between them is drawn straight and is not the real alignment.",
+   "alt": "Schematic map of western Portugal with a black line running north from Lisbon through Carregado, Santarém, Entroncamento, Coimbra and Aveiro to Porto, with the Atlantic Ocean to the west.",
+   "thumb": "lead/portugal-railways.png",
+   "thumbDark": "lead/portugal-railways-dark.png",
+   "hero": "lead/portugal-railways-hero.jpg",
+   "heroDark": "lead/portugal-railways-hero-dark.jpg"
+  }
  }
 ]

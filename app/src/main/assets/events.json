@@ -195,6 +195,11 @@
 "article": "great-indian-peninsula"
 },
 {
+"date": "1853-09-17",
+"text": "Construction begins on Portugal's first railway, from Lisbon to Carregado.",
+"article": "portugal-railways"
+},
+{
 "date": "1855-01-27",
 "text": "The last rail is laid near Culebra summit.",
 "article": "panama-railroad"
@@ -208,6 +213,11 @@
 "date": "1856-04-15",
 "text": "The Watermelon War riot in Panama City kills 15 to 17 US citizens.",
 "article": "panama-railroad"
+},
+{
+"date": "1856-10-28",
+"text": "The first 36.5 km of Portuguese railway opens between Lisbon and Carregado.",
+"article": "portugal-railways"
 },
 {
 "date": "1857-07-01",
@@ -238,6 +248,11 @@
 "date": "1859-09-07",
 "text": "The first sod is cut at Hawick.",
 "article": "waverley-route"
+},
+{
+"date": "1860-06-20",
+"text": "A royal decree constitutes the Companhia Real dos Caminhos de Ferro Portugueses.",
+"article": "portugal-railways"
 },
 {
 "date": "1860-08-18",
@@ -325,6 +340,11 @@
 "article": "cornwall-first-railways"
 },
 {
+"date": "1863-09-24",
+"text": "The Linha do Leste reaches Badajoz, Portugal's first international rail link.",
+"article": "portugal-railways"
+},
+{
 "date": "1863-10-26",
 "text": "First rail laid in Sacramento.",
 "article": "central-pacific"
@@ -358,6 +378,11 @@
 "date": "1864-07-02",
 "text": "Congress doubles the land grants in the Pacific Railway Act of 1864.",
 "article": "central-pacific"
+},
+{
+"date": "1864-07-07",
+"text": "The Linha do Norte reaches Vila Nova de Gaia, opposite Porto.",
+"article": "portugal-railways"
 },
 {
 "date": "1865-01-01",
@@ -470,9 +495,19 @@
 "article": "gotthardbahn"
 },
 {
+"date": "1872-05-15",
+"text": "The first horse tramway opens in Porto.",
+"article": "portugal-railways"
+},
+{
 "date": "1872-09-13",
 "text": "Excavation of the Gotthard Tunnel begins at Airolo.",
 "article": "gotthardbahn"
+},
+{
+"date": "1873-11-21",
+"text": "The first horse tramway opens in Lisbon.",
+"article": "portugal-railways"
 },
 {
 "date": "1874-12-20",
@@ -483,6 +518,11 @@
 "date": "1875-07-27",
 "text": "Italian tunnel miners strike at Göschenen; four workers are killed when the militia intervenes.",
 "article": "gotthardbahn"
+},
+{
+"date": "1877-11-04",
+"text": "Eiffel's Ponte D. Maria Pia opens, carrying the Linha do Norte into Porto-Campanhã.",
+"article": "portugal-railways"
 },
 {
 "date": "1878-03-12",
@@ -670,6 +710,11 @@
 "article": "liverpool-overhead-railway"
 },
 {
+"date": "1895-09-12",
+"text": "Porto opens the first electric tram line on the Iberian Peninsula.",
+"article": "portugal-railways"
+},
+{
 "date": "1895-09-23",
 "text": "The two Aveling & Porter locomotives are sold to the Heyford Iron Company.",
 "article": "brill-tramway"
@@ -763,6 +808,11 @@
 "date": "1901-02-28",
 "text": "Carlson's railroad survey is dated at Havana.",
 "article": "cuban-railroads"
+},
+{
+"date": "1901-08-31",
+"text": "Lisbon opens its first electric tram line, Cais do Sodré to Algés.",
+"article": "portugal-railways"
 },
 {
 "date": "1901-12-20",
@@ -968,6 +1018,11 @@
 "date": "1925-11-01",
 "text": "The last Treasury annuity payment clears the construction debt.",
 "article": "uganda-railway"
+},
+{
+"date": "1926-08-15",
+"text": "The Linha de Cascais completes electrification at 1,500 V DC.",
+"article": "portugal-railways"
 },
 {
 "date": "1927-05-29",
@@ -1195,6 +1250,11 @@
 "article": "tokaido-shinkansen"
 },
 {
+"date": "1959-12-29",
+"text": "The Lisbon Metro opens with 11 stations.",
+"article": "portugal-railways"
+},
+{
 "date": "1960-10-01",
 "text": "AC Transit takes over from Key System Transit Lines.",
 "article": "key-system"
@@ -1335,6 +1395,11 @@
 "article": "bart"
 },
 {
+"date": "1975-04-15",
+"text": "CP and the Lisbon Metro are nationalised.",
+"article": "portugal-railways"
+},
+{
 "date": "1975-11-03",
 "text": "BART raises fares for the first time.",
 "article": "bart"
@@ -1375,13 +1440,38 @@
 "article": "british-ra-matrix"
 },
 {
+"date": "1998-05-19",
+"text": "The Lisbon Metro Red Line opens for Expo '98.",
+"article": "portugal-railways"
+},
+{
 "date": "1998-11-22",
 "text": "The line closes under FRA Emergency Order 21.",
 "article": "humboldt-bay-rails"
 },
 {
+"date": "1999-07-29",
+"text": "Fertagus starts suburban service across the 25 de Abril Bridge.",
+"article": "portugal-railways"
+},
+{
+"date": "2002-12-07",
+"text": "Metro do Porto opens Line A.",
+"article": "portugal-railways"
+},
+{
 "date": "2015-09-06",
 "text": "The northern 30 miles reopen as the Borders Railway.",
 "article": "waverley-route"
+},
+{
+"date": "2019-04-01",
+"text": "The PART programme cuts monthly transit pass prices in Lisbon and Porto.",
+"article": "portugal-railways"
+},
+{
+"date": "2023-08-01",
+"text": "The national regional rail pass, Passe Ferroviário Nacional, starts at 49 euros a month.",
+"article": "portugal-railways"
 }
 ]
