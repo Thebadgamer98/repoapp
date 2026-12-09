@@ -29,7 +29,7 @@
    "ocean liners",
    "branch lines"
   ],
-  "sizeKb": 289,
+  "sizeKb": 287,
   "source": "f6c0ee57-8b9c-4403-ad53-1bfb0e4a0567",
   "shortDesc": "Rail network of Plymouth, Devon, 1823–1971",
   "coords": {
@@ -1300,7 +1300,7 @@
    "iowa",
    "freight"
   ],
-  "sizeKb": 53,
+  "sizeKb": 55,
   "source": "b9b4d687-37a6-44ce-b7ed-fa41633e44c4",
   "shortDesc": "Electric freight interurban in Mason City, Iowa, since 1897",
   "coords": {
@@ -1712,7 +1712,7 @@
    "cable cars",
    "valuation"
   ],
-  "sizeKb": 88,
+  "sizeKb": 91,
   "source": "b74f6e75-235f-459b-855e-04da6c4e03e7",
   "shortDesc": "1927 survey of San Francisco's expiring streetcar franchises",
   "coords": {
@@ -2202,11 +2202,11 @@
    "Coal railways",
    "Railway companies of the United Kingdom"
   ],
-  "sizeKb": 42,
+  "sizeKb": 49,
   "converted": true,
   "leadImage": {
    "file": "lead/stockton-darlington.svg",
-   "caption": "The Stockton and Darlington Railway: the 25-mile main line of 1825 from Witton Park to Stockton and the 4-mile extension to Middlesbrough opened in 1830. Schematic, drawn from the dossier's station coordinates; not to survey accuracy.",
+   "caption": "The Stockton and Darlington Railway: the 25-mile main line of 1825 from Witton Park to Stockton and the 4-mile extension to Middlesbrough opened in 1830. Schematic; not to survey accuracy.",
    "alt": "Schematic map of the north-east of England. A heavy line runs south-east from Witton Park through Shildon and Darlington to Stockton-on-Tees, with a red branch from Eaglescliffe to Middlesbrough on the River Tees.",
    "thumb": "lead/stockton-darlington.png",
    "thumbDark": "lead/stockton-darlington-dark.png",
@@ -2276,11 +2276,11 @@
    "Railway companies of the United Kingdom",
    "Rainhill Trials"
   ],
-  "sizeKb": 45,
+  "sizeKb": 50,
   "converted": true,
   "leadImage": {
    "file": "lead/liverpool-manchester.svg",
-   "caption": "The Liverpool and Manchester Railway, about 31 miles: Liverpool (Lime Street from 1836) to Manchester (Liverpool Road, with the 1844 Hunt's Bank extension to Victoria). Schematic, from the dossier's station coordinates.",
+   "caption": "The Liverpool and Manchester Railway, about 31 miles: Liverpool (Lime Street from 1836) to Manchester (Liverpool Road, with the 1844 Hunt's Bank extension to Victoria). Schematic.",
    "alt": "Schematic map of the line from Liverpool east through Edge Hill, Rainhill, Earlestown and Eccles to Manchester, with a short red extension to Victoria station and a dashed goods tunnel at Wapping.",
    "thumb": "lead/liverpool-manchester.png",
    "thumbDark": "lead/liverpool-manchester-dark.png",
@@ -2355,11 +2355,11 @@
    "International railways",
    "Railway tunnels"
   ],
-  "sizeKb": 44,
+  "sizeKb": 49,
   "converted": true,
   "leadImage": {
    "file": "lead/gotthardbahn.svg",
-   "caption": "The Gotthard Railway main line from Immensee to Chiasso (206 km), with the 15 km Gotthard Tunnel between Göschenen and Airolo. Schematic, drawn from the dossier's station coordinates.",
+   "caption": "The Gotthard Railway main line from Immensee to Chiasso (206 km), with the 15 km Gotthard Tunnel between Göschenen and Airolo. Schematic.",
    "alt": "Schematic map of Switzerland's Gotthard line running south from Immensee near Lucerne through Flüelen, Erstfeld, Wassen, Göschenen, a red tunnel to Airolo, then Biasca, Bellinzona, Lugano and Chiasso on the Italian border.",
    "thumb": "lead/gotthardbahn.png",
    "thumbDark": "lead/gotthardbahn-dark.png",
@@ -2429,11 +2429,11 @@
    "Railway companies of Canada",
    "Railway finance"
   ],
-  "sizeKb": 49,
+  "sizeKb": 56,
   "converted": true,
   "leadImage": {
    "file": "lead/canadian-pacific.svg",
-   "caption": "The Canadian Pacific main line from Montreal to Port Moody (2,893 miles in 1886), extended to Vancouver in 1887. Schematic, drawn from the dossier's divisional-point coordinates, with the north-south scale exaggerated.",
+   "caption": "The Canadian Pacific main line from Montreal to Port Moody (2,893 miles in 1886), extended to Vancouver in 1887. Schematic, with the north-south scale exaggerated.",
    "alt": "Schematic map of Canada's transcontinental line running west from Montreal through Sudbury, Thunder Bay, Winnipeg, Regina, Calgary and Craigellachie to Vancouver, with a short red extension at the Pacific end.",
    "thumb": "lead/canadian-pacific.png",
    "thumbDark": "lead/canadian-pacific-dark.png",
@@ -2504,11 +2504,11 @@
    "Railway companies of the United States",
    "Pacific Railway Acts"
   ],
-  "sizeKb": 49,
+  "sizeKb": 55,
   "converted": true,
   "leadImage": {
    "file": "lead/central-pacific.svg",
-   "caption": "The Central Pacific main line from Sacramento over the Sierra Nevada to Promontory Summit, with the Western Pacific link to the bay and the Promontory–Ogden segment. Schematic, drawn from the dossier's station coordinates.",
+   "caption": "The Central Pacific main line from Sacramento over the Sierra Nevada to Promontory Summit, with the Western Pacific link to the bay and the Promontory–Ogden segment. Schematic.",
    "alt": "Schematic map of northern California, Nevada and Utah. A red line runs from Sacramento east through Donner Summit, Reno, Winnemucca and Elko to Promontory, with grey lines from Sacramento to Oakland and from Promontory to Ogden.",
    "thumb": "lead/central-pacific.png",
    "thumbDark": "lead/central-pacific-dark.png",
@@ -2571,11 +2571,11 @@
    "Railway companies of the United States",
    "Panama Canal"
   ],
-  "sizeKb": 41,
+  "sizeKb": 46,
   "converted": true,
   "leadImage": {
    "file": "lead/panama-railroad.svg",
-   "caption": "The Panama Rail Road in its 1855 alignment, 47.57 miles from Aspinwall (Colón) on the Caribbean to Panama City on the Pacific. Schematic, drawn from the dossier's station coordinates; the stations between Gatun and Frijoles were later submerged by Gatun Lake.",
+   "caption": "The Panama Rail Road in its 1855 alignment, 47.57 miles from Aspinwall (Colón) on the Caribbean to Panama City on the Pacific. Schematic; the stations between Gatun and Frijoles were later submerged by Gatun Lake.",
    "alt": "Schematic map of the Isthmus of Panama with a red line running from Aspinwall on the Caribbean coast south and east along the Chagres valley past Barbacoas, Gorgona and Culebra summit to Panama City on the Pacific.",
    "thumb": "lead/panama-railroad.png",
    "thumbDark": "lead/panama-railroad-dark.png",
@@ -2646,11 +2646,11 @@
    "Railways in the San Francisco Bay Area",
    "Public transport in Oakland"
   ],
-  "sizeKb": 43,
+  "sizeKb": 46,
   "converted": true,
   "leadImage": {
    "file": "lead/key-system.svg",
-   "caption": "The Key System in its Bay Bridge era, 1939 to 1958: the lower-deck railway from the San Francisco Transbay Terminal to the East Bay junction near 26th Street, and the lines to Oakland, Piedmont, Claremont and Berkeley. Schematic; branches are drawn straight, from the dossier's stop coordinates.",
+   "caption": "The Key System in its Bay Bridge era, 1939 to 1958: the lower-deck railway from the San Francisco Transbay Terminal to the East Bay junction near 26th Street, and the lines to Oakland, Piedmont, Claremont and Berkeley. Schematic; branches are drawn straight.",
    "alt": "Schematic map of San Francisco Bay with a red line from the Transbay Terminal in San Francisco through Yerba Buena Island to an Oakland junction, and black lines fanning out to Oakland, Piedmont, Claremont and Berkeley.",
    "thumb": "lead/key-system.png",
    "thumbDark": "lead/key-system-dark.png",
@@ -2744,7 +2744,7 @@
    "Railway lines opened in 1972",
    "Broad gauge railways in the United States"
   ],
-  "sizeKb": 40,
+  "sizeKb": 44,
   "converted": true,
   "leadImage": {
    "file": "lead/bart.svg",
@@ -2842,7 +2842,7 @@
    "Broad gauge railways in India",
    "Rail transport in Maharashtra"
   ],
-  "sizeKb": 35,
+  "sizeKb": 42,
   "converted": true,
   "leadImage": {
    "file": "lead/great-indian-peninsula.svg",
@@ -2929,7 +2929,7 @@
    "Standard gauge railways in Japan",
    "Japanese National Railways"
   ],
-  "sizeKb": 41,
+  "sizeKb": 45,
   "converted": true,
   "leadImage": {
    "file": "lead/tokaido-shinkansen.svg",
@@ -3010,7 +3010,7 @@
    "Rail transport in Kenya",
    "History of Kenya"
   ],
-  "sizeKb": 36,
+  "sizeKb": 40,
   "converted": true,
   "leadImage": {
    "file": "lead/uganda-railway.svg",
@@ -3020,6 +3020,339 @@
    "thumbDark": "lead/uganda-railway-dark.png",
    "hero": "lead/uganda-railway-hero.jpg",
    "heroDark": "lead/uganda-railway-hero-dark.jpg"
+  }
+ },
+ {
+  "id": "gray-iron-rail-way",
+  "title": "Gray's General Iron Rail-way",
+  "shortDesc": "Thomas Gray's 1825 plan for a national railway",
+  "blurb": "A 1825 book proposing one tolled, steam-hauled national railway from London. Fifteen of its eighteen corridors were built; its cog-rails, six tracks and £12 million price were not.",
+  "region": "United Kingdom",
+  "era": "1820–1825",
+  "kind": "Book review",
+  "tags": [
+   "england",
+   "scotland",
+   "ireland",
+   "1825",
+   "thomas gray",
+   "national railway",
+   "plan"
+  ],
+  "places": [],
+  "related": [
+   "stockton-darlington",
+   "liverpool-manchester",
+   "waverley-route",
+   "metropolitan-railway"
+  ],
+  "categories": [
+   "Early railways",
+   "Railways in England",
+   "Proposed railways in the United Kingdom",
+   "Transport books"
+  ],
+  "sizeKb": 70,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/gray-iron-rail-way.svg",
+   "caption": "Gray's 1822 plan (red) over today's main routes (grey). Schematic: his straight lines are laid between the real positions of the towns he named.",
+   "alt": "Schematic map of Great Britain. Heavy red straight lines radiate from London to Edinburgh, Glasgow, Holyhead, Bristol, Plymouth and the south-east ports, with thinner grey lines for today's main railways nearby.",
+   "thumb": "lead/gray-iron-rail-way.png",
+   "thumbDark": "lead/gray-iron-rail-way-dark.png",
+   "hero": "lead/gray-iron-rail-way-hero.jpg",
+   "heroDark": "lead/gray-iron-rail-way-hero-dark.jpg"
+  }
+ },
+ {
+  "id": "brill-tramway",
+  "title": "Brill Tramway",
+  "shortDesc": "Rural Buckinghamshire branch of the Metropolitan Railway",
+  "blurb": "An estate tramway built by the Duke of Buckingham in 1871, rebuilt for an Oxford line that never came, run by the Metropolitan Railway from 1899 and closed in 1935.",
+  "region": "United Kingdom",
+  "era": "1870–1935",
+  "kind": "Line history",
+  "tags": [
+   "england",
+   "buckinghamshire",
+   "tramway",
+   "light railway",
+   "metropolitan railway",
+   "duke of buckingham",
+   "1871"
+  ],
+  "coords": {
+   "lat": 51.84,
+   "lon": -0.96
+  },
+  "places": [
+   {
+    "name": "Quainton Road",
+    "lat": 51.861,
+    "lon": -0.924,
+    "section": "route-gauge-length-and-key-stations"
+   },
+   {
+    "name": "Wotton Underwood",
+    "lat": 51.845,
+    "lon": -0.968,
+    "section": "route-gauge-length-and-key-stations"
+   },
+   {
+    "name": "Brill",
+    "lat": 51.82,
+    "lon": -1.0,
+    "section": "route-gauge-length-and-key-stations"
+   }
+  ],
+  "related": [
+   "metropolitan-railway",
+   "light-railways-england",
+   "waverley-route"
+  ],
+  "categories": [
+   "Railway lines in South East England",
+   "Metropolitan Railway",
+   "Closed railway lines in South East England",
+   "Rail transport in Buckinghamshire",
+   "Estate railways",
+   "Standard gauge railways in England"
+  ],
+  "sizeKb": 68,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/brill-tramway.svg",
+   "caption": "The Brill Tramway from Quainton Road to Brill, with the Kingswood branch and the Westcott gasworks siding. Schematic: stations are placed by milepost along an approximate course, not surveyed.",
+   "alt": "Schematic map of a single heavy line running southwest from Quainton Road through Waddesdon Road, Westcott, Wotton, Church Siding and Wood Siding to Brill, with short branches at Westcott and Wotton.",
+   "thumb": "lead/brill-tramway.png",
+   "thumbDark": "lead/brill-tramway-dark.png",
+   "hero": "lead/brill-tramway-hero.jpg",
+   "heroDark": "lead/brill-tramway-hero-dark.jpg"
+  }
+ },
+ {
+  "id": "passenger-train-motor-age",
+  "title": "The Passenger Train in the Motor Age",
+  "shortDesc": "Thompson's 1993 study of California's rail decline",
+  "blurb": "A 1993 business history of why California's Southern Pacific and Santa Fe lost money on passenger trains while Pacific Greyhound earned 30 percent on buses. Blame falls on cost ignorance, tare weight and neglected main routes, not on regulation or a General Motors plot.",
+  "region": "United States",
+  "era": "1910–1941",
+  "kind": "Book review",
+  "tags": [
+   "california",
+   "southern pacific",
+   "santa fe",
+   "pacific greyhound",
+   "greyhound",
+   "1910-1941",
+   "passenger trains",
+   "buses",
+   "streamliners",
+   "daylight",
+   "santa fe case",
+   "thompson"
+  ],
+  "places": [],
+  "related": [
+   "central-pacific",
+   "key-system",
+   "san-jose-streetcars",
+   "bart"
+  ],
+  "categories": [
+   "Rail transport in California",
+   "Passenger rail transport in the United States",
+   "Bus transport in the United States",
+   "Southern Pacific Transportation Company",
+   "Transport books"
+  ],
+  "sizeKb": 246,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/passenger-train-motor-age.svg",
+   "caption": "The corridor at the heart of the book: two Southern Pacific rail routes (dark) and the state highway across Tejon Pass (red) between San Francisco and Los Angeles. Schematic.",
+   "alt": "Schematic map of California from San Francisco to Los Angeles. Two thin dark rail lines wind through the Coast and San Joaquin routes, and a heavy red state-highway line cuts straight across the mountains between Bakersfield and Los Angeles.",
+   "thumb": "lead/passenger-train-motor-age.png",
+   "thumbDark": "lead/passenger-train-motor-age-dark.png",
+   "hero": "lead/passenger-train-motor-age-hero.jpg",
+   "heroDark": "lead/passenger-train-motor-age-hero-dark.jpg"
+  }
+ },
+ {
+  "id": "liverpool-overhead-railway",
+  "title": "Liverpool Overhead Railway",
+  "shortDesc": "Elevated electric dock railway, Liverpool, 1893–1956",
+  "blurb": "The “Dockers’ Umbrella”: the first elevated railway worked by electricity from opening, carrying dockers along seven miles of the Mersey until a £2 million repair bill closed it in 1956.",
+  "region": "United Kingdom",
+  "era": "1893–1956",
+  "kind": "Line history",
+  "tags": [
+   "england",
+   "liverpool",
+   "merseyside",
+   "elevated railway",
+   "electric",
+   "docks",
+   "dockers umbrella",
+   "1893",
+   "1956"
+  ],
+  "coords": {
+   "lat": 53.4051,
+   "lon": -2.9939
+  },
+  "places": [
+   {
+    "name": "Pier Head",
+    "lat": 53.4051,
+    "lon": -2.9939,
+    "section": "route-and-stations"
+   },
+   {
+    "name": "Seaforth & Litherland",
+    "lat": 53.4675,
+    "lon": -3.0086,
+    "section": "route-and-stations"
+   },
+   {
+    "name": "Alexandra Dock",
+    "lat": 53.4494,
+    "lon": -3.0089,
+    "section": "route-and-stations"
+   },
+   {
+    "name": "Bramley-Moore Dock power station",
+    "lat": 53.4267,
+    "lon": -3.0014,
+    "section": "power-and-rolling-stock"
+   },
+   {
+    "name": "Herculaneum Dock",
+    "lat": 53.3803,
+    "lon": -2.9722,
+    "section": "route-and-stations"
+   },
+   {
+    "name": "Dingle",
+    "lat": 53.3806,
+    "lon": -2.9589,
+    "section": "what-survives"
+   }
+  ],
+  "related": [
+   "metropolitan-railway",
+   "light-railways-england",
+   "waverley-route"
+  ],
+  "categories": [
+   "Railway lines in North West England",
+   "Closed railway lines in North West England",
+   "Elevated railways",
+   "Electric railways in the United Kingdom",
+   "Rail transport in Liverpool",
+   "Standard gauge railways in England",
+   "Railway lines opened in 1893"
+  ],
+  "sizeKb": 89,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/liverpool-overhead-railway.svg",
+   "caption": "The Liverpool Overhead Railway from Seaforth & Litherland to Dingle. Schematic: the line is drawn through approximate station coordinates, and stations without a known position are omitted.",
+   "alt": "Schematic map of a line running north to south along the Mersey docks, from Seaforth and Litherland through Alexandra Dock, Pier Head and Canning to Herculaneum and an underground Dingle terminus, with four colours marking the 1893, 1894, 1896 and 1905 sections.",
+   "thumb": "lead/liverpool-overhead-railway.png",
+   "thumbDark": "lead/liverpool-overhead-railway-dark.png",
+   "hero": "lead/liverpool-overhead-railway-hero.jpg",
+   "heroDark": "lead/liverpool-overhead-railway-hero-dark.jpg"
+  }
+ },
+ {
+  "id": "portugal-railways",
+  "title": "Railways of Portugal",
+  "shortDesc": "National network and Lisbon and Porto local rail",
+  "blurb": "From the 36.5 km Lisbon–Carregado line of 1856 to the Linha do Norte, the Lisbon and Porto metros and the planned high-speed line: Portuguese rail told through its trunk route, two metropolitan systems and a decade of fare cuts.",
+  "region": "Portugal",
+  "era": "1853–present",
+  "kind": "National network",
+  "tags": [
+   "portugal",
+   "lisbon",
+   "porto",
+   "linha-do-norte",
+   "cp",
+   "metro",
+   "fares",
+   "high-speed"
+  ],
+  "coords": {
+   "lat": 39.46,
+   "lon": -8.47
+  },
+  "places": [
+   {
+    "name": "Lisboa-Santa Apolónia",
+    "lat": 38.7139,
+    "lon": -9.1225,
+    "section": "linha-do-norte"
+   },
+   {
+    "name": "Carregado",
+    "lat": 39.0186,
+    "lon": -8.9669,
+    "section": "history"
+   },
+   {
+    "name": "Entroncamento",
+    "lat": 39.4628,
+    "lon": -8.4728,
+    "section": "linha-do-norte"
+   },
+   {
+    "name": "Albergaria tunnel",
+    "lat": 39.7764,
+    "lon": -8.5442,
+    "section": "construction-and-finance"
+   },
+   {
+    "name": "Coimbra-B",
+    "lat": 40.2244,
+    "lon": -8.4408,
+    "section": "linha-do-norte"
+   },
+   {
+    "name": "Ponte D. Maria Pia and Vila Nova de Gaia",
+    "lat": 41.1328,
+    "lon": -8.6186,
+    "section": "case-study-vila-nova-de-gaia-and-the-douro-crossings"
+   },
+   {
+    "name": "Porto-Campanhã",
+    "lat": 41.1489,
+    "lon": -8.5856,
+    "section": "linha-do-norte"
+   }
+  ],
+  "related": [
+   "metropolitan-railway",
+   "canadian-pacific"
+  ],
+  "categories": [
+   "Rail transport in Portugal",
+   "Railway lines opened in 1856",
+   "Iberian gauge railways",
+   "Lisbon Metro",
+   "Metro do Porto",
+   "History of rail transport in Portugal"
+  ],
+  "sizeKb": 65,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/portugal-railways.svg",
+   "caption": "The Linha do Norte, Portugal's main trunk, joining Lisbon to Porto over 336 km. Station positions are approximate; the track between them is drawn straight and is not the real alignment.",
+   "alt": "Schematic map of western Portugal with a black line running north from Lisbon through Carregado, Santarém, Entroncamento, Coimbra and Aveiro to Porto, with the Atlantic Ocean to the west.",
+   "thumb": "lead/portugal-railways.png",
+   "thumbDark": "lead/portugal-railways-dark.png",
+   "hero": "lead/portugal-railways-hero.jpg",
+   "heroDark": "lead/portugal-railways-hero-dark.jpg"
   }
  }
 ]

@@ -91,12 +91,7 @@
    "note": "a pioneering line built with public help"
   }
  ],
- "ambox": [
-  {
-   "title": "About the figures",
-   "html": "This article is built from a research dossier. Money is in nominal yen. The dossier found only benchmark years for ridership and for Japanese National Railways (JNR) finances, and JNR figures are system-wide, not for the Shinkansen alone."
-  }
- ],
+ "ambox": [],
  "infobox": {
   "title": "Tōkaidō Shinkansen",
   "sub": "Japanese National Railways",
@@ -192,5 +187,5 @@
   "the first Hikari trains took four hours between Tokyo and Shin-Osaka, cut to 3 hours 10 minutes in November 1965?",
   "Japan's national railway recorded its first net loss in 1964, the year the Shinkansen opened?"
  ],
- "footer": "Converted from a research dossier, Dec 2026. Figures are tagged reported, derived, secondary or estimated; source numbers match the dossier."
+ "footer": "Figures are tagged reported, derived, secondary or estimated."
 }

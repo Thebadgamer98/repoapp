@@ -33,6 +33,13 @@ object KokoroPack {
         PackFile("us_silver.json", "$MISAKI/us_silver.json", "de8f67be911bb6c659187b4a65fd966b6a30e56350e0f790d763210b053ac475", 3_099_517L),
     )
     val totalBytes get() = files.sumOf { it.size }
+
+    /** Optional extra: misaki's British dictionaries, so the British voices (bf_*, bm_*) get British pronunciation. */
+    val britishFiles = listOf(
+        PackFile("gb_gold.json", "$MISAKI/gb_gold.json", "29e62f4b60261c88f7f3c2c7811ca3825978948090b72d2b27d565b729282f71", 2_838_552L),
+        PackFile("gb_silver.json", "$MISAKI/gb_silver.json", "48131e2d92ccc41655f4543e87e0f938e71463eb5a54be7f0693bb712ebb6bce", 3_663_898L),
+    )
+    val britishBytes get() = britishFiles.sumOf { it.size }
 }
 
 sealed class DownloadResult {

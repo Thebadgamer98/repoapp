@@ -1,0 +1,88 @@
+{
+ "items": [
+  {
+   "key": "womap",
+   "file": "File:Uganda Railway. Mombasa to Port Florence. (WOMAT-AFR-BEA-196-1).jpg",
+   "caption": "The War Office map “Uganda Railway. Mombasa to Port Florence” (1909), drawn by J. P. C. Coutinho. Crown copyright, reused under the Open Government Licence.",
+   "gallery": false,
+   "licence": "OGL v1.0",
+   "licence_url": "http://NationalArchives.gov.uk/doc/open-government-licence/version/1/",
+   "author": "Coutinho, J P C, fl 1909, draughtsman, Cartographer",
+   "page": "https://commons.wikimedia.org/wiki/File:Uganda_Railway._Mombasa_to_Port_Florence._(WOMAT-AFR-BEA-196-1).jpg",
+   "w": 22299,
+   "h": 5128,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Uganda_Railway._Mombasa_to_Port_Florence._%28WOMAT-AFR-BEA-196-1%29.jpg/960px-Uganda_Railway._Mombasa_to_Port_Florence._%28WOMAT-AFR-BEA-196-1%29.jpg",
+   "tile": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Uganda_Railway._Mombasa_to_Port_Florence._%28WOMAT-AFR-BEA-196-1%29.jpg/500px-Uganda_Railway._Mombasa_to_Port_Florence._%28WOMAT-AFR-BEA-196-1%29.jpg"
+  },
+  {
+   "key": "roosevelt",
+   "file": "File:Uganda Railways - Theodore Roosevelt.jpg",
+   "caption": "Theodore Roosevelt and his companions on the observation platform of a Uganda Railway train, 1909.",
+   "gallery": false,
+   "licence": "Public domain",
+   "licence_url": "",
+   "author": "Unknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Uganda_Railways_-_Theodore_Roosevelt.jpg",
+   "w": 640,
+   "h": 404,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Uganda_Railways_-_Theodore_Roosevelt.jpg",
+   "tile": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Uganda_Railways_-_Theodore_Roosevelt.jpg/500px-Uganda_Railways_-_Theodore_Roosevelt.jpg"
+  },
+  {
+   "key": "mombasa",
+   "file": "File:Kurve bei Mombasa.jpg",
+   "caption": "A curve on the Uganda Railway near Mombasa.",
+   "gallery": true,
+   "licence": "Public domain",
+   "licence_url": "",
+   "author": "Unknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Kurve_bei_Mombasa.jpg",
+   "w": 821,
+   "h": 339,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/75/Kurve_bei_Mombasa.jpg",
+   "tile": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Kurve_bei_Mombasa.jpg/500px-Kurve_bei_Mombasa.jpg"
+  },
+  {
+   "key": "voi",
+   "file": "File:Mombasa - Nairobi metre gauge railway outside Voi.jpg",
+   "caption": "The old metre-gauge line from Mombasa to Nairobi outside Voi.",
+   "gallery": true,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "author": "TTC dude",
+   "page": "https://commons.wikimedia.org/wiki/File:Mombasa_-_Nairobi_metre_gauge_railway_outside_Voi.jpg",
+   "w": 2400,
+   "h": 1800,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Mombasa_-_Nairobi_metre_gauge_railway_outside_Voi.jpg/960px-Mombasa_-_Nairobi_metre_gauge_railway_outside_Voi.jpg",
+   "tile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Mombasa_-_Nairobi_metre_gauge_railway_outside_Voi.jpg/500px-Mombasa_-_Nairobi_metre_gauge_railway_outside_Voi.jpg"
+  },
+  {
+   "key": "poster",
+   "file": "File:Uganda Railway Poster (15069546274).jpg",
+   "caption": "A Uganda Railway poster.",
+   "gallery": true,
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "author": "Rod Waddington from Kergunyah, Australia",
+   "page": "https://commons.wikimedia.org/wiki/File:Uganda_Railway_Poster_(15069546274).jpg",
+   "w": 689,
+   "h": 1024,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Uganda_Railway_Poster_%2815069546274%29.jpg",
+   "tile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Uganda_Railway_Poster_%2815069546274%29.jpg/500px-Uganda_Railway_Poster_%2815069546274%29.jpg"
+  },
+  {
+   "key": "yard",
+   "file": "File:Old Train yard in Nairobi.jpg",
+   "caption": "The old railway yard at Nairobi.",
+   "gallery": true,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "author": "Erasmus Kamugisha",
+   "page": "https://commons.wikimedia.org/wiki/File:Old_Train_yard_in_Nairobi.jpg",
+   "w": 2000,
+   "h": 1325,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Old_Train_yard_in_Nairobi.jpg/960px-Old_Train_yard_in_Nairobi.jpg",
+   "tile": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Old_Train_yard_in_Nairobi.jpg/500px-Old_Train_yard_in_Nairobi.jpg"
+  }
+ ]
+}

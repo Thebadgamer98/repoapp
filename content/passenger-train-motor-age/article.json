@@ -1,0 +1,150 @@
+{
+ "id": "passenger-train-motor-age",
+ "title": "The Passenger Train in the Motor Age",
+ "shortDesc": "Thompson's 1993 study of California's rail decline",
+ "kicker": "Railway History · California, 1910–1941",
+ "blurb": "A 1993 business history of why California's Southern Pacific and Santa Fe lost money on passenger trains while Pacific Greyhound earned 30 percent on buses. Blame falls on cost ignorance, tare weight and neglected main routes, not on regulation or a General Motors plot.",
+ "region": "United States",
+ "era": "1910–1941",
+ "kind": "Book review",
+ "tags": [
+  "california",
+  "southern pacific",
+  "santa fe",
+  "pacific greyhound",
+  "greyhound",
+  "1910-1941",
+  "passenger trains",
+  "buses",
+  "streamliners",
+  "daylight",
+  "santa fe case",
+  "thompson"
+ ],
+ "categories": [
+  "Rail transport in California",
+  "Passenger rail transport in the United States",
+  "Bus transport in the United States",
+  "Southern Pacific Transportation Company",
+  "Transport books"
+ ],
+ "spatial": false,
+ "coords": null,
+ "places": [],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The corridor at the heart of the book: two Southern Pacific rail routes (dark) and the state highway across Tejon Pass (red) between San Francisco and Los Angeles. Schematic.",
+  "alt": "Schematic map of California from San Francisco to Los Angeles. Two thin dark rail lines wind through the Coast and San Joaquin routes, and a heavy red state-highway line cuts straight across the mountains between Bakersfield and Los Angeles."
+ },
+ "related": [
+  "central-pacific",
+  "key-system",
+  "san-jose-streetcars",
+  "bart"
+ ],
+ "see_also": [
+  {
+   "id": "central-pacific",
+   "title": "Central Pacific Railroad",
+   "note": "the 1861 company that became the Southern Pacific monopoly the book begins with"
+  },
+  {
+   "id": "key-system",
+   "title": "Key System",
+   "note": "the East Bay rival to the Southern Pacific’s electric lines"
+  },
+  {
+   "id": "san-jose-streetcars",
+   "title": "San Jose streetcars",
+   "note": "one of the street railways the Southern Pacific sold in 1940"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "About the figures",
+   "html": "Review of the book from the supplied text and page scans, including all 28 appendix tables; the endnotes and index were only skimmed. Tags: <b>R</b> printed in the book (including testimony), <b>E</b> Thompson’s own estimate, <b>D</b> arithmetic done for this article, <b>I</b> inference. Checks against the page scans are listed under <a href='#conflicts-and-open-points'>Conflicts and open points</a>."
+  }
+ ],
+ "infobox": {
+  "title": "The Passenger Train in the Motor Age",
+  "sub": "Book, 1993",
+  "rows": [
+   [
+    "Author",
+    "Gregory L. Thompson"
+   ],
+   [
+    "Publisher",
+    "Ohio State University Press, Columbus, 1993 {{R}}"
+   ],
+   [
+    "ISBN",
+    "0-8142-0609-3 {{R}}"
+   ],
+   [
+    "Scope",
+    "California, 1910–1941; roots from 1856"
+   ],
+   [
+    "Main case",
+    "Santa Fe Case, 1935–38: 17,000 pages, 850 exhibits {{R}}"
+   ],
+   [
+    "Pacific Greyhound return",
+    "≈30% on $5.6m (1935) {{R}}"
+   ],
+   [
+    "SP passenger OR",
+    "105–119, 1932–41 {{R}}"
+   ],
+   [
+    "Fare, Aug 1920",
+    "3.6¢ per mile {{R}}"
+   ],
+   [
+    "Autos / 1,000, 1910→1930",
+    "15 → 340 {{R}}"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "1914-02-11",
+   "text": "The Justice Department sues the Southern Pacific to separate it from the Central Pacific; it will not win its case against the suit until 1923."
+  },
+  {
+   "date": "1918-01-06",
+   "text": "The Santa Fe’s overnight Saint and Angel San Francisco–Los Angeles trains make their last run."
+  },
+  {
+   "date": "1920-03-01",
+   "text": "US railroads return to private control after federal operation."
+  },
+  {
+   "date": "1927-05-29",
+   "text": "The Southern Pacific first replaces rail service with buses, on the Santa Cruz–Felton and Felton–Boulder Creek branches."
+  },
+  {
+   "date": "1929-01-01",
+   "text": "Greyhound, Pickwick and the Southern Pacific formally agree to form Pacific Greyhound Lines."
+  },
+  {
+   "date": "1933-12-01",
+   "text": "The western coach fare falls from 3.6 to 2.0 cents a mile."
+  },
+  {
+   "date": "1936-07-01",
+   "text": "Pacific Greyhound cuts its San Francisco–Los Angeles bus fare from $8.00 to $6.25."
+  },
+  {
+   "date": "1938-07-01",
+   "text": "The Santa Fe starts coordinated bus and rail service between Los Angeles and San Francisco at 1.5 cents a mile."
+  }
+ ],
+ "facts": [
+  "The Southern Pacific’s passenger operating ratio was above 100 in every year from 1932 to 1941?",
+  "Pacific Greyhound earned a return of about 30 percent on its assets in 1935 while the railroads carrying the same passengers lost money?",
+  "A typical 1930s coach train weighed about 2.1 tons per seat, and the Southern Pacific’s new Daylight about 2.3?"
+ ],
+ "footer": "Built Dec 2026 from the supplied text of the 1993 book. Maps are redrawn schematics; charts redraw the book’s appendix tables."
+}

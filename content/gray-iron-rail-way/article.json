@@ -1,0 +1,112 @@
+{
+ "id": "gray-iron-rail-way",
+ "title": "Gray's General Iron Rail-way",
+ "shortDesc": "Thomas Gray's 1825 plan for a national railway",
+ "kicker": "Railway History · Great Britain and Ireland, 1820–1825",
+ "blurb": "A 1825 book proposing one tolled, steam-hauled national railway from London. Fifteen of its eighteen corridors were built; its cog-rails, six tracks and £12 million price were not.",
+ "region": "United Kingdom",
+ "era": "1820–1825",
+ "kind": "Book review",
+ "tags": [
+  "england",
+  "scotland",
+  "ireland",
+  "1825",
+  "thomas gray",
+  "national railway",
+  "plan"
+ ],
+ "categories": [
+  "Early railways",
+  "Railways in England",
+  "Proposed railways in the United Kingdom",
+  "Transport books"
+ ],
+ "spatial": false,
+ "coords": null,
+ "places": [],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "Gray's 1822 plan (red) over today's main routes (grey). Schematic: his straight lines are laid between the real positions of the towns he named.",
+  "alt": "Schematic map of Great Britain. Heavy red straight lines radiate from London to Edinburgh, Glasgow, Holyhead, Bristol, Plymouth and the south-east ports, with thinner grey lines for today's main railways nearby."
+ },
+ "related": [
+  "stockton-darlington",
+  "liverpool-manchester",
+  "waverley-route",
+  "metropolitan-railway"
+ ],
+ "see_also": [
+  {
+   "id": "stockton-darlington",
+   "title": "Stockton and Darlington Railway",
+   "note": "opened in 1825, the year of this edition"
+  },
+  {
+   "id": "liverpool-manchester",
+   "title": "Liverpool and Manchester Railway",
+   "note": "the pilot line Gray recommended, opened in 1830"
+  },
+  {
+   "id": "waverley-route",
+   "title": "Waverley Route",
+   "note": "the closest real chain to Gray's straight trunk, closed in 1969"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "About the figures",
+   "html": "Built from a close reading of the 1825 fifth edition. Figures from the book are tagged reported. The comparison with today's network uses rounded figures from general railway histories; see <a href='#conflicts-and-open-points'>Conflicts and open points</a>."
+  }
+ ],
+ "infobox": {
+  "title": "Observations on a General Iron Rail-way",
+  "sub": "Book, 5th edition, 1825",
+  "rows": [
+   [
+    "Author",
+    "Thomas Gray (1788–1848)"
+   ],
+   [
+    "Published",
+    "1st edition 1820; 5th edition London, 1825 {{R}}"
+   ],
+   [
+    "Plan",
+    "Radial national railway from London, Great Britain and Ireland"
+   ],
+   [
+    "Length",
+    "About 2,000 mi claimed; ≈1,800 mi drawn {{D}}"
+   ],
+   [
+    "Price",
+    "£12 million {{R}}"
+   ],
+   [
+    "Corridors built",
+    "15 of 18 on the same line {{E}}"
+   ],
+   [
+    "Great Britain today",
+    "≈10,000 route-miles {{E}}"
+   ],
+   [
+    "Stations",
+    "2,595 (31 Mar 2026) {{R}}"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "1822-03-29",
+   "text": "Gray petitions ministers for an inquiry into a general iron rail-way."
+  }
+ ],
+ "facts": [
+  "Gray's 1822 plan for Great Britain was about 1,800 miles of straight lines, against his own estimate of 2,000 miles?",
+  "Gray priced his whole national railway at £12 million?",
+  "Gray's plan promised London–Edinburgh in 30 hours for three coaches behind one engine?"
+ ],
+ "footer": "Built Dec 2026 from the 1825 fifth edition and public sources. Maps are redrawn schematics, not survey accuracy."
+}

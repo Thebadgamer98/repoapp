@@ -1,0 +1,88 @@
+{
+ "items": [
+  {
+   "key": "pier",
+   "file": "File:Key Pier (cropped).jpg",
+   "caption": "The Key System pier and ferry terminal, as illustrated in the Electric Railway Journal in 1908.",
+   "gallery": false,
+   "licence": "No restrictions",
+   "licence_url": "https://www.flickr.com/commons/usage/",
+   "author": "Internet Archive Book Images",
+   "page": "https://commons.wikimedia.org/wiki/File:Key_Pier_(cropped).jpg",
+   "w": 2436,
+   "h": 831,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Key_Pier_%28cropped%29.jpg/960px-Key_Pier_%28cropped%29.jpg",
+   "tile": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Key_Pier_%28cropped%29.jpg/500px-Key_Pier_%28cropped%29.jpg"
+  },
+  {
+   "key": "map1911",
+   "file": "File:1911 Key System map.jpg",
+   "caption": "Map of the Key System's commuter trains and streetcars in 1911.",
+   "gallery": true,
+   "licence": "Public domain",
+   "licence_url": "",
+   "author": "Key System",
+   "page": "https://commons.wikimedia.org/wiki/File:1911_Key_System_map.jpg",
+   "w": 2497,
+   "h": 913,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/1911_Key_System_map.jpg/960px-1911_Key_System_map.jpg",
+   "tile": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/1911_Key_System_map.jpg/500px-1911_Key_System_map.jpg"
+  },
+  {
+   "key": "map1941",
+   "file": "File:1941 Key System map.jpg",
+   "caption": "Map of the Key System's commuter trains, circa 1940.",
+   "gallery": true,
+   "licence": "Public domain",
+   "licence_url": "",
+   "author": "Key System",
+   "page": "https://commons.wikimedia.org/wiki/File:1941_Key_System_map.jpg",
+   "w": 612,
+   "h": 374,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/eb/1941_Key_System_map.jpg",
+   "tile": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/1941_Key_System_map.jpg/500px-1941_Key_System_map.jpg"
+  },
+  {
+   "key": "car187",
+   "file": "File:Key System 187.jpg",
+   "caption": "Key System car 187, preserved.",
+   "gallery": true,
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "author": "jaycross",
+   "page": "https://commons.wikimedia.org/wiki/File:Key_System_187.jpg",
+   "w": 600,
+   "h": 800,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Key_System_187.jpg",
+   "tile": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Key_System_187.jpg/500px-Key_System_187.jpg"
+  },
+  {
+   "key": "piedmont",
+   "file": "File:Piedmont Avenue former train station.jpg",
+   "caption": "The former Key System station on Piedmont Avenue, Oakland, used from 1939 to 1958.",
+   "gallery": true,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "author": "EponineBunnyKickQueen",
+   "page": "https://commons.wikimedia.org/wiki/File:Piedmont_Avenue_former_train_station.jpg",
+   "w": 4032,
+   "h": 3024,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Piedmont_Avenue_former_train_station.jpg/960px-Piedmont_Avenue_former_train_station.jpg",
+   "tile": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Piedmont_Avenue_former_train_station.jpg/500px-Piedmont_Avenue_former_train_station.jpg"
+  },
+  {
+   "key": "map1926",
+   "file": "File:1926 Key System map.jpg",
+   "caption": "Map of the Key System in 1926.",
+   "gallery": true,
+   "licence": "Public domain",
+   "licence_url": "",
+   "author": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:1926_Key_System_map.jpg",
+   "w": 635,
+   "h": 448,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/6a/1926_Key_System_map.jpg",
+   "tile": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/1926_Key_System_map.jpg/500px-1926_Key_System_map.jpg"
+  }
+ ]
+}

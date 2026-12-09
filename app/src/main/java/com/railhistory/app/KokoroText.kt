@@ -35,4 +35,26 @@ object KokoroText {
         }
         if (a < e) out.add(a until e)
     }
+
+    /** Text actually sent to the model: headings and fragments get a closing full stop so very short pieces end cleanly. */
+    fun speakable(t: String): String {
+        val x = t.trim()
+        return if (x.isNotEmpty() && x.last().isLetterOrDigit()) "$x." else x
+    }
+
+    /**
+     * Splits the first sentence of a read into a short opening chunk plus the rest, so the first audio
+     * starts after synthesising ~a clause, not a whole 280-character sentence.
+     */
+    fun quickStart(p: String, r: IntRange, target: Int = 70): List<IntRange> {
+        val len = r.last + 1 - r.first
+        if (len <= target * 5 / 3) return listOf(r)
+        val seg = p.substring(r.first, r.first + len)
+        var cut = seg.indexOfAny(charArrayOf(',', ';', ':', '—'), target / 2).let { if (it in 1..target * 3 / 2) it + 1 else -1 }
+        if (cut < 0) cut = seg.lastIndexOf(' ', target).let { if (it > 10) it else -1 }
+        if (cut < 0) return listOf(r)
+        var next = cut; while (next < seg.length && seg[next] == ' ') next++
+        if (next >= seg.length) return listOf(r)
+        return listOf(r.first until r.first + cut, r.first + next..r.last)
+    }
 }

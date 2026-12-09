@@ -20,6 +20,11 @@
 "article": "stockton-darlington"
 },
 {
+"date": "1822-03-29",
+"text": "Gray petitions ministers for an inquiry into a general iron rail-way.",
+"article": "gray-iron-rail-way"
+},
+{
 "date": "1822-05-23",
 "text": "First rail laid at St John's Well, Stockton.",
 "article": "stockton-darlington"
@@ -190,6 +195,11 @@
 "article": "great-indian-peninsula"
 },
 {
+"date": "1853-09-17",
+"text": "Construction begins on Portugal's first railway, from Lisbon to Carregado.",
+"article": "portugal-railways"
+},
+{
 "date": "1855-01-27",
 "text": "The last rail is laid near Culebra summit.",
 "article": "panama-railroad"
@@ -203,6 +213,11 @@
 "date": "1856-04-15",
 "text": "The Watermelon War riot in Panama City kills 15 to 17 US citizens.",
 "article": "panama-railroad"
+},
+{
+"date": "1856-10-28",
+"text": "The first 36.5 km of Portuguese railway opens between Lisbon and Carregado.",
+"article": "portugal-railways"
 },
 {
 "date": "1857-07-01",
@@ -233,6 +248,11 @@
 "date": "1859-09-07",
 "text": "The first sod is cut at Hawick.",
 "article": "waverley-route"
+},
+{
+"date": "1860-06-20",
+"text": "A royal decree constitutes the Companhia Real dos Caminhos de Ferro Portugueses.",
+"article": "portugal-railways"
 },
 {
 "date": "1860-08-18",
@@ -320,6 +340,11 @@
 "article": "cornwall-first-railways"
 },
 {
+"date": "1863-09-24",
+"text": "The Linha do Leste reaches Badajoz, Portugal's first international rail link.",
+"article": "portugal-railways"
+},
+{
 "date": "1863-10-26",
 "text": "First rail laid in Sacramento.",
 "article": "central-pacific"
@@ -353,6 +378,11 @@
 "date": "1864-07-02",
 "text": "Congress doubles the land grants in the Pacific Railway Act of 1864.",
 "article": "central-pacific"
+},
+{
+"date": "1864-07-07",
+"text": "The Linha do Norte reaches Vila Nova de Gaia, opposite Porto.",
+"article": "portugal-railways"
 },
 {
 "date": "1865-01-01",
@@ -440,6 +470,11 @@
 "article": "great-indian-peninsula"
 },
 {
+"date": "1871-04-01",
+"text": "Quainton Road to Wotton and the Kingswood spur open for horse-drawn goods.",
+"article": "brill-tramway"
+},
+{
 "date": "1871-05-01",
 "text": "The line reaches Raichur, linking Bombay with Madras.",
 "article": "great-indian-peninsula"
@@ -450,14 +485,29 @@
 "article": "canadian-pacific"
 },
 {
+"date": "1871-10-20",
+"text": "Estate manager R. A. Jones recommends buying steam locomotives.",
+"article": "brill-tramway"
+},
+{
 "date": "1871-12-06",
 "text": "The Gotthardbahn-Gesellschaft is constituted in Lucerne with Alfred Escher as president.",
 "article": "gotthardbahn"
 },
 {
+"date": "1872-05-15",
+"text": "The first horse tramway opens in Porto.",
+"article": "portugal-railways"
+},
+{
 "date": "1872-09-13",
 "text": "Excavation of the Gotthard Tunnel begins at Airolo.",
 "article": "gotthardbahn"
+},
+{
+"date": "1873-11-21",
+"text": "The first horse tramway opens in Lisbon.",
+"article": "portugal-railways"
 },
 {
 "date": "1874-12-20",
@@ -470,6 +520,11 @@
 "article": "gotthardbahn"
 },
 {
+"date": "1877-11-04",
+"text": "Eiffel's Ponte D. Maria Pia opens, carrying the Linha do Norte into Porto-Campanhã.",
+"article": "portugal-railways"
+},
+{
 "date": "1878-03-12",
 "text": "Supplementary treaty adds CHF 28 million in subsidies.",
 "article": "gotthardbahn"
@@ -478,6 +533,11 @@
 "date": "1878-05-07",
 "text": "The Thurman Act requires 25% of net earnings to go into a sinking fund.",
 "article": "central-pacific"
+},
+{
+"date": "1878-07-22",
+"text": "Royal Assent for the Mersey Docks and Harbour Board (Over-Head Railways) Act.",
+"article": "liverpool-overhead-railway"
 },
 {
 "date": "1879-07-19",
@@ -520,6 +580,11 @@
 "article": "gotthardbahn"
 },
 {
+"date": "1883-03-08",
+"text": "Ellen Maria Nickalls is killed near Church Siding, the line's only fatal accident.",
+"article": "brill-tramway"
+},
+{
 "date": "1883-07-02",
 "text": "Fire burns the waterfront business blocks between 14th and 17th streets, beginning at the Clatsop Mill.",
 "article": "astoria-oregon"
@@ -528,6 +593,11 @@
 "date": "1883-08-15",
 "text": "Track-laying reaches Calgary.",
 "article": "canadian-pacific"
+},
+{
+"date": "1883-08-20",
+"text": "Royal Assent for the Oxford, Aylesbury and Metropolitan Junction Railway Act.",
+"article": "brill-tramway"
 },
 {
 "date": "1883-08-20",
@@ -585,9 +655,24 @@
 "article": "canadian-pacific"
 },
 {
+"date": "1888-07-24",
+"text": "The Liverpool Overhead Railway Act incorporates the company.",
+"article": "liverpool-overhead-railway"
+},
+{
+"date": "1888-08-07",
+"text": "Oxford and Aylesbury Tramroad Act incorporates the company that will rebuild the line.",
+"article": "brill-tramway"
+},
+{
 "date": "1888-08-20",
 "text": "The Eureka Street Railroad runs its first car.",
 "article": "humboldt-bay-rails"
+},
+{
+"date": "1889-03-26",
+"text": "The 3rd Duke of Buckingham and Chandos dies.",
+"article": "brill-tramway"
 },
 {
 "date": "1891-07-01",
@@ -600,9 +685,39 @@
 "article": "plymouth-railways"
 },
 {
+"date": "1893-02-04",
+"text": "The Marquess of Salisbury opens the Liverpool Overhead Railway at a ceremony.",
+"article": "liverpool-overhead-railway"
+},
+{
+"date": "1893-03-06",
+"text": "Public passenger service begins on the Liverpool Overhead Railway.",
+"article": "liverpool-overhead-railway"
+},
+{
 "date": "1893-11-02",
 "text": "The Alum Rock Railway Company is formed.",
 "article": "san-jose-streetcars"
+},
+{
+"date": "1894-04-01",
+"text": "The Oxford & Aylesbury Tramroad Company takes over the Wotton Tramway.",
+"article": "brill-tramway"
+},
+{
+"date": "1894-04-30",
+"text": "The Liverpool Overhead Railway is extended to Seaforth Sands.",
+"article": "liverpool-overhead-railway"
+},
+{
+"date": "1895-09-12",
+"text": "Porto opens the first electric tram line on the Iberian Peninsula.",
+"article": "portugal-railways"
+},
+{
+"date": "1895-09-23",
+"text": "The two Aveling & Porter locomotives are sold to the Heyford Iron Company.",
+"article": "brill-tramway"
 },
 {
 "date": "1896-01-24",
@@ -618,6 +733,11 @@
 "date": "1896-08-14",
 "text": "The Uganda Railway Act receives Royal Assent with £3,000,000 authorised.",
 "article": "uganda-railway"
+},
+{
+"date": "1896-12-21",
+"text": "The Dingle tunnel and underground station open on the Liverpool Overhead Railway.",
+"article": "liverpool-overhead-railway"
 },
 {
 "date": "1897-07-04",
@@ -660,6 +780,11 @@
 "article": "great-indian-peninsula"
 },
 {
+"date": "1899-12-01",
+"text": "The Metropolitan Railway starts working the line for £600 a year.",
+"article": "brill-tramway"
+},
+{
 "date": "1900-03-26",
 "text": "Freight begins on the Rother Valley line.",
 "article": "light-railways-england"
@@ -683,6 +808,11 @@
 "date": "1901-02-28",
 "text": "Carlson's railroad survey is dated at Havana.",
 "article": "cuban-railroads"
+},
+{
+"date": "1901-08-31",
+"text": "Lisbon opens its first electric tram line, Cais do Sodré to Algés.",
+"article": "portugal-railways"
 },
 {
 "date": "1901-12-20",
@@ -765,6 +895,11 @@
 "article": "metropolitan-railway"
 },
 {
+"date": "1905-07-02",
+"text": "The Liverpool Overhead Railway links to the Lancashire & Yorkshire line at Seaforth & Litherland.",
+"article": "liverpool-overhead-railway"
+},
+{
 "date": "1905-07-15",
 "text": "Forestville branch opens.",
 "article": "petaluma-santa-rosa"
@@ -845,9 +980,24 @@
 "article": "petaluma-santa-rosa"
 },
 {
+"date": "1914-02-11",
+"text": "The Justice Department sues the Southern Pacific to separate it from the Central Pacific; it will not win its case against the suit until 1923.",
+"article": "passenger-train-motor-age"
+},
+{
+"date": "1918-01-06",
+"text": "The Santa Fe’s overnight Saint and Angel San Francisco–Los Angeles trains make their last run.",
+"article": "passenger-train-motor-age"
+},
+{
 "date": "1919-01-01",
 "text": "The City of Tacoma becomes owner and operator of the trolleys and freight switching.",
 "article": "tacoma-rail"
+},
+{
+"date": "1920-03-01",
+"text": "US railroads return to private control after federal operation.",
+"article": "passenger-train-motor-age"
 },
 {
 "date": "1922-12-08",
@@ -870,6 +1020,16 @@
 "article": "uganda-railway"
 },
 {
+"date": "1926-08-15",
+"text": "The Linha de Cascais completes electrification at 1,500 V DC.",
+"article": "portugal-railways"
+},
+{
+"date": "1927-05-29",
+"text": "The Southern Pacific first replaces rail service with buses, on the Santa Cruz–Felton and Felton–Boulder Creek branches.",
+"article": "passenger-train-motor-age"
+},
+{
 "date": "1927-08-08",
 "text": "The Board of Supervisors resolves that every streetcar line should be municipally owned.",
 "article": "sf-street-railway"
@@ -885,6 +1045,11 @@
 "article": "british-ra-matrix"
 },
 {
+"date": "1929-01-01",
+"text": "Greyhound, Pickwick and the Southern Pacific formally agree to form Pacific Greyhound Lines.",
+"article": "passenger-train-motor-age"
+},
+{
 "date": "1929-02-17",
 "text": "California Street Cable franchises end.",
 "article": "sf-street-railway"
@@ -898,6 +1063,11 @@
 "date": "1929-10-20",
 "text": "The Stanford campus line ends.",
 "article": "san-jose-streetcars"
+},
+{
+"date": "1930-06-16",
+"text": "Gladstone Dock, the last station on the Liverpool Overhead Railway, opens.",
+"article": "liverpool-overhead-railway"
 },
 {
 "date": "1930-07-07",
@@ -921,8 +1091,18 @@
 },
 {
 "date": "1933-07-01",
+"text": "The Metropolitan Railway passes to the London Passenger Transport Board.",
+"article": "brill-tramway"
+},
+{
+"date": "1933-07-01",
 "text": "The Met is absorbed into the London Passenger Transport Board.",
 "article": "metropolitan-railway"
+},
+{
+"date": "1933-12-01",
+"text": "The western coach fare falls from 3.6 to 2.0 cents a mile.",
+"article": "passenger-train-motor-age"
 },
 {
 "date": "1934-09-30",
@@ -931,8 +1111,18 @@
 },
 {
 "date": "1935-11-30",
+"text": "The last trains run on the Brill branch.",
+"article": "brill-tramway"
+},
+{
+"date": "1935-11-30",
 "text": "The last train runs on the Waddesdon Manor branch.",
 "article": "metropolitan-railway"
+},
+{
+"date": "1936-07-01",
+"text": "Pacific Greyhound cuts its San Francisco–Los Angeles bus fare from $8.00 to $6.25.",
+"article": "passenger-train-motor-age"
 },
 {
 "date": "1936-08-30",
@@ -943,6 +1133,11 @@
 "date": "1938-04-10",
 "text": "The last electric car runs in San Jose.",
 "article": "san-jose-streetcars"
+},
+{
+"date": "1938-07-01",
+"text": "The Santa Fe starts coordinated bus and rail service between Los Angeles and San Francisco at 1.5 cents a mile.",
+"article": "passenger-train-motor-age"
 },
 {
 "date": "1939-01-14",
@@ -973,6 +1168,11 @@
 "date": "1940-09-14",
 "text": "The Calvert spur opens.",
 "article": "metropolitan-railway"
+},
+{
+"date": "1941-03-13",
+"text": "Princes Dock station on the Liverpool Overhead Railway closes after bombing.",
+"article": "liverpool-overhead-railway"
 },
 {
 "date": "1941-04-23",
@@ -1010,9 +1210,24 @@
 "article": "humboldt-bay-rails"
 },
 {
+"date": "1956-08-02",
+"text": "The Liverpool Overhead Railway Act 1956 receives Royal Assent.",
+"article": "liverpool-overhead-railway"
+},
+{
+"date": "1956-12-30",
+"text": "The last public trains run on the Liverpool Overhead Railway.",
+"article": "liverpool-overhead-railway"
+},
+{
 "date": "1957-09-11",
 "text": "The San Francisco Bay Area Rapid Transit District Act takes effect.",
 "article": "bart"
+},
+{
+"date": "1957-09-23",
+"text": "Demolition of the Liverpool Overhead Railway viaduct begins.",
+"article": "liverpool-overhead-railway"
 },
 {
 "date": "1958-04-20",
@@ -1033,6 +1248,11 @@
 "date": "1959-04-20",
 "text": "Groundbreaking at the Atami portal of the New Tanna Tunnel.",
 "article": "tokaido-shinkansen"
+},
+{
+"date": "1959-12-29",
+"text": "The Lisbon Metro opens with 11 stations.",
+"article": "portugal-railways"
 },
 {
 "date": "1960-10-01",
@@ -1175,6 +1395,11 @@
 "article": "bart"
 },
 {
+"date": "1975-04-15",
+"text": "CP and the Lisbon Metro are nationalised.",
+"article": "portugal-railways"
+},
+{
 "date": "1975-11-03",
 "text": "BART raises fares for the first time.",
 "article": "bart"
@@ -1215,13 +1440,38 @@
 "article": "british-ra-matrix"
 },
 {
+"date": "1998-05-19",
+"text": "The Lisbon Metro Red Line opens for Expo '98.",
+"article": "portugal-railways"
+},
+{
 "date": "1998-11-22",
 "text": "The line closes under FRA Emergency Order 21.",
 "article": "humboldt-bay-rails"
 },
 {
+"date": "1999-07-29",
+"text": "Fertagus starts suburban service across the 25 de Abril Bridge.",
+"article": "portugal-railways"
+},
+{
+"date": "2002-12-07",
+"text": "Metro do Porto opens Line A.",
+"article": "portugal-railways"
+},
+{
 "date": "2015-09-06",
 "text": "The northern 30 miles reopen as the Borders Railway.",
 "article": "waverley-route"
+},
+{
+"date": "2019-04-01",
+"text": "The PART programme cuts monthly transit pass prices in Lisbon and Porto.",
+"article": "portugal-railways"
+},
+{
+"date": "2023-08-01",
+"text": "The national regional rail pass, Passe Ferroviário Nacional, starts at 49 euros a month.",
+"article": "portugal-railways"
 }
 ]
