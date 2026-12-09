@@ -59,7 +59,7 @@
  ],
  "leadImage": {
   "file": "lead.svg",
-  "caption": "The Liverpool and Manchester Railway, about 31 miles: Liverpool (Lime Street from 1836) to Manchester (Liverpool Road, with the 1844 Hunt's Bank extension to Victoria). Schematic, from the dossier's station coordinates.",
+  "caption": "The Liverpool and Manchester Railway, about 31 miles: Liverpool (Lime Street from 1836) to Manchester (Liverpool Road, with the 1844 Hunt's Bank extension to Victoria). Schematic.",
   "alt": "Schematic map of the line from Liverpool east through Edge Hill, Rainhill, Earlestown and Eccles to Manchester, with a short red extension to Victoria station and a dashed goods tunnel at Wapping."
  },
  "related": [
@@ -78,12 +78,7 @@
    "note": "a later company that also grew by extensions and joined a larger system"
   }
  ],
- "ambox": [
-  {
-   "title": "About the figures",
-   "html": "This article is built from a research dossier compiled from the sources listed under References. The 1831–35 operating series and dividends are attributed in the dossier to Porter and Donaghy and were not re-checked against those books. Source links are omitted. See <a href=\"#conflicts-and-open-points\">Conflicts and open points</a>."
-  }
- ],
+ "ambox": [],
  "infobox": {
   "title": "Liverpool and Manchester Railway",
   "sub": "Company 1826–1845",
@@ -189,5 +184,5 @@
   "the Marquess of Stafford, owner of the rival Bridgewater Canal, took 1,000 shares in the Liverpool and Manchester worth £100,000?",
   "the Liverpool and Manchester cut passenger journey time between the two cities from 4 to 4.5 hours to 1.5 to 2 hours?"
  ],
- "footer": "Converted from a research dossier, Dec 2026. Figures are tagged reported, derived, secondary or estimated; source numbers match the dossier."
+ "footer": "Figures are tagged reported, derived, secondary or estimated."
 }

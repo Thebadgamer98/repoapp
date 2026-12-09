@@ -1,0 +1,88 @@
+{
+ "items": [
+  {
+   "key": "acar",
+   "file": "File:Bart A car Oakland Coliseum Station.jpg",
+   "caption": "A BART A car at Oakland Coliseum station. A cars were the original fleet of 1972.",
+   "gallery": false,
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "author": "Maurits90",
+   "page": "https://commons.wikimedia.org/wiki/File:Bart_A_car_Oakland_Coliseum_Station.jpg",
+   "w": 4752,
+   "h": 2748,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Bart_A_car_Oakland_Coliseum_Station.jpg/960px-Bart_A_car_Oakland_Coliseum_Station.jpg",
+   "tile": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Bart_A_car_Oakland_Coliseum_Station.jpg/500px-Bart_A_car_Oakland_Coliseum_Station.jpg"
+  },
+  {
+   "key": "route",
+   "file": "File:Transbay Tube Route (2).svg",
+   "caption": "Approximate route of the Transbay Tube (yellow) between Oakland and San Francisco.",
+   "gallery": true,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "author": "Mliu92",
+   "page": "https://commons.wikimedia.org/wiki/File:Transbay_Tube_Route_(2).svg",
+   "w": 2500,
+   "h": 1050,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Transbay_Tube_Route_%282%29.svg/960px-Transbay_Tube_Route_%282%29.svg.png",
+   "tile": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Transbay_Tube_Route_%282%29.svg/500px-Transbay_Tube_Route_%282%29.svg.png"
+  },
+  {
+   "key": "section",
+   "file": "File:BART Tube section.svg",
+   "caption": "Typical cross-section of the Transbay Tube.",
+   "gallery": true,
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "author": "Mliu92",
+   "page": "https://commons.wikimedia.org/wiki/File:BART_Tube_section.svg",
+   "w": 1365,
+   "h": 620,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/BART_Tube_section.svg/960px-BART_Tube_section.svg.png",
+   "tile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/BART_Tube_section.svg/500px-BART_Tube_section.svg.png"
+  },
+  {
+   "key": "plan1960",
+   "file": "File:A Plan for Rapid Transit in San Francisco Consonant with the Bay Area Rapid Transit System (1960) (4007760726).jpg",
+   "caption": "\"A Plan for Rapid Transit in San Francisco Consonant with the Bay Area Rapid Transit System\" (1960).",
+   "gallery": true,
+   "licence": "Public domain",
+   "licence_url": "",
+   "author": "Eric Fischer",
+   "page": "https://commons.wikimedia.org/wiki/File:A_Plan_for_Rapid_Transit_in_San_Francisco_Consonant_with_the_Bay_Area_Rapid_Transit_System_(1960)_(4007760726).jpg",
+   "w": 4328,
+   "h": 3160,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/A_Plan_for_Rapid_Transit_in_San_Francisco_Consonant_with_the_Bay_Area_Rapid_Transit_System_%281960%29_%284007760726%29.jpg/960px-A_Plan_for_Rapid_Transit_in_San_Francisco_Consonant_with_the_Bay_Area_Rapid_Transit_System_%281960%29_%284007760726%29.jpg",
+   "tile": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/A_Plan_for_Rapid_Transit_in_San_Francisco_Consonant_with_the_Bay_Area_Rapid_Transit_System_%281960%29_%284007760726%29.jpg/500px-A_Plan_for_Rapid_Transit_in_San_Francisco_Consonant_with_the_Bay_Area_Rapid_Transit_System_%281960%29_%284007760726%29.jpg"
+  },
+  {
+   "key": "fruitvale",
+   "file": "File:BART train at Fruitvale station 2.JPG",
+   "caption": "A BART train at Fruitvale station.",
+   "gallery": true,
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "author": "BrokenSphere",
+   "page": "https://commons.wikimedia.org/wiki/File:BART_train_at_Fruitvale_station_2.JPG",
+   "w": 3648,
+   "h": 2736,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/BART_train_at_Fruitvale_station_2.JPG/960px-BART_train_at_Fruitvale_station_2.JPG",
+   "tile": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/BART_train_at_Fruitvale_station_2.JPG/500px-BART_train_at_Fruitvale_station_2.JPG"
+  },
+  {
+   "key": "walnut",
+   "file": "File:Walnut Creek station and aerial structure, August 2018.JPG",
+   "caption": "Walnut Creek station and its aerial structure.",
+   "gallery": true,
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "author": "Pi.1415926535",
+   "page": "https://commons.wikimedia.org/wiki/File:Walnut_Creek_station_and_aerial_structure,_August_2018.JPG",
+   "w": 5184,
+   "h": 3888,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Walnut_Creek_station_and_aerial_structure%2C_August_2018.JPG/960px-Walnut_Creek_station_and_aerial_structure%2C_August_2018.JPG",
+   "tile": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Walnut_Creek_station_and_aerial_structure%2C_August_2018.JPG/500px-Walnut_Creek_station_and_aerial_structure%2C_August_2018.JPG"
+  }
+ ]
+}

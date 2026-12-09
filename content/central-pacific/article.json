@@ -59,7 +59,7 @@
  ],
  "leadImage": {
   "file": "lead.svg",
-  "caption": "The Central Pacific main line from Sacramento over the Sierra Nevada to Promontory Summit, with the Western Pacific link to the bay and the Promontory–Ogden segment. Schematic, drawn from the dossier's station coordinates.",
+  "caption": "The Central Pacific main line from Sacramento over the Sierra Nevada to Promontory Summit, with the Western Pacific link to the bay and the Promontory–Ogden segment. Schematic.",
   "alt": "Schematic map of northern California, Nevada and Utah. A red line runs from Sacramento east through Donner Summit, Reno, Winnemucca and Elko to Promontory, with grey lines from Sacramento to Oakland and from Promontory to Ogden."
  },
  "related": [
@@ -79,12 +79,7 @@
    "note": "another mountain line built over its estimate with state subsidy"
   }
  ],
- "ambox": [
-  {
-   "title": "About the figures",
-   "html": "This article is built from a research dossier. Most figures come from company ledgers quoted in the 1887 Pacific Railway Commission, whose construction accounts were disputed, so the ledger cost and cash cost differ by about $11 million. Passenger, freight and wage series were largely not found. Source links are omitted. See <a href=\"#conflicts-and-open-points\">Conflicts and open points</a>."
-  }
- ],
+ "ambox": [],
  "infobox": {
   "title": "Central Pacific Railroad",
   "sub": "Company 1861–1885 (leased to Southern Pacific)",
@@ -194,5 +189,5 @@
   "about 37 miles of timber snowsheds, costing over $2 million, were built to keep the Sierra line open?",
   "80% to 90% of the Central Pacific's peak construction workforce of 11,000 to 13,500 men were Chinese laborers?"
  ],
- "footer": "Converted from a research dossier, Dec 2026. Figures are tagged reported, derived, secondary or estimated; source numbers match the dossier."
+ "footer": "Figures are tagged reported, derived, secondary or estimated."
 }

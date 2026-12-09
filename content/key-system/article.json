@@ -59,7 +59,7 @@
  ],
  "leadImage": {
   "file": "lead.svg",
-  "caption": "The Key System in its Bay Bridge era, 1939 to 1958: the lower-deck railway from the San Francisco Transbay Terminal to the East Bay junction near 26th Street, and the lines to Oakland, Piedmont, Claremont and Berkeley. Schematic; branches are drawn straight, from the dossier's stop coordinates.",
+  "caption": "The Key System in its Bay Bridge era, 1939 to 1958: the lower-deck railway from the San Francisco Transbay Terminal to the East Bay junction near 26th Street, and the lines to Oakland, Piedmont, Claremont and Berkeley. Schematic; branches are drawn straight.",
   "alt": "Schematic map of San Francisco Bay with a red line from the Transbay Terminal in San Francisco through Yerba Buena Island to an Oakland junction, and black lines fanning out to Oakland, Piedmont, Claremont and Berkeley."
  },
  "related": [
@@ -84,12 +84,7 @@
    "note": "the rapid transit system that later served the same transbay market"
   }
  ],
- "ambox": [
-  {
-   "title": "About the figures",
-   "html": "This article is built from a research dossier. The dossier gives operating figures for only a few years (1907–1911 and 1915), and its 1911 combined revenue was back-calculated from a printed percentage and does not square with the 1915 figure. Several statements come from a 2026 news article and an encyclopedia entry. Source links are omitted. See <a href=\"#conflicts-and-open-points\">Conflicts and open points</a>."
-  }
- ],
+ "ambox": [],
  "infobox": {
   "title": "Key System",
   "sub": "San Francisco, Oakland and San Jose Railway and successors",
@@ -191,5 +186,5 @@
   "the Key System Pier reached about 3.25 to 3.6 miles into San Francisco Bay from Emeryville?",
   "Key System ridership peaked at 26,500,000 passengers in 1945, about 102,000 a day?"
  ],
- "footer": "Converted from a research dossier, Dec 2026. Figures are tagged reported, derived, secondary or estimated; source numbers match the dossier."
+ "footer": "Figures are tagged reported, derived, secondary or estimated."
 }

@@ -59,7 +59,7 @@
  ],
  "leadImage": {
   "file": "lead.svg",
-  "caption": "The Canadian Pacific main line from Montreal to Port Moody (2,893 miles in 1886), extended to Vancouver in 1887. Schematic, drawn from the dossier's divisional-point coordinates, with the north-south scale exaggerated.",
+  "caption": "The Canadian Pacific main line from Montreal to Port Moody (2,893 miles in 1886), extended to Vancouver in 1887. Schematic, with the north-south scale exaggerated.",
   "alt": "Schematic map of Canada's transcontinental line running west from Montreal through Sudbury, Thunder Bay, Winnipeg, Regina, Calgary and Craigellachie to Vancouver, with a short red extension at the Pacific end."
  },
  "related": [
@@ -78,12 +78,7 @@
    "note": "another subsidised crossing of a mountain range with a cost crisis"
   }
  ],
- "ambox": [
-  {
-   "title": "About the figures",
-   "html": "This article is built from a research dossier. Only 1885–87 have fuller traffic figures; other years were not found, and several 1887–88 numbers differ between OCR copies of the same contemporary periodical. Source links are omitted. See <a href=\"#conflicts-and-open-points\">Conflicts and open points</a>."
-  }
- ],
+ "ambox": [],
  "infobox": {
   "title": "Canadian Pacific Railway",
   "sub": "Company incorporated 1881",
@@ -197,5 +192,5 @@
   "the CPR moved more than 3,000 militia troops west in nine days in 1885, over unfinished gaps in the Lake Superior line?",
   "rock cuts on the north shore of Lake Superior cost $500,000 to $700,000 a mile?"
  ],
- "footer": "Converted from a research dossier, Dec 2026. Figures are tagged reported, derived, secondary or estimated; source numbers match the dossier."
+ "footer": "Figures are tagged reported, derived, secondary or estimated."
 }

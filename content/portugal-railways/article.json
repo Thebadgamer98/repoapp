@@ -75,7 +75,7 @@
  ],
  "leadImage": {
   "file": "lead.svg",
-  "caption": "The Linha do Norte, Portugal's main trunk, joining Lisbon to Porto over 336 km. Station positions are from the dossier; the track between them is drawn straight and is not the real alignment.",
+  "caption": "The Linha do Norte, Portugal's main trunk, joining Lisbon to Porto over 336 km. Station positions are approximate; the track between them is drawn straight and is not the real alignment.",
   "alt": "Schematic map of western Portugal with a black line running north from Lisbon through Carregado, Santarém, Entroncamento, Coimbra and Aveiro to Porto, with the Atlantic Ocean to the west."
  },
  "related": [
@@ -89,12 +89,7 @@
    "note": "another early urban underground and suburban network"
   }
  ],
- "ambox": [
-  {
-   "title": "About the figures",
-   "html": "This article is built from a research dossier. The 1949 peak length of about 3,592 km is inferred (tag I), not found in any source; see the open points. Many series have gaps, shown as NOT FOUND. Money is nominal; 19th-century sums are in réis. The Conflicts section keeps disagreeing figures side by side and does not choose between them."
-  }
- ],
+ "ambox": [],
  "infobox": {
   "title": "Railways of Portugal",
   "sub": "CP, Infraestruturas de Portugal, Lisbon and Porto local rail",
@@ -222,5 +217,5 @@
   "CP carried 208.8 million passengers in 2025, a record year?",
   "The Lisbon Metro opened in 1959 with 11 stations, and now has 56 stations on four lines?"
  ],
- "footer": "Converted from a research dossier, Dec 2026. Figures are tagged reported, derived, secondary, inferred or estimated; source numbers match the dossier."
+ "footer": "Figures are tagged reported, derived, secondary, inferred or estimated."
 }

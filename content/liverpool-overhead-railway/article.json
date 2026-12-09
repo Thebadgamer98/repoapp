@@ -71,7 +71,7 @@
  ],
  "leadImage": {
   "file": "lead.svg",
-  "caption": "The Liverpool Overhead Railway from Seaforth & Litherland to Dingle. Schematic: the line is drawn through the dossier’s approximate station coordinates, and stations without a coordinate are omitted.",
+  "caption": "The Liverpool Overhead Railway from Seaforth & Litherland to Dingle. Schematic: the line is drawn through approximate station coordinates, and stations without a known position are omitted.",
   "alt": "Schematic map of a line running north to south along the Mersey docks, from Seaforth and Litherland through Alexandra Dock, Pier Head and Canning to Herculaneum and an underground Dingle terminus, with four colours marking the 1893, 1894, 1896 and 1905 sections."
  },
  "related": [
@@ -96,12 +96,7 @@
    "note": "another line closed after a costly repair question"
   }
  ],
- "ambox": [
-  {
-   "title": "About this article",
-   "html": "Built from a pasted research dossier. Figures the dossier did not find are shown as NOT FOUND, derived values are tagged, and coordinates and diagrams are schematic. Sources that disagree are listed under <a href=\"#disputed-or-uncertain\">Disputed or uncertain</a>."
-  }
- ],
+ "ambox": [],
  "infobox": {
   "title": "Liverpool Overhead Railway",
   "sub": "Elevated electric railway along the Mersey docks",
@@ -124,7 +119,7 @@
    ],
    [
     "Stations",
-    "20 over its life (dossier list)"
+    "20 over its life"
    ],
    [
     "Length",
@@ -227,5 +222,5 @@
   "the Liverpool Overhead Railway closed because repairing its corroded deck was estimated at £2,000,000, more than three times its share capital?",
   "part of the Liverpool Overhead Railway's Dingle tunnel still survives, Grade II listed, and a section collapsed in 2012?"
  ],
- "footer": "Converted from a pasted research dossier, Dec 2026. Figures follow the dossier; NOT FOUND cells are gaps in the dossier, not zeros."
+ "footer": "Figures are tagged reported, derived, secondary or estimated."
 }
