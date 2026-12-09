@@ -119,6 +119,7 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
     private val cState = if (night) 0xFF38352E.toInt() else 0xFFD3CCBC.toInt()
     private val cRail = if (night) 0xFFE0905A.toInt() else 0xFF8A3B12.toInt()
     private val cRing = if (night) 0xFF1F1E1B.toInt() else 0xFFFFFFFF.toInt()
+    private val cPark = if (night) 0xFF2F4A2E.toInt() else 0xFFC9E0B0.toInt()
     private val cUrban = if (night) 0xFF4A4334.toInt() else 0xFFE6DAC2.toInt()
     private val cText = if (night) 0xFFE9E5DC.toInt() else 0xFF3A372F.toInt()
 
@@ -419,6 +420,10 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
             fill.color = cUrban
             streetPath(path, st.layers[StreetLayer.R_URBAN], st, cx, cy, sc, hw, hh, true); c.drawPath(path, fill)
         }
+        if (showUrban && zoom >= 9.0) {
+            fill.color = cPark
+            streetPath(path, st.layers[StreetLayer.R_PARK], st, cx, cy, sc, hw, hh, true); c.drawPath(path, fill)
+        }
         if (showPop) popBitmap(st)?.let { pb ->
             val mt = android.graphics.Matrix()
             mt.setScale(((lx1 - lx0) / pb.width).toFloat(), ((ly1 - ly0) / pb.height).toFloat()); mt.postTranslate(lx0, ly0)
@@ -468,7 +473,8 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
         return listOf(
             LegendRow(L.HEAD, 0, 0, "Land and water"),
             LegendRow(L.FILL, cUrban, 0, "Built-up area", "Towns and cities seen from satellite"),
-            LegendRow(L.FILL, cLand, 0, "Open land", "Fields, woods, hills, parks"),
+            LegendRow(L.FILL, cPark, 0, "Park or green space", "Shown from city-level zoom"),
+            LegendRow(L.FILL, cLand, 0, "Open land", "Fields, woods, hills"),
             LegendRow(L.FILL, cOcean, 0, "Sea, lakes, reservoirs"),
             LegendRow(L.LINE, cOcean, 0, "River"),
             LegendRow(L.LINE, canal, 0, "Canal"),

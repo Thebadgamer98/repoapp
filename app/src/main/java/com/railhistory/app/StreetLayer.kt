@@ -18,7 +18,7 @@ class StreetLayer(val ox: Double, val oy: Double, val layers: List<Layer>, val w
     companion object {
         const val WATER = 0; const val PARK = 1; const val MAJOR = 2; const val MID = 3; const val MINOR = 4; const val RAIL = 5
         // Region-pack layers (v2): same indices as below for water; RIVER/ROAD/RAIL2/ROUTE follow.
-        const val R_URBAN = 0; const val R_WATER = 1; const val R_RIVER = 2; const val R_CANAL = 3; const val R_ROAD1 = 4; const val R_ROAD2 = 5; const val R_RAIL = 6; const val R_ROUTE = 7
+        const val R_URBAN = 0; const val R_WATER = 1; const val R_RIVER = 2; const val R_CANAL = 3; const val R_ROAD1 = 4; const val R_ROAD2 = 5; const val R_RAIL = 6; const val R_ROUTE = 7; const val R_PARK = 8
         private val cache = HashMap<String, StreetLayer>()
         @Volatile var cached: StreetLayer? = null
 
@@ -53,7 +53,7 @@ class StreetLayer(val ox: Double, val oy: Double, val layers: List<Layer>, val w
             fun vi(): Int { var n = 0; var sh = 0; while (true) { val b = raw[i++].toInt() and 0xFF; n = n or ((b and 0x7F) shl sh); sh += 7; if (b < 0x80) return n } }
             fun zi(): Int { val n = vi(); return (n ushr 1) xor -(n and 1) }
             val layers = ArrayList<Layer>()
-            repeat(8) {
+            fun readLayer(): Layer {
                 val n = vi()
                 val tmp = ArrayList<Float>()
                 val starts = IntArray(n + 1)
@@ -72,8 +72,9 @@ class StreetLayer(val ox: Double, val oy: Double, val layers: List<Layer>, val w
                     boxes[f * 4] = bx0; boxes[f * 4 + 1] = by0; boxes[f * 4 + 2] = bx1; boxes[f * 4 + 3] = by1
                 }
                 starts[n] = tmp.size
-                layers.add(Layer(tmp.toFloatArray(), starts, boxes))
+                return Layer(tmp.toFloatArray(), starts, boxes)
             }
+            repeat(8) { layers.add(readLayer()) }
             val labels = ArrayList<Label>()
             var qx = Math.round(lon0 * 1e5); var qy = Math.round(lat0 * 1e5)
             repeat(vi()) {
@@ -85,8 +86,10 @@ class StreetLayer(val ox: Double, val oy: Double, val layers: List<Layer>, val w
             var pw = 0; var ph = 0; var pop: ByteArray? = null
             if (i < raw.size) {
                 pw = vi(); ph = vi()
-                if (pw > 0 && ph > 0 && i + pw * ph <= raw.size) pop = raw.copyOfRange(i, i + pw * ph) else { pw = 0; ph = 0 }
+                if (pw > 0 && ph > 0 && i + pw * ph <= raw.size) { pop = raw.copyOfRange(i, i + pw * ph); i += pw * ph } else { pw = 0; ph = 0 }
             }
+            // Parks (9th layer) follow the population grid in newer tiles.
+            layers.add(if (i >= raw.size) Layer(FloatArray(0), IntArray(1), FloatArray(0)) else runCatching { readLayer() }.getOrDefault(Layer(FloatArray(0), IntArray(1), FloatArray(0))))
             return StreetLayer(ox, oy, layers, mercX(lon0), mercX(lon1), mercY(lat1), mercY(lat0), true, labels, pw, ph, pop)
         }
 

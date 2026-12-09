@@ -6,6 +6,7 @@ Writes app/src/main/assets/region-<id>.bin. Spec per article lives in SPECS belo
 Layers (v2, zlib): magic 'RH2\\n'; int32 west,south,east,north *1e5 (origin = SW corner); layers urban, water(polygons), river, canal, road1, road2, rail,
 route(highlighted historic line, found by routing along the rail network between waypoints; empty in world tiles); then labels:
 varint count, each: zigzag lon/lat delta (1e-5 deg from previous, first from origin), rank byte (0 city,1 town), varint len + utf8 name.
+After the population grid: a 9th polygon layer, parks (same encoding), ignored by readers that predate it.
 Geometry layers: varint feature count, then per feature varint point count, zigzag-varint deltas (first relative to origin).
 """
 import sys, re, zlib, struct, heapq, math, pathlib, collections, urllib.request
@@ -145,6 +146,12 @@ def build(BB, routes, dest, label=""):
                 l = l.intersection(CLIP)
                 if l.length > (0.04 if k == "road2" else 0.02): L[k] += parts(l.simplify(5e-4 if k == "road1" else 7e-4), False)
     L["urban"] += parts(builtup(BB).intersection(box(BB[0]-OVERLAP, BB[1]-OVERLAP, BB[2]+OVERLAP, BB[3]+OVERLAP)), True)
+    # Parks and public green space (Overture land_use: park, recreation ground); drawn green. Stored after the population grid so older apps ignore it.
+    park = []
+    for r in rows("base","land_use",["geometry","subtype","class"], (pc.field("subtype") == "park") | (pc.field("class") == "recreation_ground")):
+        g = wkb.loads(r["geometry"])
+        if g.geom_type in ("Polygon","MultiPolygon") and g.area > 4e-6:
+            park += parts(g.intersection(PCLIP).simplify(6e-5), True)
     for r in rows("base","water",["geometry","class"]):
         g = wkb.loads(r["geometry"]); c = r["class"]
         if g.geom_type in ("Polygon","MultiPolygon"):
@@ -224,6 +231,14 @@ def build(BB, routes, dest, label=""):
     except Exception as e:
         print("no population grid:", e); w = h = 0; lev = b""
     vi(w, out); vi(h, out); out += lev
+    park = [f for f in park if len(f) >= 3]
+    vi(len(park), out)
+    for f in park:
+        vi(len(f), out); px, py = ox, oy
+        for x, y in f:
+            qx, qy = round(x*1e5), round(y*1e5)
+            vi(zz(qx-px), out); vi(zz(qy-py), out); px, py = qx, qy
+    print("park", len(park), "features")
     if not any(L[k] for k in ("rail", "road1", "road2", "urban", "river", "canal")) and not any(lev):
         print("empty tile", label); return False
     pathlib.Path(dest).write_bytes(zlib.compress(bytes(out), 9))
