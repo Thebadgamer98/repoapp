@@ -72,7 +72,7 @@ log "== 6. Pause and Resume by tapping the buttons in the notification shade"
 tapnote() {  # tapnote LABEL: opens the shade, finds the action button with that label, taps it
   adb shell cmd statusbar expand-notifications; sleep 3
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
-  local b; b=$(adb shell cat /sdcard/ui.xml | sed 's/<node/\n<node/g' | sed -n "s/.*text=\"$1\"[^>]*bounds=\"\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]\".*/\1 \2 \3 \4/p" | head -1)
+  local b; b=$(adb shell cat /sdcard/ui.xml | sed 's/<node/\n<node/g' | sed -n "s/.*text=\"$1\"[^>]*bounds=\"\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]\".*/\1 \2 \3 \4/Ip" | head -1)
   adb exec-out screencap -p > "$OUT/mapdl-shade-$1.png"
   if [ -z "$b" ]; then log "no '$1' button found in the shade"; adb shell cmd statusbar collapse; return 1; fi
   local x1 y1 x2 y2; read -r x1 y1 x2 y2 <<< "$b"
