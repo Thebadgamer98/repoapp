@@ -52,6 +52,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD: ${{ github.sha }}
+          MSG: ${{ github.event.head_commit.message || github.event.pull_request.title }}
         run: |
           code=true; voice=true
           if [ "$EVENT" != workflow_dispatch ] && [ -n "$BASE" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
@@ -59,6 +60,8 @@ jobs:
             echo "$files" | grep -qE '^(app/src/(main/java|main/res|main/AndroidManifest)|app/.*\.kts|ci/|\.github/workflows/build\.yml|.*\.gradle\.kts|gradle\.properties)' || code=false
             echo "$files" | grep -qE '(Kokoro|Piper|Tts|Sherpa|Speech)|\.kts$|^ci/|build\.yml' || voice=false
           fi
+          # A commit message (push) or PR title (pull request) containing [skip-screens] skips both emulator jobs; the APK still publishes.
+          if printf '%s' "$MSG" | grep -qiF '[skip-screens]'; then code=false; voice=false; fi
           echo "code=$code" >> "$GITHUB_OUTPUT"; echo "voice=$voice" >> "$GITHUB_OUTPUT"
           echo "Emulator screenshots: $code. Voice smoke tests: $voice." >> "$GITHUB_STEP_SUMMARY"
 
@@ -127,6 +130,17 @@ jobs:
           gh release create latest RailwayHistory.apk \
             --title "Railway History (build ${{ github.run_number }})" \
             --notes "Sideloadable APK built from commit ${{ github.sha }}. versionCode ${{ github.run_number }}. The app checks this release and offers a one-tap update. Direct link: https://github.com/${{ github.repository }}/releases/download/latest/RailwayHistory.apk. Feedback relay: ${FEEDBACK_RELAY_URL:-off (GitHub-login route)}."
+
+      # Pull requests from this repo get a separate pre-release "preview-pr" (never "latest", so the in-app updater ignores it).
+      - name: Publish PR preview build
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete preview-pr --yes --cleanup-tag || true
+          gh release create preview-pr RailwayHistory.apk --prerelease \
+            --title "Preview of PR #${{ github.event.pull_request.number }} (build ${{ github.run_number }})" \
+            --notes "Test build of PR #${{ github.event.pull_request.number }} at ${{ github.sha }}. Not the normal update channel. Direct link: https://github.com/${{ github.repository }}/releases/download/preview-pr/RailwayHistory.apk"
 
   # Installs the APK just built on an Android emulator and captures the main screens in
   # light and dark (ci/screens.sh), so each phase can be reviewed from real screenshots.
