@@ -1,0 +1,230 @@
+{
+ "id": "robert-stephenson",
+ "title": "Robert Stephenson",
+ "shortDesc": "English railway and bridge engineer, 1803–1859",
+ "kicker": "Railway History · Engineers",
+ "blurb": "The English engineer who built Rocket, the London and Birmingham Railway and the great tubular bridges, and led the railway age after his father.",
+ "region": "United Kingdom",
+ "era": "1803–1859",
+ "kind": "Biography",
+ "tags": [
+  "engineer",
+  "rocket",
+  "bridges",
+  "tubular",
+  "london-birmingham",
+  "britannia"
+ ],
+ "categories": [
+  "Railway engineers",
+  "Locomotive designers",
+  "People of the Industrial Revolution",
+  "Bridge engineers"
+ ],
+ "coords": {
+  "lat": 53.2164,
+  "lon": -4.1858
+ },
+ "places": [
+  {
+   "name": "Willington Quay",
+   "lat": 54.9912,
+   "lon": -1.5034,
+   "section": "early-life-and-training"
+  },
+  {
+   "name": "Forth Street Works, Newcastle",
+   "lat": 54.9675,
+   "lon": -1.6195,
+   "section": "locomotive-builder"
+  },
+  {
+   "name": "Rainhill",
+   "lat": 53.415,
+   "lon": -2.7611,
+   "section": "locomotive-builder"
+  },
+  {
+   "name": "Euston station",
+   "lat": 51.5282,
+   "lon": -0.1337,
+   "section": "london-and-birmingham-railway"
+  },
+  {
+   "name": "Kilsby Tunnel",
+   "lat": 52.3414,
+   "lon": -1.1639,
+   "section": "london-and-birmingham-railway"
+  },
+  {
+   "name": "Dee Bridge, Chester",
+   "lat": 53.1865,
+   "lon": -2.9047,
+   "section": "dee-bridge"
+  },
+  {
+   "name": "Conwy Railway Bridge",
+   "lat": 53.2804,
+   "lon": -3.8235,
+   "section": "conwy-and-the-britannia-bridge"
+  },
+  {
+   "name": "Britannia Bridge",
+   "lat": 53.2164,
+   "lon": -4.1858,
+   "section": "conwy-and-the-britannia-bridge"
+  },
+  {
+   "name": "High Level Bridge, Newcastle",
+   "lat": 54.9682,
+   "lon": -1.6083,
+   "section": "high-level-bridge-and-royal-border-bridge"
+  },
+  {
+   "name": "Royal Border Bridge, Berwick",
+   "lat": 55.772,
+   "lon": -2.014,
+   "section": "high-level-bridge-and-royal-border-bridge"
+  },
+  {
+   "name": "Victoria Bridge, Montreal",
+   "lat": 45.4917,
+   "lon": -73.5291,
+   "section": "victoria-bridge-montreal"
+  },
+  {
+   "name": "Westminster Abbey",
+   "lat": 51.4993,
+   "lon": -0.1273,
+   "section": "last-years-death-and-legacy"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The three main lines Robert Stephenson built in the 1830s and 1840s: London to Birmingham, Chester to Holyhead, and Newcastle to Berwick. Schematic.",
+  "alt": "Schematic map of Britain showing the London and Birmingham line, the Chester to Holyhead line with the Britannia Bridge, and the Newcastle to Berwick line."
+ },
+ "related": [
+  "stockton-darlington",
+  "liverpool-manchester"
+ ],
+ "see_also": [
+  {
+   "id": "stockton-darlington",
+   "title": "Stockton and Darlington Railway",
+   "note": "the line he helped survey as a young man"
+  },
+  {
+   "id": "liverpool-manchester",
+   "title": "Liverpool and Manchester Railway",
+   "note": "where Rocket won the Rainhill Trials"
+  }
+ ],
+ "ambox": [],
+ "infobox": {
+  "title": "Robert Stephenson",
+  "sub": "Civil engineer and locomotive designer",
+  "rows": [
+   [
+    "Born",
+    "16 October 1803, Willington Quay, Northumberland"
+   ],
+   [
+    "Died",
+    "12 October 1859, London"
+   ],
+   [
+    "Buried",
+    "Westminster Abbey"
+   ],
+   [
+    "Parents",
+    "George Stephenson and Frances Henderson"
+   ],
+   [
+    "Spouse",
+    "Frances Sanderson (m. 1829; d. 1842)"
+   ],
+   [
+    "Education",
+    "University of Edinburgh (1822–23)"
+   ],
+   [
+    "Firm",
+    "Robert Stephenson and Company, Newcastle"
+   ],
+   [
+    "Offices",
+    "MP for Whitby 1847–59; President, ICE 1856–57"
+   ],
+   [
+    "Honours",
+    "FRS 1849; Knight of the Order of Leopold; Legion of Honour; Order of St Olaf"
+   ],
+   [
+    "#",
+    "Major works"
+   ],
+   [
+    "Locomotives",
+    "<i>Rocket</i> (1829), <i>Planet</i> (1830), <i>Patentee</i> (1834)"
+   ],
+   [
+    "Railways",
+    "London and Birmingham (1838); Chester and Holyhead (1850)"
+   ],
+   [
+    "Bridges",
+    "Conwy, Britannia, High Level, Royal Border, Victoria"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "1803-10-16",
+   "text": "Robert Stephenson is born at Willington Quay, Northumberland."
+  },
+  {
+   "date": "1823-06-23",
+   "text": "Robert Stephenson and Company is founded in Newcastle."
+  },
+  {
+   "date": "1829-10-08",
+   "text": "Rocket runs its Rainhill Trial and wins the £500 prize."
+  },
+  {
+   "date": "1830-05-03",
+   "text": "The Canterbury and Whitstable Railway opens with Robert Stephenson’s locomotive Invicta."
+  },
+  {
+   "date": "1838-09-17",
+   "text": "The London and Birmingham Railway opens throughout."
+  },
+  {
+   "date": "1847-05-24",
+   "text": "The Dee Bridge at Chester collapses under a train, killing five."
+  },
+  {
+   "date": "1848-05-01",
+   "text": "The Conwy tubular bridge opens to traffic."
+  },
+  {
+   "date": "1850-03-18",
+   "text": "The first line of the Britannia Bridge opens across the Menai Strait."
+  },
+  {
+   "date": "1850-08-29",
+   "text": "Queen Victoria opens the Royal Border Bridge at Berwick."
+  },
+  {
+   "date": "1859-10-12",
+   "text": "Robert Stephenson dies in London."
+  }
+ ],
+ "facts": [
+  "Robert Stephenson refused a knighthood from Queen Victoria, as his father had before him?",
+  "the Britannia Bridge was built as two giant iron tubes, each big enough for a train to run through?",
+  "Robert Stephenson called his yacht Titania “the house that has no knocker”?"
+ ],
+ "footer": "Dates and figures are from the sources listed under References."
+}

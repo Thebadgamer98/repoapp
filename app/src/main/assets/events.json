@@ -15,6 +15,11 @@
 "article": "john-stanley-of-mann"
 },
 {
+"date": "1803-10-16",
+"text": "Robert Stephenson is born at Willington Quay, Northumberland.",
+"article": "robert-stephenson"
+},
+{
 "date": "1821-04-19",
 "text": "Royal Assent for the Stockton and Darlington Railway Act, authorising £82,000 of capital.",
 "article": "stockton-darlington"
@@ -33,6 +38,11 @@
 "date": "1823-05-23",
 "text": "An amending Act explicitly authorises locomotives and passenger carriage.",
 "article": "stockton-darlington"
+},
+{
+"date": "1823-06-23",
+"text": "Robert Stephenson and Company is founded in Newcastle.",
+"article": "robert-stephenson"
 },
 {
 "date": "1824-06-17",
@@ -68,6 +78,16 @@
 "date": "1829-10-06",
 "text": "The Rainhill Trials begin; Rocket wins the £500 prize.",
 "article": "liverpool-manchester"
+},
+{
+"date": "1829-10-08",
+"text": "Rocket runs its Rainhill Trial and wins the £500 prize.",
+"article": "robert-stephenson"
+},
+{
+"date": "1830-05-03",
+"text": "The Canterbury and Whitstable Railway opens with Robert Stephenson’s locomotive Invicta.",
+"article": "robert-stephenson"
 },
 {
 "date": "1830-09-15",
@@ -115,6 +135,11 @@
 "article": "cornwall-first-railways"
 },
 {
+"date": "1838-09-17",
+"text": "The London and Birmingham Railway opens throughout.",
+"article": "robert-stephenson"
+},
+{
 "date": "1842-01-10",
 "text": "Shildon Tunnel opens, bypassing the Brusselton inclines.",
 "article": "stockton-darlington"
@@ -138,6 +163,16 @@
 "date": "1846-08-03",
 "text": "The Cornwall Railway Act and the West Cornwall Railway Act are passed.",
 "article": "cornwall-first-railways"
+},
+{
+"date": "1847-05-24",
+"text": "The Dee Bridge at Chester collapses under a train, killing five.",
+"article": "robert-stephenson"
+},
+{
+"date": "1848-05-01",
+"text": "The Conwy tubular bridge opens to traffic.",
+"article": "robert-stephenson"
 },
 {
 "date": "1848-12-28",
@@ -165,6 +200,11 @@
 "article": "great-indian-peninsula"
 },
 {
+"date": "1850-03-18",
+"text": "The first line of the Britannia Bridge opens across the Menai Strait.",
+"article": "robert-stephenson"
+},
+{
 "date": "1850-04-15",
 "text": "New Granada ratifies a 49-year concession with a grant of 250,000 acres.",
 "article": "panama-railroad"
@@ -173,6 +213,11 @@
 "date": "1850-07-04",
 "text": "Lord Dalhousie's Minute sets 5 ft 6 in as India's standard gauge.",
 "article": "great-indian-peninsula"
+},
+{
+"date": "1850-08-29",
+"text": "Queen Victoria opens the Royal Border Bridge at Berwick.",
+"article": "robert-stephenson"
 },
 {
 "date": "1851-10-01",
@@ -248,6 +293,11 @@
 "date": "1859-09-07",
 "text": "The first sod is cut at Hawick.",
 "article": "waverley-route"
+},
+{
+"date": "1859-10-12",
+"text": "Robert Stephenson dies in London.",
+"article": "robert-stephenson"
 },
 {
 "date": "1860-06-20",

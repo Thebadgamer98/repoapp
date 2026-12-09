@@ -3354,5 +3354,121 @@
    "hero": "lead/portugal-railways-hero.jpg",
    "heroDark": "lead/portugal-railways-hero-dark.jpg"
   }
+ },
+ {
+  "id": "robert-stephenson",
+  "title": "Robert Stephenson",
+  "shortDesc": "English railway and bridge engineer, 1803–1859",
+  "blurb": "The English engineer who built Rocket, the London and Birmingham Railway and the great tubular bridges, and led the railway age after his father.",
+  "region": "United Kingdom",
+  "era": "1803–1859",
+  "kind": "Biography",
+  "tags": [
+   "engineer",
+   "rocket",
+   "bridges",
+   "tubular",
+   "london-birmingham",
+   "britannia"
+  ],
+  "coords": {
+   "lat": 53.2164,
+   "lon": -4.1858
+  },
+  "places": [
+   {
+    "name": "Willington Quay",
+    "lat": 54.9912,
+    "lon": -1.5034,
+    "section": "early-life-and-training"
+   },
+   {
+    "name": "Forth Street Works, Newcastle",
+    "lat": 54.9675,
+    "lon": -1.6195,
+    "section": "locomotive-builder"
+   },
+   {
+    "name": "Rainhill",
+    "lat": 53.415,
+    "lon": -2.7611,
+    "section": "locomotive-builder"
+   },
+   {
+    "name": "Euston station",
+    "lat": 51.5282,
+    "lon": -0.1337,
+    "section": "london-and-birmingham-railway"
+   },
+   {
+    "name": "Kilsby Tunnel",
+    "lat": 52.3414,
+    "lon": -1.1639,
+    "section": "london-and-birmingham-railway"
+   },
+   {
+    "name": "Dee Bridge, Chester",
+    "lat": 53.1865,
+    "lon": -2.9047,
+    "section": "dee-bridge"
+   },
+   {
+    "name": "Conwy Railway Bridge",
+    "lat": 53.2804,
+    "lon": -3.8235,
+    "section": "conwy-and-the-britannia-bridge"
+   },
+   {
+    "name": "Britannia Bridge",
+    "lat": 53.2164,
+    "lon": -4.1858,
+    "section": "conwy-and-the-britannia-bridge"
+   },
+   {
+    "name": "High Level Bridge, Newcastle",
+    "lat": 54.9682,
+    "lon": -1.6083,
+    "section": "high-level-bridge-and-royal-border-bridge"
+   },
+   {
+    "name": "Royal Border Bridge, Berwick",
+    "lat": 55.772,
+    "lon": -2.014,
+    "section": "high-level-bridge-and-royal-border-bridge"
+   },
+   {
+    "name": "Victoria Bridge, Montreal",
+    "lat": 45.4917,
+    "lon": -73.5291,
+    "section": "victoria-bridge-montreal"
+   },
+   {
+    "name": "Westminster Abbey",
+    "lat": 51.4993,
+    "lon": -0.1273,
+    "section": "last-years-death-and-legacy"
+   }
+  ],
+  "related": [
+   "stockton-darlington",
+   "liverpool-manchester"
+  ],
+  "categories": [
+   "Railway engineers",
+   "Locomotive designers",
+   "People of the Industrial Revolution",
+   "Bridge engineers"
+  ],
+  "sizeKb": 59,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/robert-stephenson.svg",
+   "caption": "The three main lines Robert Stephenson built in the 1830s and 1840s: London to Birmingham, Chester to Holyhead, and Newcastle to Berwick. Schematic.",
+   "alt": "Schematic map of Britain showing the London and Birmingham line, the Chester to Holyhead line with the Britannia Bridge, and the Newcastle to Berwick line.",
+   "thumb": "lead/robert-stephenson.png",
+   "thumbDark": "lead/robert-stephenson-dark.png",
+   "hero": "lead/robert-stephenson-hero.jpg",
+   "heroDark": "lead/robert-stephenson-hero-dark.jpg"
+  }
  }
 ]
