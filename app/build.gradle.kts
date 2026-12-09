@@ -11,6 +11,8 @@ android {
         applicationId = "com.thebadgamer.railhistory"
         minSdk = 26
         targetSdk = 34
+        // 64-bit phones and the x86_64 CI emulator only; drops the 32-bit libraries to keep the APK smaller.
+        ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
         versionCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
         versionName = "1.0." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
         // No-login feedback relay (relay/worker.js). Empty means the app uses the GitHub-login route.
@@ -41,6 +43,8 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { buildConfig = true }
+    // sherpa-onnx and onnxruntime-android both ship libonnxruntime.so; they are pinned to the same version (1.24.3).
+    packaging { jniLibs { pickFirsts += "**/libonnxruntime.so" } }
     androidResources { noCompress += listOf("html", "json") }
 }
 
@@ -51,6 +55,9 @@ dependencies {
     implementation("com.google.android.material:material:1.12.0")
     implementation("androidx.drawerlayout:drawerlayout:1.2.0")
     // On-device neural read-aloud (Kokoro). The model itself is downloaded at runtime, never bundled.
-    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.22.0")
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.24.3")
+    // Piper voices: sherpa-onnx (Apache-2.0; bundles espeak-ng, GPL-3.0). The AAR is fetched by CI into app/libs, not committed.
+    implementation(files("libs/sherpa-onnx-1.12.40.aar"))
+    implementation("org.apache.commons:commons-compress:1.27.1")
     testImplementation("junit:junit:4.13.2")
 }

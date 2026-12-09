@@ -80,5 +80,10 @@ adb logcat -c
 start --ez rh.kokoroSmoke true
 for _ in $(seq 1 60); do sleep 5; adb logcat -d -s RHKokoro:I | grep -qE "pipeline finished|pipeline error|HANG|smoke failed|download result=(Failed|Cancelled)" && break; done
 adb logcat -d -s RHKokoro:I > "$OUT/kokoro.txt"; cat "$OUT/kokoro.txt"
+# Piper voice smoke test: real download of one British voice, unpack, load, one synthesis.
+adb logcat -c
+start --ez rh.piperSmoke true
+for _ in $(seq 1 120); do sleep 5; adb logcat -d -s RHPiper:I | grep -qE "smoke finished|smoke failed|install result=(Failed|Cancelled)" && break; done
+adb logcat -d -s RHPiper:I > "$OUT/piper.txt"; cat "$OUT/piper.txt"
 adb logcat -d '*:E' | grep -iE "railhistory|AndroidRuntime" > "$OUT/errors.txt" || true
 ls -la "$OUT"

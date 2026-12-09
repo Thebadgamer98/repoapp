@@ -48,6 +48,12 @@ jobs:
         with:
           gradle-version: "8.9"
 
+      - name: Fetch sherpa-onnx (Piper runtime)
+        run: |
+          mkdir -p app/libs
+          curl -fsSL --retry 4 -o app/libs/sherpa-onnx-1.12.40.aar https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.12.40/sherpa-onnx-1.12.40.aar
+          echo "a7699d6a2e638a38791b2459cb0099c7577e6e5fca6b8ae916742c872a618b82  app/libs/sherpa-onnx-1.12.40.aar" | sha256sum -c -
+
       - name: Deploy feedback relay (Cloudflare Worker)
         id: relay
         if: env.HAS_RELAY == 'true' && github.event_name != 'pull_request'

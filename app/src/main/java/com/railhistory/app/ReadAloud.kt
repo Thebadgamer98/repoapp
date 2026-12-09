@@ -76,6 +76,12 @@ class ReadAloud(
     private val pack = KokoroDownloader(File(ctx.filesDir, "kokoro"), KokoroPack.files)
     private var kokoro: KokoroEngine? = null
     private var kplayer: KokoroPlayer? = null
+    // Piper voices (British female first). Each voice is its own ~67 MB download; the pronunciation data is shared.
+    private val piperStore = PiperStore(File(ctx.filesDir, "piper"))
+    private var piper: PiperEngine? = null
+    private var piperDl: KokoroDownloader? = null
+    private fun piperVoice(): PiperVoice = PiperPack.byId(prefs.getString("pvoice", null) ?: "") ?: PiperPack.voices.first()
+    private val engineName get() = prefs.getString("engine", "system")
     private var kMode = false
     @Volatile private var downloading = false
     private var tts: TextToSpeech? = null
@@ -111,7 +117,13 @@ class ReadAloud(
     private fun open() {
         bar.visibility = View.VISIBLE
         PlaybackBridge.controls = controls
-        if (prefs.getString("engine", "system") == "kokoro") {
+        if (engineName == "piper") {
+            status.text = "Checking British voice…"
+            Thread {
+                val ok = piperStore.isInstalled(piperVoice())
+                runOnUi(Runnable { if (ok) startPiper() else { prefs.edit().putString("engine", "system").apply(); openSystem() } })
+            }.start()
+        } else if (engineName == "kokoro") {
             status.text = "Checking neural voice…"
             Thread {
                 val ok = pack.isReady()
@@ -150,7 +162,8 @@ class ReadAloud(
         if (isOpen) close()
         tts?.stop(); tts?.shutdown(); tts = null
         kplayer?.stop(); kokoro?.let { e -> Thread { e.close() }.start() }; kokoro = null; kplayer = null
-        pack.cancel()
+        piper?.let { e -> Thread { e.close() }.start() }; piper = null
+        pack.cancel(); piperDl?.cancel()
     }
 
     private fun setup() {
@@ -313,17 +326,20 @@ class ReadAloud(
     private fun pickVoice() {
         if (downloading) { askCancelDownload(); return }
         val present = pack.looksPresent()
+        val onPiper = kMode && engineName == "piper"; val onKokoro = kMode && !onPiper
         val items = arrayOf(
             (if (!kMode) "✓ " else "") + "Phone voice (system speech engine)",
-            (if (kMode) "✓ " else "") + "Neural voice (Kokoro, runs on this phone)" + if (present) "" else " – one-time ${KokoroPack.totalBytes / 1_000_000} MB download",
+            (if (onPiper) "✓ " else "") + "British voices (Piper, runs on this phone)…",
+            (if (onKokoro) "✓ " else "") + "Neural voice (Kokoro, runs on this phone)" + if (present) "" else " – one-time ${KokoroPack.totalBytes / 1_000_000} MB download",
             "Choose a voice…",
-        ) + (if (present) arrayOf("Remove downloaded neural voice") else emptyArray())
+        ) + (if (present || piperStore.installedIds().isNotEmpty()) arrayOf("Remove downloaded neural voices") else emptyArray())
         AlertDialog.Builder(ctx).setTitle("Read-aloud voice").setItems(items) { _, i ->
             when (i) {
                 0 -> if (kMode) switchEngine(false) else pickSystemVoice()
-                1 -> if (kMode) pickKokoroVoice() else if (present) switchEngine(true) else confirmDownload()
-                2 -> if (kMode) pickKokoroVoice() else pickSystemVoice()
-                3 -> removePack()
+                1 -> pickPiper()
+                2 -> if (onKokoro) pickKokoroVoice() else if (present) switchEngine(true) else confirmDownload()
+                3 -> if (onPiper) pickPiper() else if (onKokoro) pickKokoroVoice() else pickSystemVoice()
+                4 -> removePack()
             }
         }.setNegativeButton("Cancel", null).show()
     }
@@ -331,6 +347,7 @@ class ReadAloud(
     private fun switchEngine(kok: Boolean) {
         stopSpeaking(); val was = playing; playing = false; updatePlay()
         prefs.edit().putString("engine", if (kok) "kokoro" else "system").apply()
+        piper?.let { e -> Thread { e.close() }.start() }; piper = null
         if (kok) startKokoro() else {
             kMode = false
             if (tts == null) openSystem() else { status.text = "Phone voice"; if (was) play() }
@@ -380,16 +397,17 @@ class ReadAloud(
     }
 
     private fun askCancelDownload() {
-        AlertDialog.Builder(ctx).setTitle("Downloading neural voice").setMessage("Pause the download? What is already downloaded is kept and resumed next time.")
-            .setPositiveButton("Pause") { _, _ -> pack.cancel() }.setNegativeButton("Keep downloading", null).show()
+        AlertDialog.Builder(ctx).setTitle("Downloading voice").setMessage("Pause the download? What is already downloaded is kept and resumed next time.")
+            .setPositiveButton("Pause") { _, _ -> pack.cancel(); piperDl?.cancel() }.setNegativeButton("Keep downloading", null).show()
     }
 
     private fun removePack() {
-        AlertDialog.Builder(ctx).setTitle("Remove neural voice?").setMessage("Frees about ${KokoroPack.totalBytes / 1_000_000} MB. You can download it again later.")
+        AlertDialog.Builder(ctx).setTitle("Remove neural voices?").setMessage("Frees the Kokoro pack and every downloaded Piper voice. You can download them again later.")
             .setPositiveButton("Remove") { _, _ ->
                 stopSpeaking(); playing = false; updatePlay()
                 kokoro?.let { e -> Thread { e.close() }.start() }; kokoro = null; kplayer = null
-                pack.remove(); prefs.edit().putString("engine", "system").apply()
+                piper?.let { e -> Thread { e.close() }.start() }; piper = null
+                piperStore.removeAll(); pack.remove(); prefs.edit().putString("engine", "system").apply()
                 kMode = false; if (tts == null) openSystem() else status.text = "Phone voice"
             }.setNegativeButton("Cancel", null).show()
     }
@@ -398,7 +416,7 @@ class ReadAloud(
         kMode = true
         status.text = "Loading neural voice…"
         loadParagraphs {
-            val e = kokoro ?: KokoroEngine(File(ctx.filesDir, "kokoro")).also { kokoro = it }
+            val e = kokoro ?: KokoroEngine(File(ctx.filesDir, "kokoro"), ctx).also { kokoro = it }
             Thread {
                 val err = runCatching { e.load() }.exceptionOrNull()
                 runOnUi(Runnable {
@@ -419,11 +437,12 @@ class ReadAloud(
     }
 
     private fun speakKokoro(fromChar: Int) {
-        val e = kokoro ?: return; val pl = kplayer ?: return
+        val pl = kplayer ?: return
+        val vid = if (engineName == "piper") piperVoice().id else (kokoro ?: return).let { kokoroVoice(it) }
         if (index >= paras.size) { playing = false; updatePlay(); status.text = "Finished"; return }
         if (fromChar == 0) highlight(false)
         status.text = "Paragraph ${index + 1} of ${paras.size} · neural voice · preparing…"
-        pl.start(paras, index, fromChar, kokoroVoice(e), speeds[speedIx],
+        pl.start(paras, index, fromChar, vid, speeds[speedIx],
             onSentence = { p, s, en ->
                 if (p != index || status.text.endsWith("preparing…")) { index = p; highlight(); status.text = "Paragraph ${index + 1} of ${paras.size} · neural voice" }
                 markWord(p, s, en) // Kokoro gives no word timings, so this marks the whole sentence
@@ -440,6 +459,84 @@ class ReadAloud(
             .setSingleChoiceItems(opts.map { it.second }.toTypedArray(), opts.indexOfFirst { it.first == cur }) { d, i ->
                 prefs.edit().putString("kvoice", opts[i].first).apply(); d.dismiss(); restartCurrent()
             }.setNegativeButton("Cancel", null).show()
+    }
+
+    // ---- Piper voices -------------------------------------------------------------------------
+
+    private fun pickPiper() {
+        val cur = piperVoice().id; val onPiper = kMode && engineName == "piper"
+        val labels = PiperPack.voices.map { v ->
+            (if (onPiper && v.id == cur) "✓ " else "") + v.label + if (piperStore.isInstalled(v)) "" else " – ${v.archive.size / 1_000_000} MB download"
+        }.toTypedArray()
+        AlertDialog.Builder(ctx).setTitle("British voices (Piper)")
+            .setItems(labels) { _, i ->
+                val v = PiperPack.voices[i]
+                if (piperStore.isInstalled(v)) switchPiper(v) else confirmPiperDownload(v)
+            }.setNegativeButton("Cancel", null).show()
+    }
+
+    private fun switchPiper(v: PiperVoice) {
+        stopSpeaking(); playing = false; updatePlay()
+        prefs.edit().putString("engine", "piper").putString("pvoice", v.id).apply()
+        piper?.let { e -> Thread { e.close() }.start() }; piper = null; kplayer = null
+        startPiper()
+    }
+
+    private fun confirmPiperDownload(v: PiperVoice) {
+        val mb = v.archive.size / 1_000_000
+        val cm = ctx.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        if (cm.activeNetwork == null) { Toast.makeText(ctx, "No internet connection. Connect and try again.", Toast.LENGTH_LONG).show(); return }
+        val metered = cm.isActiveNetworkMetered
+        AlertDialog.Builder(ctx).setTitle("Download ${v.label.substringBefore(" (")}?")
+            .setMessage("A natural-sounding British voice that runs on your phone. One-time download of about $mb MB (kept in the app's private storage, not part of the app). " +
+                "Voice licence: ${v.license}.\n\n" + (if (metered) "You are on mobile data (or a metered connection)." else "You are on an unmetered connection.") + "\n\nIt resumes if interrupted. Keep the app open while it downloads.")
+            .setPositiveButton(if (metered) "Download on mobile data" else "Download") { _, _ -> startPiperDownload(v) }
+            .setNegativeButton("Not now", null).show()
+    }
+
+    private fun startPiperDownload(v: PiperVoice) {
+        downloading = true
+        val total = v.archive.size; var lastPct = -1
+        status.text = "Downloading voice… 0%"
+        Thread {
+            val r = piperStore.install(v, { d, f -> KokoroDownloader(d, listOf(f)).also { piperDl = it } }) { done, _ ->
+                val pct = (done * 100 / total).toInt()
+                if (pct != lastPct) { lastPct = pct; runOnUi(Runnable { status.text = if (done >= total) "Unpacking voice… (about a minute)" else "Downloading voice… $pct% (${done / 1_000_000} of ${total / 1_000_000} MB)" }) }
+            }
+            runOnUi(Runnable {
+                downloading = false; piperDl = null
+                when (r) {
+                    is DownloadResult.Ready -> { Toast.makeText(ctx, "Voice downloaded and verified", Toast.LENGTH_SHORT).show(); switchPiper(v) }
+                    is DownloadResult.Cancelled -> status.text = "Download paused. Tap the voice button to resume."
+                    is DownloadResult.Failed -> {
+                        status.text = "Voice download failed"
+                        AlertDialog.Builder(ctx).setTitle("Download failed").setMessage(r.message)
+                            .setPositiveButton(if (r.canRetry) "Retry" else "OK") { _, _ -> if (r.canRetry) confirmPiperDownload(v) }
+                            .setNegativeButton("Close", null).show()
+                    }
+                }
+            })
+        }.start()
+    }
+
+    private fun startPiper() {
+        kMode = true
+        status.text = "Loading British voice…"
+        val v = piperVoice()
+        loadParagraphs {
+            val e = PiperEngine(piperStore, v).also { piper = it }
+            Thread {
+                val err = runCatching { e.load() }.exceptionOrNull()
+                runOnUi(Runnable {
+                    if (err != null) {
+                        Log.e("RHPiper", "load failed", err)
+                        status.text = "British voice failed to load; using phone voice"
+                        prefs.edit().putString("engine", "system").apply(); piper = null
+                        kMode = false; if (tts == null) openSystem() else Unit
+                    } else { kplayer = KokoroPlayer(e, runOnUi); play() }
+                })
+            }.start()
+        }
     }
 
     private fun pickSystemVoice() {
