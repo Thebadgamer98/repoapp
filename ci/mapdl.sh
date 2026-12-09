@@ -24,12 +24,11 @@ adb shell appops set --uid $PKG MANAGE_EXTERNAL_STORAGE allow || true
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS || true
 adb shell svc wifi enable || true; adb shell svc data enable || true; sleep 8
 adb shell rm -rf "$MAPS" || true
-# Throttle the emulated network (about 48 kB/s) so the 229 MB download cannot finish before every scenario has been tried.
-adb emu network speed umts || true; adb emu network delay none || true
+# The app is told to download at 300 kB/s (test hook) so the so the 229 MB download cannot finish before every scenario has been tried.
 adb logcat -c
 
 log "== 1. start (Settings hook), then wait for first tiles"
-adb shell am start -W -n $PKG/com.railhistory.app.SettingsActivity --ez rh.mapdl true >/dev/null
+adb shell am start -W -n $PKG/com.railhistory.app.SettingsActivity --ez rh.mapdl true --ei rh.mapdlKBps 300 >/dev/null
 for _ in $(seq 1 30); do sleep 5; [ "$(kb || echo 0)" -gt 600 ] 2>/dev/null && break; done
 adb exec-out screencap -p > "$OUT/mapdl-1-settings.png"
 grew "download running after start" 15

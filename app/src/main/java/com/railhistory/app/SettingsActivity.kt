@@ -138,6 +138,8 @@ class SettingsActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         MapDownload.resumeIfNeeded(this)
+        // CI hook: --ei rh.mapdlKBps N slows the download to N kB/s so a test can interrupt it.
+        if (intent.hasExtra("rh.mapdlKBps")) getSharedPreferences("rh", MODE_PRIVATE).edit().putInt("mapdl_test_kbps", intent.getIntExtra("rh.mapdlKBps", 0)).apply()
         // CI hook: --ez rh.mapdl true starts the download without the dialog.
         if (intent.getBooleanExtra("rh.mapdl", false) && !MapDownload.wanted(this)) { intent.removeExtra("rh.mapdl"); MapDownload.start(this) }
         if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED)
