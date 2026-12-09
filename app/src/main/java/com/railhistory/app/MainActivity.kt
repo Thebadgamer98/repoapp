@@ -158,7 +158,7 @@ class MainActivity : AppCompatActivity() {
         }
         i.getStringExtra("rh.sheet")?.let { id -> Catalog.byId(this, id)?.let { ArticleSheet.show(this, it, "feed", null) } }
         i.getStringExtra("rh.wikiSheet")?.let { WikiSheet.show(this, it) }
-        i.getStringExtra("rh.wikiOpen")?.let { WikiActivity.open(this, it) }
+        i.getStringExtra("rh.wikiOpen")?.let { startActivity(Intent(this, WikiActivity::class.java).putExtra("title", it).putExtra("rh.wikiContents", i.getBooleanExtra("rh.wikiContents", false))) }
         if (i.getBooleanExtra("rh.logVisits", false)) {
             val v = Visits.get(this)
             val week = System.currentTimeMillis() - 7L * 24 * 3600 * 1000
@@ -166,6 +166,6 @@ class MainActivity : AppCompatActivity() {
             v.recent(20).forEach { Log.i("RHVisits", "${it.openedAt} ${it.article} ${it.seconds}s via=${it.via} detail=${it.detail ?: ""}") }
         }
         if (i.getBooleanExtra("rh.kokoroSmoke", false)) KokoroSmoke.run(this)
-        for (k in listOf("rh.open", "rh.sheet", "rh.logVisits", "rh.tab", "rh.seed", "rh.kokoroSmoke", "rh.wikiSheet", "rh.wikiOpen")) i.removeExtra(k)
+        for (k in listOf("rh.open", "rh.sheet", "rh.logVisits", "rh.tab", "rh.seed", "rh.kokoroSmoke", "rh.wikiSheet", "rh.wikiOpen", "rh.wikiContents")) i.removeExtra(k)
     }
 }

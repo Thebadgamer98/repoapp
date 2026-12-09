@@ -80,8 +80,7 @@ for mode in light dark; do
   start --es rh.open bay-area-freight --ez rh.tapWiki true --es rh.via search; shot "$mode-30-wiki-preview" 14
   start --es rh.wikiOpen "Caltrain";                         shot "$mode-31-wiki-article" 16
   adb shell input swipe 540 1700 540 600 300;               shot "$mode-32-wiki-article-scrolled" 2
-  start --es rh.tab search; sleep 3; adb shell input tap 540 160; adb shell input text "Caltrain"; sleep 12
-  adb shell input keyevent KEYCODE_BACK; adb shell input swipe 540 1700 540 900 300; shot "$mode-33-wiki-search" 2
+  start --es rh.wikiOpen "Caltrain" --ez rh.wikiContents true; shot "$mode-33-wiki-contents" 16
 done
 adb shell cmd uimode night no
 adb logcat -d '*:E' | grep -iE "railhistory|AndroidRuntime" > "$OUT/errors.txt" || true

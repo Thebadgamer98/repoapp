@@ -40,7 +40,6 @@ object Wiki {
         val title: String, val description: String?, val extract: String,
         val thumb: String?, val original: String?, val pageUrl: String, val historyUrl: String, val lang: String,
     )
-    data class Hit(val title: String, val description: String?, val thumb: String?)
     data class Credit(val file: String, val artist: String, val license: String, val url: String)
 
     fun slug(title: String) = title.trim().replace(' ', '_')
@@ -75,21 +74,6 @@ object Wiki {
 
     fun html(ctx: Context, title: String, cb: (Res<String>) -> Unit) = async(cb) {
         get(ctx, "$HOST/api/rest_v1/page/html/" + Uri.encode(slug(title), "(),:'")).map { it }
-    }
-
-    fun search(ctx: Context, q: String, cb: (Res<List<Hit>>) -> Unit) = async(cb) {
-        val url = "$HOST/w/api.php?action=query&format=json&generator=search&gsrnamespace=0&gsrlimit=6" +
-            "&gsrsearch=" + Uri.encode(q) + "&prop=pageimages%7Cdescription&piprop=thumbnail&pithumbsize=120&origin=*"
-        get(ctx, url).map { j ->
-            val pages = JSONObject(j).optJSONObject("query")?.optJSONObject("pages") ?: return@map emptyList<Hit>()
-            val l = ArrayList<Pair<Int, Hit>>()
-            for (k in pages.keys()) {
-                val p = pages.getJSONObject(k)
-                l.add(p.optInt("index") to Hit(p.optString("title"), p.optString("description").ifBlank { null },
-                    p.optJSONObject("thumbnail")?.optString("source")))
-            }
-            l.sortedBy { it.first }.map { it.second }
-        }
     }
 
     /** Author and licence for Wikimedia files, by file name ("Foo.jpg"): Commons first, then files local to English Wikipedia. */

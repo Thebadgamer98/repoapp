@@ -38,10 +38,6 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
     private var query = ""
     private val handler = Handler(Looper.getMainLooper())
     private val run = Runnable { refresh() }
-    // Live Wikipedia results for the current query (null while loading), fetched after a short pause in typing.
-    private var wikiFor = ""
-    private var wiki: Wiki.Res<List<Wiki.Hit>>? = null
-    private val wikiRun = Runnable { fetchWiki() }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         adapter = RowAdapter(
@@ -58,8 +54,6 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
                 query = s?.toString()?.trim() ?: ""
                 clear.visibility = if (query.isEmpty()) View.GONE else View.VISIBLE
                 handler.removeCallbacks(run); handler.postDelayed(run, 120)
-                handler.removeCallbacks(wikiRun)
-                if (query.length >= 3 && query != wikiFor) handler.postDelayed(wikiRun, 500)
             }
         })
         input.setOnEditorActionListener { _, id, _ ->
@@ -87,18 +81,8 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
     }
 
     override fun onResume() { super.onResume(); refresh() }
-    override fun onDestroyView() { handler.removeCallbacks(run); handler.removeCallbacks(wikiRun); super.onDestroyView() }
+    override fun onDestroyView() { handler.removeCallbacks(run); super.onDestroyView() }
 
-    private fun fetchWiki() {
-        val q = query
-        if (q.length < 3) return
-        wikiFor = q; wiki = null
-        refresh()
-        Wiki.search(requireContext(), q) { r ->
-            if (view == null || q != query) return@search
-            wiki = r; refresh()
-        }
-    }
 
     private fun remember() { if (query.isNotEmpty()) act.store.addSearch(query) }
 
@@ -169,43 +153,7 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
                 hits.forEach { rows.add(Row.Item(byId[it.id]!!, "search", extra = highlight(it.snippet))) }
             }
         }
-        wikiSection(rows)
         if (rows.isEmpty()) rows.add(Row.Empty("No articles match \"$query\"."))
-    }
-
-    /** "Wikipedia" results below our own: live, cached for a day, each with the CC BY-SA line. */
-    private fun wikiSection(rows: MutableList<Row>) {
-        if (query.length < 3 || wikiFor != query) return
-        val ctx = requireContext()
-        rows.add(Row.Header("From Wikipedia"))
-        when (val r = wiki) {
-            null -> rows.add(Row.Empty("Searching Wikipedia…"))
-            Wiki.Res.Offline -> rows.add(Row.Empty("Wikipedia search needs a connection."))
-            Wiki.Res.NotFound -> rows.add(Row.Empty("No Wikipedia pages found."))
-            is Wiki.Res.Ok -> {
-                if (r.v.isEmpty()) rows.add(Row.Empty("No Wikipedia pages found."))
-                for (h in r.v) rows.add(Row.Custom(R.layout.item_row) { v ->
-                    v.findViewById<TextView>(R.id.title).text = h.title
-                    v.findViewById<TextView>(R.id.desc).text = h.description ?: ""
-                    val tile = v.findViewById<TextView>(R.id.tile)
-                    val thumb = v.findViewById<android.widget.ImageView>(R.id.thumb)
-                    tile.text = "W"; tile.background = android.graphics.drawable.GradientDrawable().apply { setColor(0xFF54595D.toInt()); cornerRadius = 8 * resources.displayMetrics.density }
-                    thumb.background = android.graphics.drawable.GradientDrawable().apply { cornerRadius = 8 * resources.displayMetrics.density; setColor(android.graphics.Color.TRANSPARENT) }
-                    thumb.clipToOutline = true
-                    thumb.visibility = View.GONE
-                    thumb.tag = h.thumb
-                    h.thumb?.let { u -> Wiki.image(ctx, u) { b -> if (b != null && thumb.tag == u) { thumb.setImageBitmap(b); thumb.visibility = View.VISIBLE; tile.text = "" } } }
-                    v.findViewById<View>(R.id.rowRoot).setOnClickListener { remember(); WikiSheet.show(act, h.title) }
-                    v.findViewById<View>(R.id.rowRoot).setOnLongClickListener { WikiActivity.open(act, h.title); true }
-                })
-                rows.add(Row.Custom(R.layout.item_header) { v ->
-                    (v as TextView).apply {
-                        textSize = 12f; setTextColor(ctx.getColor(R.color.muted))
-                        text = "Wikipedia text is available under CC BY-SA 4.0. Tap a result for the preview and the link to the original page."
-                    }
-                })
-            }
-        }
     }
 
     /** Turns the \u0001 and \u0002 markers the index puts round matches into bold text. */

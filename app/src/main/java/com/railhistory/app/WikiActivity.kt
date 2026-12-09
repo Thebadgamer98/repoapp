@@ -10,7 +10,16 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.ProgressBar
 import android.widget.TextView
+import android.graphics.Typeface
+import android.view.Gravity
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
+import android.widget.EditText
+import android.widget.LinearLayout
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.GravityCompat
+import androidx.drawerlayout.widget.DrawerLayout
 import org.json.JSONArray
 import org.json.JSONObject
 import org.json.JSONTokener
@@ -28,6 +37,9 @@ class WikiActivity : AppCompatActivity() {
     private lateinit var store: Store
     private var title = ""
     private var pageUrl = ""
+    private lateinit var drawer: DrawerLayout
+    private lateinit var tocList: LinearLayout
+    private var sections: List<Triple<Int, String, String>> = emptyList()
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,7 +57,21 @@ class WikiActivity : AppCompatActivity() {
             val i = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "$title – Wikipedia\n$pageUrl")
             startActivity(Intent.createChooser(i, "Share"))
         }
+        drawer = findViewById(R.id.wDrawer)
+        tocList = findViewById(R.id.wTocList)
+        drawer.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)  // unlocked once sections are known
+        findViewById<View>(R.id.wBtnContents).setOnClickListener { if (sections.isNotEmpty()) drawer.openDrawer(GravityCompat.END) }
         web = findViewById(R.id.wikiWeb)
+        setupFind()
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                when {
+                    findViewById<View>(R.id.wFindBar).visibility == View.VISIBLE -> closeFind()
+                    drawer.isDrawerOpen(GravityCompat.END) -> drawer.closeDrawer(GravityCompat.END)
+                    else -> finish()
+                }
+            }
+        })
         web.settings.javaScriptEnabled = true   // only our own injected snippets run; page scripts are stripped
         web.settings.textZoom = store.textZoom
         web.setBackgroundColor(getColor(R.color.bg))
@@ -59,7 +85,7 @@ class WikiActivity : AppCompatActivity() {
                 return true
             }
             override fun onPageStarted(view: WebView, url: String, favicon: android.graphics.Bitmap?) { Reading.apply(view, store) }
-            override fun onPageFinished(view: WebView, url: String) { Reading.apply(view, store); loadCredits() }
+            override fun onPageFinished(view: WebView, url: String) { Reading.apply(view, store); loadCredits(); loadSections() }
         }
         load()
     }
@@ -144,6 +170,87 @@ class WikiActivity : AppCompatActivity() {
                 web.evaluateJavascript("(function(){var e=document.getElementById('rh-credits');if(e)e.innerHTML=" + JSONObject.quote(sb.toString()) + ";})()", null)
             }
         }
+    }
+
+    // ---- Contents ----
+
+    private fun loadSections() {
+        val js = """(function(){var hs=[].slice.call(document.querySelectorAll('h2,h3')).filter(function(h){
+            return !h.closest('table,figure,#rh-foot') && h.textContent.trim();});
+            return JSON.stringify(hs.map(function(h,i){if(!h.id)h.id='rh-sec-'+i;
+            return [h.tagName=='H3'?3:2,h.id,h.textContent.replace(/\s+/g,' ').trim()];}));})()"""
+        web.evaluateJavascript(js) { res ->
+            val arr = runCatching { JSONArray(JSONTokener(res).nextValue() as String) }.getOrNull() ?: return@evaluateJavascript
+            sections = (0 until arr.length()).map { i -> val e = arr.getJSONArray(i); Triple(e.getInt(0), e.getString(1), e.getString(2)) }
+            tocList.removeAllViews()
+            val btn = findViewById<View>(R.id.wBtnContents)
+            if (sections.isEmpty()) { btn.visibility = View.GONE; return@evaluateJavascript }
+            btn.visibility = View.VISIBLE
+            drawer.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED)
+            tocList.addView(tocRow(1, "", title))
+            sections.forEach { (lvl, id, text) -> tocList.addView(tocRow(lvl, id, text)) }
+            if (intent.getBooleanExtra("rh.wikiContents", false)) { intent.removeExtra("rh.wikiContents"); web.postDelayed({ drawer.openDrawer(GravityCompat.END) }, 600) }
+        }
+    }
+
+    private fun tocRow(level: Int, id: String, text: String): TextView {
+        val dp = resources.displayMetrics.density
+        val tv = TextView(this)
+        tv.text = text
+        tv.gravity = Gravity.CENTER_VERTICAL
+        tv.minHeight = (44 * dp).toInt()
+        tv.setPadding(((if (level == 3) 36 else 20) * dp).toInt(), (8 * dp).toInt(), (20 * dp).toInt(), (8 * dp).toInt())
+        tv.textSize = when (level) { 1 -> 17f; 2 -> 16f; else -> 14.5f }
+        if (level == 1) tv.typeface = Typeface.SERIF
+        tv.setTextColor(getColor(if (level == 3) R.color.ink2 else R.color.ink))
+        val out = android.util.TypedValue()
+        theme.resolveAttribute(android.R.attr.selectableItemBackground, out, true)
+        tv.setBackgroundResource(out.resourceId)
+        tv.setOnClickListener {
+            drawer.closeDrawer(GravityCompat.END)
+            if (id.isEmpty()) web.scrollTo(0, 0)
+            else web.evaluateJavascript("(function(){var e=document.getElementById(${JSONObject.quote(id)});if(e){e.scrollIntoView();window.scrollBy(0,-6);}})()", null)
+        }
+        return tv
+    }
+
+    // ---- Find in page ----
+
+    private fun setupFind() {
+        val bar = findViewById<View>(R.id.wFindBar)
+        val input = findViewById<EditText>(R.id.wFindInput)
+        val count = findViewById<TextView>(R.id.wFindCount)
+        findViewById<View>(R.id.wikiFind).setOnClickListener { if (bar.visibility == View.VISIBLE) closeFind() else openFind() }
+        findViewById<View>(R.id.wFindClose).setOnClickListener { closeFind() }
+        findViewById<View>(R.id.wFindNext).setOnClickListener { web.findNext(true) }
+        findViewById<View>(R.id.wFindPrev).setOnClickListener { web.findNext(false) }
+        input.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun afterTextChanged(s: android.text.Editable?) {
+                val q = s?.toString().orEmpty()
+                if (q.isEmpty()) { web.clearMatches(); count.text = "" } else web.findAllAsync(q)
+            }
+        })
+        input.setOnEditorActionListener { _, id, _ -> if (id == EditorInfo.IME_ACTION_SEARCH) { web.findNext(true); true } else false }
+        web.setFindListener { active, total, done ->
+            if (!done) return@setFindListener
+            count.text = if (input.text.isNullOrEmpty()) "" else if (total == 0) "0" else "${active + 1}/$total"
+        }
+    }
+
+    private fun openFind() {
+        findViewById<View>(R.id.wFindBar).visibility = View.VISIBLE
+        val input = findViewById<EditText>(R.id.wFindInput)
+        input.requestFocus()
+        (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).showSoftInput(input, 0)
+    }
+
+    private fun closeFind() {
+        val input = findViewById<EditText>(R.id.wFindInput)
+        (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).hideSoftInputFromWindow(input.windowToken, 0)
+        input.setText(""); web.clearMatches()
+        findViewById<View>(R.id.wFindBar).visibility = View.GONE
     }
 
     override fun onDestroy() { if (::web.isInitialized) web.destroy(); super.onDestroy() }
