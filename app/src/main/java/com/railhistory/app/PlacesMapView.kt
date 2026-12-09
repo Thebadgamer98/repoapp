@@ -309,7 +309,7 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
         }
     }
 
-    private fun streetPath(path: Path, l: StreetLayer.Layer, st: StreetLayer, cx: Double, cy: Double, sc: Double, hw: Double, hh: Double, close: Boolean) {
+    private fun streetPath(path: Path, l: StreetLayer.Layer, st: StreetLayer, cx: Double, cy: Double, sc: Double, hw: Double, hh: Double, close: Boolean, cull: Boolean = true) {
         path.reset()
         val x0 = (cx - hw / sc - st.ox).toFloat(); val x1 = (cx + hw / sc - st.ox).toFloat()
         val y0 = (cy - hh / sc - st.oy).toFloat(); val y1 = (cy + hh / sc - st.oy).toFloat()
@@ -317,7 +317,7 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
             val b = f * 4
             if (l.boxes[b + 2] < x0 || l.boxes[b] > x1 || l.boxes[b + 3] < y0 || l.boxes[b + 1] > y1) continue
             // Features smaller than a pixel add nothing but cost.
-            if ((l.boxes[b + 2] - l.boxes[b]) * sc < 1.0 && (l.boxes[b + 3] - l.boxes[b + 1]) * sc < 1.0) continue
+            if (cull && (l.boxes[b + 2] - l.boxes[b]) * sc < 1.0 && (l.boxes[b + 3] - l.boxes[b + 1]) * sc < 1.0) continue
             var j = l.starts[f]; val end = l.starts[f + 1]
             var lx = 0f; var ly = 0f; var first = true
             while (j < end) {
@@ -347,7 +347,7 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
         // Other railways: thin and quiet so the article's own route stands out.
         line.color = if (night) 0xFF8A8678.toInt() else 0xFF9C9482.toInt(); line.strokeWidth = (0.7f + 0.1f * (zoom - 5.0).coerceAtLeast(0.0).toFloat()) * dp
         streetPath(path, st.layers[StreetLayer.R_RAIL], st, cx, cy, sc, hw, hh, false); c.drawPath(path, line)
-        streetPath(path, st.layers[StreetLayer.R_ROUTE], st, cx, cy, sc, hw, hh, false)
+        streetPath(path, st.layers[StreetLayer.R_ROUTE], st, cx, cy, sc, hw, hh, false, false)
         val rw = (1.8f + 0.25f * (zoom - 5.0).coerceAtLeast(0.0).toFloat()) * dp
         line.color = if (night) 0xFF14130F.toInt() else 0xFFFFFFFF.toInt(); line.strokeWidth = rw + 1.6f * dp; c.drawPath(path, line)
         line.color = if (night) 0xFFFF8A5C.toInt() else 0xFFB3341B.toInt(); line.strokeWidth = rw; c.drawPath(path, line)
