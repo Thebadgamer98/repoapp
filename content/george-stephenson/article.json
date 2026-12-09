@@ -134,10 +134,16 @@
   "alt": "Schematic map of northern England showing the Hetton and Stockton and Darlington lines in the north-east, the Liverpool and Manchester Railway in the north-west and the North Midland and Leicester lines in the Midlands."
  },
  "related": [
+  "robert-stephenson",
   "stockton-darlington",
   "liverpool-manchester"
  ],
  "see_also": [
+  {
+   "id": "robert-stephenson",
+   "title": "Robert Stephenson",
+   "note": "his son, designer of Rocket and engineer of the London and Birmingham"
+  },
   {
    "id": "stockton-darlington",
    "title": "Stockton and Darlington Railway",
@@ -147,6 +153,11 @@
    "id": "liverpool-manchester",
    "title": "Liverpool and Manchester Railway",
    "note": "the first inter-city line worked by locomotives alone"
+  },
+  {
+   "id": "pre-steam-railways",
+   "title": "Pre-steam railways",
+   "note": "the wagonways and horse tramroads that came before"
   }
  ],
  "ambox": [],

@@ -3575,5 +3575,151 @@
    "hero": "lead/pre-steam-railways-hero.jpg",
    "heroDark": "lead/pre-steam-railways-hero-dark.jpg"
   }
+ },
+ {
+  "id": "george-stephenson",
+  "title": "George Stephenson",
+  "shortDesc": "Engineer of the first steam inter-city railway",
+  "blurb": "The Tyneside colliery engineer who built the Stockton and Darlington and the Liverpool and Manchester railways and is remembered as the Father of Railways.",
+  "region": "United Kingdom",
+  "era": "1781–1848",
+  "kind": "Biography",
+  "tags": [
+   "england",
+   "northumberland",
+   "engineer",
+   "steam",
+   "locomotive",
+   "1825",
+   "1830",
+   "stephenson"
+  ],
+  "coords": {
+   "lat": 54.9793,
+   "lon": -1.8047
+  },
+  "places": [
+   {
+    "name": "Wylam (birthplace)",
+    "lat": 54.9793,
+    "lon": -1.8047,
+    "section": "early-life-at-wylam"
+   },
+   {
+    "name": "Killingworth and West Moor",
+    "lat": 55.0275,
+    "lon": -1.5633,
+    "section": "killingworth"
+   },
+   {
+    "name": "Hetton-le-Hole",
+    "lat": 54.8194,
+    "lon": -1.4489,
+    "section": "hetton-colliery-railway"
+   },
+   {
+    "name": "Forth Street Works, Newcastle",
+    "lat": 54.9678,
+    "lon": -1.6203,
+    "section": "stockton-and-darlington-railway"
+   },
+   {
+    "name": "Shildon",
+    "lat": 54.6244,
+    "lon": -1.6317,
+    "section": "stockton-and-darlington-railway"
+   },
+   {
+    "name": "Skerne Bridge, Darlington",
+    "lat": 54.5356,
+    "lon": -1.5528,
+    "section": "stockton-and-darlington-railway"
+   },
+   {
+    "name": "Olive Mount Cutting, Liverpool",
+    "lat": 53.4058,
+    "lon": -2.9056,
+    "section": "the-liverpool-and-manchester-railway"
+   },
+   {
+    "name": "Rainhill",
+    "lat": 53.415,
+    "lon": -2.7636,
+    "section": "rainhill-and-the-opening"
+   },
+   {
+    "name": "Sankey Viaduct",
+    "lat": 53.4475,
+    "lon": -2.6508,
+    "section": "the-liverpool-and-manchester-railway"
+   },
+   {
+    "name": "Parkside",
+    "lat": 53.4539,
+    "lon": -2.6169,
+    "section": "rainhill-and-the-opening"
+   },
+   {
+    "name": "Chat Moss",
+    "lat": 53.4622,
+    "lon": -2.4383,
+    "section": "the-liverpool-and-manchester-railway"
+   },
+   {
+    "name": "Liverpool Road Station, Manchester",
+    "lat": 53.4772,
+    "lon": -2.2564,
+    "section": "rainhill-and-the-opening"
+   },
+   {
+    "name": "Snibston Colliery, Coalville",
+    "lat": 52.7239,
+    "lon": -1.3783,
+    "section": "business-and-private-life"
+   },
+   {
+    "name": "Clay Cross",
+    "lat": 53.1642,
+    "lon": -1.4125,
+    "section": "business-and-private-life"
+   },
+   {
+    "name": "Tapton House, Chesterfield",
+    "lat": 53.2414,
+    "lon": -1.4094,
+    "section": "business-and-private-life"
+   },
+   {
+    "name": "Stephenson Monument, Newcastle",
+    "lat": 54.9694,
+    "lon": -1.6156,
+    "section": "legacy"
+   }
+  ],
+  "related": [
+   "robert-stephenson",
+   "stockton-darlington",
+   "liverpool-manchester"
+  ],
+  "categories": [
+   "1781 births",
+   "1848 deaths",
+   "English civil engineers",
+   "English mechanical engineers",
+   "Early railways",
+   "People of the Industrial Revolution",
+   "Railway pioneers"
+  ],
+  "sizeKb": 59,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/george-stephenson.svg",
+   "caption": "The places and lines of George Stephenson's career in England, from the Tyneside collieries to the Liverpool and Manchester Railway and the Midlands. Schematic; not to survey accuracy.",
+   "alt": "Schematic map of northern England showing the Hetton and Stockton and Darlington lines in the north-east, the Liverpool and Manchester Railway in the north-west and the North Midland and Leicester lines in the Midlands.",
+   "thumb": "lead/george-stephenson.png",
+   "thumbDark": "lead/george-stephenson-dark.png",
+   "hero": "lead/george-stephenson-hero.jpg",
+   "heroDark": "lead/george-stephenson-hero-dark.jpg"
+  }
  }
 ]
