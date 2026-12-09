@@ -100,7 +100,7 @@ adb shell svc data enable || true; adb shell svc wifi enable || true; sleep 8
 adb shell appops set --uid $PKG MANAGE_EXTERNAL_STORAGE allow || true
 adb logcat -c
 places --es focus tacoma-rail --es at 48.85,2.35 --ef z 8.5;  shot "light-50-map-tile-downloading" 6
-sleep 40; shot "light-51-map-tile-france" 2
+sleep 60; shot "light-51-map-tile-france" 2
 { adb logcat -d -s RHMap:I; echo "== shared folder"; adb shell ls -la /sdcard/RailwayHistory/maps; echo "== app folder"; adb shell run-as $PKG ls -la files/maps; } > "$OUT/maptiles.txt" 2>&1; cat "$OUT/maptiles.txt"
 # Reinstall check: uninstalling and reinstalling must find the tile again without downloading.
 adb uninstall $PKG >/dev/null; adb install -r -g "$APK" >/dev/null

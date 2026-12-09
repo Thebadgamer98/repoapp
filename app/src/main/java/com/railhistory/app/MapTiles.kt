@@ -35,6 +35,7 @@ object MapTiles {
     private var indexTried = 0L
     private val retryAfter = HashMap<String, Long>()
     private var asked = false
+    @Volatile private var lead: String? = null     // the tile nearest the view centre
 
     // Short message drawn on the map (progress or error); expires by itself.
     @Volatile private var statusText: String? = null
@@ -97,6 +98,7 @@ object MapTiles {
     /** Makes sure these tiles are in memory, downloading any that are missing; [changed] runs after each one arrives. */
     fun ensure(ctx: Context, keys: List<String>, changed: () -> Unit) {
         val app = ctx.applicationContext
+        lead = keys.firstOrNull()
         for (k in keys) {
             synchronized(this) {
                 if (mem.containsKey(k) || busy.contains(k) || absent.contains(k)) return@synchronized
@@ -112,12 +114,13 @@ object MapTiles {
         if (!f.exists()) {
             val idx = loadIndex(app)
             if (idx == null) { fail(key, "Can't download map data: no internet connection?"); return false }
-            if (!idx.containsKey(key)) { synchronized(this) { absent.add(key) }; say("No downloadable detail for this area (yet)"); return false }
+            if (!idx.containsKey(key)) { synchronized(this) { absent.add(key) }; if (key == lead) say("No downloadable detail for this area (yet)"); return false }
             if (!asked && !persistent()) { asked = true; main.post { onNeedStorage?.invoke() } }
             val part = File(dir(app), "$key.part")
             val mb = (idx[key] ?: 0L) / 1048576.0
-            say("Downloading map data… 0% (%.1f MB)".format(mb), 60000)
-            if (!download(BASE + "$key.bin", part) { pct -> say("Downloading map data… $pct% (%.1f MB)".format(mb), 60000) }) { part.delete(); fail(key, "Map data download failed. Will retry shortly."); return false }
+            val size = String.format(java.util.Locale.US, "%.1f", mb)
+            say("Downloading map data… 0% ($size MB)", 60000)
+            if (!download(BASE + "$key.bin", part) { pct -> say("Downloading map data… $pct% ($size MB)", 60000) }) { part.delete(); fail(key, "Map data download failed. Will retry shortly."); return false }
             if (!part.renameTo(f)) { part.copyTo(f, true); part.delete() }
         }
         val layer = StreetLayer.parseFile(f) ?: run { f.delete(); fail(key, "Map data file was damaged; will download it again."); return false }
@@ -129,6 +132,7 @@ object MapTiles {
     private fun fail(key: String, msg: String) {
         synchronized(this) { retryAfter[key] = System.currentTimeMillis() + 30_000L }
         say(msg, 12000)
+        main.postDelayed({ onStatus?.invoke() }, 31_000L)   // redraw, which retries
     }
 
     private fun loadIndex(app: Context): Map<String, Long>? {
