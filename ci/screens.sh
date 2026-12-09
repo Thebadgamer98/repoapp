@@ -104,6 +104,23 @@ for mode in light dark; do
   start --es rh.wikiOpen "Caltrain" --ez rh.wikiContents true; shot "$mode-33-wiki-contents" 16
 done
 adb shell cmd uimode night no
+# Reader: Contents jumps (real row tap) on short, long and gallery articles, and the photo viewer (network is on).
+adb shell svc data enable || true; adb shell svc wifi enable || true; sleep 6
+adb logcat -c
+for mode in light dark; do
+  if [ $mode = dark ]; then adb shell cmd uimode night yes; else adb shell cmd uimode night no; fi
+  sleep 2
+  start --es rh.open tacoma-rail --ez rh.contents true;                       shot "$mode-60-contents-open" 6
+  start --es rh.open tacoma-rail --ei rh.tocJump 4;                           shot "$mode-61-contents-jump-tacoma" 9
+  start --es rh.open us-military-railroads --ei rh.tocJump 9;                 shot "$mode-62-contents-jump-long" 9
+  start --es rh.open uganda-railway --ei rh.tocJump 12;                       shot "$mode-63-contents-jump-gallery" 9
+  start --es rh.open uganda-railway --ei rh.photo 0;                          shot "$mode-64-photo-viewer" 16
+  adb shell input swipe 900 900 150 900 250;                                  shot "$mode-65-photo-viewer-next" 5
+  adb shell input tap 540 700; shot "$mode-66-photo-viewer-zoomtap" 2
+  adb shell input keyevent KEYCODE_BACK
+done
+adb shell cmd uimode night no
+adb logcat -d -s RHReader:I > "$OUT/reader.txt"; cat "$OUT/reader.txt"
 # World map tiles: real download of one tile (France) from the mapdata release, kept in the shared folder
 # (All files access granted via appops, as the in-app prompt would). Needs network, so it runs after the loop.
 adb shell svc data enable || true; adb shell svc wifi enable || true; sleep 8
