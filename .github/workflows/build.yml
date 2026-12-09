@@ -52,6 +52,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD: ${{ github.sha }}
+          MSG: ${{ github.event.head_commit.message || github.event.pull_request.title }}
         run: |
           code=true; voice=true
           if [ "$EVENT" != workflow_dispatch ] && [ -n "$BASE" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
@@ -59,6 +60,8 @@ jobs:
             echo "$files" | grep -qE '^(app/src/(main/java|main/res|main/AndroidManifest)|app/.*\.kts|ci/|\.github/workflows/build\.yml|.*\.gradle\.kts|gradle\.properties)' || code=false
             echo "$files" | grep -qE '(Kokoro|Piper|Tts|Sherpa|Speech)|\.kts$|^ci/|build\.yml' || voice=false
           fi
+          # A commit message (push) or PR title (pull request) containing [skip-screens] skips both emulator jobs; the APK still publishes.
+          if printf '%s' "$MSG" | grep -qiF '[skip-screens]'; then code=false; voice=false; fi
           echo "code=$code" >> "$GITHUB_OUTPUT"; echo "voice=$voice" >> "$GITHUB_OUTPUT"
           echo "Emulator screenshots: $code. Voice smoke tests: $voice." >> "$GITHUB_STEP_SUMMARY"
 

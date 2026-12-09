@@ -9,7 +9,8 @@ import java.util.zip.InflaterInputStream
  * water, parks, three road tiers and rail, as polylines stored as float offsets from an origin in world coordinates.
  */
 class StreetLayer(val ox: Double, val oy: Double, val layers: List<Layer>, val west: Double, val east: Double, val north: Double, val south: Double,
-                  val region: Boolean = false, val labels: List<Label> = emptyList()) {
+                  val region: Boolean = false, val labels: List<Label> = emptyList(),
+                  val popW: Int = 0, val popH: Int = 0, val pop: ByteArray? = null) {
     /** rank 0 = city, 1 = town */
     class Label(val name: String, val x: Float, val y: Float, val rank: Int)
     class Layer(val pts: FloatArray, val starts: IntArray, val boxes: FloatArray)  // boxes: minx,miny,maxx,maxy per feature (offsets)
@@ -37,8 +38,14 @@ class StreetLayer(val ox: Double, val oy: Double, val layers: List<Layer>, val w
             }.start()
         }
 
-        private fun parseRegion(ctx: Context, name: String): StreetLayer {
-            val raw = InflaterInputStream(ctx.assets.open(name)).use { it.readBytes() }
+        private fun parseRegion(ctx: Context, name: String): StreetLayer =
+            parseRegionBytes(InflaterInputStream(ctx.assets.open(name)).use { it.readBytes() })
+
+        /** Parses a downloaded world tile (same format as the bundled packs). */
+        fun parseFile(f: java.io.File): StreetLayer? =
+            runCatching { parseRegionBytes(InflaterInputStream(f.inputStream()).use { it.readBytes() }) }.getOrNull()
+
+        private fun parseRegionBytes(raw: ByteArray): StreetLayer {
             val bb = ByteBuffer.wrap(raw, 4, 16)
             val lon0 = bb.int / 1e5; val lat0 = bb.int / 1e5; val lon1 = bb.int / 1e5; val lat1 = bb.int / 1e5
             val ox = mercX(lon0); val oy = mercY(lat0)
@@ -75,7 +82,12 @@ class StreetLayer(val ox: Double, val oy: Double, val layers: List<Layer>, val w
                 val nm = String(raw, i, len, Charsets.UTF_8); i += len
                 labels.add(Label(nm, (mercX(qx / 1e5) - ox).toFloat(), (mercY(qy / 1e5) - oy).toFloat(), rank))
             }
-            return StreetLayer(ox, oy, layers, mercX(lon0), mercX(lon1), mercY(lat1), mercY(lat0), true, labels)
+            var pw = 0; var ph = 0; var pop: ByteArray? = null
+            if (i < raw.size) {
+                pw = vi(); ph = vi()
+                if (pw > 0 && ph > 0 && i + pw * ph <= raw.size) pop = raw.copyOfRange(i, i + pw * ph) else { pw = 0; ph = 0 }
+            }
+            return StreetLayer(ox, oy, layers, mercX(lon0), mercX(lon1), mercY(lat1), mercY(lat0), true, labels, pw, ph, pop)
         }
 
         fun load(ctx: Context, done: (StreetLayer?) -> Unit) {

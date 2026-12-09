@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Population density grid for one region pack, from Meta/CIESIN High Resolution Settlement Layer (HRSL, CC BY 4.0,
 public S3 bucket dataforgood-fb-data). Writes app/src/main/assets/popdens-<id>.bin.
-Usage: python3 tools/popdens.py great-indian-peninsula    (needs: pip install rasterio numpy)
-Format (zlib): magic 'RHP1', float32 west, east, north, south (degrees), uint16 w, h, then w*h uint8 levels row-major
-from the north; rows are evenly spaced in Web Mercator y so the app can stretch the picture directly.
+Used by tools/region.py (needs: pip install rasterio numpy); the grid is stored inside the region pack.
+Grid: w*h uint8 levels row-major from the north; rows are evenly spaced in Web Mercator y so the app can stretch the picture directly.
 Levels: 0 <25 people/km2 (not drawn), 1 25-100, 2 100-300, 3 300-1000, 4 1k-3k, 5 3k-10k, 6 >10k.
 """
 import sys, re, math, zlib, struct, pathlib, urllib.request
@@ -12,17 +11,22 @@ from rasterio.enums import Resampling
 from rasterio.windows import from_bounds
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 B = "https://dataforgood-fb-data.s3.amazonaws.com/hrsl-cogs/hrsl_general/"
+_TILES = None
 BOXES = {"great-indian-peninsula": (72.5, 16.0, 80.6, 23.6)}
-STEP = 0.016   # output cell width in degrees (~1.7 km)
+STEP = 0.016   # output cell width in degrees (~1.7 km); 10-degree tiles use the same step
 FINE = 0.000277778 * 16   # read at overview level 16
 
 def mercy(lat): return math.log(math.tan(math.pi/4 + math.radians(lat)/2))
 def unmercy(y): return math.degrees(2*math.atan(math.exp(y)) - math.pi/2)
 
-def main(aid):
-    W, S, E, N = BOXES[aid]
-    v = urllib.request.urlopen(B + "hrsl_general-latest.vrt").read().decode()
-    tiles = re.findall(r'(v[0-9.]+/cog_globallat_-?\d+_lon_-?\d+_general[^<]*)', v)
+def density_grid(BB):
+    """Returns (w, h, level bytes) for bbox (west, south, east, north); (0, 0, b'') when HRSL has no data there."""
+    W, S, E, N = BB
+    global _TILES
+    if _TILES is None:
+        v = urllib.request.urlopen(B + "hrsl_general-latest.vrt").read().decode()
+        _TILES = re.findall(r'(v[0-9.]+/cog_globallat_-?\d+_lon_-?\d+_general[^<]*)', v)
+    tiles = _TILES
     nx = round((E - W) / FINE); ny = round((N - S) / FINE)
     fine = np.zeros((ny, nx), np.float32)       # people per read cell (HRSL overviews are sums)
     for t in tiles:
@@ -54,9 +58,6 @@ def main(aid):
         band = dens[ra:rb].mean(axis=0)
         out[i] = np.add.reduceat(band, colidx[:-1]) / np.diff(colidx)
     lev = np.digitize(out, [25, 100, 300, 1000, 3000, 10000]).astype(np.uint8)
-    print("grid", w, h, "levels", np.bincount(lev.ravel(), minlength=7).tolist())
-    data = b"RHP1" + struct.pack(">ffffHH", W, E, N, S, w, h) + lev.tobytes()
-    dest = pathlib.Path(__file__).resolve().parent.parent / f"app/src/main/assets/popdens-{aid}.bin"
-    dest.write_bytes(zlib.compress(data, 9)); print(dest, dest.stat().st_size // 1024, "KB")
-
-if __name__ == "__main__": main(sys.argv[1])
+    print("pop grid", w, h, "levels", np.bincount(lev.ravel(), minlength=7).tolist())
+    if not lev.any(): return 0, 0, b""
+    return w, h, lev.tobytes()

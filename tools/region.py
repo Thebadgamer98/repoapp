@@ -3,8 +3,8 @@
 
 Usage: python3 tools/region.py great-indian-peninsula      (needs: pip install pyarrow shapely)
 Writes app/src/main/assets/region-<id>.bin. Spec per article lives in SPECS below.
-Layers (v2, zlib): magic 'RH2\\n'; int32 west,south,east,north *1e5 (origin = SW corner); layers water(polygons), river, road, rail,
-route(highlighted historic line, found by routing along the rail network between waypoints); then labels:
+Layers (v2, zlib): magic 'RH2\\n'; int32 west,south,east,north *1e5 (origin = SW corner); layers urban, water(polygons), river, canal, road1, road2, rail,
+route(highlighted historic line, found by routing along the rail network between waypoints; empty in world tiles); then labels:
 varint count, each: zigzag lon/lat delta (1e-5 deg from previous, first from origin), rank byte (0 city,1 town), varint len + utf8 name.
 Geometry layers: varint feature count, then per feature varint point count, zigzag-varint deltas (first relative to origin).
 """
@@ -28,8 +28,9 @@ SPECS = {
 REL = "overturemaps-us-west-2/release/2026-11-18.0/theme=%s/type=%s/"
 fs = pf.S3FileSystem(anonymous=True, region="us-west-2")
 
-def main(aid):
-    S = SPECS[aid]; BB = S["bbox"]; CLIP = box(*BB)
+def build(BB, routes, dest, label=""):
+    """Writes one pack (bbox = west, south, east, north) to dest; returns False when the area has no content."""
+    S = {"routes": routes}; CLIP = box(*BB)
     flt = ((pc.field("bbox","xmax")>BB[0])&(pc.field("bbox","xmin")<BB[2])&(pc.field("bbox","ymax")>BB[1])&(pc.field("bbox","ymin")<BB[3]))
     def rows(theme, typ, cols, extra=None):
         f = flt if extra is None else flt & extra
@@ -144,12 +145,29 @@ def main(aid):
         vi(zz(qx-px), out); vi(zz(qy-py), out); px, py = qx, qy
         out.append(rk); b = n.encode(); vi(len(b), out); out += b
     print("labels", len(labs))
-    dest = pathlib.Path(__file__).resolve().parent.parent / f"app/src/main/assets/region-{aid}.bin"
-    dest.write_bytes(zlib.compress(bytes(out), 9))
-    print(dest, dest.stat().st_size // 1024, "KB")
+    # Optional population-density block: varint w, h (0 = none) then w*h level bytes (see tools/popdens.py).
+    try:
+        import popdens
+        w, h, lev = popdens.density_grid(BB)
+    except Exception as e:
+        print("no population grid:", e); w = h = 0; lev = b""
+    vi(w, out); vi(h, out); out += lev
+    if not any(L[k] for k in ("rail", "road1", "road2", "urban", "river", "canal")) and not any(lev):
+        print("empty tile", label); return False
+    pathlib.Path(dest).write_bytes(zlib.compress(bytes(out), 9))
+    print(dest, pathlib.Path(dest).stat().st_size // 1024, "KB")
+    return True
+
+def main(aid):
+    S = SPECS[aid]
+    build(S["bbox"], S["routes"], pathlib.Path(__file__).resolve().parent.parent / f"app/src/main/assets/region-{aid}.bin", aid)
 
 def distance_km(c):
     return sum(math.hypot((b[0]-a[0])*math.cos(math.radians(a[1]))*111.2, (b[1]-a[1])*111.2) for a, b in zip(c, c[1:]))
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if sys.argv[1] == "tile":      # python3 tools/region.py tile LON0 LAT0 OUTDIR   (10 x 10 degree world tile)
+        lon0, lat0 = int(sys.argv[2]), int(sys.argv[3])
+        build((lon0, lat0, lon0 + 10, lat0 + 10), [], pathlib.Path(sys.argv[4]) / f"t_{lon0}_{lat0}.bin", f"{lon0},{lat0}")
+    else:
+        main(sys.argv[1])
