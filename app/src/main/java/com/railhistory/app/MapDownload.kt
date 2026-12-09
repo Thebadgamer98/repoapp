@@ -199,14 +199,14 @@ class MapDownloadWorker(private val ctx: Context, params: WorkerParameters) : Wo
         if (index == null) { Log.i(MapDownload.TAG, "no tile list yet; will retry"); return Result.retry() }
         val keys = index.keys.sorted()
         MapDownload.totalBytes = index.values.sum()
-        fun have() = keys.filter { File(dir, "$it.bin").exists() }.sumOf { index[it] ?: 0L }
+        fun have() = keys.filter { File(dir, "$it.bin").let { f -> f.exists() && f.length() == index[it] } }.sumOf { index[it] ?: 0L }
         MapDownload.doneBytes = have()
         val base = MapTiles.baseUrl(ctx)
         val testKbps = ctx.getSharedPreferences("rh", Context.MODE_PRIVATE).getInt("mapdl_test_kbps", 0)   // CI only
         var failures = 0
         for (k in keys) {
             if (halted) return Result.retry()
-            val f = File(dir, "$k.bin"); if (f.exists()) continue
+            val f = File(dir, "$k.bin"); if (f.exists() && f.length() == index[k]) continue else if (f.exists()) f.delete()   // rebuilt tile: fetch the new one
             val part = File(dir, "$k.part")
             val want = index[k] ?: 0L
             while (true) {
