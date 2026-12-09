@@ -220,6 +220,7 @@ class MapDownloadWorker(private val ctx: Context, params: WorkerParameters) : Wo
                 }
                 if (halted) return Result.retry()
                 val got = if (part.exists()) part.length() else 0L
+                if (got != want) Log.w(MapDownload.TAG, "tile $k: have $got of $want bytes, going round again")
                 if (want > 0 && got == want || want <= 0 && got > 0) break      // complete (a cut-off connection leaves a shorter file; go round again and continue it)
                 if (want > 0 && got > want) part.delete()                         // wrong file: start the tile over
                 if (++failures >= 6) { Log.i(MapDownload.TAG, "too many failures; backing off"); return Result.retry() }

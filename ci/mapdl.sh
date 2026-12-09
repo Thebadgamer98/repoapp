@@ -81,7 +81,8 @@ adb shell am broadcast -n $PKG/com.railhistory.app.MapDownloadReceiver -a cancel
 stalled "cancelled" 10
 log "partial files left: $(adb shell ls $MAPS 2>/dev/null | grep -c '\.part')"
 
-adb logcat -d -s RHMapDl:I RHMap:I WM-WorkerWrapper:I WM-SystemFgDispatcher:I > "$OUT/mapdl-log.txt" 2>&1
+adb logcat -d -s RHMapDl:V RHMap:V WM-WorkerWrapper:I WM-SystemFgDispatcher:I > "$OUT/mapdl-log.txt" 2>&1
+log "== warnings"; grep -E " W (RHMap|RHMapDl)" "$OUT/mapdl-log.txt" | head -20 | tee -a "$R"
 log "== log tail"; tail -25 "$OUT/mapdl-log.txt" | tee -a "$R"
 adb shell svc wifi disable || true; adb shell svc data disable || true
 exit 0
