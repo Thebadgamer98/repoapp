@@ -140,6 +140,37 @@
             android:textSize="22sp" />
 
         <TextView
+            android:id="@+id/btnDownload"
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:layout_gravity="bottom|start"
+            android:layout_marginStart="16dp"
+            android:layout_marginBottom="76dp"
+            android:background="@drawable/bg_pill"
+            android:contentDescription="Download all map data"
+            android:elevation="4dp"
+            android:gravity="center"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="⤓  Download all map data"
+            android:textColor="@color/ink"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/dlBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:layout_margin="10dp"
+            android:background="@drawable/bg_card"
+            android:elevation="4dp"
+            android:padding="12dp"
+            android:textColor="@color/ink"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+        <TextView
             android:id="@+id/btnLocate"
             android:layout_width="46dp"
             android:layout_height="46dp"

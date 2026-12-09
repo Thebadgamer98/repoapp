@@ -19,6 +19,8 @@ import java.util.concurrent.Executors
  */
 object MapTiles {
     private const val BASE = "https://github.com/Thebadgamer98/repoapp/releases/download/mapdata/"
+    /** Folder the tiles and index.json are downloaded from (also used by the bulk download). */
+    fun baseUrl(@Suppress("UNUSED_PARAMETER") ctx: Context): String = BASE
     /** Start downloading tiles at this zoom; draw them from DRAW_ZOOM (fewer tiles are in view when zoomed in). */
     const val MIN_ZOOM = 7.0
     const val DRAW_ZOOM = 6.0
