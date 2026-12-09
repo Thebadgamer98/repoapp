@@ -75,12 +75,7 @@
    "note": "another line closed after main-line competition"
   }
  ],
- "ambox": [
-  {
-   "title": "About this article",
-   "html": "Built from a pasted research dossier whose text ends mid-sentence in the finance section; no figures were added to fill the gap. Source discrepancies are kept; see <a href=\"#conflicts-and-open-points\">Conflicts and open points</a>."
-  }
- ],
+ "ambox": [],
  "infobox": {
   "title": "Brill Tramway",
   "sub": "Estate tramway, later Metropolitan Railway branch",
@@ -190,5 +185,5 @@
   "the Brill Tramway had one fatal accident in 64 years, on 8 March 1883?",
   "the Brill Tramway's two first steam engines were nicknamed Old Chainey for their noisy drive chains?"
  ],
- "footer": "Converted from a pasted research dossier, Dec 2026. Figures follow the dossier; the source text ends mid-sentence in the finance section."
+ "footer": "Figures are tagged reported, derived, secondary or estimated."
 }

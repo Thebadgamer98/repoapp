@@ -16,6 +16,11 @@ article.json "coords" {"lat","lon"} and "places" [{"name","lat","lon","section"}
 article.json "merged_from": ["legacy-id", ...]: legacy pages folded into this article. check.py
   checks their numbers too, and tools/merge.py drops them from catalog.json (their page becomes a redirect).
 
+content/<id>/images.json (optional): internet images from Wikimedia Commons, resolved and licence-checked by
+  tools/images/build.py. {{image:key}} places an inline photo figure; {{gallery}} adds a "Gallery" h2 with
+  every item that has "gallery": true. Images are loaded at runtime from upload.wikimedia.org (never bundled);
+  each figure carries author, licence and a Commons link as its credit.
+
 content/<id>/extra.css (optional): page-specific figure styles from the legacy page, inlined in <head>.
 
 article.json "leadImage": {"file": "lead.svg", "caption": "...", "alt": "..."}
@@ -107,6 +112,42 @@ def render(id_):
             t = f'<div class="tbl">{t}</div>'
         return t
     body = re.sub(r"\{\{(figure|table):([\w-]+)\}\}", frag, body)
+
+    # internet images (Wikimedia Commons), resolved by tools/images/build.py; loaded at runtime, never bundled
+    imgs = {}
+    ip = d / "images.json"
+    if ip.exists():
+        imgs = {it["key"]: it for it in json.loads(ip.read_text(encoding="utf-8"))["items"]}
+
+    def credit(it):
+        au = re.sub(r"(Unknown author)+", "Unknown author", re.sub(r"\s+", " ", html.escape(it["author"][:90])))
+        lic = html.escape(it["licence"])
+        lic = f'<a href="{it["licence_url"]}">{lic}</a>' if it.get("licence_url") else lic
+        return f'{au}. {lic}. <a href="{it["page"]}">Wikimedia Commons</a>'
+
+    def photo(it, tile=False):
+        src = it["tile"] if tile else it["thumb"]
+        alt = html.escape(it.get("alt") or it["caption"], quote=True)
+        dim = f' width="{it["w"]}" height="{it["h"]}"' if False else ""
+        return (f'<figure class="photo{" tile" if tile else ""}"><img src="{src}" alt="{alt}" loading="lazy"{dim} '
+                f'onerror="this.parentNode.classList.add(\'off\')">'
+                f'<div class="off-msg">Image unavailable (needs a connection)</div>'
+                f'<figcaption>{it["caption"]}<span class="credit">{credit(it)}</span></figcaption></figure>')
+
+    def image(m):
+        it = imgs.get(m.group(1))
+        if not it:
+            warnings.append(f"image {m.group(1)} not in images.json"); return ""
+        return photo(it)
+    body = re.sub(r"\{\{image:([\w-]+)\}\}", image, body)
+
+    def gallery(m):
+        items = [it for it in imgs.values() if it.get("gallery", True)]
+        if not items:
+            return ""
+        return ('<h2>Gallery</h2><div class="gallery">' + "".join(photo(it, True) for it in items) + "</div>"
+                '<p class="gal-note">Images are loaded from Wikimedia Commons when online; credits and licences are under each picture.</p>')
+    body = re.sub(r"\{\{gallery\}\}", gallery, body)
 
     # headings -> ids + toc
     toc, used, h2n, h3n = [], set(), 0, 0

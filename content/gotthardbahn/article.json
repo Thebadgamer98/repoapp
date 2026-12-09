@@ -64,7 +64,7 @@
  ],
  "leadImage": {
   "file": "lead.svg",
-  "caption": "The Gotthard Railway main line from Immensee to Chiasso (206 km), with the 15 km Gotthard Tunnel between Göschenen and Airolo. Schematic, drawn from the dossier's station coordinates.",
+  "caption": "The Gotthard Railway main line from Immensee to Chiasso (206 km), with the 15 km Gotthard Tunnel between Göschenen and Airolo. Schematic.",
   "alt": "Schematic map of Switzerland's Gotthard line running south from Immensee near Lucerne through Flüelen, Erstfeld, Wassen, Göschenen, a red tunnel to Airolo, then Biasca, Bellinzona, Lugano and Chiasso on the Italian border."
  },
  "related": [
@@ -83,12 +83,7 @@
    "note": "an early line also built mostly by private capital"
   }
  ],
- "ambox": [
-  {
-   "title": "About the figures",
-   "html": "This article is built from a research dossier. Operating figures are mostly available for 1883 only; commodity, staff and wage series were not found. Stage costs and death counts differ between sources. Source links are omitted. See <a href=\"#conflicts-and-open-points\">Conflicts and open points</a>."
-  }
- ],
+ "ambox": [],
  "infobox": {
   "title": "Gotthard Railway",
   "sub": "Gotthardbahn-Gesellschaft 1871–1909",
@@ -194,5 +189,5 @@
   "a Gotthard Tunnel survey estimate of CHF 187 million grew to CHF 238 million by the 1882 opening?",
   "crossing the Gotthard fell from 14 to 16 hours by stagecoach to about 2.5 hours by train?"
  ],
- "footer": "Converted from a research dossier, Dec 2026. Figures are tagged reported, derived, secondary or estimated; source numbers match the dossier."
+ "footer": "Figures are tagged reported, derived, secondary or estimated."
 }

@@ -85,12 +85,7 @@
    "note": "another imperial railway built to hold a territory"
   }
  ],
- "ambox": [
-  {
-   "title": "About the figures",
-   "html": "This article is built from a research dossier. Money is in nominal pounds sterling; the railway's own accounts were kept in rupees at 15 to the pound. Annual traffic figures were found only for a few years, and station dates and distances in the middle of the line are secondary."
-  }
- ],
+ "ambox": [],
  "infobox": {
   "title": "Uganda Railway",
   "sub": "later Kenya and Uganda Railway",
@@ -190,5 +185,5 @@
   "Mau Summit, at 8,322 ft, was the highest point on the British Empire's railways when the line opened?",
   "27 steel viaducts on the Mau descent were made in the United States because of British engineering strikes?"
  ],
- "footer": "Converted from a research dossier, Dec 2026. Figures are tagged reported, derived, secondary or estimated; source numbers match the dossier."
+ "footer": "Figures are tagged reported, derived, secondary or estimated."
 }

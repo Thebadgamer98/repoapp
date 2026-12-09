@@ -59,7 +59,7 @@
  ],
  "leadImage": {
   "file": "lead.svg",
-  "caption": "The Stockton and Darlington Railway: the 25-mile main line of 1825 from Witton Park to Stockton and the 4-mile extension to Middlesbrough opened in 1830. Schematic, drawn from the dossier's station coordinates; not to survey accuracy.",
+  "caption": "The Stockton and Darlington Railway: the 25-mile main line of 1825 from Witton Park to Stockton and the 4-mile extension to Middlesbrough opened in 1830. Schematic; not to survey accuracy.",
   "alt": "Schematic map of the north-east of England. A heavy line runs south-east from Witton Park through Shildon and Darlington to Stockton-on-Tees, with a red branch from Eaglescliffe to Middlesbrough on the River Tees."
  },
  "related": [
@@ -79,12 +79,7 @@
    "note": "another British line that reached its peak and closure under the same successor companies"
   }
  ],
- "ambox": [
-  {
-   "title": "About the figures",
-   "html": "This article is built from a research dossier compiled from the sources listed under References. The operating series for 1833, 1845 and 1850 and the first-year estimates are attributed in the dossier to Parliamentary returns and company reports, and were not re-checked against those publications. Source links are omitted. See <a href=\"#conflicts-and-open-points\">Conflicts and open points</a>."
-  }
- ],
+ "ambox": [],
  "infobox": {
   "title": "Stockton and Darlington Railway",
   "sub": "Company 1821–1863",
@@ -186,5 +181,5 @@
   "Middlesbrough grew from about four dwellings in 1821 to 18,892 people in 1861?",
   "the Stockton and Darlington never went bankrupt and received no government subsidy in its 42 years?"
  ],
- "footer": "Converted from a research dossier, Dec 2026. Figures are tagged reported, derived, secondary or estimated; source numbers match the dossier."
+ "footer": "Figures are tagged reported, derived, secondary or estimated."
 }

@@ -1,3 +1,9 @@
+# ONE-SHOT (2026-12-09): this script produced the first draft of the article. content/<id>/ has since been
+# rewritten by hand (no dossier meta-text, images + Gallery added) and is now the source of truth.
+# Re-running overwrites those edits, so it refuses unless REGEN=1 is set.
+import os, sys
+if os.environ.get("REGEN") != "1":
+    sys.exit("refusing to run: content was rewritten by hand; see docs/ARTICLE-RULES.md (set REGEN=1 to override)")
 import sys; sys.path.insert(0,'/home/user/work')
 from lib import *
 ID='liverpool-manchester'

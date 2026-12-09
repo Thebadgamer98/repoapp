@@ -2202,11 +2202,11 @@
    "Coal railways",
    "Railway companies of the United Kingdom"
   ],
-  "sizeKb": 42,
+  "sizeKb": 49,
   "converted": true,
   "leadImage": {
    "file": "lead/stockton-darlington.svg",
-   "caption": "The Stockton and Darlington Railway: the 25-mile main line of 1825 from Witton Park to Stockton and the 4-mile extension to Middlesbrough opened in 1830. Schematic, drawn from the dossier's station coordinates; not to survey accuracy.",
+   "caption": "The Stockton and Darlington Railway: the 25-mile main line of 1825 from Witton Park to Stockton and the 4-mile extension to Middlesbrough opened in 1830. Schematic; not to survey accuracy.",
    "alt": "Schematic map of the north-east of England. A heavy line runs south-east from Witton Park through Shildon and Darlington to Stockton-on-Tees, with a red branch from Eaglescliffe to Middlesbrough on the River Tees.",
    "thumb": "lead/stockton-darlington.png",
    "thumbDark": "lead/stockton-darlington-dark.png",
@@ -2276,11 +2276,11 @@
    "Railway companies of the United Kingdom",
    "Rainhill Trials"
   ],
-  "sizeKb": 45,
+  "sizeKb": 50,
   "converted": true,
   "leadImage": {
    "file": "lead/liverpool-manchester.svg",
-   "caption": "The Liverpool and Manchester Railway, about 31 miles: Liverpool (Lime Street from 1836) to Manchester (Liverpool Road, with the 1844 Hunt's Bank extension to Victoria). Schematic, from the dossier's station coordinates.",
+   "caption": "The Liverpool and Manchester Railway, about 31 miles: Liverpool (Lime Street from 1836) to Manchester (Liverpool Road, with the 1844 Hunt's Bank extension to Victoria). Schematic.",
    "alt": "Schematic map of the line from Liverpool east through Edge Hill, Rainhill, Earlestown and Eccles to Manchester, with a short red extension to Victoria station and a dashed goods tunnel at Wapping.",
    "thumb": "lead/liverpool-manchester.png",
    "thumbDark": "lead/liverpool-manchester-dark.png",
@@ -2355,11 +2355,11 @@
    "International railways",
    "Railway tunnels"
   ],
-  "sizeKb": 44,
+  "sizeKb": 49,
   "converted": true,
   "leadImage": {
    "file": "lead/gotthardbahn.svg",
-   "caption": "The Gotthard Railway main line from Immensee to Chiasso (206 km), with the 15 km Gotthard Tunnel between Göschenen and Airolo. Schematic, drawn from the dossier's station coordinates.",
+   "caption": "The Gotthard Railway main line from Immensee to Chiasso (206 km), with the 15 km Gotthard Tunnel between Göschenen and Airolo. Schematic.",
    "alt": "Schematic map of Switzerland's Gotthard line running south from Immensee near Lucerne through Flüelen, Erstfeld, Wassen, Göschenen, a red tunnel to Airolo, then Biasca, Bellinzona, Lugano and Chiasso on the Italian border.",
    "thumb": "lead/gotthardbahn.png",
    "thumbDark": "lead/gotthardbahn-dark.png",
@@ -2429,11 +2429,11 @@
    "Railway companies of Canada",
    "Railway finance"
   ],
-  "sizeKb": 49,
+  "sizeKb": 56,
   "converted": true,
   "leadImage": {
    "file": "lead/canadian-pacific.svg",
-   "caption": "The Canadian Pacific main line from Montreal to Port Moody (2,893 miles in 1886), extended to Vancouver in 1887. Schematic, drawn from the dossier's divisional-point coordinates, with the north-south scale exaggerated.",
+   "caption": "The Canadian Pacific main line from Montreal to Port Moody (2,893 miles in 1886), extended to Vancouver in 1887. Schematic, with the north-south scale exaggerated.",
    "alt": "Schematic map of Canada's transcontinental line running west from Montreal through Sudbury, Thunder Bay, Winnipeg, Regina, Calgary and Craigellachie to Vancouver, with a short red extension at the Pacific end.",
    "thumb": "lead/canadian-pacific.png",
    "thumbDark": "lead/canadian-pacific-dark.png",
@@ -2504,11 +2504,11 @@
    "Railway companies of the United States",
    "Pacific Railway Acts"
   ],
-  "sizeKb": 49,
+  "sizeKb": 55,
   "converted": true,
   "leadImage": {
    "file": "lead/central-pacific.svg",
-   "caption": "The Central Pacific main line from Sacramento over the Sierra Nevada to Promontory Summit, with the Western Pacific link to the bay and the Promontory–Ogden segment. Schematic, drawn from the dossier's station coordinates.",
+   "caption": "The Central Pacific main line from Sacramento over the Sierra Nevada to Promontory Summit, with the Western Pacific link to the bay and the Promontory–Ogden segment. Schematic.",
    "alt": "Schematic map of northern California, Nevada and Utah. A red line runs from Sacramento east through Donner Summit, Reno, Winnemucca and Elko to Promontory, with grey lines from Sacramento to Oakland and from Promontory to Ogden.",
    "thumb": "lead/central-pacific.png",
    "thumbDark": "lead/central-pacific-dark.png",
@@ -2571,11 +2571,11 @@
    "Railway companies of the United States",
    "Panama Canal"
   ],
-  "sizeKb": 41,
+  "sizeKb": 46,
   "converted": true,
   "leadImage": {
    "file": "lead/panama-railroad.svg",
-   "caption": "The Panama Rail Road in its 1855 alignment, 47.57 miles from Aspinwall (Colón) on the Caribbean to Panama City on the Pacific. Schematic, drawn from the dossier's station coordinates; the stations between Gatun and Frijoles were later submerged by Gatun Lake.",
+   "caption": "The Panama Rail Road in its 1855 alignment, 47.57 miles from Aspinwall (Colón) on the Caribbean to Panama City on the Pacific. Schematic; the stations between Gatun and Frijoles were later submerged by Gatun Lake.",
    "alt": "Schematic map of the Isthmus of Panama with a red line running from Aspinwall on the Caribbean coast south and east along the Chagres valley past Barbacoas, Gorgona and Culebra summit to Panama City on the Pacific.",
    "thumb": "lead/panama-railroad.png",
    "thumbDark": "lead/panama-railroad-dark.png",
@@ -2646,11 +2646,11 @@
    "Railways in the San Francisco Bay Area",
    "Public transport in Oakland"
   ],
-  "sizeKb": 43,
+  "sizeKb": 46,
   "converted": true,
   "leadImage": {
    "file": "lead/key-system.svg",
-   "caption": "The Key System in its Bay Bridge era, 1939 to 1958: the lower-deck railway from the San Francisco Transbay Terminal to the East Bay junction near 26th Street, and the lines to Oakland, Piedmont, Claremont and Berkeley. Schematic; branches are drawn straight, from the dossier's stop coordinates.",
+   "caption": "The Key System in its Bay Bridge era, 1939 to 1958: the lower-deck railway from the San Francisco Transbay Terminal to the East Bay junction near 26th Street, and the lines to Oakland, Piedmont, Claremont and Berkeley. Schematic; branches are drawn straight.",
    "alt": "Schematic map of San Francisco Bay with a red line from the Transbay Terminal in San Francisco through Yerba Buena Island to an Oakland junction, and black lines fanning out to Oakland, Piedmont, Claremont and Berkeley.",
    "thumb": "lead/key-system.png",
    "thumbDark": "lead/key-system-dark.png",
@@ -2744,7 +2744,7 @@
    "Railway lines opened in 1972",
    "Broad gauge railways in the United States"
   ],
-  "sizeKb": 40,
+  "sizeKb": 44,
   "converted": true,
   "leadImage": {
    "file": "lead/bart.svg",
@@ -2842,7 +2842,7 @@
    "Broad gauge railways in India",
    "Rail transport in Maharashtra"
   ],
-  "sizeKb": 35,
+  "sizeKb": 42,
   "converted": true,
   "leadImage": {
    "file": "lead/great-indian-peninsula.svg",
@@ -2929,7 +2929,7 @@
    "Standard gauge railways in Japan",
    "Japanese National Railways"
   ],
-  "sizeKb": 41,
+  "sizeKb": 45,
   "converted": true,
   "leadImage": {
    "file": "lead/tokaido-shinkansen.svg",
@@ -3010,7 +3010,7 @@
    "Rail transport in Kenya",
    "History of Kenya"
   ],
-  "sizeKb": 36,
+  "sizeKb": 40,
   "converted": true,
   "leadImage": {
    "file": "lead/uganda-railway.svg",
@@ -3118,7 +3118,7 @@
    "Estate railways",
    "Standard gauge railways in England"
   ],
-  "sizeKb": 63,
+  "sizeKb": 68,
   "converted": true,
   "leadImage": {
    "file": "lead/brill-tramway.svg",
@@ -3253,11 +3253,11 @@
    "Standard gauge railways in England",
    "Railway lines opened in 1893"
   ],
-  "sizeKb": 91,
+  "sizeKb": 89,
   "converted": true,
   "leadImage": {
    "file": "lead/liverpool-overhead-railway.svg",
-   "caption": "The Liverpool Overhead Railway from Seaforth & Litherland to Dingle. Schematic: the line is drawn through the dossier’s approximate station coordinates, and stations without a coordinate are omitted.",
+   "caption": "The Liverpool Overhead Railway from Seaforth & Litherland to Dingle. Schematic: the line is drawn through approximate station coordinates, and stations without a known position are omitted.",
    "alt": "Schematic map of a line running north to south along the Mersey docks, from Seaforth and Litherland through Alexandra Dock, Pier Head and Canning to Herculaneum and an underground Dingle terminus, with four colours marking the 1893, 1894, 1896 and 1905 sections.",
    "thumb": "lead/liverpool-overhead-railway.png",
    "thumbDark": "lead/liverpool-overhead-railway-dark.png",
@@ -3343,11 +3343,11 @@
    "Metro do Porto",
    "History of rail transport in Portugal"
   ],
-  "sizeKb": 60,
+  "sizeKb": 65,
   "converted": true,
   "leadImage": {
    "file": "lead/portugal-railways.svg",
-   "caption": "The Linha do Norte, Portugal's main trunk, joining Lisbon to Porto over 336 km. Station positions are from the dossier; the track between them is drawn straight and is not the real alignment.",
+   "caption": "The Linha do Norte, Portugal's main trunk, joining Lisbon to Porto over 336 km. Station positions are approximate; the track between them is drawn straight and is not the real alignment.",
    "alt": "Schematic map of western Portugal with a black line running north from Lisbon through Carregado, Santarém, Entroncamento, Coimbra and Aveiro to Porto, with the Atlantic Ocean to the west.",
    "thumb": "lead/portugal-railways.png",
    "thumbDark": "lead/portugal-railways-dark.png",

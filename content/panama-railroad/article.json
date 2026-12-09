@@ -52,7 +52,7 @@
  ],
  "leadImage": {
   "file": "lead.svg",
-  "caption": "The Panama Rail Road in its 1855 alignment, 47.57 miles from Aspinwall (Colón) on the Caribbean to Panama City on the Pacific. Schematic, drawn from the dossier's station coordinates; the stations between Gatun and Frijoles were later submerged by Gatun Lake.",
+  "caption": "The Panama Rail Road in its 1855 alignment, 47.57 miles from Aspinwall (Colón) on the Caribbean to Panama City on the Pacific. Schematic; the stations between Gatun and Frijoles were later submerged by Gatun Lake.",
   "alt": "Schematic map of the Isthmus of Panama with a red line running from Aspinwall on the Caribbean coast south and east along the Chagres valley past Barbacoas, Gorgona and Culebra summit to Panama City on the Pacific."
  },
  "related": [
@@ -71,12 +71,7 @@
    "note": "another Caribbean railway study"
   }
  ],
- "ambox": [
-  {
-   "title": "About the figures",
-   "html": "This article is built from a research dossier. Year-by-year operating figures for 1855–1880 were not found; the early series is cumulative to 1859 and the detailed series covers 1908–1910. Worker death counts differ by a factor of ten between sources. Source links are omitted. See <a href=\"#conflicts-and-open-points\">Conflicts and open points</a>."
-  }
- ],
+ "ambox": [],
  "infobox": {
   "title": "Panama Railroad",
   "sub": "Panama Rail Road Company, 1849 onward",
@@ -182,5 +177,5 @@
   "the Panama Railroad paid a 44% dividend in 1868 on $7 million of stock?",
   "the Panama Railroad carried over $300 million in gold and silver between 1855 and 1860 without losing any?"
  ],
- "footer": "Converted from a research dossier, Dec 2026. Figures are tagged reported, derived, secondary or estimated; source numbers match the dossier."
+ "footer": "Figures are tagged reported, derived, secondary or estimated."
 }

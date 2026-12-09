@@ -102,12 +102,7 @@
    "note": "the older rail network of the city"
   }
  ],
- "ambox": [
-  {
-   "title": "About the figures",
-   "html": "This article is built from a research dossier covering 1951 to 1976. Annual figures are rounded in the dossier and several come from one 1976 evaluation by Melvin Webber, so they are tagged secondary or derived. Station coordinates are approximate, and exact annual-report totals were not found."
-  }
- ],
+ "ambox": [],
  "infobox": {
   "title": "Bay Area Rapid Transit",
   "sub": "San Francisco Bay Area Rapid Transit District (SFBARTD)",
@@ -210,10 +205,10 @@
  ],
  "facts": [
   "BART's builders planned for 258,496 weekday trips in 1975, but the system carried about 131,400 a day in spring 1976?",
-  "BART was built to a 5 ft 6 in gauge, which the dossier calls Indian gauge?",
+  "BART was built to a 5 ft 6 in gauge, also known as Indian gauge?",
   "Berkeley voters approved a $20.5 million bond in 1966, with 82.2% in favour, to put BART underground through the city?",
   "the Transbay Tube was assembled from 57 sections laid in a dredged trench up to 135 ft below the bay?",
   "a BART train overran the end of the line at Fremont on 2 October 1972, injuring five people?"
  ],
- "footer": "Converted from a research dossier, Dec 2026. Figures are tagged reported, derived, secondary or estimated; source numbers match the dossier."
+ "footer": "Figures are tagged reported, derived, secondary or estimated."
 }
