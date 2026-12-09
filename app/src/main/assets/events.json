@@ -495,6 +495,11 @@
 "article": "central-pacific"
 },
 {
+"date": "1878-07-22",
+"text": "Royal Assent for the Mersey Docks and Harbour Board (Over-Head Railways) Act.",
+"article": "liverpool-overhead-railway"
+},
+{
 "date": "1879-07-19",
 "text": "Contractor Louis Favre dies inside the Gotthard Tunnel.",
 "article": "gotthardbahn"
@@ -610,6 +615,11 @@
 "article": "canadian-pacific"
 },
 {
+"date": "1888-07-24",
+"text": "The Liverpool Overhead Railway Act incorporates the company.",
+"article": "liverpool-overhead-railway"
+},
+{
 "date": "1888-08-07",
 "text": "Oxford and Aylesbury Tramroad Act incorporates the company that will rebuild the line.",
 "article": "brill-tramway"
@@ -635,6 +645,16 @@
 "article": "plymouth-railways"
 },
 {
+"date": "1893-02-04",
+"text": "The Marquess of Salisbury opens the Liverpool Overhead Railway at a ceremony.",
+"article": "liverpool-overhead-railway"
+},
+{
+"date": "1893-03-06",
+"text": "Public passenger service begins on the Liverpool Overhead Railway.",
+"article": "liverpool-overhead-railway"
+},
+{
 "date": "1893-11-02",
 "text": "The Alum Rock Railway Company is formed.",
 "article": "san-jose-streetcars"
@@ -643,6 +663,11 @@
 "date": "1894-04-01",
 "text": "The Oxford & Aylesbury Tramroad Company takes over the Wotton Tramway.",
 "article": "brill-tramway"
+},
+{
+"date": "1894-04-30",
+"text": "The Liverpool Overhead Railway is extended to Seaforth Sands.",
+"article": "liverpool-overhead-railway"
 },
 {
 "date": "1895-09-23",
@@ -663,6 +688,11 @@
 "date": "1896-08-14",
 "text": "The Uganda Railway Act receives Royal Assent with £3,000,000 authorised.",
 "article": "uganda-railway"
+},
+{
+"date": "1896-12-21",
+"text": "The Dingle tunnel and underground station open on the Liverpool Overhead Railway.",
+"article": "liverpool-overhead-railway"
 },
 {
 "date": "1897-07-04",
@@ -813,6 +843,11 @@
 "date": "1905-01-01",
 "text": "Electric multiple units begin running.",
 "article": "metropolitan-railway"
+},
+{
+"date": "1905-07-02",
+"text": "The Liverpool Overhead Railway links to the Lancashire & Yorkshire line at Seaforth & Litherland.",
+"article": "liverpool-overhead-railway"
 },
 {
 "date": "1905-07-15",
@@ -975,6 +1010,11 @@
 "article": "san-jose-streetcars"
 },
 {
+"date": "1930-06-16",
+"text": "Gladstone Dock, the last station on the Liverpool Overhead Railway, opens.",
+"article": "liverpool-overhead-railway"
+},
+{
 "date": "1930-07-07",
 "text": "Passengers are withdrawn from the Yealmpton branch.",
 "article": "plymouth-railways"
@@ -1075,6 +1115,11 @@
 "article": "metropolitan-railway"
 },
 {
+"date": "1941-03-13",
+"text": "Princes Dock station on the Liverpool Overhead Railway closes after bombing.",
+"article": "liverpool-overhead-railway"
+},
+{
 "date": "1941-04-23",
 "text": "Millbay station closes to passengers after bombing.",
 "article": "plymouth-railways"
@@ -1110,9 +1155,24 @@
 "article": "humboldt-bay-rails"
 },
 {
+"date": "1956-08-02",
+"text": "The Liverpool Overhead Railway Act 1956 receives Royal Assent.",
+"article": "liverpool-overhead-railway"
+},
+{
+"date": "1956-12-30",
+"text": "The last public trains run on the Liverpool Overhead Railway.",
+"article": "liverpool-overhead-railway"
+},
+{
 "date": "1957-09-11",
 "text": "The San Francisco Bay Area Rapid Transit District Act takes effect.",
 "article": "bart"
+},
+{
+"date": "1957-09-23",
+"text": "Demolition of the Liverpool Overhead Railway viaduct begins.",
+"article": "liverpool-overhead-railway"
 },
 {
 "date": "1958-04-20",

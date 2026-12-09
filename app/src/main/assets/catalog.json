@@ -3177,5 +3177,92 @@
    "hero": "lead/passenger-train-motor-age-hero.jpg",
    "heroDark": "lead/passenger-train-motor-age-hero-dark.jpg"
   }
+ },
+ {
+  "id": "liverpool-overhead-railway",
+  "title": "Liverpool Overhead Railway",
+  "shortDesc": "Elevated electric dock railway, Liverpool, 1893–1956",
+  "blurb": "The “Dockers’ Umbrella”: the first elevated railway worked by electricity from opening, carrying dockers along seven miles of the Mersey until a £2 million repair bill closed it in 1956.",
+  "region": "United Kingdom",
+  "era": "1893–1956",
+  "kind": "Line history",
+  "tags": [
+   "england",
+   "liverpool",
+   "merseyside",
+   "elevated railway",
+   "electric",
+   "docks",
+   "dockers umbrella",
+   "1893",
+   "1956"
+  ],
+  "coords": {
+   "lat": 53.4051,
+   "lon": -2.9939
+  },
+  "places": [
+   {
+    "name": "Pier Head",
+    "lat": 53.4051,
+    "lon": -2.9939,
+    "section": "route-and-stations"
+   },
+   {
+    "name": "Seaforth & Litherland",
+    "lat": 53.4675,
+    "lon": -3.0086,
+    "section": "route-and-stations"
+   },
+   {
+    "name": "Alexandra Dock",
+    "lat": 53.4494,
+    "lon": -3.0089,
+    "section": "route-and-stations"
+   },
+   {
+    "name": "Bramley-Moore Dock power station",
+    "lat": 53.4267,
+    "lon": -3.0014,
+    "section": "power-and-rolling-stock"
+   },
+   {
+    "name": "Herculaneum Dock",
+    "lat": 53.3803,
+    "lon": -2.9722,
+    "section": "route-and-stations"
+   },
+   {
+    "name": "Dingle",
+    "lat": 53.3806,
+    "lon": -2.9589,
+    "section": "what-survives"
+   }
+  ],
+  "related": [
+   "metropolitan-railway",
+   "light-railways-england",
+   "waverley-route"
+  ],
+  "categories": [
+   "Railway lines in North West England",
+   "Closed railway lines in North West England",
+   "Elevated railways",
+   "Electric railways in the United Kingdom",
+   "Rail transport in Liverpool",
+   "Standard gauge railways in England",
+   "Railway lines opened in 1893"
+  ],
+  "sizeKb": 91,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/liverpool-overhead-railway.svg",
+   "caption": "The Liverpool Overhead Railway from Seaforth & Litherland to Dingle. Schematic: the line is drawn through the dossier’s approximate station coordinates, and stations without a coordinate are omitted.",
+   "alt": "Schematic map of a line running north to south along the Mersey docks, from Seaforth and Litherland through Alexandra Dock, Pier Head and Canning to Herculaneum and an underground Dingle terminus, with four colours marking the 1893, 1894, 1896 and 1905 sections.",
+   "thumb": "lead/liverpool-overhead-railway.png",
+   "thumbDark": "lead/liverpool-overhead-railway-dark.png",
+   "hero": "lead/liverpool-overhead-railway-hero.jpg",
+   "heroDark": "lead/liverpool-overhead-railway-hero-dark.jpg"
+  }
  }
 ]
