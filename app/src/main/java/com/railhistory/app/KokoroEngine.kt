@@ -23,7 +23,11 @@ import java.util.zip.ZipFile
  * [KokoroDownloader] put in the app's files directory; nothing is read from assets.
  * Call [load] off the main thread (it parses the dictionaries and creates the session).
  */
-class KokoroEngine(private val dir: File) {
+class KokoroEngine(private val dir: File, private val ctx: android.content.Context? = null) : TtsBackend {
+    override val sampleRate get() = SAMPLE_RATE
+    /** "cpu" or "nnapi": what the session actually runs on (see [chooseAccel]). */
+    @Volatile var accel = "cpu"; private set
+    private val aprefs get() = ctx?.getSharedPreferences("kokoro_accel", android.content.Context.MODE_PRIVATE)
     private var env: OrtEnvironment? = null
     private var session: OrtSession? = null
     private var g2p: KokoroG2P? = null
@@ -41,15 +45,62 @@ class KokoroEngine(private val dir: File) {
             voiceNames = z.entries().asSequence().map { it.name.removeSuffix(".npy") }.sorted().toList()
         }
         val e = OrtEnvironment.getEnvironment()
-        val opts = OrtSession.SessionOptions().apply {
-            setIntraOpNumThreads(Runtime.getRuntime().availableProcessors().coerceIn(2, 4))
-        }
-        session = e.createSession(File(dir, "kokoro-v1.0.int8.onnx").path, opts)
         env = e
+        val model = File(dir, "kokoro-v1.0.int8.onnx").path
+        val first = voiceNames.firstOrNull { it == "af_heart" } ?: voiceNames.first()
+        val ap = aprefs
+        // A native crash while trying the accelerator leaves "trying" set; the next launch then pins CPU for good.
+        if (ap != null && ap.getBoolean("trying", false)) { ap.edit().putString("choice", "cpu").putBoolean("trying", false).commit(); Log.w("RHKokoro", "accelerator crashed last time; using CPU") }
+        val choice = ap?.getString("choice", null)
+        if (choice == "nnapi" && ap != null) {
+            ap.edit().putBoolean("trying", true).commit()
+            val ok = runCatching { newSession(e, model, true) }.getOrNull()
+            if (ok != null) { session = ok; accel = "nnapi" } else { ap.edit().putString("choice", "cpu").commit(); session = newSession(e, model, false) }
+            ap.edit().putBoolean("trying", false).commit()
+        } else session = newSession(e, model, false)
         // Warm-up: the first run pays one-off allocation/kernel-selection costs; do it here, not on the first paragraph.
         val t0 = System.currentTimeMillis()
-        runCatching { style(voiceNames.firstOrNull { it == "af_heart" } ?: voiceNames.first()); synth("Hello there.", voiceNames.firstOrNull { it == "af_heart" } ?: voiceNames.first(), 1f) }
-        android.util.Log.i("RHKokoro", "warm-up synth ${System.currentTimeMillis() - t0} ms")
+        runCatching { style(first); synth("Hello there.", first, 1f) }
+        Log.i("RHKokoro", "warm-up synth ${System.currentTimeMillis() - t0} ms on $accel")
+        if (ap != null && choice == null && accel == "cpu") chooseAccel(e, model, first, ap)
+    }
+
+    private fun newSession(e: OrtEnvironment, model: String, nnapi: Boolean): OrtSession {
+        val opts = OrtSession.SessionOptions().apply {
+            setIntraOpNumThreads(Runtime.getRuntime().availableProcessors().coerceIn(2, 4))
+            if (nnapi) addNnapi(java.util.EnumSet.of(ai.onnxruntime.providers.NNAPIFlags.USE_FP16))
+        }
+        return e.createSession(model, opts)
+    }
+
+    private fun timeSynth(voice: String): Pair<Long, ShortArray?> {
+        val text = "The Stockton and Darlington Railway opened in 1825."
+        synth(text, voice, 1f) // warm
+        val t = System.currentTimeMillis(); val pcm = synth(text, voice, 1f)
+        return (System.currentTimeMillis() - t) to pcm
+    }
+
+    /**
+     * Once per install: try the phone's neural-network accelerator (NNAPI, which can use the GPU/NPU) and keep it
+     * only if it is clearly faster than the CPU and gives sane audio. Any failure leaves the CPU session in place.
+     */
+    private fun chooseAccel(e: OrtEnvironment, model: String, voice: String, ap: android.content.SharedPreferences) {
+        if (android.os.Build.VERSION.SDK_INT < 27) { ap.edit().putString("choice", "cpu").apply(); return }
+        val cpu = session ?: return
+        val (cpuMs, cpuPcm) = timeSynth(voice)
+        ap.edit().putBoolean("trying", true).commit()
+        var pick = "cpu"
+        try {
+            val nn = newSession(e, model, true)
+            session = nn
+            val (nnMs, nnPcm) = timeSynth(voice)
+            val peak = nnPcm?.maxOfOrNull { kotlin.math.abs(it.toInt()) } ?: 0
+            val sane = nnPcm != null && cpuPcm != null && peak > 500 && nnPcm.size in (cpuPcm.size * 8 / 10)..(cpuPcm.size * 12 / 10)
+            Log.i("RHKokoro", "accel trial: cpu $cpuMs ms, nnapi $nnMs ms, sane=$sane")
+            if (sane && nnMs < cpuMs * 0.85) { pick = "nnapi"; accel = "nnapi"; cpu.close() } else { session = cpu; nn.close() }
+        } catch (t: Throwable) { Log.w("RHKokoro", "accel trial failed: ${t.message}"); session = cpu }
+        ap.edit().putString("choice", pick).putBoolean("trying", false).commit()
+        Log.i("RHKokoro", "accelerator choice: $pick")
     }
 
     private val runLock = Any()
@@ -89,7 +140,7 @@ class KokoroEngine(private val dir: File) {
     }
 
     /** 24 kHz mono 16-bit samples for [text], or null if nothing in it can be spoken. */
-    fun synth(text: String, voice: String, speed: Float): ShortArray? = synchronized(runLock) { synthLocked(text, voice, speed) }
+    override fun synth(text: String, voice: String, speed: Float): ShortArray? = synchronized(runLock) { synthLocked(text, voice, speed) }
 
     private fun synthLocked(text: String, voice: String, speed: Float): ShortArray? {
         val s = session ?: return null; val e = env ?: return null
@@ -135,7 +186,7 @@ class KokoroEngine(private val dir: File) {
  * stalled audio) advances the chain; only a failed audio device stops it.
  * Kokoro reports no word timings, so callers get sentence ranges, not words.
  */
-class KokoroPlayer(private val engine: KokoroEngine, private val ui: (Runnable) -> Unit) {
+class KokoroPlayer(private val engine: TtsBackend, private val ui: (Runnable) -> Unit) {
     private class Item(val para: Int, val range: IntRange, val pcm: ShortArray?, val endOfPara: Boolean, val last: Boolean)
 
     private val gen = AtomicInteger()
@@ -157,7 +208,7 @@ class KokoroPlayer(private val engine: KokoroEngine, private val ui: (Runnable) 
         val pcm = engine.synth(text, voice, speed)
         if (pcm != null) {
             val ms = System.currentTimeMillis() - t0
-            val secs = pcm.size / KokoroEngine.SAMPLE_RATE.toDouble()
+            val secs = pcm.size / engine.sampleRate.toDouble()
             Log.i("RHKokoro", "synth ${text.length} chars: $ms ms for %.1f s audio (rtf %.2f)".format(secs, ms / 1000.0 / secs.coerceAtLeast(0.001)))
             synchronized(cache) { cache[key] = pcm }
         }
@@ -201,11 +252,11 @@ class KokoroPlayer(private val engine: KokoroEngine, private val ui: (Runnable) 
             var written = 0L
             var first = true
             try {
-                val min = AudioTrack.getMinBufferSize(KokoroEngine.SAMPLE_RATE, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT)
+                val min = AudioTrack.getMinBufferSize(engine.sampleRate, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT)
                 val at = AudioTrack.Builder()
                     .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
-                    .setAudioFormat(AudioFormat.Builder().setSampleRate(KokoroEngine.SAMPLE_RATE).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
-                    .setBufferSizeInBytes(maxOf(min * 2, KokoroEngine.SAMPLE_RATE / 2 * 2))
+                    .setAudioFormat(AudioFormat.Builder().setSampleRate(engine.sampleRate).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
+                    .setBufferSizeInBytes(maxOf(min * 2, engine.sampleRate / 2 * 2))
                     .setTransferMode(AudioTrack.MODE_STREAM).build()
                 tr = at; track = at; at.play()
                 // Non-blocking writes: a blocking write() on a stalled/paused track can hang this thread forever.
@@ -227,7 +278,7 @@ class KokoroPlayer(private val engine: KokoroEngine, private val ui: (Runnable) 
                     if (first) { first = false; Log.i("RHKokoro", "time to first audio ${System.currentTimeMillis() - tStart} ms") }
                     ui(Runnable { if (gen.get() == my) onSentence(it.para, it.range.first, it.range.last + 1) })
                     it.pcm?.let { pcm -> feed(pcm) }
-                    feed(ShortArray(KokoroEngine.SAMPLE_RATE * (if (it.endOfPara) 320 else 140) / 1000))
+                    feed(ShortArray(engine.sampleRate * (if (it.endOfPara) 320 else 140) / 1000))
                     if (it.last) {
                         // let the buffered tail play out before reporting we are done
                         var waited = 0
