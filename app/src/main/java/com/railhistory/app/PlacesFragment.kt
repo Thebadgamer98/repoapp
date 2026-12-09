@@ -83,6 +83,7 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
         tabList.setOnClickListener { setMode(true) }
         v.findViewById<View>(R.id.btnLocate).setOnClickListener { locate() }
         v.findViewById<View>(R.id.btnInfo).setOnClickListener { showInfo() }
+        v.findViewById<View>(R.id.btnLayers).setOnClickListener { showLayers() }
         clear.setOnClickListener { search.setText(""); hideKeyboard() }
         search.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, st: Int, c: Int, a: Int) {}
@@ -92,12 +93,14 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
 
         val focus = arguments?.getString("focus")?.let { id -> articles.firstOrNull { it.id == id } }
         if (focus != null) { map.focusArticle(focus, false); map.selectedId = focus.id } else map.fitArticles()
-        if (focus != null && StreetLayer.hasRegion(requireContext(), focus.id)) map.enableRegion(focus.id)
+        if (focus != null && StreetLayer.hasRegion(requireContext(), focus.id)) { map.enableRegion(focus.id); v.findViewById<View>(R.id.btnLayers).visibility = View.VISIBLE }
         if (arguments?.getBoolean("street") == true) {
             // Test: offline street-level map of San Francisco, for comparing with the coasts-and-borders basemap.
             map.enableStreets()
             map.focusPoint(37.775, -122.435, (arguments?.getFloat("z", 13.2f) ?: 13.2f).toDouble())
         }
+        // Screenshot hook: --es rl 11110 = rail, roads, water, built-up, population switches (region maps).
+        arguments?.getString("rl")?.takeIf { it.length == 5 && map.hasRegion }?.forEachIndexed { i, ch -> map.setLayer(i, ch == '1') }
         // Screenshot hook: --es at lat,lon --ef z N (region maps).
         arguments?.getString("at")?.split(",")?.takeIf { it.size == 2 }?.let { map.focusPoint(it[0].toDouble(), it[1].toDouble(), (arguments?.getFloat("z", 9f) ?: 9f).toDouble()) }
         setMode(arguments?.getString("mode") == "list")
@@ -167,10 +170,17 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
         dlg.setOnDismissListener { map.selectedId = null }
     }
 
+    private fun showLayers() {
+        val names = arrayOf("Other railway lines", "Roads", "Rivers and canals", "Built-up areas", "Population density")
+        AlertDialog.Builder(requireContext()).setTitle("Map layers")
+            .setMultiChoiceItems(names, map.layerState()) { _, i, on -> map.setLayer(i, on) }
+            .setPositiveButton("Done", null).show()
+    }
+
     private fun showInfo() {
         val none = Catalog.load(requireContext()).filter { it.lat == null }.filter { it.companionOf == null }.map { it.title }
         val msg = "Map data: Natural Earth (public domain), bundled in the app, so the map works offline. It shows coasts and borders, not streets.\n\n" +
-            (if (map.hasRegion) "This article has a detailed map you can zoom into: railway lines, roads, rivers, canals, built-up areas and towns from OpenStreetMap contributors via Overture Maps Foundation (ODbL), simplified and bundled. The red line is the article's historic route traced along today's railway lines, so it is approximate and may differ from the original alignment.\n\n" else "") +
+            (if (map.hasRegion) "This article has a detailed map you can zoom into: railway lines, roads, rivers, canals, built-up areas and towns from OpenStreetMap contributors via Overture Maps Foundation (ODbL), simplified and bundled. Population density (optional, from the layers button) is from the High Resolution Settlement Layer by Meta and CIESIN (CC BY 4.0), shown in about 1.7 km cells. The red line is the article's historic route traced along today's railway lines, so it is approximate and may differ from the original alignment.\n\n" else "") +
             "Dashed lines join neighbouring places named in an article. They are schematic, not surveyed routes.\n\n" +
             "Pins are articles; small dots are places named inside them (tap one to jump to that section). " +
             "A number shows how many articles overlap there; tap to zoom in.\n\n" +
