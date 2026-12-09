@@ -85,6 +85,7 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
         v.findViewById<View>(R.id.btnInfo).setOnClickListener { showInfo() }
         MapTiles.onNeedStorage = { askStorage() }
         v.findViewById<View>(R.id.btnLayers).apply { visibility = View.VISIBLE; setOnClickListener { showLayers() } }
+        setupLegend(v)
         clear.setOnClickListener { search.setText(""); hideKeyboard() }
         search.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, st: Int, c: Int, a: Int) {}
@@ -190,6 +191,32 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
                     .onFailure { startActivity(android.content.Intent(android.provider.Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)) }
             }
             .setNegativeButton("Not now", null).show()
+    }
+
+    /** "Key" button: pops a compact legend over the map and closes again; swatches use the renderer's own colours. */
+    private fun setupLegend(v: View) {
+        val panel = v.findViewById<View>(R.id.legendPanel)
+        val scroll = v.findViewById<android.widget.ScrollView>(R.id.legendScroll)
+        val btn = v.findViewById<View>(R.id.btnLegend)
+        fun hide() { panel.visibility = View.GONE; btn.visibility = View.VISIBLE }
+        btn.visibility = View.VISIBLE
+        btn.setOnClickListener {
+            val r = resources; val ctx = requireContext()
+            val lv = MapLegendView(ctx, map.legend(), r.getColor(R.color.ink, null), r.getColor(R.color.muted, null), r.getColor(R.color.rule, null))
+            scroll.removeAllViews(); scroll.addView(lv)
+            val maxH = (v.findViewById<View>(R.id.placesMap).height - 120 * r.displayMetrics.density).toInt().coerceAtLeast(200)
+            scroll.layoutParams = scroll.layoutParams.apply { height = maxH }
+            lv.measure(View.MeasureSpec.makeMeasureSpec((280 * r.displayMetrics.density).toInt(), View.MeasureSpec.EXACTLY), View.MeasureSpec.UNSPECIFIED)
+            if (lv.measuredHeight < maxH) scroll.layoutParams = scroll.layoutParams.apply { height = lv.measuredHeight }
+            panel.visibility = View.VISIBLE; btn.visibility = View.GONE
+        }
+        v.findViewById<View>(R.id.legendClose).setOnClickListener { hide() }
+        v.findViewById<View>(R.id.legendDownload).setOnClickListener {
+            AlertDialog.Builder(requireContext()).setTitle("Download all map data?")
+                .setMessage("Downloads the detailed map for the whole world (roughly 230 MB) so it works offline everywhere. It keeps going in the background, even when the app is closed, and shows its progress in a notification where you can pause or cancel. It waits for Wi-Fi by default; change that in Settings.")
+                .setPositiveButton("Download") { _, _ -> MapDownload.start(requireContext()); hide() }
+                .setNegativeButton("Not now", null).show()
+        }
     }
 
     private fun showLayers() {

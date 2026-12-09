@@ -123,12 +123,12 @@ class MapDownloadService : Service() {
             val index = idx ?: return
             val keys = index.keys.sorted()
             MapDownload.totalBytes = index.values.sum()
-            fun have() = keys.filter { File(dir, "$it.bin").exists() }.sumOf { index[it] ?: 0L }
+            fun have() = keys.filter { File(dir, "$it.bin").let { f -> f.exists() && f.length() == index[it] } }.sumOf { index[it] ?: 0L }
             MapDownload.doneBytes = have()
             var failures = 0
             for (k in keys) {
                 if (tok.get()) return
-                val f = File(dir, "$k.bin"); if (f.exists()) continue
+                val f = File(dir, "$k.bin"); if (f.exists() && f.length() == index[k]) continue else if (f.exists()) f.delete()   // rebuilt tile: fetch the new one
                 val part = File(dir, "$k.part")
                 var ok = false
                 while (!ok && !tok.get()) {
