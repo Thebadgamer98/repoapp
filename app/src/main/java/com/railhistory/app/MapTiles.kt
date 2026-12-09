@@ -43,7 +43,7 @@ object MapTiles {
     var onStatus: (() -> Unit)? = null
     var onNeedStorage: (() -> Unit)? = null
     fun status(): String? = if (System.currentTimeMillis() < statusUntil) statusText else null
-    private fun say(t: String?, ms: Long = 8000) {
+    fun say(t: String?, ms: Long = 8000) {
         Log.i("RHMap", t ?: "(status cleared)")
         statusText = t; statusUntil = if (t == null) 0 else System.currentTimeMillis() + ms
         main.post { onStatus?.invoke() }
@@ -135,7 +135,7 @@ object MapTiles {
         main.postDelayed({ onStatus?.invoke() }, 31_000L)   // redraw, which retries
     }
 
-    private fun loadIndex(app: Context): Map<String, Long>? {
+    fun loadIndex(app: Context): Map<String, Long>? {
         index?.let { return it }
         val f = File(dir(app), "index.json")
         val stale = !f.exists() || System.currentTimeMillis() - f.lastModified() > 24 * 3600_000L
@@ -169,6 +169,27 @@ object MapTiles {
             true
         }
     } catch (e: Exception) { Log.w("RHMap", "download failed: " + e); false }
+
+    /** Downloads [url] to [to], continuing a partial file when the server allows it. Returns false on failure or when [stop] is true. */
+    fun downloadResumable(url: String, to: File, stop: () -> Boolean, progress: (Long) -> Unit): Boolean = try {
+        val have = if (to.exists()) to.length() else 0L
+        val c = URL(url).openConnection() as HttpURLConnection
+        c.connectTimeout = 15000; c.readTimeout = 30000; c.instanceFollowRedirects = true
+        if (have > 0) c.setRequestProperty("Range", "bytes=$have-")
+        val code = c.responseCode
+        if (code != 200 && code != 206) { Log.w("RHMap", "HTTP $code for $url"); if (code == 416) to.delete(); false }
+        else {
+            var done = if (code == 206) have else 0L
+            c.inputStream.use { i -> java.io.FileOutputStream(to, code == 206).use { o ->
+                val buf = ByteArray(64 * 1024)
+                while (!stop()) {
+                    val n = i.read(buf); if (n < 0) return@use
+                    o.write(buf, 0, n); done += n; progress(done)
+                }
+            } }
+            !stop()
+        }
+    } catch (e: Exception) { Log.w("RHMap", "download failed: $e"); false }
 
     /** Size of downloaded map data in bytes. */
     fun usedBytes(ctx: Context): Long = dir(ctx).listFiles()?.filter { it.name.startsWith("t_") }?.sumOf { it.length() } ?: 0L

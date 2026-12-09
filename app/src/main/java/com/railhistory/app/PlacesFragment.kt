@@ -209,6 +209,7 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
             "A number shows how many articles overlap there; tap to zoom in.\n\n" +
             (if (none.isEmpty()) "" else "Not on the map (fictional or not about one place): " + none.joinToString(", ") + ".")
         AlertDialog.Builder(requireContext()).setTitle("About this map").setMessage(msg).setPositiveButton("OK", null)
+            .setNegativeButton("Download all map data") { _, _ -> SettingsActivity.open(requireContext()) }
             .also { b ->
                 val used = MapTiles.usedBytes(requireContext())
                 if (used > 0) b.setNeutralButton("Delete downloaded map data (" + (used / 1048576) + " MB)") { _, _ -> MapTiles.deleteAll(requireContext()) }
