@@ -58,6 +58,9 @@ for mode in light dark; do
   places --es focus sf-street-railway;                       shot "$mode-15-places-city" 6
   places --ez street true --es focus sf-street-railway;      shot "$mode-16-street-sf" 8
   places --ez street true --es focus sf-street-railway --ef z 15.2; shot "$mode-17-street-sf-close" 8
+  places --es focus great-indian-peninsula;                  shot "$mode-40-gipr-map" 9
+  places --es focus great-indian-peninsula --es at 18.80,73.40 --ef z 10.5; shot "$mode-41-gipr-bhor-ghat" 9
+  places --es focus great-indian-peninsula --es at 21.05,75.79 --ef z 12.5; shot "$mode-42-gipr-bhusawal" 9
   adb shell am force-stop $PKG; adb shell am start -W -n $PKG/com.railhistory.app.SettingsActivity >/dev/null; shot "$mode-18-settings" 3
   start --es rh.tab search;                                  shot "$mode-19-search-mic" 3
   start --ez rh.seed true; adb shell input swipe 540 1900 540 500 300; shot "$mode-24-home-did-you-know" 3

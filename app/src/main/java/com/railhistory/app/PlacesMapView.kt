@@ -46,7 +46,12 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
     /** Street-level test mode (San Francisco only): extra zoom and the street layer. */
     private var street: StreetLayer? = null
     private var streetMode = false
-    private val maxZoom get() = if (streetMode) 17.0 else MAX_ZOOM
+    private val maxZoom get() = if (region != null) 13.5 else if (streetMode) 17.0 else MAX_ZOOM
+    /** Real-map pack for one article (rail lines, rivers, towns); see tools/region.py. */
+    private var region: StreetLayer? = null
+    private var regionId: String? = null
+    fun enableRegion(id: String) { regionId = id; StreetLayer.loadRegion(context, id) { region = it; street = it; streetBmp = null; invalidate() } }
+    val hasRegion get() = regionId != null
     fun enableStreets() { streetMode = true; StreetLayer.load(context) { street = it; invalidate() } }
     private var pins: List<Pin> = emptyList()
     private var dots: List<Dot> = emptyList()
@@ -246,7 +251,7 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
             shapes(c, b, false, sc); stroke.color = cBorder; stroke.strokeWidth = 0.9f * dp
             stroke.pathEffect = DashPathEffect(floatArrayOf(5 * dp, 3 * dp), 0f); c.drawPath(path, stroke); stroke.pathEffect = null
         }
-        street?.let { if (zoom >= 10.5) drawStreets(it, c, sc) }
+        street?.let { if (zoom >= (if (it.region) 4.5 else 10.5)) { drawStreets(it, c, sc); if (it.region) drawLabels(it, c, sc) } }
         drawLinks(c, sc)
         if (zoom >= DOT_ZOOM) drawDots(c, sc)
         drawPins(c, sc)
@@ -325,7 +330,55 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
         }
     }
 
+    private fun renderRegion(st: StreetLayer, c: Canvas, cx: Double, cy: Double, zoom: Double, sc: Double, w: Int, h: Int) {
+        val hw = w / 2.0; val hh = h / 2.0
+        val path = Path().apply { fillType = Path.FillType.EVEN_ODD }
+        val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
+        val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND }
+        val lx0 = ((st.west - cx) * sc + hw).toFloat(); val lx1 = ((st.east - cx) * sc + hw).toFloat()
+        val ly0 = ((st.north - cy) * sc + hh).toFloat(); val ly1 = ((st.south - cy) * sc + hh).toFloat()
+        fill.color = cLand; c.drawRect(lx0, ly0, lx1, ly1, fill)
+        fill.color = cOcean
+        streetPath(path, st.layers[StreetLayer.R_WATER], st, cx, cy, sc, hw, hh, true); c.drawPath(path, fill)
+        if (zoom >= 6.0) {
+            line.color = cOcean; line.strokeWidth = (0.6f + 0.12f * (zoom - 6.0).toFloat()) * dp
+            streetPath(path, st.layers[StreetLayer.R_RIVER], st, cx, cy, sc, hw, hh, false); c.drawPath(path, line)
+        }
+        // Other railways: thin and quiet so the article's own route stands out.
+        line.color = if (night) 0xFF8A8678.toInt() else 0xFF9C9482.toInt(); line.strokeWidth = (0.7f + 0.1f * (zoom - 5.0).coerceAtLeast(0.0).toFloat()) * dp
+        streetPath(path, st.layers[StreetLayer.R_RAIL], st, cx, cy, sc, hw, hh, false); c.drawPath(path, line)
+        streetPath(path, st.layers[StreetLayer.R_ROUTE], st, cx, cy, sc, hw, hh, false)
+        val rw = (1.8f + 0.25f * (zoom - 5.0).coerceAtLeast(0.0).toFloat()) * dp
+        line.color = if (night) 0xFF14130F.toInt() else 0xFFFFFFFF.toInt(); line.strokeWidth = rw + 1.6f * dp; c.drawPath(path, line)
+        line.color = if (night) 0xFFFF8A5C.toInt() else 0xFFB3341B.toInt(); line.strokeWidth = rw; c.drawPath(path, line)
+    }
+
+    private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.LEFT }
+    private val labelHalo = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.LEFT; style = Paint.Style.STROKE; strokeJoin = Paint.Join.ROUND }
+    private val labelRects = ArrayList<android.graphics.RectF>()
+
+    /** City/town names with simple collision avoidance; towns appear from zoom 7. */
+    private fun drawLabels(st: StreetLayer, c: Canvas, sc: Double) {
+        labelRects.clear()
+        val hw = width / 2.0; val hh = height / 2.0
+        val sz = 11f * dp
+        labelPaint.textSize = sz; labelPaint.color = cText
+        labelHalo.textSize = sz; labelHalo.strokeWidth = 3f * dp; labelHalo.color = cLand
+        for (l in st.labels) {
+            if (l.rank == 1 && zoom < 7.0) continue
+            val x = ((st.ox + l.x - cx) * sc + hw).toFloat(); val y = ((st.oy + l.y - cy) * sc + hh).toFloat()
+            if (x < -20 || x > width + 20 || y < -20 || y > height + 20) continue
+            val tw = labelPaint.measureText(l.name)
+            val r = android.graphics.RectF(x + 4 * dp, y - sz, x + 6 * dp + tw, y + 4 * dp)
+            if (labelRects.any { android.graphics.RectF.intersects(it, r) }) continue
+            labelRects.add(r)
+            fill.color = cText; c.drawCircle(x, y, 2f * dp, fill)
+            c.drawText(l.name, x + 5 * dp, y + 3 * dp, labelHalo); c.drawText(l.name, x + 5 * dp, y + 3 * dp, labelPaint)
+        }
+    }
+
     private fun renderStreets(st: StreetLayer, c: Canvas, cx: Double, cy: Double, zoom: Double, sc: Double, w: Int, h: Int) {
+        if (st.region) { renderRegion(st, c, cx, cy, zoom, sc, w, h); return }
         val hw = w / 2.0; val hh = h / 2.0
         val path = Path().apply { fillType = Path.FillType.EVEN_ODD }
         val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
@@ -363,7 +416,7 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
     }
 
     private fun drawLinks(c: Canvas, sc: Double) {
-        if (zoom < 5.0 || links.isEmpty()) return
+        if (zoom < 5.0 || links.isEmpty() || regionId != null) return
         stroke.color = cRail; stroke.strokeWidth = 1.6f * dp; stroke.pathEffect = DashPathEffect(floatArrayOf(7 * dp, 4 * dp), 0f)
         stroke.alpha = 190
         path.reset()

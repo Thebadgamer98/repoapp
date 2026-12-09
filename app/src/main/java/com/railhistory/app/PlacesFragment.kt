@@ -92,11 +92,14 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
 
         val focus = arguments?.getString("focus")?.let { id -> articles.firstOrNull { it.id == id } }
         if (focus != null) { map.focusArticle(focus, false); map.selectedId = focus.id } else map.fitArticles()
+        if (focus != null && StreetLayer.hasRegion(requireContext(), focus.id)) map.enableRegion(focus.id)
         if (arguments?.getBoolean("street") == true) {
             // Test: offline street-level map of San Francisco, for comparing with the coasts-and-borders basemap.
             map.enableStreets()
             map.focusPoint(37.775, -122.435, (arguments?.getFloat("z", 13.2f) ?: 13.2f).toDouble())
         }
+        // Screenshot hook: --es at lat,lon --ef z N (region maps).
+        arguments?.getString("at")?.split(",")?.takeIf { it.size == 2 }?.let { map.focusPoint(it[0].toDouble(), it[1].toDouble(), (arguments?.getFloat("z", 9f) ?: 9f).toDouble()) }
         setMode(arguments?.getString("mode") == "list")
         arguments?.getString("q")?.let { search.setText(it) }
         arguments?.getString("sheet")?.let { id -> articles.firstOrNull { it.id == id }?.let { map.focusArticle(it, false); showSheet(it, null, null) } }
@@ -167,6 +170,7 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
     private fun showInfo() {
         val none = Catalog.load(requireContext()).filter { it.lat == null }.filter { it.companionOf == null }.map { it.title }
         val msg = "Map data: Natural Earth (public domain), bundled in the app, so the map works offline. It shows coasts and borders, not streets.\n\n" +
+            (if (map.hasRegion) "This article has a detailed map you can zoom into: railway lines, rivers, lakes and towns from OpenStreetMap contributors via Overture Maps Foundation (ODbL), simplified and bundled. The red line is the article's historic route traced along today's railway lines, so it is approximate and may differ from the original alignment.\n\n" else "") +
             "Dashed lines join neighbouring places named in an article. They are schematic, not surveyed routes.\n\n" +
             "Pins are articles; small dots are places named inside them (tap one to jump to that section). " +
             "A number shows how many articles overlap there; tap to zoom in.\n\n" +
