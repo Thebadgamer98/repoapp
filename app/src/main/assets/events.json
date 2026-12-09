@@ -35,6 +35,11 @@
 "article": "pre-steam-railways"
 },
 {
+"date": "1781-06-09",
+"text": "George Stephenson is born at Wylam, Northumberland.",
+"article": "george-stephenson"
+},
+{
 "date": "1801-05-21",
 "text": "Royal Assent to the Surrey Railways Act, incorporating the Surrey Iron Railway.",
 "article": "pre-steam-railways"
@@ -70,6 +75,11 @@
 "article": "pre-steam-railways"
 },
 {
+"date": "1814-07-25",
+"text": "Stephenson's first locomotive, Blücher, is tried on the Killingworth wagonway.",
+"article": "george-stephenson"
+},
+{
 "date": "1821-04-19",
 "text": "Royal Assent for the Stockton and Darlington Railway Act, authorising £82,000 of capital.",
 "article": "stockton-darlington"
@@ -85,9 +95,19 @@
 "article": "stockton-darlington"
 },
 {
+"date": "1822-11-18",
+"text": "The Hetton Colliery Railway, laid out by Stephenson, opens.",
+"article": "george-stephenson"
+},
+{
 "date": "1823-05-23",
 "text": "An amending Act explicitly authorises locomotives and passenger carriage.",
 "article": "stockton-darlington"
+},
+{
+"date": "1823-06-23",
+"text": "Robert Stephenson and Company is founded at Newcastle.",
+"article": "george-stephenson"
 },
 {
 "date": "1823-06-23",
@@ -106,6 +126,11 @@
 },
 {
 "date": "1825-09-27",
+"text": "Stephenson drives Locomotion on the opening of the Stockton and Darlington Railway.",
+"article": "george-stephenson"
+},
+{
+"date": "1825-09-27",
 "text": "Opening day: Locomotion No. 1 hauls a train of 36 vehicles from Shildon to Stockton.",
 "article": "stockton-darlington"
 },
@@ -121,8 +146,18 @@
 },
 {
 "date": "1826-05-05",
+"text": "The Liverpool and Manchester Railway Act is passed; Stephenson is appointed principal engineer.",
+"article": "george-stephenson"
+},
+{
+"date": "1826-05-05",
 "text": "Royal Assent for the Liverpool and Manchester Railway Act.",
 "article": "liverpool-manchester"
+},
+{
+"date": "1829-10-06",
+"text": "The Rainhill Trials begin; Rocket wins the £500 prize.",
+"article": "george-stephenson"
 },
 {
 "date": "1829-10-06",
@@ -138,6 +173,11 @@
 "date": "1830-05-03",
 "text": "The Canterbury and Whitstable Railway opens with Robert Stephenson’s locomotive Invicta.",
 "article": "robert-stephenson"
+},
+{
+"date": "1830-09-15",
+"text": "The Liverpool and Manchester Railway opens; William Huskisson is killed at Parkside.",
+"article": "george-stephenson"
 },
 {
 "date": "1830-09-15",
@@ -220,6 +260,11 @@
 "article": "pre-steam-railways"
 },
 {
+"date": "1847-01-27",
+"text": "Stephenson is elected the first President of the Institution of Mechanical Engineers.",
+"article": "george-stephenson"
+},
+{
 "date": "1847-05-24",
 "text": "The Dee Bridge at Chester collapses under a train, killing five.",
 "article": "robert-stephenson"
@@ -228,6 +273,11 @@
 "date": "1848-05-01",
 "text": "The Conwy tubular bridge opens to traffic.",
 "article": "robert-stephenson"
+},
+{
+"date": "1848-08-12",
+"text": "George Stephenson dies at Tapton House, Chesterfield.",
+"article": "george-stephenson"
 },
 {
 "date": "1848-12-28",

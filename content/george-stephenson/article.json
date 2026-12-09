@@ -1,0 +1,251 @@
+{
+ "id": "george-stephenson",
+ "title": "George Stephenson",
+ "shortDesc": "Engineer of the first steam inter-city railway",
+ "kicker": "Railway History · Biographies",
+ "blurb": "The Tyneside colliery engineer who built the Stockton and Darlington and the Liverpool and Manchester railways and is remembered as the Father of Railways.",
+ "region": "United Kingdom",
+ "era": "1781–1848",
+ "kind": "Biography",
+ "tags": [
+  "england",
+  "northumberland",
+  "engineer",
+  "steam",
+  "locomotive",
+  "1825",
+  "1830",
+  "stephenson"
+ ],
+ "categories": [
+  "1781 births",
+  "1848 deaths",
+  "English civil engineers",
+  "English mechanical engineers",
+  "Early railways",
+  "People of the Industrial Revolution",
+  "Railway pioneers"
+ ],
+ "coords": {
+  "lat": 54.9793,
+  "lon": -1.8047
+ },
+ "places": [
+  {
+   "name": "Wylam (birthplace)",
+   "lat": 54.9793,
+   "lon": -1.8047,
+   "section": "early-life-at-wylam"
+  },
+  {
+   "name": "Killingworth and West Moor",
+   "lat": 55.0275,
+   "lon": -1.5633,
+   "section": "killingworth"
+  },
+  {
+   "name": "Hetton-le-Hole",
+   "lat": 54.8194,
+   "lon": -1.4489,
+   "section": "hetton-colliery-railway"
+  },
+  {
+   "name": "Forth Street Works, Newcastle",
+   "lat": 54.9678,
+   "lon": -1.6203,
+   "section": "stockton-and-darlington-railway"
+  },
+  {
+   "name": "Shildon",
+   "lat": 54.6244,
+   "lon": -1.6317,
+   "section": "stockton-and-darlington-railway"
+  },
+  {
+   "name": "Skerne Bridge, Darlington",
+   "lat": 54.5356,
+   "lon": -1.5528,
+   "section": "stockton-and-darlington-railway"
+  },
+  {
+   "name": "Olive Mount Cutting, Liverpool",
+   "lat": 53.4058,
+   "lon": -2.9056,
+   "section": "the-liverpool-and-manchester-railway"
+  },
+  {
+   "name": "Rainhill",
+   "lat": 53.415,
+   "lon": -2.7636,
+   "section": "rainhill-and-the-opening"
+  },
+  {
+   "name": "Sankey Viaduct",
+   "lat": 53.4475,
+   "lon": -2.6508,
+   "section": "the-liverpool-and-manchester-railway"
+  },
+  {
+   "name": "Parkside",
+   "lat": 53.4539,
+   "lon": -2.6169,
+   "section": "rainhill-and-the-opening"
+  },
+  {
+   "name": "Chat Moss",
+   "lat": 53.4622,
+   "lon": -2.4383,
+   "section": "the-liverpool-and-manchester-railway"
+  },
+  {
+   "name": "Liverpool Road Station, Manchester",
+   "lat": 53.4772,
+   "lon": -2.2564,
+   "section": "rainhill-and-the-opening"
+  },
+  {
+   "name": "Snibston Colliery, Coalville",
+   "lat": 52.7239,
+   "lon": -1.3783,
+   "section": "business-and-private-life"
+  },
+  {
+   "name": "Clay Cross",
+   "lat": 53.1642,
+   "lon": -1.4125,
+   "section": "business-and-private-life"
+  },
+  {
+   "name": "Tapton House, Chesterfield",
+   "lat": 53.2414,
+   "lon": -1.4094,
+   "section": "business-and-private-life"
+  },
+  {
+   "name": "Stephenson Monument, Newcastle",
+   "lat": 54.9694,
+   "lon": -1.6156,
+   "section": "legacy"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The places and lines of George Stephenson's career in England, from the Tyneside collieries to the Liverpool and Manchester Railway and the Midlands. Schematic; not to survey accuracy.",
+  "alt": "Schematic map of northern England showing the Hetton and Stockton and Darlington lines in the north-east, the Liverpool and Manchester Railway in the north-west and the North Midland and Leicester lines in the Midlands."
+ },
+ "related": [
+  "stockton-darlington",
+  "liverpool-manchester"
+ ],
+ "see_also": [
+  {
+   "id": "stockton-darlington",
+   "title": "Stockton and Darlington Railway",
+   "note": "the first public steam railway, engineered by Stephenson"
+  },
+  {
+   "id": "liverpool-manchester",
+   "title": "Liverpool and Manchester Railway",
+   "note": "the first inter-city line worked by locomotives alone"
+  }
+ ],
+ "ambox": [],
+ "infobox": {
+  "title": "George Stephenson",
+  "sub": "Engineer, 1781–1848",
+  "rows": [
+   [
+    "Born",
+    "9 June 1781, Wylam, Northumberland"
+   ],
+   [
+    "Died",
+    "12 August 1848, Tapton House, Chesterfield"
+   ],
+   [
+    "Buried",
+    "Holy Trinity Church, Chesterfield"
+   ],
+   [
+    "Occupation",
+    "Colliery engineer, locomotive builder, railway engineer"
+   ],
+   [
+    "Spouses",
+    "Frances Henderson (m. 1802); Elizabeth Hindmarsh (m. 1820); Ellen Gregory (m. 1848)"
+   ],
+   [
+    "Child",
+    "Robert Stephenson (1803–1859)"
+   ],
+   [
+    "#",
+    "Principal works"
+   ],
+   [
+    "Locomotives",
+    "<i>Blücher</i> (1814); <i>Locomotion</i> (1825)"
+   ],
+   [
+    "Railways",
+    "Hetton (1822); Stockton and Darlington (1825); Liverpool and Manchester (1830)"
+   ],
+   [
+    "Firm",
+    "Robert Stephenson and Company (1823)"
+   ],
+   [
+    "Honour",
+    "First President, Institution of Mechanical Engineers (1847)"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "1781-06-09",
+   "text": "George Stephenson is born at Wylam, Northumberland."
+  },
+  {
+   "date": "1814-07-25",
+   "text": "Stephenson's first locomotive, Blücher, is tried on the Killingworth wagonway."
+  },
+  {
+   "date": "1822-11-18",
+   "text": "The Hetton Colliery Railway, laid out by Stephenson, opens."
+  },
+  {
+   "date": "1823-06-23",
+   "text": "Robert Stephenson and Company is founded at Newcastle."
+  },
+  {
+   "date": "1825-09-27",
+   "text": "Stephenson drives Locomotion on the opening of the Stockton and Darlington Railway."
+  },
+  {
+   "date": "1826-05-05",
+   "text": "The Liverpool and Manchester Railway Act is passed; Stephenson is appointed principal engineer."
+  },
+  {
+   "date": "1829-10-06",
+   "text": "The Rainhill Trials begin; Rocket wins the £500 prize."
+  },
+  {
+   "date": "1830-09-15",
+   "text": "The Liverpool and Manchester Railway opens; William Huskisson is killed at Parkside."
+  },
+  {
+   "date": "1847-01-27",
+   "text": "Stephenson is elected the first President of the Institution of Mechanical Engineers."
+  },
+  {
+   "date": "1848-08-12",
+   "text": "George Stephenson dies at Tapton House, Chesterfield."
+  }
+ ],
+ "facts": [
+  "George Stephenson could not read until he was about eighteen, and paid a few pence a week to learn at night school?",
+  "Stephenson's first locomotive, Blücher, hauled 30 tons of coal at about 4 mph in 1814?",
+  "Chat Moss, a peat bog about four and three-quarter miles wide, was crossed by a railway floated on heather and brushwood?"
+ ],
+ "footer": "Figures are from standard biographies and company histories; some are approximate."
+}
