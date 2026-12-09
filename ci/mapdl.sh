@@ -15,6 +15,7 @@ stalled() {  # stalled LABEL SECONDS -> PASS when it did NOT grow
   local a b; a=$(kb); sleep "$2"; b=$(kb); a=${a:-0}; b=${b:-0}
   if [ "$b" -le "$a" ]; then log "PASS $1 (stayed at ${b}kB)"; else log "FAIL $1 (${a}kB -> ${b}kB)"; fi
 }
+lg() { adb logcat -d -s RHMapDl:I | tail -${1:-3} | tee -a "$R"; }
 pid() { adb shell pidof $PKG | tr -d '\r'; }
 
 adb wait-for-device
@@ -28,13 +29,18 @@ adb shell rm -rf "$MAPS" || true
 adb logcat -c
 
 log "== 1. start (Settings hook), then wait for first tiles"
-adb shell am start -W -n $PKG/com.railhistory.app.SettingsActivity --ez rh.mapdl true --ei rh.mapdlKBps 300 >/dev/null
+for try in 1 2 3; do
+  adb shell am start -W -n $PKG/com.railhistory.app.SettingsActivity --ei rh.mapdlKBps 300 --ez rh.mapdl true 2>&1 | tail -2 | tee -a "$R"
+  sleep 6; adb logcat -d -s RHMapDl:I | grep -q "queued" && break; log "not queued yet (try $try)"; adb wait-for-device; sleep 5
+done
+lg 4
 for _ in $(seq 1 30); do sleep 5; [ "$(kb || echo 0)" -gt 600 ] 2>/dev/null && break; done
 adb exec-out screencap -p > "$OUT/mapdl-1-settings.png"
 grew "download running after start" 15
 adb shell dumpsys notification --noredact | grep -E "pkg=$PKG|Railway History map data|actions=|progress" | head -8 | tee -a "$R"
 
 log "== 2. app closed: Home, then swipe it out of Recents"
+lg 2
 adb shell input keyevent KEYCODE_HOME; sleep 2
 adb shell input keyevent KEYCODE_APP_SWITCH; sleep 2
 adb exec-out screencap -p > "$OUT/mapdl-2-recents.png"
@@ -60,13 +66,24 @@ log "== 5. connection lost, then back"
 adb shell svc wifi disable; adb shell svc data disable; sleep 6
 stalled "no progress while offline" 10
 adb shell svc wifi enable; adb shell svc data enable; sleep 10
-grew "carries on when the connection returns" 50
+grew "carries on when the connection returns" 50; lg 3
 
-log "== 6. Pause and Resume from the notification buttons"
-adb shell am broadcast -n $PKG/com.railhistory.app.MapDownloadReceiver -a pause >/dev/null 2>&1; sleep 5
-stalled "paused from the notification" 10
-adb shell am broadcast -n $PKG/com.railhistory.app.MapDownloadReceiver -a resume >/dev/null 2>&1; sleep 5
-grew "resumed from the notification" 30
+log "== 6. Pause and Resume by tapping the buttons in the notification shade"
+tapnote() {  # tapnote LABEL: opens the shade, finds the action button with that label, taps it
+  adb shell cmd statusbar expand-notifications; sleep 3
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  local b; b=$(adb shell cat /sdcard/ui.xml | sed 's/<node/\n<node/g' | sed -n "s/.*text=\"$1\"[^>]*bounds=\"\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]\".*/\1 \2 \3 \4/p" | head -1)
+  adb exec-out screencap -p > "$OUT/mapdl-shade-$1.png"
+  if [ -z "$b" ]; then log "no '$1' button found in the shade"; adb shell cmd statusbar collapse; return 1; fi
+  local x1 y1 x2 y2; read -r x1 y1 x2 y2 <<< "$b"
+  adb shell input tap $(( (x1+x2)/2 )) $(( (y1+y2)/2 )); log "tapped '$1' at $(( (x1+x2)/2 )),$(( (y1+y2)/2 ))"; sleep 2
+  adb shell cmd statusbar collapse
+}
+tapnote Pause; sleep 4
+stalled "paused with the notification's Pause button" 10
+tapnote Resume; sleep 4
+grew "resumed with the notification's Resume button" 30
+lg 3
 
 log "== 7. force-stop (Android blocks all background work until the app is opened again)"
 adb shell am force-stop $PKG; sleep 8
@@ -76,7 +93,7 @@ adb exec-out screencap -p > "$OUT/mapdl-3-places-banner.png"
 grew "resumes when the app is opened again" 40
 
 log "== 8. cancel"
-adb shell am broadcast -n $PKG/com.railhistory.app.MapDownloadReceiver -a cancel >/dev/null 2>&1; sleep 6
+tapnote Cancel; sleep 6
 stalled "cancelled" 10
 log "partial files left: $(adb shell ls $MAPS 2>/dev/null | grep -c '\.part')"
 
