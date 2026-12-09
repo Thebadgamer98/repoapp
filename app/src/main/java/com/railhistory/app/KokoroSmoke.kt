@@ -31,6 +31,9 @@ object KokoroSmoke {
                 val secs = (pcm?.size ?: 0) / KokoroEngine.SAMPLE_RATE.toDouble()
                 val peak = pcm?.maxOfOrNull { kotlin.math.abs(it.toInt()) } ?: 0
                 Log.i("RHKokoro", "synth ${ms} ms for %.1f s of audio (rtf %.2f), peak=$peak".format(secs, ms / 1000.0 / secs.coerceAtLeast(0.001)))
+                val br = KokoroDownloader(dir, KokoroPack.britishFiles).download { _, _ -> }
+                val tb = System.currentTimeMillis(); e.loadBritish()
+                Log.i("RHKokoro", "British dictionary download=$br, load ${System.currentTimeMillis() - tb} ms, hasBritish=${e.hasBritish}")
                 Log.i("RHKokoro", "British female voices present: ${listOf("bf_emma", "bf_isabella", "bf_alice", "bf_lily").filter { it in e.voiceNames }}")
                 // Pipeline run: title, a short heading, then two paragraphs; logs time to first audio and per-piece synth times.
                 val paras = listOf("Stockton and Darlington Railway", "History", text + " Traffic grew quickly, and by 1830 the company was carrying coal, passengers and goods.", "The line was extended to Middlesbrough in 1830. It later became part of the North Eastern Railway.")

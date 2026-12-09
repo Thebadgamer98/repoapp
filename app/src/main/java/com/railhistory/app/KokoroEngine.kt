@@ -31,6 +31,7 @@ class KokoroEngine(private val dir: File, private val ctx: android.content.Conte
     private var env: OrtEnvironment? = null
     private var session: OrtSession? = null
     private var g2p: KokoroG2P? = null
+    @Volatile private var g2pGb: KokoroG2P? = null
     private val styles = HashMap<String, FloatArray>()
     var voiceNames: List<String> = emptyList(); private set
 
@@ -41,6 +42,7 @@ class KokoroEngine(private val dir: File, private val ctx: android.content.Conte
         val dict = HashMap<String, String>(200_000)
         for (n in listOf("us_gold.json", "us_silver.json")) readDict(File(dir, n), dict)
         g2p = KokoroG2P { dict[it] }
+        loadBritish()
         ZipFile(File(dir, "voices-v1.0.bin")).use { z ->
             voiceNames = z.entries().asSequence().map { it.name.removeSuffix(".npy") }.sorted().toList()
         }
@@ -112,6 +114,16 @@ class KokoroEngine(private val dir: File, private val ctx: android.content.Conte
 
     private val runLock = Any()
 
+    val hasBritish get() = g2pGb != null
+
+    /** Loads the optional British dictionaries if the files are present; call off the main thread. */
+    @Synchronized fun loadBritish() {
+        if (g2pGb != null || !KokoroDownloader(dir, KokoroPack.britishFiles).looksPresent()) return
+        val d = HashMap<String, String>(200_000)
+        for (n in listOf("gb_gold.json", "gb_silver.json")) readDict(File(dir, n), d)
+        g2pGb = KokoroG2P { d[it] }
+    }
+
     // misaki dictionaries: word -> phonemes, or word -> {DEFAULT: phonemes, VERB: ...}. We take DEFAULT.
     private fun readDict(f: File, into: HashMap<String, String>) {
         JsonReader(FileReader(f).buffered(1 shl 16)).use { r ->
@@ -155,7 +167,7 @@ class KokoroEngine(private val dir: File, private val ctx: android.content.Conte
     }
 
     private fun synthOn(s: OrtSession, e: OrtEnvironment, text: String, voice: String, speed: Float): ShortArray? {
-        val ph = g2p?.phonemize(text) ?: return null
+        val ph = ((if (voice.startsWith('b')) g2pGb else null) ?: g2p)?.phonemize(text) ?: return null
         val ids = ph.mapNotNull { KokoroVocab.map[it] }.take(MAX_TOKENS)
         if (ids.isEmpty()) return null
         val all = style(voice)
