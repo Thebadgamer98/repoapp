@@ -54,4 +54,14 @@ object Reading {
             org.json.JSONObject.quote(css(store)) + ";})()"
         web.evaluateJavascript(js, null)
     }
+
+    /**
+     * JS that jumps straight to a heading. The article stylesheet sets html{scroll-behavior:smooth}; scrollIntoView() then
+     * starts an animation that the following scrollBy() cancels, so the page only twitched. This scrolls instantly to an
+     * absolute position, and re-checks once after lazy images above the heading have had a chance to change the layout.
+     */
+    fun gotoJs(id: String) = "(function(){var e=document.getElementById(" + org.json.JSONObject.quote(id) + ");if(!e)return;" +
+        "var d=document.documentElement;var go=function(){var y=Math.max(0,e.getBoundingClientRect().top+window.pageYOffset-8);" +
+        "d.style.scrollBehavior='auto';window.scrollTo(0,y);};go();" +
+        "setTimeout(function(){if(Math.abs(e.getBoundingClientRect().top-8)>4)go();},350);})()"
 }

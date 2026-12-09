@@ -209,7 +209,7 @@ class WikiActivity : AppCompatActivity() {
         tv.setOnClickListener {
             drawer.closeDrawer(GravityCompat.END)
             if (id.isEmpty()) web.scrollTo(0, 0)
-            else web.evaluateJavascript("(function(){var e=document.getElementById(${JSONObject.quote(id)});if(e){e.scrollIntoView();window.scrollBy(0,-6);}})()", null)
+            else web.evaluateJavascript(Reading.gotoJs(id), null)
         }
         return tv
     }
