@@ -13,4 +13,10 @@
         <item name="android:textColorPrimary">@color/ink</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
+    <style name="Theme.RH.Photo">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
 </resources>

@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.os.SystemClock
 import android.view.Gravity
 import android.view.MotionEvent
+import android.util.Log
 import android.view.View
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
@@ -75,6 +76,10 @@ class ReaderActivity : AppCompatActivity() {
         })
 
         web = findViewById(R.id.web)
+        web.addJavascriptInterface(object {
+            @android.webkit.JavascriptInterface
+            fun open(json: String, index: Int) { runOnUiThread { PhotoViewerActivity.open(this@ReaderActivity, json, index) } }
+        }, "RHPhotos")
         setupFind()
         val s = web.settings
         s.javaScriptEnabled = true
@@ -134,6 +139,7 @@ class ReaderActivity : AppCompatActivity() {
                 if (loaded) return
                 loaded = true
                 loadSections()
+                installPhotoTap()
                 if (!url.contains("#")) {
                     val y = store.scrollY(article.id)
                     if (y > 0) view.postDelayed({ view.scrollTo(0, y) }, 350)
@@ -203,6 +209,25 @@ class ReaderActivity : AppCompatActivity() {
         findViewById<View>(R.id.findBar).visibility = View.GONE
     }
 
+    // ---- Photo viewer ----
+
+    /** Tapping any Commons photo (inline or in the Gallery) opens the full-screen viewer on that photo. */
+    private fun installPhotoTap() {
+        val js = """(function(){if(window.__rhPhotos)return;window.__rhPhotos=1;
+            function info(f){var img=f.querySelector('img');var cap=f.querySelector('figcaption');var cr=cap&&cap.querySelector('.credit');
+              var capText='';if(cap){var c=cap.cloneNode(true);var x=c.querySelector('.credit');if(x)x.remove();capText=c.textContent.replace(/\s+/g,' ').trim();}
+              var author='',lic='',licUrl='',page='';
+              if(cr){var as=cr.querySelectorAll('a');page=as.length?as[as.length-1].href:'';if(as.length>1){lic=as[0].textContent;licUrl=as[0].href;}
+                var t=cr.firstChild?cr.firstChild.textContent.replace(/\s+/g,' ').trim():'';
+                if(lic){author=t.replace(/\.\s*$/,'');}else{t=t.replace(/\.\s*$/,'');var k=t.lastIndexOf('. ');if(k>0){author=t.slice(0,k);lic=t.slice(k+2);}else{author=t;}}}
+              return {src:img.currentSrc||img.src,caption:capText,author:author,licence:lic,licenceUrl:licUrl,page:page};}
+            document.addEventListener('click',function(e){var im=e.target.closest&&e.target.closest('figure.photo img');if(!im)return;
+              var figs=[].slice.call(document.querySelectorAll('figure.photo')).filter(function(f){return !f.classList.contains('off')&&f.querySelector('img');});
+              var f=im.closest('figure.photo');var i=figs.indexOf(f);if(i<0)return;e.preventDefault();
+              RHPhotos.open(JSON.stringify(figs.map(info)),i);},true);})()"""
+        web.evaluateJavascript(js, null)
+    }
+
     // ---- Contents drawer ----
 
     private fun loadSections() {
@@ -247,9 +272,7 @@ class ReaderActivity : AppCompatActivity() {
         tv.setOnClickListener {
             drawer.closeDrawer(GravityCompat.END)
             if (id.isEmpty()) web.scrollTo(0, 0)
-            else web.evaluateJavascript(
-                "(function(){var e=document.getElementById(${JSONObject.quote(id)});" +
-                    "if(e){e.scrollIntoView();window.scrollBy(0,-6);}})()", null)
+            else web.evaluateJavascript(Reading.gotoJs(id), null)
         }
         return tv
     }
@@ -283,6 +306,28 @@ class ReaderActivity : AppCompatActivity() {
                 web.evaluateJavascript("(function(){var h=document.querySelectorAll('h2[id]');if(h[1])h[1].scrollIntoView();})()", null)
                 web.postDelayed({ openContents() }, 600)
             }, 800)
+        }
+        // Contents check: open the drawer and tap row N exactly as a reader would; logs where the heading ended up.
+        intent.getIntExtra("rh.tocJump", -1).takeIf { it >= 0 }?.let { n ->
+            web.postDelayed({
+                openContents()
+                web.postDelayed({
+                    val row = tocList.getChildAt(n.coerceAtMost(tocList.childCount - 1))
+                    val id = row.tag as String
+                    row.performClick()
+                    web.postDelayed({
+                        web.evaluateJavascript("(function(){var e=document.getElementById(" + JSONObject.quote(id) + ");return JSON.stringify([window.pageYOffset,e?Math.round(e.getBoundingClientRect().top):null,document.documentElement.scrollHeight]);})()") {
+                            Log.i("RHReader", "tocJump n=$n id=$id [scrollY,headingTop,height]=$it")
+                        }
+                    }, 1500)
+                }, 700)
+            }, 1500)
+        }
+        // Photo viewer check: tap the Nth photo in the article.
+        intent.getIntExtra("rh.photo", -1).takeIf { it >= 0 }?.let { n ->
+            web.postDelayed({
+                web.evaluateJavascript("(function(){var f=document.querySelectorAll('figure.photo img')[$n];if(f){f.scrollIntoView({behavior:'instant',block:'center'});setTimeout(function(){f.click();},400);}})()", null)
+            }, 2500)
         }
         intent.getStringExtra("rh.find")?.let { q -> web.postDelayed({ openFind(q) }, 1000) }
         if (intent.getBooleanExtra("rh.listen", false)) web.postDelayed({ listen.toggle() }, 1200)

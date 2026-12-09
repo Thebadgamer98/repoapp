@@ -65,6 +65,12 @@
             android:exported="true" />
 
         <activity
+            android:name=".PhotoViewerActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="true"
+            android:theme="@style/Theme.RH.Photo" />
+
+        <activity
             android:name=".CategoryActivity"
             android:exported="false" />
 
