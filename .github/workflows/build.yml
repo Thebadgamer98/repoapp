@@ -62,6 +62,7 @@ jobs:
           fi
           # A commit message (push) or PR title (pull request) containing [skip-screens] skips both emulator jobs; the APK still publishes.
           if printf '%s' "$MSG" | grep -qiF '[skip-screens]'; then code=false; voice=false; fi
+          if printf '%s' "$MSG" | grep -qiF '[skip-voice]'; then voice=false; fi
           echo "code=$code" >> "$GITHUB_OUTPUT"; echo "voice=$voice" >> "$GITHUB_OUTPUT"
           echo "Emulator screenshots: $code. Voice smoke tests: $voice." >> "$GITHUB_STEP_SUMMARY"
 

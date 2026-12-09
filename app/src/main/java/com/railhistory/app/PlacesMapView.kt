@@ -81,15 +81,16 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
     }
 
     // World tiles (10 x 10 degrees) are downloaded on demand once the view is zoomed in far enough; see MapTiles.
-    private var lastTileKey = ""
+    private var lastTileCheck = 0L
+    init { MapTiles.onStatus = { invalidate() } }
     private fun ensureTiles() {
         if (streetMode || zoom < MapTiles.MIN_ZOOM || width == 0) return
         val sc = scale()
         val w0 = cx - width / 2.0 / sc; val w1 = cx + width / 2.0 / sc; val n0 = cy - height / 2.0 / sc; val n1 = cy + height / 2.0 / sc
         val keys = MapTiles.tilesFor(w0 * 360 - 180, unmercY(n1), w1 * 360 - 180, unmercY(n0), cx * 360 - 180, unmercY(cy))
-        val k = keys.joinToString(",")
-        if (k == lastTileKey) return
-        lastTileKey = k
+        val now = System.currentTimeMillis()
+        if (now - lastTileCheck < 1500) return
+        lastTileCheck = now
         MapTiles.ensure(context, keys) { layerGen++; post { invalidate() } }
     }
     /** Downloaded tiles (when zoomed in) followed by the bundled article pack, which draws over them. */
@@ -304,12 +305,24 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
         drawLinks(c, sc)
         if (zoom >= DOT_ZOOM) drawDots(c, sc)
         drawPins(c, sc)
+        drawStatus(c)
         me?.let { m ->
             val x = ((m[0] - cx) * sc + width / 2.0).toFloat(); val y = ((m[1] - cy) * sc + height / 2.0).toFloat()
             fill.color = 0x331A73E8; c.drawCircle(x, y, 16 * dp, fill)
             fill.color = 0xFFFFFFFF.toInt(); c.drawCircle(x, y, 8 * dp, fill)
             fill.color = 0xFF1A73E8.toInt(); c.drawCircle(x, y, 6 * dp, fill)
         }
+    }
+
+    private val pillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
+    private fun drawStatus(c: Canvas) {
+        val t = MapTiles.status() ?: return
+        pillPaint.textSize = 12.5f * dp
+        val w = pillPaint.measureText(t) + 28 * dp; val h = 30 * dp
+        val l = (width - w) / 2f; val top = 10 * dp
+        fill.color = if (night) 0xEE2B2A26.toInt() else 0xEEFFFFFF.toInt(); c.drawRoundRect(l, top, l + w, top + h, h / 2, h / 2, fill)
+        pillPaint.color = cText; c.drawText(t, width / 2f, top + h / 2 + 4.5f * dp, pillPaint)
+        postInvalidateDelayed(1200)
     }
 
     /** Builds [path] from the shapes that touch the view, dropping points closer than a pixel. */

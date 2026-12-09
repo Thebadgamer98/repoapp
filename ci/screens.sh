@@ -94,5 +94,21 @@ start --ez rh.piperSmoke true
 for _ in $(seq 1 120); do sleep 5; adb logcat -d -s RHPiper:I | grep -qE "smoke finished|smoke failed|install result=(Failed|Cancelled)" && break; done
 adb logcat -d -s RHPiper:I > "$OUT/piper.txt"; cat "$OUT/piper.txt"
 fi
+# World map tiles: real download of one tile (France) from the mapdata release, kept in the shared folder
+# (All files access granted via appops, as the in-app prompt would). Needs network, so it runs after the loop.
+adb shell svc data enable || true; adb shell svc wifi enable || true; sleep 8
+adb shell appops set --uid $PKG MANAGE_EXTERNAL_STORAGE allow || true
+adb logcat -c
+places --es focus tacoma-rail --es at 48.85,2.35 --ef z 8.5;  shot "light-50-map-tile-downloading" 6
+sleep 60; shot "light-51-map-tile-france" 2
+{ adb logcat -d -s RHMap:I; echo "== shared folder"; adb shell ls -la /sdcard/RailwayHistory/maps; echo "== app folder"; adb shell run-as $PKG ls -la files/maps; } > "$OUT/maptiles.txt" 2>&1; cat "$OUT/maptiles.txt"
+# Reinstall check: uninstalling and reinstalling must find the tile again without downloading.
+adb uninstall $PKG >/dev/null; adb install -r -g "$APK" >/dev/null
+adb shell appops set --uid $PKG MANAGE_EXTERNAL_STORAGE allow || true
+adb logcat -c
+places --es focus tacoma-rail --es at 48.85,2.35 --ef z 8.5;  shot "light-52-map-tile-after-reinstall" 8
+{ echo "== after reinstall"; adb logcat -d -s RHMap:I; adb shell ls -la /sdcard/RailwayHistory/maps; } >> "$OUT/maptiles.txt" 2>&1; tail -8 "$OUT/maptiles.txt"
+adb shell svc data disable || true; adb shell svc wifi disable || true
+
 adb logcat -d '*:E' | grep -iE "railhistory|AndroidRuntime" > "$OUT/errors.txt" || true
 ls -la "$OUT"

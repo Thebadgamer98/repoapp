@@ -84,15 +84,21 @@ jobs:
           gh release view mapdata --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create mapdata --repo "$GITHUB_REPOSITORY" --latest=false --title "World map data" \
               --notes "Map tiles downloaded on demand by the app (see docs/CI-GUIDELINES.md). Built from Overture Maps (OpenStreetMap contributors, ODbL) and Meta/CIESIN HRSL (CC BY 4.0)."
-          # keep entries of tiles that were not rebuilt this time
-          gh release download mapdata --repo "$GITHUB_REPOSITORY" -p index.json -D old --clobber 2>/dev/null || true
-          python3 - <<'PY'
-          import json, os
-          idx = {}
-          if os.path.exists("old/index.json"): idx = json.load(open("old/index.json")).get("tiles", {})
-          for f in os.listdir("all"):
-              if f.endswith(".bin"): idx[f[:-4]] = os.path.getsize("all/" + f)
-          json.dump({"tiles": idx}, open("all/index.json", "w"))
-          print(len(idx), "tiles,", sum(idx.values()) // 1048576, "MB")
-          PY
-          cd all && ls | xargs -n 20 gh release upload mapdata --repo "$GITHUB_REPOSITORY" --clobber
+          gh release view mapdata --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[]|[.name,.size]|@tsv' > have.tsv
+          # One file at a time with pauses and retries (GitHub's secondary rate limit rejects bursts); skip files already there.
+          for f in all/t_*.bin; do
+            n=$(basename "$f"); sz=$(stat -c%s "$f")
+            grep -qx "$n	$sz" have.tsv && continue
+            ok=""
+            for a in 1 2 3 4 5 6 7 8; do
+              if gh release upload mapdata "$f" --repo "$GITHUB_REPOSITORY" --clobber; then ok=1; break; fi
+              echo "retry $a for $n"; sleep $((a * 30))
+            done
+            [ -n "$ok" ] || echo "::warning::could not upload $n"
+            sleep 1
+          done
+          # The index lists only tiles that really are in the release, so the app never asks for a missing one.
+          gh release view mapdata --repo "$GITHUB_REPOSITORY" --json assets \
+            --jq '{tiles: (.assets | map(select(.name | test("^t_.*[.]bin$"))) | map({key: (.name | rtrimstr(".bin")), value: .size}) | from_entries)}' > all/index.json
+          python3 -c "import json;d=json.load(open('all/index.json'))['tiles'];print(len(d),'tiles,',sum(d.values())//1048576,'MB')"
+          gh release upload mapdata all/index.json --repo "$GITHUB_REPOSITORY" --clobber
