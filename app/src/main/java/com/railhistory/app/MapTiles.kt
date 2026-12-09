@@ -113,6 +113,8 @@ object MapTiles {
 
     private fun fetch(app: Context, key: String): Boolean {
         val f = File(dir(app), "$key.bin")
+        // A tile that was rebuilt on the server (different size in the index) is downloaded again.
+        if (f.exists()) runCatching { loadIndex(app)?.get(key) }.getOrNull()?.let { if (it != f.length()) f.delete() }
         if (!f.exists()) {
             val idx = loadIndex(app)
             if (idx == null) { fail(key, "Can't download map data: no internet connection?"); return false }
