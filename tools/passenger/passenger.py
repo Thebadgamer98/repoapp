@@ -12,7 +12,11 @@ from tables_a import *
 from tables_b import *
 ID = 'passenger-train-motor-age'
 TOWNS = {'SF': ('San Francisco', G.SF), 'OAK': ('Oakland', G.OAK), 'FRES': ('Fresno', G.FRES), 'BAK': ('Bakersfield', G.BAK), 'LA': ('Los Angeles', G.LA),
-         'SLO': ('San Luis Obispo', G.SLO), 'SB': ('Santa Barbara', G.SB), 'SJ': ('San Jose', G.SJ), 'MOJ': ('Mojave', G.MOJ), 'BARS': ('Barstow', G.BARS)}
+         'SLO': ('San Luis Obispo', G.SLO), 'SB': ('Santa Barbara', G.SB), 'SJ': ('San Jose', G.SJ), 'MOJ': ('Mojave', G.MOJ), 'BARS': ('Barstow', G.BARS),
+         'SAC': ('Sacramento', G.SAC), 'STK': ('Stockton', G.STK), 'RENO': ('Reno', G.RENO), 'YUMA': ('Yuma', G.YUMA), 'NEED': ('Needles', G.NEED), 'SD': ('San Diego', G.SD),
+         'COLT': ('Colton', G.COLT), 'RED': ('Redding', G.RED), 'RICH': ('Richmond', G.RICH), 'MOD': ('Modesto', G.MOD), 'MER': ('Merced', G.MER), 'MAD': ('Madera', G.MAD),
+         'TUL': ('Tulare', G.TUL), 'VIS': ('Visalia', G.VIS), 'EXE': ('Exeter', G.EXE), 'PORT': ('Porterville', G.PORT), 'HAN': ('Hanford', G.HAN), 'COR': ('Corcoran', G.COR),
+         'DEL': ('Delano', G.DEL), 'SOL': ('Soledad', G.SOL), 'GIL': ('Gilroy', G.GIL), 'SAL': ('Salinas', G.SAL)}
 
 # ---------- maps ----------
 def corridor(size, lead=False):
@@ -32,20 +36,48 @@ fig_map = corridor(360).replace('translate(10,10)', 'translate(166,12)').replace
 LEAD_ALT = 'Schematic map of California from San Francisco to Los Angeles. Two thin dark rail lines wind through the Coast and San Joaquin routes, and a heavy red state-highway line cuts straight across the mountains between Bakersfield and Los Angeles.'
 
 # ---------- figure order (numbers assigned in this order; body placeholders must follow it) ----------
-ORDER = ['usage', 'locals', 'autos', 'roads', 'sants', 'cost', 'pctinc', 'fares', 'fareyield', 'turn', 'own', 'pgl', 'pglmoney', 'fairbus', 'trainmiles', 'ltd', 'lasd', 'map', 'tare', 'daylightcost', 'carmile', 'ops']
+ORDER = ['usage', 'svmap', 'locals', 'map1880', 'map1915', 'autos', 'roads', 'sants', 'cost', 'pctinc', 'fares', 'fareyield', 'turn', 'own', 'pgl', 'pglmoney', 'fairbus', 'trainmiles', 'ltd', 'lasd', 'map', 'tare', 'daylightcost', 'carmile', 'ops']
 N = {k: i + 1 for i, k in enumerate(ORDER)}
 F = {}
 SRC = 'Thompson 1993 {{R}}'
 
 F['map'] = (f'<figure><figcaption><b>Figure {N["map"]}. Rails against the highway between the Bay Area and Los Angeles</b>The book’s central infrastructure complaint, redrawn schematically. The state highway went over Tejon Pass; the Southern Pacific went the long way round through Tehachapi, and the Santa Fe the longer way through Barstow.</figcaption>'
             + fig_map + '<div class="fsrc">Route lengths from ch. 1, 3, 4 and 6 {{R}}; geometry approximate {{I}}. Santa Fe 1922 survey: Los Angeles–Bakersfield, 128 mi, never built.</div></figure>')
+
+def netmap(lines, keys, anch, key, size=360, kw=170, tr=(166, 12)):
+    towns = [(TOWNS[k][0], *TOWNS[k][1], anch.get(k, 'start'), k in ('SF', 'LA')) for k in keys]
+    svg = mkmap(lines, towns, key, 'Schematic · California', size=size, kw=kw, kpos='tl', m=58, shift=(6, 0))
+    return svg.replace('translate(10,10)', f'translate({tr[0]},{tr[1]})').replace('class="lead-svg"', 'class="map"')
+
+def mapfig(name, title, cap, svg, src, alt):
+    return (f'<figure><figcaption><b>Figure {N[name]}. {title}</b>{cap}</figcaption>' + svg.replace('__ALT__', alt) + f'<div class="fsrc">{src}</div></figure>')
+
+_alt = 'Schematic map of California railroads, redrawn for this article; geometry approximate'
+_m1880 = netmap([(G.COAST, 'sm-river', 'Coast (approximate)'), (G.N1880_SP_TRUNK, 'sm-built', 'Central Pacific / Southern Pacific trunk'), (G.N1880_VALLEY, 'sm-built', 'San Joaquin Valley line'),
+    (G.N1880_SOUTH, 'sm-built', 'Los Angeles to Yuma'), (G.N1880_COAST, 'sm-closed', 'Coast line, partial')],
+    ['SF', 'SJ', 'SAC', 'RENO', 'FRES', 'BAK', 'LA', 'YUMA', 'SOL'],
+    {'SF': 'end', 'SJ': 'end', 'SOL': 'end', 'SAC': 'end', 'OAK': 'start', 'RENO': 'end', 'COLT': 'start', 'YUMA': 'end', 'LA': 'end', 'STK': 'start', 'FRES': 'start', 'BAK': 'start', 'MOJ': 'start'},
+    [('sm-built', 'Main lines by 1880'), ('sm-closed', 'Coast line, San Jose to Soledad')], kw=190, tr=(10, 12))
+_m1915 = netmap([(G.COAST, 'sm-river', 'Coast (approximate)'), (G.N1915_SP_COAST, 'sm-built', 'SP Coast Line'), (G.N1915_SP_TRUNK, 'sm-built', 'SP trunk'), (G.N1880_VALLEY, 'sm-built', 'SP San Joaquin line'),
+    (G.N1915_SP_NORTH, 'sm-built', 'SP Shasta route'), (G.N1915_SP_SOUTH, 'sm-built', 'SP Sunset route'), (G.N1915_ATSF_MAIN, 'sm-new', 'Santa Fe main line'), (G.N1915_ATSF_SD, 'sm-new', 'Santa Fe to San Diego'),
+    (G.N1915_ATSF_VALLEY, 'sm-new', 'Santa Fe San Joaquin line'), (G.N1915_ATSF_MOJ, 'sm-new', 'Santa Fe Barstow to Bakersfield')],
+    ['SF', 'SAC', 'RED', 'FRES', 'BAK', 'LA', 'SD', 'BARS', 'NEED', 'YUMA'],
+    {'SF': 'end', 'OAK': 'end', 'RICH': 'start', 'SAC': 'end', 'RED': 'start', 'STK': 'end', 'FRES': 'end', 'BAK': 'end', 'LA': 'end', 'SD': 'end', 'BARS': 'end', 'NEED': 'start', 'YUMA': 'end'},
+    [('sm-built', 'Southern Pacific'), ('sm-new', 'Santa Fe')], kw=140, tr=(10, 12))
+_svm = netmap([(G.SV_SP_MAIN, 'sm-built', 'SP main line'), (G.SV_SP_EAST, 'sm-built m-light', 'SP east-side branches'), (G.SV_SP_WEST, 'sm-built m-light', 'SP west-side branches'), (G.SV_ATSF, 'sm-new', 'Santa Fe')],
+    ['STK', 'MOD', 'MER', 'MAD', 'FRES', 'EXE', 'PORT', 'HAN', 'TUL', 'DEL', 'BAK'],
+    {'STK': 'end', 'MOD': 'end', 'MER': 'end', 'MAD': 'end', 'FRES': 'end', 'VIS': 'end', 'EXE': 'start', 'PORT': 'start', 'HAN': 'end', 'COR': 'end', 'TUL': 'start', 'DEL': 'start', 'BAK': 'end'},
+    [('sm-built', 'SP main line'), ('sm-built m-light', 'SP secondary lines'), ('sm-new', 'Santa Fe')], kw=150)
+F['map1880'] = mapfig('map1880', 'California’s main rail lines, about 1880', 'Redrawn from the book’s account, not copied from its map: the trunk routes of the Central and Southern Pacific that the 1880s boom would build on. The Santa Fe was not yet in the state.', _m1880, 'Ch. 1 {{R}}; geometry approximate {{I}}.', _alt)
+F['map1915'] = mapfig('map1915', 'Southern Pacific and Santa Fe in California, about 1915', 'Redrawn: the two railroads’ main routes at the peak of passenger service. The Santa Fe had a long valley line of its own, but its main line ran through Barstow.', _m1915, 'Ch. 1 {{R}}; geometry approximate {{I}}.', _alt)
+F['svmap'] = mapfig('svmap', 'Passenger service in the San Joaquin Valley, 1915', 'A schematic of the towns the book says were served by local and through trains. Lines show which towns were linked, not track alignments.', _svm, 'Fig. 1.1 of the book described in ch. 1 {{R}}; routes drawn from the text and approximate {{I}}.', _alt)
 yrs5 = [r[0] for r in T5]
 F['usage'] = C.line(N['usage'], 'Southern Pacific traffic, 1899–1941', 'Usage indices for the Pacific Lines, 1913–14 = 100. Freight kept climbing; passenger-miles peaked in 1910–14 and never came back.', yrs5,
     [('Ton-miles', '1', [r[1] for r in T5], False), ('Passenger-miles', 'hot', [r[2] for r in T5], False)], 'Table 5 of the appendix {{R}}. No data for 1905, 1936 and 1937.', 0, 400, [0, 100, 200, 300, 400], xticks=[1900, 1910, 1920, 1930, 1940], right=70)
 F['locals'] = C.gcols(N['locals'], 'Local and through trains in 1911 (Southern Pacific)', 'Per train-mile, in dollars. Thompson’s reconstruction suggests both kinds of train covered their costs in 1911.', ['Through trains\n(11.5 cars)', 'Local trains\n(5.8 cars)'],
     [('Gross revenue', '1', [3.07, 1.76]), ('Cost', '2', [1.78, 0.97]), ('Net', '3', [1.29, 0.79])], 'Table 1 and notes {{E}}. Cost scaled from the 1916 Western District figure of $1.16 per train-mile, cut 14% for prices.', fmt='{:.2f}', unit=' $/train-mile')
 F['autos'] = C.line(N['autos'], 'Autos per 1,000 Californians, 1906–1933', 'Registered autos per thousand people. They multiplied more than a hundredfold in a generation, then dipped in the Depression.', [r[0] for r in T3],
-    [('Autos / 1,000', '2', [r[3] for r in T3], False)], 'Table 3 {{R}} (source: Santa Fe Case exhibit 40). The 1,000,000+ car counts for 1924–33 lost a leading digit in the scan; they were read as 1.1–1.9 million {{I}}.', 0, 400, [0, 100, 200, 300, 400], xticks=[1906, 1910, 1915, 1920, 1925, 1930], right=62, tipfmt='{:g}')
+    [('Autos / 1,000', '2', [r[3] for r in T3], False)], 'Table 3 {{R}} (source: Santa Fe Case exhibit 40). 1932 is not printed.', 0, 400, [0, 100, 200, 300, 400], xticks=[1906, 1910, 1915, 1920, 1925, 1930], right=62, tipfmt='{:g}')
 F['roads'] = C.line(N['roads'], 'State and county highway spending, 1914–1933', 'Millions of current dollars a year. County roads led until the late 1920s; the state overtook them as the trunk system was rebuilt.', [r[0] for r in T4],
     [('County', '3', [r[3] for r in T4], False), ('State', '1', [r[2] for r in T4], False)], 'Table 4 {{R}}.', 0, 45, [0, 15, 30, 45], xticks=[1915, 1920, 1925, 1930], right=52, ytitle='$ millions', tipfmt='${:g}m')
 F['cost'] = C.hbars(N['cost'], 'What one passenger train-mile cost, by method', 'Southern Pacific, dollars per train-mile. The same train looked cheap or dear depending on the accounting.',
@@ -57,8 +89,8 @@ fares = [('1898–1918 avg', 2.2, '2.2¢', 'ink'), ('1918 federal control', 3.0,
          ('Dec 1933 South coach', 1.5, '1.5¢', '1'), ('1934 Santa Fe LA–SD', 1.0, '1.0¢', '3'), ('1938 Santa Fe CA', 1.5, '1.5¢', '3')]
 F['fares'] = C.hbars(N['fares'], 'Rail fare per passenger-mile, 1898–1938', 'Cents per mile, base one-way fares. The 1920 increase to 3.6 cents is the pivot of the book’s argument about the 1920s.', fares,
     'Ch. 2–5 {{R}}. 1898–1918 is “hovered around 2.2 cents” for twenty years. The 1938 Santa Fe fare was 1.5¢ per highway mile on coordinated bus–train service.', lab_w=128, scale=3.6)
-F['fareyield'] = C.line(N['fareyield'], 'Fare yield per passenger-mile by region, 1922–1934', 'Cents actually collected, commuters excluded. Discounting cut the yield everywhere except the Northeast.', [r[0] for r in T24],
-    [('PRR/NYC/NH', '1', [round(r[1]*100, 2) for r in T24], False), ('East', 'ink', [round(r[2]*100, 2) for r in T24], False), ('South', '3', [round(r[3]*100, 2) for r in T24], False), ('West', '2', [round(r[4]*100, 2) for r in T24], False)], 'Table 24 {{R}}. The California intrastate column (3.0¢ falling to 1.5¢) has a scrambled header in the scan and is quoted in the text instead {{I}}.', 1, 4, [1, 2, 3, 4], yfmt='{:g}¢', xticks=[1922, 1926, 1930, 1934], right=76, tipfmt='{:.2f}¢')
+F['fareyield'] = C.line(N['fareyield'], 'Fare yield per passenger-mile by region, 1922–1934', 'Cents actually collected, commuters excluded. Discounting cut yields everywhere; California’s intrastate yield fell furthest, by half.', [r[0] for r in T24],
+    [('PRR/NYC/NH', '1', [round(r[1]*100, 2) for r in T24], False), ('East', 'ink', [round(r[2]*100, 2) for r in T24], False), ('South', '3', [round(r[3]*100, 2) for r in T24], False), ('West', '2', [round(r[4]*100, 2) for r in T24], False), ('Intra-Calif.', 'hot', [round(r[5]*100, 2) for r in T24], False)], 'Table 24 {{R}}. Intra-California yield fell from 3.0¢ to 1.5¢; Group 1 is the Pennsylvania, New York Central and New Haven.', 1, 4, [1, 2, 3, 4], yfmt='{:g}¢', xticks=[1922, 1926, 1930, 1934], right=76, tipfmt='{:.2f}¢')
 F['sants'] = C.line(N['sants'], 'Intrastate passenger-miles, Santa Fe and Southern Pacific', 'Millions of passenger-miles inside California. The Santa Fe grew to 1913–14, then left; the Southern Pacific inherited the field in 1918–19.', [r[0] for r in T6],
     [('Southern Pacific', '1', [r[3] for r in T6], False), ('Santa Fe', '2', [r[2] for r in T6], False)], 'Table 6 {{R}}.', 0, 600, [0, 200, 400, 600], xticks=[1911, 1913, 1915, 1917, 1919], right=84, tipfmt='{:g} million')
 F['turn'] = C.hbars(N['turn'], 'Average daily passengers per train, Santa Cruz and Salinas, Aug 1927', 'Nineteen trains, one month before the Southern Pacific replaced them with buses. Only five carried more than twenty passengers a day.',
@@ -174,13 +206,13 @@ t_pgl_sp = tbl(['', 'Pacific Greyhound', 'Southern Pacific'], [
  ['Response to falling fares', 'Fill buses; cost per mile fell', 'Add cars; revenue per car-mile fell'],
  ['Cost data', 'Per-route monthly statistics', 'Net revenue kept for one streamliner in 1937 {{R}}'],
  ['Investment unit', 'Superbus $13,600 vs $11,400 old model {{R}}', '≈$2,800 per seat Daylight vs ≈$1,400 economy design {{R}}']], left=(0, 1, 2))
-t_speed = tbl(['Segment', 'c.1921–23 mph (trains)', 'c.1930 mph (trains)', 'c.1940 mph (trains)'], [[a, f'{b} ({c})' if b else '—', (f'{d} ({e})' if d else '(lost in scan)'), (f'{f} ({g})' if f else '—')] for a, b, c, d, e, f, g in T12], left=(0,))
+t_speed = tbl(['Segment', 'c.1921–23 mph (trains)', 'c.1930 mph (trains)', 'c.1940 mph (trains)'], [[a, f'{b} ({c})' if b else '—', (f'{d} ({e})' if d else '—'), (f'{f} ({g})' if f else '—')] for a, b, c, d, e, f, g in T12], left=(0,))
 t_or = tbl(['Passenger OR'] + [str(y) for y in T23_years], [[k] + [str(v) for v in vs] for k, vs in T23.items()], left=(0,))
 t_t8 = tbl(['US Class 1 steam railroads', '1920', '1929'], [
  ['Passengers, millions', '1,235', '780'], ['Intercity coach, millions', '749', '294'], ['Pullman and parlor, millions', '39', '29'], ['Commuter, millions', '447', '457'],
  ['Passenger-miles, millions', '46,800', '31,100'], ['Coach passenger-miles', '26,500', '10,100'], ['Pullman passenger-miles', '14,300', '14,100'],
  ['Avg Pullman trip (mi)', '367', '486'], ['Avg coach trip (mi)', '35', '34']], left=(0,))
-t_sub = tbl(['Route replaced by buses', 'Date'], [[a, b] for a, b, _, _ in T18], left=(0, 1))
+t_sub = tbl(['Route replaced by buses', 'Date', 'Trains off', 'Buses on'], [[a, b, str(c), str(d)] for a, b, c, d in T18], left=(0, 1))
 t_tr14 = tbl(['PGL route, part of 1936', 'Revenue', 'Cost', 'Net', 'Share of net'], [[a, f'${b:,}', f'${c:,}', f'${d:,}', f'{e}%'] for a, b, c, d, e in T14[:8] + T14_inter[:4]]
       + [[a, f'${b:,}', f'${c:,}', f'(${-d:,})', f'{e}%'] for a, b, c, d, e in T14_loss]
       + [['Intrastate subtotal', '$2,209,575', '$1,561,382', '$648,193', '58.59%'], ['Interstate subtotal', '$1,781,530', '$1,334,053', '$447,477', '40.45%'], ['Grand total (incl. other)', '$4,370,143', '$3,263,804', '$1,106,339', '100%']], left=(0,))
@@ -245,12 +277,15 @@ body = '''<p><b><i>The Passenger Train in the Motor Age: California’s Rail and
 <h3>The passenger boom</h3>
 <p>Between 1897 and 1910 California passenger traffic tripled and freight doubled; Southern Pacific passenger-miles tripled from 1899 to 1910 with a steady average trip of about 75 miles.{{r:1}} The state had 8,368 miles of steam and 2,382 miles of electric railway by 1914, and Californians spent more than $9.40 a head on Southern Pacific and Santa Fe intercity trains in 1911 against a national $7.02 for all intercity trains {{R}}.{{r:1}} Under E. H. Harriman the Southern Pacific poured $247 million into its plant between 1900 and 1912, more than half what had been spent on the whole 9,441-mile system up to 1900.{{r:1}}</p>
 {{figure:usage}}
+{{figure:svmap}}
 <p>Passenger traffic was mostly local. About fifty steam locals ran for every luxury limited, and of about 20 million passenger train-miles a year across the Southern Pacific’s Portland–El Paso system, local trains made up 50 percent, Bay Area suburban trains 19 percent and mainline limiteds just 31 percent.{{r:1}} In the San Joaquin Valley some secondary lines carried more trains, and more passengers, than the main line, though trains ran at only 20 to 25 miles an hour.{{r:1}}</p>
 <h3>Did locals lose money?</h3>
 <p>Not in 1911, Thompson estimates. Using fully allocated costs from the 1916 ICC separation, adjusted for prices, he reconstructs the Southern Pacific’s train economics: through trains netted about $1.29 a mile and locals $0.79, and because locals ran 9.7 million train-miles to the through trains’ 6.0 million, each class contributed roughly $8 million.{{r:1}}</p>
 {{figure:locals}}
 {{table:t5}}
 <h3>Why the railroads were hated</h3>
+{{figure:map1880}}
+{{figure:map1915}}
 <p>The first chapter argues that hostility from California’s growth interests, more than the 1906 Hepburn and 1910 Mann-Elkins Acts, explains the post-1910 turn.{{r:1}} The Central Pacific’s rate structure favoured San Francisco; Los Angeles boosters felt the arrival of the main line in 1876 brought little growth; the Santa Fe’s direct line in 1885–87 broke the pattern and set off the “Pullman car migration” of 1887, when the Southern Pacific carried 120,000 people to Los Angeles and sixty new towns were platted in three years.{{r:1}} The lesson communities took was that prosperity needed rail competition and low rates.{{r:1}} Los Angeles built its harbour at San Pedro (1897) and its Owens Valley aqueduct, and by 1910 had more than 500,000 people in the county.{{r:1}}</p>
 <p>In 1910 Hiram Johnson ran for governor on a single promise, to kick the Southern Pacific out of politics, campaigning in a red Locomobile; his insurgents created a strong five-member Railroad Commission in 1911 (in office March 1912).{{r:1}} The Union Pacific–Southern Pacific merger was broken up in 1912, and the Justice Department’s 1914 suit over the Central Pacific lasted until 1923.{{r:1}}</p>
 
@@ -396,19 +431,17 @@ body = '''<p><b><i>The Passenger Train in the Motor Age: California’s Rail and
 <li><b>“55 percent”.</b> The Southern Pacific lost 55 percent of total passenger revenue 1920–29 and the Santa Fe lost 55 percent of its intrastate revenue; both appear in the same passage, so reading them together is easy to get wrong.{{r:1}}</li>
 <li><b>1937 versus 1938 cost.</b> The 1937 ICC fully allocated cost is $2.35 for a nine-car train in chapter 6 text and $2.36 deflated in Table 22; 1938 is “about $2.30”.{{r:1}}</li>
 </ul>
-<h3>OCR noise in the supplied text (flagged, not guessed)</h3>
+<h3>Checked against the page scans</h3>
 <ul>
-<li>Table 11: revenue per train-mile for 1925–28 lost its leading “1” (printed “.88, .89, .84, .84”); read here as $1.88, $1.89, $1.84, $1.84 {{I}}.</li>
-<li>Table 3: car registrations for 1924–33 lost their leading “1” and were read as above 1 million {{I}}. 1932 is not in the table.</li>
-<li>Tables 12 and 21: the c.1930 speeds for Saugus–Burbank Junction and Oakland–Sacramento are lost, and the Oakland–Port Costa c.1940 entry is missing.</li>
-<li>Table 18: the “trains off / buses on” columns are separated and cannot be reliably re-paired, so the table here lists routes and dates only.</li>
-<li>Table 24: the column headers are scrambled, so the California intrastate series is not plotted; Maps 1.1–1.4, 4.1–4.2 and Figures 1.1, 3.2–3.4 and 5.1 are unreadable and are not reproduced.</li>
-<li>Table 5: 1905, 1936 and 1937 are “na” in the source.</li>
+<li>The appendix tables behind the charts were checked against the scanned pages after the OCR text proved unreliable in places. Tables 3, 11, 18, 21 and 24 now match the printed pages; the earlier “lost leading digit” worries turned out to be OCR-only.</li>
+<li>Printed blanks stay blank: Table 12 has no c.1930 speed for Saugus–Burbank Junction or Oakland–Sacramento, and Table 3 has no row for 1932.</li>
+<li>Table 5 prints “na” for 1905, 1936 and 1937.</li>
+<li>Table 18 in the scan lists Santa Cruz–Watsonville Junction as 4 trains replaced by 4 buses and ends with Los Angeles–Santa Paula (13 January 1935).</li>
 </ul>
 <h3>Gaps and cautions</h3>
 <ul>
 <li>The endnotes (about 30 pages) and index were skimmed, not read in full.</li>
-<li>Photograph plates (seventeen figures) are described in captions only.</li>
+<li>The book’s own maps, drawn figures and seventeen photograph plates are not reproduced. The maps here are original redrawings from the text, with approximate geometry; the charts are redrawn from the appendix tables.</li>
 <li>Table 9’s FPC figure for San Francisco–Sacramento includes an estimated 100,000 trips on the Sacramento Northern; the Southern Pacific’s own count is 212,000 trips.{{r:1,6}}</li>
 </ul>
 '''
@@ -430,7 +463,7 @@ meta = {
   {"id": "central-pacific", "title": "Central Pacific Railroad", "note": "the 1861 company that became the Southern Pacific monopoly the book begins with"},
   {"id": "key-system", "title": "Key System", "note": "the East Bay rival to the Southern Pacific’s electric lines"},
   {"id": "san-jose-streetcars", "title": "San Jose streetcars", "note": "one of the street railways the Southern Pacific sold in 1940"}],
- "ambox": [{"title": "About the figures", "html": "Review of the book from the supplied text, including all 28 appendix tables; the endnotes and index were only skimmed. Tags: <b>R</b> printed in the book (including testimony), <b>E</b> Thompson’s own estimate, <b>D</b> arithmetic done for this article, <b>I</b> inference. Scan errors are listed under <a href='#conflicts-and-open-points'>Conflicts and open points</a>."}],
+ "ambox": [{"title": "About the figures", "html": "Review of the book from the supplied text and page scans, including all 28 appendix tables; the endnotes and index were only skimmed. Tags: <b>R</b> printed in the book (including testimony), <b>E</b> Thompson’s own estimate, <b>D</b> arithmetic done for this article, <b>I</b> inference. Checks against the page scans are listed under <a href='#conflicts-and-open-points'>Conflicts and open points</a>."}],
  "infobox": {"title": "The Passenger Train in the Motor Age", "sub": "Book, 1993",
   "rows": [["Author", "Gregory L. Thompson"], ["Publisher", "Ohio State University Press, Columbus, 1993 {{R}}"], ["ISBN", "0-8142-0609-3 {{R}}"], ["Scope", "California, 1910–1941; roots from 1856"], ["Main case", "Santa Fe Case, 1935–38: 17,000 pages, 850 exhibits {{R}}"],
    ["Pacific Greyhound return", "≈30% on $5.6m (1935) {{R}}"], ["SP passenger OR", "105–119, 1932–41 {{R}}"], ["Fare, Aug 1920", "3.6¢ per mile {{R}}"], ["Autos / 1,000, 1910→1930", "15 → 340 {{R}}"]]},
