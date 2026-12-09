@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 """Zoomable real-map pack for one article region, from Overture Maps (OpenStreetMap-derived) over public S3.
 
-Usage: python3 tools/region.py great-indian-peninsula      (needs: pip install pyarrow shapely)
+Usage: python3 tools/region.py great-indian-peninsula      (needs: pip install pyarrow shapely rasterio numpy s3fs)
 Writes app/src/main/assets/region-<id>.bin. Spec per article lives in SPECS below.
 Layers (v2, zlib): magic 'RH2\\n'; int32 west,south,east,north *1e5 (origin = SW corner); layers urban, water(polygons), river, canal, road1, road2, rail,
 route(highlighted historic line, found by routing along the rail network between waypoints; empty in world tiles); then labels:
 varint count, each: zigzag lon/lat delta (1e-5 deg from previous, first from origin), rank byte (0 city,1 town), varint len + utf8 name.
 Geometry layers: varint feature count, then per feature varint point count, zigzag-varint deltas (first relative to origin).
 """
-import sys, zlib, struct, heapq, math, pathlib, collections
+import sys, re, zlib, struct, heapq, math, pathlib, collections, urllib.request
+import numpy as np, rasterio
+from rasterio.enums import Resampling
+from rasterio.features import shapes
+from rasterio.windows import from_bounds
 import pyarrow.dataset as ds, pyarrow.fs as pf, pyarrow.compute as pc
 from shapely import wkb
-from shapely.geometry import box, LineString, Polygon, MultiPolygon, MultiLineString, Point
-from shapely.ops import linemerge, substring
+from shapely.geometry import shape, box, LineString, Polygon, MultiPolygon, MultiLineString, Point
+from shapely.ops import linemerge, substring, unary_union
 
 SPECS = {
   "great-indian-peninsula": dict(
@@ -27,6 +31,68 @@ SPECS = {
 }
 REL = "overturemaps-us-west-2/release/2026-11-18.0/theme=%s/type=%s/"
 fs = pf.S3FileSystem(anonymous=True, region="us-west-2")
+
+BUILT_USE = ["residential", "developed", "construction", "institutional", "medical", "education"]
+BUILT_DENS = 1000      # people / km2 (HRSL) that counts as built up where land-use polygons are missing
+_HR = None
+
+def _hrsl_density(W, S, E, N, fine=0.000277778 * 8):
+    """People per km2 on a ~220 m grid for the bbox, or None when HRSL has no data there."""
+    global _HR
+    if _HR is None:
+        b = "https://dataforgood-fb-data.s3.amazonaws.com/hrsl-cogs/hrsl_general/"
+        v = urllib.request.urlopen(b + "hrsl_general-latest.vrt").read().decode()
+        _HR = (b, re.findall(r'(v[0-9.]+/cog_globallat_-?\d+_lon_-?\d+_general[^<]*)', v))
+    b, tiles = _HR
+    nx = round((E - W) / fine); ny = round((N - S) / fine); a0 = np.zeros((ny, nx), np.float32); got = False
+    for t in tiles:
+        m = re.search(r'lat_(-?\d+)_lon_(-?\d+)', t); la, lo = int(m[1]), int(m[2])
+        if not (la - 10 < N and la + 20 > S and lo - 10 < E and lo + 20 > W): continue
+        with rasterio.open(b + t) as r:
+            bb = r.bounds; w0, s0, e0, n0 = max(W, bb.left), max(S, bb.bottom), min(E, bb.right), min(N, bb.top)
+            if w0 >= e0 or s0 >= n0: continue
+            c0 = round((w0 - W) / fine); c1 = round((e0 - W) / fine); r0 = round((N - n0) / fine); r1 = round((N - s0) / fine)
+            if c1 <= c0 or r1 <= r0: continue
+            a = r.read(1, window=from_bounds(w0, s0, e0, n0, r.transform), out_shape=(r1 - r0, c1 - c0), resampling=Resampling.average, boundless=False)
+            sub = a0[r0:r1, c0:c1]; np.maximum(sub, np.nan_to_num(a).astype(np.float32), out=sub); got = True
+    if not got: return None
+    lats = N - (np.arange(ny) + 0.5) * fine
+    km2 = (fine * 111.32 * np.cos(np.radians(lats))) * (fine * 110.57)
+    return a0 / km2[:, None]
+
+def builtup(BB, chunk=2.0):
+    """Built-up footprint (shapely geometry) = OSM land-use polygons (residential, commercial, industrial, ...) joined with
+    HRSL cells >= BUILT_DENS people/km2, closed over ~100 m gaps. Overture base/land_cover 'urban' is NOT used: it is a coarse
+    raster product that misses most cities and fills bays."""
+    W, S, E, N = BB; parts_ = []; d = 0.001
+    lon = W
+    while lon < E - 1e-9:
+        lat = S
+        while lat < N - 1e-9:
+            cb = (lon, lat, min(lon + chunk, E), min(lat + chunk, N)); m = 0.01
+            xb = (cb[0] - m, cb[1] - m, cb[2] + m, cb[3] + m)
+            f = ((pc.field("bbox","xmax")>xb[0])&(pc.field("bbox","xmin")<xb[2])&(pc.field("bbox","ymax")>xb[1])&(pc.field("bbox","ymin")<xb[3])&pc.field("subtype").isin(BUILT_USE))
+            rs = ds.dataset(REL % ("base", "land_use"), filesystem=fs, format="parquet").to_table(columns=["geometry"], filter=f).to_pylist()
+            gs = []
+            for r in rs:
+                g = wkb.loads(r["geometry"])
+                if g.geom_type in ("Polygon", "MultiPolygon"): gs.append(g.buffer(d))
+            try: dens = _hrsl_density(*xb)
+            except Exception as e: print("no HRSL for chunk", cb, e); dens = None
+            if dens is not None:
+                mask = (dens >= BUILT_DENS).astype(np.uint8)
+                if mask.any():
+                    tr = rasterio.transform.from_bounds(*xb, mask.shape[1], mask.shape[0])
+                    gs += [shape(g).buffer(0.0015) for g, v in shapes(mask, mask=mask > 0, transform=tr)]
+            if gs:
+                u = unary_union(gs).buffer(-d).intersection(box(*cb))
+                if not u.is_empty: parts_.append(u)
+            lat += chunk
+        lon += chunk
+    if not parts_: return Polygon()
+    u = unary_union(parts_).simplify(4e-4)
+    gs = [p for p in (u.geoms if hasattr(u, "geoms") else [u]) if isinstance(p, Polygon) and p.area > 1.5e-5]
+    return MultiPolygon(gs) if gs else Polygon()
 
 def build(BB, routes, dest, label=""):
     """Writes one pack (bbox = west, south, east, north) to dest; returns False when the area has no content."""
@@ -70,9 +136,7 @@ def build(BB, routes, dest, label=""):
             for l in (m.geoms if m.geom_type == "MultiLineString" else [m]):
                 l = l.intersection(CLIP)
                 if l.length > (0.04 if k == "road2" else 0.02): L[k] += parts(l.simplify(5e-4 if k == "road1" else 7e-4), False)
-    for r in rows("base","land_cover",["geometry","subtype"], pc.field("subtype")=="urban"):
-        g = wkb.loads(r["geometry"])
-        if g.area > 1.5e-4: L["urban"] += parts(g.intersection(CLIP).simplify(8e-4), True)
+    L["urban"] += parts(builtup(BB), True)
     for r in rows("base","water",["geometry","class"]):
         g = wkb.loads(r["geometry"]); c = r["class"]
         if g.geom_type in ("Polygon","MultiPolygon"):
