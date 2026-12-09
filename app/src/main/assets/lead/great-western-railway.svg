@@ -1,0 +1,32 @@
+<svg class="lead-svg" viewBox="0 0 330 330" role="img" aria-label="Schematic map of the Great Western Railway: a main line from Paddington through Reading, Swindon and Box Tunnel to Bristol, a line west through Exeter and Saltash to Penzance, a line to Cardiff and Swansea through the Severn Tunnel, and a line from Didcot to Oxford and Birmingham." xmlns="http://www.w3.org/2000/svg"><style>:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1c1b19; --ink2:#46433d; --muted:#6b675f; --rule:#dcd8cf; --wiki:#f3f1ea;
+  --accent:#8a3b12; --hot:#b3261e; --link:#1d4f91;
+  --s1:#2f5f8a; --s2:#b5651d; --s3:#4d7c4f; --s4:#7a4f8a; --s5:#8c8c3a;
+  --land:#ece6d3; --water:#cfe0e6; --river:#7fa8bd;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --serif:Georgia,"Times New Roman","DejaVu Serif",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#161614; --panel:#1f1e1b; --ink:#f0ede6; --ink2:#c9c5bb; --muted:#9c978c; --rule:#3a3832; --wiki:#23221e;
+  --accent:#e0905a; --hot:#ff8a80; --link:#8fb8ee;
+  --s1:#6ea3d1; --s2:#e0a15a; --s3:#86b988; --s4:#b98fcb; --s5:#c2c26a;
+  --land:#2a2820; --water:#1b2a30; --river:#4f7a90;}}
+svg text{font-family:var(--sans);fill:var(--ink2);font-size:12px}
+svg .lbl{fill:var(--ink)} svg .val,svg .axis{font-family:var(--mono);font-size:11px}
+svg .t-disp{font:700 15px var(--serif);fill:var(--ink)} svg .t-soft{fill:var(--muted);font-size:12px}
+svg .t-acc{fill:var(--accent);font-weight:700;font-size:12px;letter-spacing:.04em}
+.sm-water{fill:var(--water)} .sm-land{fill:var(--land);stroke:var(--rule);stroke-width:.6}
+.sm-lake{fill:var(--water);stroke:var(--river);stroke-width:.5} .sm-river{fill:none;stroke:var(--river);stroke-width:1}
+.sm-built{fill:none;stroke:var(--ink2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sm-new{fill:none;stroke:var(--hot);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.sm-closed{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:5 4;stroke-linecap:round}
+.sm-town{fill:var(--panel);stroke:var(--ink);stroke-width:1.6} .sm-name{font-size:11px;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.sm-title{font:700 14px var(--serif);fill:var(--ink)} .sm-sub{font-size:11px;fill:var(--muted)}
+.sm-edge{font-size:10px;fill:var(--muted);font-style:italic}
+.m-canal.sm-built,.m-canal.sm-new{stroke:var(--s1);stroke-dasharray:1 5;stroke-width:3}
+svg .lead-thick{stroke-width:2.6}
+svg .sm-key{font-size:11px;fill:var(--ink)}
+.sm-failed{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:1 5;stroke-linecap:round;opacity:.7}
+.sm-prop{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-dasharray:1 5;stroke-linecap:round}
+.sm-built.m-tram,.sm-new.m-tram{stroke-width:2.3;stroke-dasharray:2 4}
+svg text{font-family:sans-serif}</style><rect width="330" height="330" fill="var(--land)" stroke="var(--rule)"/><polyline points="240.0,145.9 209.4,149.4 198.8,139.9 177.7,143.0 160.3,152.0 156.1,154.4 147.5,150.0" class="sm-built lead-thick"><title>London to Bristol, 1838–1841</title></polyline><polyline points="147.5,150.0 125.6,176.2 110.5,194.3 113.5,203.4 87.4,215.9 85.1,214.0 34.0,231.6" class="sm-new"><title>Bristol to Penzance, 1844–1867</title></polyline><polyline points="147.5,150.0 141.9,141.6 124.5,148.3 95.2,139.1" class="sm-closed"><title>South Wales, 1850–1886</title></polyline><polyline points="198.8,139.9 197.9,131.3 173.7,86.4" class="sm-prop"><title>Oxford and Birmingham, 1850s</title></polyline><circle cx="240.0" cy="145.9" r="4" class="sm-town"/><text x="247.0" y="165.9" text-anchor="start" class="sm-name" style="font-weight:700">Paddington</text><circle cx="177.7" cy="143.0" r="4" class="sm-town"/><text x="184.7" y="139.0" text-anchor="start" class="sm-name" style="font-weight:700">Swindon</text><circle cx="147.5" cy="150.0" r="4" class="sm-town"/><text x="154.5" y="170.0" text-anchor="start" class="sm-name" style="font-weight:700">Bristol</text><circle cx="110.5" cy="194.3" r="4" class="sm-town"/><text x="103.5" y="198.3" text-anchor="end" class="sm-name">Exeter</text><circle cx="85.1" cy="214.0" r="4" class="sm-town"/><text x="78.1" y="222.0" text-anchor="end" class="sm-name">Saltash</text><circle cx="34.0" cy="231.6" r="4" class="sm-town"/><text x="41.0" y="235.6" text-anchor="start" class="sm-name" style="font-weight:700">Penzance</text><circle cx="124.5" cy="148.3" r="4" class="sm-town"/><text x="117.5" y="158.3" text-anchor="end" class="sm-name">Cardiff</text><circle cx="95.2" cy="139.1" r="4" class="sm-town"/><text x="88.2" y="137.1" text-anchor="end" class="sm-name">Swansea</text><circle cx="173.7" cy="86.4" r="4" class="sm-town"/><text x="180.7" y="90.4" text-anchor="start" class="sm-name">Birmingham</text><text x="322" y="325" text-anchor="end" class="sm-sub">Schematic · principal routes</text></svg>

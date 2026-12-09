@@ -1,0 +1,272 @@
+{
+ "id": "great-western-railway",
+ "title": "Great Western Railway",
+ "shortDesc": "Brunel’s broad-gauge railway, London to the West, 1835–1947",
+ "kicker": "Railway History · London, the West Country and Wales",
+ "blurb": "Founded by Bristol merchants and engineered by Brunel, the GWR built a fast broad-gauge route to the West, lost the gauge war, and became the only “Big Four” company to keep its name until nationalisation in 1948.",
+ "region": "United Kingdom",
+ "era": "1833–1948",
+ "kind": "Company history",
+ "tags": [
+  "england",
+  "wales",
+  "great western railway",
+  "gwr",
+  "brunel",
+  "broad gauge",
+  "gauge war",
+  "swindon",
+  "box tunnel",
+  "gooch",
+  "churchward",
+  "collett",
+  "cornish riviera",
+  "1835",
+  "1948"
+ ],
+ "categories": [
+  "Great Western Railway",
+  "Pre-grouping British railway companies",
+  "Railway companies established in 1835",
+  "Railway companies disestablished in 1948",
+  "Isambard Kingdom Brunel",
+  "Broad gauge railways",
+  "Rail transport in England",
+  "Rail transport in Wales"
+ ],
+ "coords": {
+  "lat": 51.4492,
+  "lon": -2.5811
+ },
+ "places": [
+  {
+   "name": "London Paddington",
+   "lat": 51.5154,
+   "lon": -0.1755,
+   "section": "brunel-s-main-line"
+  },
+  {
+   "name": "Wharncliffe Viaduct",
+   "lat": 51.5094,
+   "lon": -0.3436,
+   "section": "brunel-s-main-line"
+  },
+  {
+   "name": "Maidenhead Railway Bridge",
+   "lat": 51.5212,
+   "lon": -0.701,
+   "section": "brunel-s-main-line"
+  },
+  {
+   "name": "Sonning Cutting",
+   "lat": 51.4626,
+   "lon": -0.9084,
+   "section": "brunel-s-main-line"
+  },
+  {
+   "name": "Swindon Works",
+   "lat": 51.5631,
+   "lon": -1.7944,
+   "section": "swindon-and-the-locomotives"
+  },
+  {
+   "name": "Box Tunnel, west portal",
+   "lat": 51.4167,
+   "lon": -2.2481,
+   "section": "brunel-s-main-line"
+  },
+  {
+   "name": "Bristol Temple Meads",
+   "lat": 51.4492,
+   "lon": -2.5811,
+   "section": "brunel-s-main-line"
+  },
+  {
+   "name": "Severn Tunnel, Sudbrook",
+   "lat": 51.5847,
+   "lon": -2.7253,
+   "section": "west-to-cornwall-and-wales"
+  },
+  {
+   "name": "Dawlish sea wall",
+   "lat": 50.5806,
+   "lon": -3.4644,
+   "section": "west-to-cornwall-and-wales"
+  },
+  {
+   "name": "Royal Albert Bridge, Saltash",
+   "lat": 50.4078,
+   "lon": -4.2036,
+   "section": "west-to-cornwall-and-wales"
+  },
+  {
+   "name": "Penzance",
+   "lat": 50.1219,
+   "lon": -5.5325,
+   "section": "west-to-cornwall-and-wales"
+  },
+  {
+   "name": "Didcot Railway Centre",
+   "lat": 51.6131,
+   "lon": -1.2464,
+   "section": "legacy"
+  },
+  {
+   "name": "Shipton-on-Cherwell",
+   "lat": 51.8442,
+   "lon": -1.3008,
+   "section": "accidents"
+  },
+  {
+   "name": "Norton Fitzwarren",
+   "lat": 51.0233,
+   "lon": -3.1494,
+   "section": "accidents"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The Great Western Railway’s principal routes: London to Bristol (1838–41), the West of England and Cornwall (1844–67), South Wales and the Midlands. Schematic, drawn through approximate station positions.",
+  "alt": "Schematic map of the Great Western Railway: a main line from Paddington through Reading, Swindon and Box Tunnel to Bristol, a line west through Exeter and Saltash to Penzance, a line to Cardiff and Swansea through the Severn Tunnel, and a line from Didcot to Oxford and Birmingham."
+ },
+ "related": [
+  "cornwall-first-railways",
+  "plymouth-railways",
+  "light-railways-england",
+  "liverpool-manchester"
+ ],
+ "see_also": [
+  {
+   "id": "cornwall-first-railways",
+   "title": "Cornwall’s first railways",
+   "note": "the mining lines the Cornwall Railway later joined"
+  },
+  {
+   "id": "plymouth-railways",
+   "title": "Plymouth railways",
+   "note": "the broad-gauge terminus beyond Saltash"
+  },
+  {
+   "id": "liverpool-manchester",
+   "title": "Liverpool and Manchester Railway",
+   "note": "the line that inspired the Bristol promoters"
+  },
+  {
+   "id": "stockton-darlington",
+   "title": "Stockton and Darlington Railway",
+   "note": "the standard-gauge pattern the GWR defied"
+  }
+ ],
+ "ambox": [],
+ "infobox": {
+  "title": "Great Western Railway",
+  "sub": "Britain’s West of England, Welsh and Midlands railway",
+  "rows": [
+   [
+    "Locale",
+    "London, the West Country, South Wales, the West Midlands"
+   ],
+   [
+    "Founded",
+    "1833; Act of 31 August 1835"
+   ],
+   [
+    "Opened",
+    "4 June 1838 (Paddington to Maidenhead)"
+   ],
+   [
+    "Ended",
+    "31 December 1947 (nationalised 1 January 1948)"
+   ],
+   [
+    "Headquarters",
+    "Paddington, London"
+   ],
+   [
+    "Works",
+    "Swindon (1843–1986)"
+   ],
+   [
+    "Gauge",
+    "7 ft 0¼ in broad until 1892; 4 ft 8½ in standard"
+   ],
+   [
+    "Engineer",
+    "Isambard Kingdom Brunel"
+   ],
+   [
+    "Route miles",
+    "3,005 (1921); about 3,800 (1923–47)"
+   ],
+   [
+    "Successor",
+    "British Railways Western Region"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "1833-03-07",
+   "text": "Isambard Kingdom Brunel is appointed engineer of the Great Western Railway."
+  },
+  {
+   "date": "1835-08-31",
+   "text": "The Great Western Railway Act receives Royal Assent."
+  },
+  {
+   "date": "1838-06-04",
+   "text": "The Great Western Railway opens its first public section, from Paddington to Maidenhead."
+  },
+  {
+   "date": "1841-06-30",
+   "text": "Box Tunnel opens, completing the Great Western Railway from London to Bristol."
+  },
+  {
+   "date": "1843-01-02",
+   "text": "Swindon Works opens on the Great Western Railway."
+  },
+  {
+   "date": "1846-08-18",
+   "text": "The Gauge Act limits Brunel’s broad gauge to the West of England and South Wales."
+  },
+  {
+   "date": "1847-09-13",
+   "text": "Atmospheric trains begin on the South Devon Railway between Exeter and Teignmouth."
+  },
+  {
+   "date": "1859-05-02",
+   "text": "Prince Albert opens the Royal Albert Bridge at Saltash."
+  },
+  {
+   "date": "1886-12-01",
+   "text": "The Severn Tunnel opens to passenger trains on the Great Western Railway."
+  },
+  {
+   "date": "1892-05-23",
+   "text": "Standard-gauge trains replace the last broad-gauge trains on the Great Western Railway."
+  },
+  {
+   "date": "1904-07-01",
+   "text": "The Cornish Riviera Express begins running on the Great Western Railway."
+  },
+  {
+   "date": "1923-01-01",
+   "text": "The Grouping merges the Welsh railways into the Great Western Railway, which keeps its name."
+  },
+  {
+   "date": "1932-06-06",
+   "text": "The Cheltenham Flyer sets a world record start-to-stop railway speed."
+  },
+  {
+   "date": "1948-01-01",
+   "text": "The Great Western Railway is nationalised and becomes British Railways Western Region."
+  }
+ ],
+ "facts": [
+  "the Great Western Railway changed the gauge of its entire line to Penzance over one weekend in May 1892?",
+  "Brunel’s Maidenhead Railway Bridge had the flattest, widest brick arches ever built when it opened in 1839?",
+  "the GWR was the only one of Britain’s “Big Four” railways to keep its original name after the 1923 Grouping?",
+  "the most numerous GWR locomotive class was the humble 5700 pannier tank, with 863 built?"
+ ],
+ "footer": "Figures are quoted from the sources listed; derived values are marked where they appear."
+}

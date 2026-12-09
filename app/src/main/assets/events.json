@@ -200,6 +200,11 @@
 "article": "stockton-darlington"
 },
 {
+"date": "1833-03-07",
+"text": "Isambard Kingdom Brunel is appointed engineer of the Great Western Railway.",
+"article": "great-western-railway"
+},
+{
 "date": "1833-09-07",
 "text": "The company buys out private coach operators and runs all passenger trains itself.",
 "article": "stockton-darlington"
@@ -208,6 +213,11 @@
 "date": "1834-06-27",
 "text": "The Hayle Railway Act authorises the line.",
 "article": "cornwall-first-railways"
+},
+{
+"date": "1835-08-31",
+"text": "The Great Western Railway Act receives Royal Assent.",
+"article": "great-western-railway"
 },
 {
 "date": "1836-08-15",
@@ -225,14 +235,29 @@
 "article": "cornwall-first-railways"
 },
 {
+"date": "1838-06-04",
+"text": "The Great Western Railway opens its first public section, from Paddington to Maidenhead.",
+"article": "great-western-railway"
+},
+{
 "date": "1838-09-17",
 "text": "The London and Birmingham Railway opens throughout.",
 "article": "robert-stephenson"
 },
 {
+"date": "1841-06-30",
+"text": "Box Tunnel opens, completing the Great Western Railway from London to Bristol.",
+"article": "great-western-railway"
+},
+{
 "date": "1842-01-10",
 "text": "Shildon Tunnel opens, bypassing the Brusselton inclines.",
 "article": "stockton-darlington"
+},
+{
+"date": "1843-01-02",
+"text": "Swindon Works opens on the Great Western Railway.",
+"article": "great-western-railway"
 },
 {
 "date": "1843-05-22",
@@ -255,6 +280,11 @@
 "article": "cornwall-first-railways"
 },
 {
+"date": "1846-08-18",
+"text": "The Gauge Act limits Brunel’s broad gauge to the West of England and South Wales.",
+"article": "great-western-railway"
+},
+{
 "date": "1846-08-31",
 "text": "The Surrey Iron Railway closes.",
 "article": "pre-steam-railways"
@@ -268,6 +298,11 @@
 "date": "1847-05-24",
 "text": "The Dee Bridge at Chester collapses under a train, killing five.",
 "article": "robert-stephenson"
+},
+{
+"date": "1847-09-13",
+"text": "Atmospheric trains begin on the South Devon Railway between Exeter and Teignmouth.",
+"article": "great-western-railway"
 },
 {
 "date": "1848-05-01",
@@ -383,6 +418,11 @@
 "date": "1859-05-02",
 "text": "Brunel's Royal Albert Bridge opens.",
 "article": "cornwall-first-railways"
+},
+{
+"date": "1859-05-02",
+"text": "Prince Albert opens the Royal Albert Bridge at Saltash.",
+"article": "great-western-railway"
 },
 {
 "date": "1859-05-04",
@@ -805,6 +845,11 @@
 "article": "canadian-pacific"
 },
 {
+"date": "1886-12-01",
+"text": "The Severn Tunnel opens to passenger trains on the Great Western Railway.",
+"article": "great-western-railway"
+},
+{
 "date": "1887-05-23",
 "text": "The line opens from Port Moody to Vancouver.",
 "article": "canadian-pacific"
@@ -838,6 +883,11 @@
 "date": "1892-05-20",
 "text": "GWR broad gauge is removed.",
 "article": "plymouth-railways"
+},
+{
+"date": "1892-05-23",
+"text": "Standard-gauge trains replace the last broad-gauge trains on the Great Western Railway.",
+"article": "great-western-railway"
 },
 {
 "date": "1893-01-07",
@@ -1050,6 +1100,11 @@
 "article": "panama-railroad"
 },
 {
+"date": "1904-07-01",
+"text": "The Cornish Riviera Express begins running on the Great Western Railway.",
+"article": "great-western-railway"
+},
+{
 "date": "1904-12-01",
 "text": "First line opens.",
 "article": "petaluma-santa-rosa"
@@ -1170,6 +1225,11 @@
 "article": "astoria-oregon"
 },
 {
+"date": "1923-01-01",
+"text": "The Grouping merges the Welsh railways into the Great Western Railway, which keeps its name.",
+"article": "great-western-railway"
+},
+{
 "date": "1925-01-05",
 "text": "Electric trains reach Rickmansworth.",
 "article": "metropolitan-railway"
@@ -1243,6 +1303,11 @@
 "date": "1930-10-15",
 "text": "The Martinez–Benicia bridge replaces the train ferry.",
 "article": "bay-area-peak"
+},
+{
+"date": "1932-06-06",
+"text": "The Cheltenham Flyer sets a world record start-to-stop railway speed.",
+"article": "great-western-railway"
 },
 {
 "date": "1932-07-01",
@@ -1353,6 +1418,11 @@
 "date": "1947-01-01",
 "text": "Passenger service handed to Tacoma Transit Co.",
 "article": "tacoma-rail"
+},
+{
+"date": "1948-01-01",
+"text": "The Great Western Railway is nationalised and becomes British Railways Western Region.",
+"article": "great-western-railway"
 },
 {
 "date": "1948-11-28",
