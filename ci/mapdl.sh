@@ -24,13 +24,15 @@ adb shell appops set --uid $PKG MANAGE_EXTERNAL_STORAGE allow || true
 adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS || true
 adb shell svc wifi enable || true; adb shell svc data enable || true; sleep 8
 adb shell rm -rf "$MAPS" || true
+# Throttle the emulated network (about 48 kB/s) so the 229 MB download cannot finish before every scenario has been tried.
+adb emu network speed umts || true; adb emu network delay none || true
 adb logcat -c
 
 log "== 1. start (Settings hook), then wait for first tiles"
 adb shell am start -W -n $PKG/com.railhistory.app.SettingsActivity --ez rh.mapdl true >/dev/null
-for _ in $(seq 1 24); do sleep 5; [ "$(kb || echo 0)" -gt 2000 ] 2>/dev/null && break; done
+for _ in $(seq 1 30); do sleep 5; [ "$(kb || echo 0)" -gt 600 ] 2>/dev/null && break; done
 adb exec-out screencap -p > "$OUT/mapdl-1-settings.png"
-grew "download running after start" 10
+grew "download running after start" 15
 adb shell dumpsys notification --noredact | grep -E "pkg=$PKG|Railway History map data|actions=|progress" | head -8 | tee -a "$R"
 
 log "== 2. app closed: Home, then swipe it out of Recents"
@@ -40,11 +42,11 @@ adb exec-out screencap -p > "$OUT/mapdl-2-recents.png"
 adb shell input swipe 540 1200 540 100 250; sleep 3
 adb shell input keyevent KEYCODE_HOME; sleep 2
 log "process after swipe: pid=$(pid)"
-grew "keeps downloading after the app is swiped away" 20
+grew "keeps downloading after the app is swiped away" 25
 
 log "== 3. screen off"
 adb shell input keyevent KEYCODE_SLEEP; sleep 2
-grew "keeps downloading with the screen off" 20
+grew "keeps downloading with the screen off" 25
 adb shell input keyevent KEYCODE_WAKEUP; adb shell input keyevent KEYCODE_HOME; sleep 2
 
 log "== 4. process killed (as the system does under memory pressure)"
@@ -53,26 +55,26 @@ adb shell "kill -9 $P" || adb shell am crash $PKG
 sleep 3; log "pid right after kill: '$(pid)'"
 for _ in $(seq 1 12); do sleep 5; [ -n "$(pid)" ] && break; done
 log "pid after waiting: '$(pid)'"
-grew "download resumes by itself after the process was killed" 25
+grew "download resumes by itself after the process was killed" 40
 
 log "== 5. connection lost, then back"
 adb shell svc wifi disable; adb shell svc data disable; sleep 6
 stalled "no progress while offline" 10
 adb shell svc wifi enable; adb shell svc data enable; sleep 10
-grew "carries on when the connection returns" 40
+grew "carries on when the connection returns" 50
 
 log "== 6. Pause and Resume from the notification buttons"
 adb shell am broadcast -n $PKG/com.railhistory.app.MapDownloadReceiver -a pause >/dev/null 2>&1; sleep 5
 stalled "paused from the notification" 10
 adb shell am broadcast -n $PKG/com.railhistory.app.MapDownloadReceiver -a resume >/dev/null 2>&1; sleep 5
-grew "resumed from the notification" 25
+grew "resumed from the notification" 30
 
 log "== 7. force-stop (Android blocks all background work until the app is opened again)"
 adb shell am force-stop $PKG; sleep 8
 stalled "nothing runs right after force-stop (expected)" 8
 adb shell am start -W -n $PKG/com.railhistory.app.PlacesActivity >/dev/null; sleep 6
 adb exec-out screencap -p > "$OUT/mapdl-3-places-banner.png"
-grew "resumes when the app is opened again" 30
+grew "resumes when the app is opened again" 40
 
 log "== 8. cancel"
 adb shell am broadcast -n $PKG/com.railhistory.app.MapDownloadReceiver -a cancel >/dev/null 2>&1; sleep 6
