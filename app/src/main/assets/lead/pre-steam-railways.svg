@@ -1,0 +1,32 @@
+<svg class="lead-svg" viewBox="0 0 330 330" role="img" aria-label="Schematic map of Britain marking the Middleton Railway at Leeds, the Surrey Iron Railway at London and the Kilmarnock and Troon Railway in Ayrshire as heavy lines, with other early wagonways and tramroads shown lighter." xmlns="http://www.w3.org/2000/svg"><style>:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1c1b19; --ink2:#46433d; --muted:#6b675f; --rule:#dcd8cf; --wiki:#f3f1ea;
+  --accent:#8a3b12; --hot:#b3261e; --link:#1d4f91;
+  --s1:#2f5f8a; --s2:#b5651d; --s3:#4d7c4f; --s4:#7a4f8a; --s5:#8c8c3a;
+  --land:#ece6d3; --water:#cfe0e6; --river:#7fa8bd;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --serif:Georgia,"Times New Roman","DejaVu Serif",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#161614; --panel:#1f1e1b; --ink:#f0ede6; --ink2:#c9c5bb; --muted:#9c978c; --rule:#3a3832; --wiki:#23221e;
+  --accent:#e0905a; --hot:#ff8a80; --link:#8fb8ee;
+  --s1:#6ea3d1; --s2:#e0a15a; --s3:#86b988; --s4:#b98fcb; --s5:#c2c26a;
+  --land:#2a2820; --water:#1b2a30; --river:#4f7a90;}}
+svg text{font-family:var(--sans);fill:var(--ink2);font-size:12px}
+svg .lbl{fill:var(--ink)} svg .val,svg .axis{font-family:var(--mono);font-size:11px}
+svg .t-disp{font:700 15px var(--serif);fill:var(--ink)} svg .t-soft{fill:var(--muted);font-size:12px}
+svg .t-acc{fill:var(--accent);font-weight:700;font-size:12px;letter-spacing:.04em}
+.sm-water{fill:var(--water)} .sm-land{fill:var(--land);stroke:var(--rule);stroke-width:.6}
+.sm-lake{fill:var(--water);stroke:var(--river);stroke-width:.5} .sm-river{fill:none;stroke:var(--river);stroke-width:1}
+.sm-built{fill:none;stroke:var(--ink2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sm-new{fill:none;stroke:var(--hot);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.sm-closed{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:5 4;stroke-linecap:round}
+.sm-town{fill:var(--panel);stroke:var(--ink);stroke-width:1.6} .sm-name{font-size:11px;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.sm-title{font:700 14px var(--serif);fill:var(--ink)} .sm-sub{font-size:11px;fill:var(--muted)}
+.sm-edge{font-size:10px;fill:var(--muted);font-style:italic}
+.m-canal.sm-built,.m-canal.sm-new{stroke:var(--s1);stroke-dasharray:1 5;stroke-width:3}
+svg .lead-thick{stroke-width:2.6}
+svg .sm-key{font-size:11px;fill:var(--ink)}
+.sm-failed{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:1 5;stroke-linecap:round;opacity:.7}
+.sm-prop{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-dasharray:1 5;stroke-linecap:round}
+.sm-built.m-tram,.sm-new.m-tram{stroke-width:2.3;stroke-dasharray:2 4}
+svg text{font-family:sans-serif}</style><rect width="330" height="330" fill="var(--land)" stroke="var(--rule)"/><polyline points="206.4,148.5 206.1,147.5" class="sm-built lead-thick"><title>Middleton Railway, 1758 Act</title></polyline><polyline points="243.6,256.0 246.0,260.0" class="sm-built lead-thick"><title>Surrey Iron Railway, 1801 Act</title></polyline><polyline points="124.9,63.3 120.0,65.7" class="sm-built lead-thick"><title>Kilmarnock and Troon Railway, 1808 Act</title></polyline><polyline points="215.3,186.5 214.2,186.6" class="sm-new"><title>Wollaton Wagonway, 1604</title></polyline><polyline points="202.1,96.8 204.3,94.4" class="sm-new"><title>Tanfield Wagonway, 1725-26</title></polyline><polyline points="155.7,242.0 157.2,247.4" class="sm-new"><title>Penydarren Tramroad, 1802-04</title></polyline><polyline points="140.3,248.6 139.2,250.9" class="sm-new"><title>Oystermouth Railway, 1804-07</title></polyline><polyline points="168.4,46.9 167.1,46.0" class="sm-new"><title>Tranent-Cockenzie Waggonway, 1722</title></polyline><circle cx="206.4" cy="148.4" r="4" class="sm-town"/><text x="199.4" y="152.4" text-anchor="end" class="sm-name" style="font-weight:700">Middleton, Leeds</text><circle cx="244.8" cy="257.9" r="4" class="sm-town"/><text x="237.8" y="261.9" text-anchor="end" class="sm-name" style="font-weight:700">Surrey Iron Railway</text><circle cx="122.1" cy="64.6" r="4" class="sm-town"/><text x="115.1" y="68.6" text-anchor="end" class="sm-name" style="font-weight:700">Kilmarnock &amp; Troon</text><circle cx="214.8" cy="186.6" r="4" class="sm-town"/><text x="221.8" y="190.6" text-anchor="start" class="sm-name">Wollaton</text><circle cx="203.2" cy="95.6" r="4" class="sm-town"/><text x="210.2" y="99.6" text-anchor="start" class="sm-name">Tanfield</text><circle cx="156.6" cy="244.8" r="4" class="sm-town"/><text x="149.6" y="248.8" text-anchor="end" class="sm-name">Penydarren</text><circle cx="167.6" cy="46.5" r="4" class="sm-town"/><text x="174.6" y="50.5" text-anchor="start" class="sm-name">Tranent</text><g transform="translate(10,270)"><rect x="-4" y="-4" width="178" height="46" fill="var(--panel)" stroke="var(--rule)" opacity=".92"/><line x1="0" x2="22" y1="8" y2="8" class="sm-built lead-thick"/><text x="28" y="12" class="sm-key">Railways authorised by Act</text><line x1="0" x2="22" y1="28" y2="28" class="sm-new"/><text x="28" y="32" class="sm-key">Other early wagonways and tramroads</text></g><text x="322" y="325" text-anchor="end" class="sm-sub">Schematic · Britain</text></svg>

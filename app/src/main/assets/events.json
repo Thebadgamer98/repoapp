@@ -15,9 +15,59 @@
 "article": "john-stanley-of-mann"
 },
 {
+"date": "1604-10-01",
+"text": "Huntingdon Beaumont and Sir Percival Willoughby agree the Wollaton Wagonway, the earliest documented overland railway in Britain.",
+"article": "pre-steam-railways"
+},
+{
+"date": "1725-01-01",
+"text": "Construction of the Tanfield Wagonway and Causey Arch begins in County Durham.",
+"article": "pre-steam-railways"
+},
+{
+"date": "1758-06-09",
+"text": "Royal Assent to the Middleton Railway Act, the first Act of Parliament to authorise a railway.",
+"article": "pre-steam-railways"
+},
+{
+"date": "1767-11-13",
+"text": "Richard Reynolds casts the first documented cast-iron rails at Coalbrookdale.",
+"article": "pre-steam-railways"
+},
+{
+"date": "1801-05-21",
+"text": "Royal Assent to the Surrey Railways Act, incorporating the Surrey Iron Railway.",
+"article": "pre-steam-railways"
+},
+{
+"date": "1803-07-26",
+"text": "The Surrey Iron Railway opens between Wandsworth and Croydon.",
+"article": "pre-steam-railways"
+},
+{
 "date": "1803-10-16",
 "text": "Robert Stephenson is born at Willington Quay, Northumberland.",
 "article": "robert-stephenson"
+},
+{
+"date": "1804-02-21",
+"text": "Trevithick's locomotive hauls iron and men along the Penydarren Tramroad.",
+"article": "pre-steam-railways"
+},
+{
+"date": "1807-03-25",
+"text": "Fare-paying passengers begin on the Oystermouth Railway at Swansea.",
+"article": "pre-steam-railways"
+},
+{
+"date": "1808-05-27",
+"text": "Royal Assent to the Kilmarnock and Troon Railway Act, Scotland's first railway Act.",
+"article": "pre-steam-railways"
+},
+{
+"date": "1812-06-24",
+"text": "Salamanca enters service on the Middleton Railway, the first commercially successful steam locomotive.",
+"article": "pre-steam-railways"
 },
 {
 "date": "1821-04-19",
@@ -163,6 +213,11 @@
 "date": "1846-08-03",
 "text": "The Cornwall Railway Act and the West Cornwall Railway Act are passed.",
 "article": "cornwall-first-railways"
+},
+{
+"date": "1846-08-31",
+"text": "The Surrey Iron Railway closes.",
+"article": "pre-steam-railways"
 },
 {
 "date": "1847-05-24",

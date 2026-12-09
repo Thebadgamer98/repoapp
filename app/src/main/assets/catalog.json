@@ -3470,5 +3470,110 @@
    "hero": "lead/robert-stephenson-hero.jpg",
    "heroDark": "lead/robert-stephenson-hero-dark.jpg"
   }
+ },
+ {
+  "id": "pre-steam-railways",
+  "title": "Pre-steam railways",
+  "shortDesc": "Wagonways and plateways before the locomotive",
+  "blurb": "From the Corinth Diolkos and Somerset causeways to the Middleton, Surrey Iron and Kilmarnock and Troon railways: how guided transport grew before steam.",
+  "region": "United Kingdom",
+  "era": "c. 3800 BC–1825",
+  "kind": "Topic overview",
+  "tags": [
+   "wagonway",
+   "plateway",
+   "tramroad",
+   "horse railway",
+   "middleton railway",
+   "surrey iron railway",
+   "kilmarnock and troon",
+   "diolkos",
+   "act of parliament"
+  ],
+  "coords": {
+   "lat": 53.4,
+   "lon": -1.6
+  },
+  "places": [
+   {
+    "name": "Middleton Railway, Leeds",
+    "lat": 53.7704,
+    "lon": -1.5364,
+    "section": "the-middleton-railway"
+   },
+   {
+    "name": "Wandsworth Basin",
+    "lat": 51.4596,
+    "lon": -0.1939,
+    "section": "the-surrey-iron-railway"
+   },
+   {
+    "name": "Croydon (Pitlake terminus)",
+    "lat": 51.3742,
+    "lon": -0.1065,
+    "section": "the-surrey-iron-railway"
+   },
+   {
+    "name": "Laigh Milton Viaduct",
+    "lat": 55.5988,
+    "lon": -4.5672,
+    "section": "the-kilmarnock-and-troon-railway"
+   },
+   {
+    "name": "Troon Harbour",
+    "lat": 55.5472,
+    "lon": -4.6775,
+    "section": "the-kilmarnock-and-troon-railway"
+   },
+   {
+    "name": "Wollaton Hall (Wollaton Wagonway)",
+    "lat": 52.9486,
+    "lon": -1.2087,
+    "section": "english-and-scottish-wagonways"
+   },
+   {
+    "name": "Hohensalzburg Fortress (Reisszug)",
+    "lat": 47.7948,
+    "lon": 13.0477,
+    "section": "mine-railways-of-central-europe"
+   },
+   {
+    "name": "Diolkos, Corinth",
+    "lat": 37.9372,
+    "lon": 22.9985,
+    "section": "ancient-trackways-and-causeways"
+   },
+   {
+    "name": "Haytor Granite Tramway",
+    "lat": 50.5825,
+    "lon": -3.7615,
+    "section": "other-early-lines"
+   }
+  ],
+  "related": [
+   "stockton-darlington",
+   "gray-iron-rail-way",
+   "liverpool-manchester",
+   "brill-tramway",
+   "robert-stephenson"
+  ],
+  "categories": [
+   "Early railways",
+   "Railway history of the United Kingdom",
+   "Wagonways",
+   "Horse-drawn railways",
+   "History of rail transport"
+  ],
+  "sizeKb": 78,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/pre-steam-railways.svg",
+   "caption": "Where the main British lines of this article lay. Schematic: lines are drawn short and not to scale, and the three railways authorised by Act of Parliament are shown heavy.",
+   "alt": "Schematic map of Britain marking the Middleton Railway at Leeds, the Surrey Iron Railway at London and the Kilmarnock and Troon Railway in Ayrshire as heavy lines, with other early wagonways and tramroads shown lighter.",
+   "thumb": "lead/pre-steam-railways.png",
+   "thumbDark": "lead/pre-steam-railways-dark.png",
+   "hero": "lead/pre-steam-railways-hero.jpg",
+   "heroDark": "lead/pre-steam-railways-hero-dark.jpg"
+  }
  }
 ]

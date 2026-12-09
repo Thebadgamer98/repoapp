@@ -1,0 +1,218 @@
+{
+ "id": "pre-steam-railways",
+ "title": "Pre-steam railways",
+ "shortDesc": "Wagonways and plateways before the locomotive",
+ "kicker": "Railway History · Britain and Europe, antiquity to 1825",
+ "blurb": "From the Corinth Diolkos and Somerset causeways to the Middleton, Surrey Iron and Kilmarnock and Troon railways: how guided transport grew before steam.",
+ "region": "United Kingdom",
+ "era": "c. 3800 BC–1825",
+ "kind": "Topic overview",
+ "tags": [
+  "wagonway",
+  "plateway",
+  "tramroad",
+  "horse railway",
+  "middleton railway",
+  "surrey iron railway",
+  "kilmarnock and troon",
+  "diolkos",
+  "act of parliament"
+ ],
+ "categories": [
+  "Early railways",
+  "Railway history of the United Kingdom",
+  "Wagonways",
+  "Horse-drawn railways",
+  "History of rail transport"
+ ],
+ "coords": {
+  "lat": 53.4,
+  "lon": -1.6
+ },
+ "places": [
+  {
+   "name": "Middleton Railway, Leeds",
+   "lat": 53.7704,
+   "lon": -1.5364,
+   "section": "the-middleton-railway"
+  },
+  {
+   "name": "Wandsworth Basin",
+   "lat": 51.4596,
+   "lon": -0.1939,
+   "section": "the-surrey-iron-railway"
+  },
+  {
+   "name": "Croydon (Pitlake terminus)",
+   "lat": 51.3742,
+   "lon": -0.1065,
+   "section": "the-surrey-iron-railway"
+  },
+  {
+   "name": "Laigh Milton Viaduct",
+   "lat": 55.5988,
+   "lon": -4.5672,
+   "section": "the-kilmarnock-and-troon-railway"
+  },
+  {
+   "name": "Troon Harbour",
+   "lat": 55.5472,
+   "lon": -4.6775,
+   "section": "the-kilmarnock-and-troon-railway"
+  },
+  {
+   "name": "Wollaton Hall (Wollaton Wagonway)",
+   "lat": 52.9486,
+   "lon": -1.2087,
+   "section": "english-and-scottish-wagonways"
+  },
+  {
+   "name": "Hohensalzburg Fortress (Reisszug)",
+   "lat": 47.7948,
+   "lon": 13.0477,
+   "section": "mine-railways-of-central-europe"
+  },
+  {
+   "name": "Diolkos, Corinth",
+   "lat": 37.9372,
+   "lon": 22.9985,
+   "section": "ancient-trackways-and-causeways"
+  },
+  {
+   "name": "Haytor Granite Tramway",
+   "lat": 50.5825,
+   "lon": -3.7615,
+   "section": "other-early-lines"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "Where the main British lines of this article lay. Schematic: lines are drawn short and not to scale, and the three railways authorised by Act of Parliament are shown heavy.",
+  "alt": "Schematic map of Britain marking the Middleton Railway at Leeds, the Surrey Iron Railway at London and the Kilmarnock and Troon Railway in Ayrshire as heavy lines, with other early wagonways and tramroads shown lighter."
+ },
+ "related": [
+  "stockton-darlington",
+  "gray-iron-rail-way",
+  "liverpool-manchester",
+  "brill-tramway",
+  "robert-stephenson"
+ ],
+ "see_also": [
+  {
+   "id": "stockton-darlington",
+   "title": "Stockton and Darlington Railway",
+   "note": "the public steam railway of 1825 that followed these lines"
+  },
+  {
+   "id": "robert-stephenson",
+   "title": "Robert Stephenson",
+   "note": "engineer whose family built the first locomotives for these lines"
+  },
+  {
+   "id": "liverpool-manchester",
+   "title": "Liverpool and Manchester Railway",
+   "note": "the first main line worked wholly by steam"
+  },
+  {
+   "id": "gray-iron-rail-way",
+   "title": "Thomas Gray's plan for a national railway",
+   "note": "a 1825 book that built on these early lines"
+  },
+  {
+   "id": "brill-tramway",
+   "title": "Brill Tramway",
+   "note": "a later horse-worked estate tramway in Buckinghamshire"
+  }
+ ],
+ "ambox": [],
+ "infobox": {
+  "title": "Pre-steam railways",
+  "sub": "Wagonways, plateways and tramroads",
+  "rows": [
+   [
+    "Period",
+    "c. 3800 BC to 1825"
+   ],
+   [
+    "Motive power",
+    "People, horses, gravity, stationary engines"
+   ],
+   [
+    "Earliest railway in Britain",
+    "Wollaton Wagonway, 1604"
+   ],
+   [
+    "First railway Act",
+    "Middleton Railway, 9 June 1758"
+   ],
+   [
+    "First Act for a public toll railway",
+    "Surrey Iron Railway, 21 May 1801"
+   ],
+   [
+    "First railway Act in Scotland",
+    "Kilmarnock and Troon, 27 May 1808"
+   ],
+   [
+    "First fare-paying passengers",
+    "Oystermouth Railway, 25 March 1807"
+   ],
+   [
+    "Followed by",
+    "Stockton and Darlington Railway, 1825"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "1604-10-01",
+   "text": "Huntingdon Beaumont and Sir Percival Willoughby agree the Wollaton Wagonway, the earliest documented overland railway in Britain."
+  },
+  {
+   "date": "1725-01-01",
+   "text": "Construction of the Tanfield Wagonway and Causey Arch begins in County Durham."
+  },
+  {
+   "date": "1758-06-09",
+   "text": "Royal Assent to the Middleton Railway Act, the first Act of Parliament to authorise a railway."
+  },
+  {
+   "date": "1767-11-13",
+   "text": "Richard Reynolds casts the first documented cast-iron rails at Coalbrookdale."
+  },
+  {
+   "date": "1801-05-21",
+   "text": "Royal Assent to the Surrey Railways Act, incorporating the Surrey Iron Railway."
+  },
+  {
+   "date": "1803-07-26",
+   "text": "The Surrey Iron Railway opens between Wandsworth and Croydon."
+  },
+  {
+   "date": "1804-02-21",
+   "text": "Trevithick's locomotive hauls iron and men along the Penydarren Tramroad."
+  },
+  {
+   "date": "1807-03-25",
+   "text": "Fare-paying passengers begin on the Oystermouth Railway at Swansea."
+  },
+  {
+   "date": "1808-05-27",
+   "text": "Royal Assent to the Kilmarnock and Troon Railway Act, Scotland's first railway Act."
+  },
+  {
+   "date": "1812-06-24",
+   "text": "Salamanca enters service on the Middleton Railway, the first commercially successful steam locomotive."
+  },
+  {
+   "date": "1846-08-31",
+   "text": "The Surrey Iron Railway closes."
+  }
+ ],
+ "facts": [
+  "the first railway in the world to be authorised by an Act of Parliament, the Middleton Railway in Leeds, is still running trains?",
+  "the Ancient Greeks hauled ships across the Isthmus of Corinth on a grooved stone road around 600 BC?",
+  "the Surrey Iron Railway had no engines or wagons of its own, and anyone could pay a toll to run a horse and truck on it?"
+ ],
+ "footer": "Figures are rounded and sources differ on some dates and lengths."
+}
