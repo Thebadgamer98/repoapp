@@ -152,4 +152,26 @@
             android:layout_gravity="bottom"
             android:background="@drawable/fade_panel" />
     </FrameLayout>
+
+    <TextView
+        android:id="@+id/sheetAttr"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:linksClickable="true"
+        android:textColor="@color/muted"
+        android:textColorLink="@color/accent"
+        android:textSize="12.5sp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/sheetCredit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:linksClickable="true"
+        android:textColor="@color/muted"
+        android:textColorLink="@color/accent"
+        android:textSize="12.5sp"
+        android:visibility="gone" />
 </LinearLayout>

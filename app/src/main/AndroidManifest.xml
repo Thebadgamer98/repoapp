@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- Only used for feedback and the update check; articles stay fully offline. -->
+    <!-- Feedback, the update check and live Wikipedia pages; converted articles stay fully offline. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Optional: lets downloaded map data live in a RailwayHistory folder that survives uninstalling the app. -->
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
@@ -55,6 +55,12 @@
 
         <activity
             android:name=".SettingsActivity"
+            android:exported="true" />
+
+        <!-- Full Wikipedia article (live, cached 24 h). Exported only so the screenshot job can open it. -->
+        <activity
+            android:name=".WikiActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
             android:exported="true" />
 
         <activity

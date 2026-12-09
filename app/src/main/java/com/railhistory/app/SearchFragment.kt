@@ -83,6 +83,7 @@ class SearchFragment : Fragment(R.layout.fragment_search) {
     override fun onResume() { super.onResume(); refresh() }
     override fun onDestroyView() { handler.removeCallbacks(run); super.onDestroyView() }
 
+
     private fun remember() { if (query.isNotEmpty()) act.store.addSearch(query) }
 
     private fun refresh() {

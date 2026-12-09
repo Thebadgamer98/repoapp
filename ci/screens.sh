@@ -94,6 +94,16 @@ start --ez rh.piperSmoke true
 for _ in $(seq 1 120); do sleep 5; adb logcat -d -s RHPiper:I | grep -qE "smoke finished|smoke failed|install result=(Failed|Cancelled)" && break; done
 adb logcat -d -s RHPiper:I > "$OUT/piper.txt"; cat "$OUT/piper.txt"
 fi
+# Live Wikipedia: link preview card, full article, search section (needs the network enabled above).
+for mode in light dark; do
+  if [ $mode = dark ]; then adb shell cmd uimode night yes; else adb shell cmd uimode night no; fi
+  sleep 2
+  start --es rh.open bay-area-freight --ez rh.tapWiki true --es rh.via search; shot "$mode-30-wiki-preview" 14
+  start --es rh.wikiOpen "Caltrain";                         shot "$mode-31-wiki-article" 16
+  adb shell input swipe 540 1700 540 600 300;               shot "$mode-32-wiki-article-scrolled" 2
+  start --es rh.wikiOpen "Caltrain" --ez rh.wikiContents true; shot "$mode-33-wiki-contents" 16
+done
+adb shell cmd uimode night no
 # World map tiles: real download of one tile (France) from the mapdata release, kept in the shared folder
 # (All files access granted via appops, as the in-app prompt would). Needs network, so it runs after the loop.
 adb shell svc data enable || true; adb shell svc wifi enable || true; sleep 8

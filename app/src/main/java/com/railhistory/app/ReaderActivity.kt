@@ -119,6 +119,8 @@ class ReaderActivity : AppCompatActivity() {
                     }
                     return false
                 }
+                // Wikipedia links get the live preview card; Read more opens the full article in the app.
+                Wiki.titleOf(u)?.let { WikiSheet.show(this@ReaderActivity, it); return true }
                 try { startActivity(Intent(Intent.ACTION_VIEW, u)) } catch (_: Exception) {}
                 return true
             }
@@ -284,6 +286,14 @@ class ReaderActivity : AppCompatActivity() {
         }
         intent.getStringExtra("rh.find")?.let { q -> web.postDelayed({ openFind(q) }, 1000) }
         if (intent.getBooleanExtra("rh.listen", false)) web.postDelayed({ listen.toggle() }, 1200)
+        if (intent.getBooleanExtra("rh.tapWiki", false)) {
+            web.postDelayed({
+                web.evaluateJavascript(
+                    "(function(){var a=document.querySelector('a[href*=\"wikipedia.org/wiki/\"]');" +
+                        "if(!a)return;a.scrollIntoView({block:'center'});a.style.outline='2px solid #c96';" +
+                        "setTimeout(function(){a.click();},700);})()", null)
+            }, 800)
+        }
         if (intent.getBooleanExtra("rh.tapLink", false)) {
             // Scroll to the first in-text article link, mark it, and click it as a reader would.
             web.postDelayed({
