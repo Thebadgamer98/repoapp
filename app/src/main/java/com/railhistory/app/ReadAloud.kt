@@ -501,7 +501,7 @@ class ReadAloud(
         Thread {
             val r = piperStore.install(v, { d, f -> KokoroDownloader(d, listOf(f)).also { piperDl = it } }) { done, _ ->
                 val pct = (done * 100 / total).toInt()
-                if (pct != lastPct) { lastPct = pct; runOnUi(Runnable { status.text = "Downloading voice… $pct% (${done / 1_000_000} of ${total / 1_000_000} MB)" }) }
+                if (pct != lastPct) { lastPct = pct; runOnUi(Runnable { status.text = if (done >= total) "Unpacking voice… (about a minute)" else "Downloading voice… $pct% (${done / 1_000_000} of ${total / 1_000_000} MB)" }) }
             }
             runOnUi(Runnable {
                 downloading = false; piperDl = null

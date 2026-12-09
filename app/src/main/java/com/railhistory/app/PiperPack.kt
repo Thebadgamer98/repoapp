@@ -43,7 +43,9 @@ class PiperStore(private val root: File) {
         val d = downloader(dl, v.archive)
         val r = d.download(progress)
         if (r != DownloadResult.Ready) return r
-        return try { unpack(v, File(dl, v.archive.name)); dl.deleteRecursively(); DownloadResult.Ready }
+        android.util.Log.i("RHPiper", "downloaded ${v.id}, unpacking")
+        val t0 = System.currentTimeMillis()
+        return try { unpack(v, File(dl, v.archive.name)); dl.deleteRecursively(); android.util.Log.i("RHPiper", "unpacked in ${System.currentTimeMillis() - t0} ms"); DownloadResult.Ready }
         catch (e: IOException) { DownloadResult.Failed("Couldn't unpack ${v.label}: ${e.message}") }
     }
 

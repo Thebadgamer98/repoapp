@@ -9,6 +9,7 @@ object PiperSmoke {
     fun run(ctx: Context) {
         Thread {
             try {
+                Log.i("RHPiper", "smoke start")
                 val store = PiperStore(File(ctx.filesDir, "piper"))
                 val v = PiperPack.voices.first()
                 val t0 = System.currentTimeMillis()
