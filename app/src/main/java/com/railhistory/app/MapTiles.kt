@@ -19,6 +19,8 @@ import java.util.concurrent.Executors
  */
 object MapTiles {
     private const val BASE = "https://github.com/Thebadgamer98/repoapp/releases/download/mapdata/"
+    /** Folder the tiles and index.json are downloaded from (also used by the bulk download). */
+    fun baseUrl(@Suppress("UNUSED_PARAMETER") ctx: Context): String = BASE
     /** Start downloading tiles at this zoom; draw them from DRAW_ZOOM (fewer tiles are in view when zoomed in). */
     const val MIN_ZOOM = 7.0
     const val DRAW_ZOOM = 6.0
@@ -111,6 +113,8 @@ object MapTiles {
 
     private fun fetch(app: Context, key: String): Boolean {
         val f = File(dir(app), "$key.bin")
+        // A tile that was rebuilt on the server (different size in the index) is downloaded again.
+        if (f.exists()) runCatching { loadIndex(app)?.get(key) }.getOrNull()?.let { if (it != f.length()) f.delete() }
         if (!f.exists()) {
             val idx = loadIndex(app)
             if (idx == null) { fail(key, "Can't download map data: no internet connection?"); return false }

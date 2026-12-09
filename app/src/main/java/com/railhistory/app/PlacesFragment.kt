@@ -10,6 +10,7 @@ import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
 import android.os.Bundle
+import android.os.Handler
 import android.os.Looper
 import android.text.Editable
 import android.text.TextWatcher
@@ -84,7 +85,11 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
         v.findViewById<View>(R.id.btnLocate).setOnClickListener { locate() }
         v.findViewById<View>(R.id.btnInfo).setOnClickListener { showInfo() }
         MapTiles.onNeedStorage = { askStorage() }
+        dlBtn = v.findViewById(R.id.btnDownload); dlBanner = v.findViewById(R.id.dlBanner)
+        dlBtn.setOnClickListener { MapDownloadUi.open(requireActivity()) { updateDownload() } }
+        dlBanner.setOnClickListener { MapDownloadUi.open(requireActivity()) { updateDownload() } }
         v.findViewById<View>(R.id.btnLayers).apply { visibility = View.VISIBLE; setOnClickListener { showLayers() } }
+        setupLegend(v)
         clear.setOnClickListener { search.setText(""); hideKeyboard() }
         search.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, st: Int, c: Int, a: Int) {}
@@ -108,6 +113,23 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
         arguments?.getString("q")?.let { search.setText(it) }
         arguments?.getString("sheet")?.let { id -> articles.firstOrNull { it.id == id }?.let { map.focusArticle(it, false); showSheet(it, null, null) } }
     }
+
+    private lateinit var dlBtn: View
+    private lateinit var dlBanner: TextView
+    private val dlHandler = Handler(Looper.getMainLooper())
+    private val dlTick = object : Runnable { override fun run() { updateDownload(); dlHandler.postDelayed(this, 1500) } }
+
+    /** Shows the "Download all map data" button and, while a download is queued, a banner with its progress. */
+    private fun updateDownload() {
+        val a = activity ?: return
+        MapDownload.refresh(a)
+        val txt = MapDownloadUi.summary(a)
+        dlBanner.visibility = if (txt.isEmpty() || listMode) View.GONE else View.VISIBLE
+        dlBanner.text = txt + "  ·  tap for options"
+        dlBtn.visibility = if (listMode) View.GONE else View.VISIBLE
+    }
+
+    override fun onPause() { super.onPause(); dlHandler.removeCallbacks(dlTick) }
 
     private fun setMode(asList: Boolean) {
         listMode = asList
@@ -174,6 +196,7 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
     override fun onResume() {
         super.onResume()
         MapTiles.migrate(requireContext())
+        MapDownload.resumeIfNeeded(requireContext()); dlHandler.post(dlTick)
     }
 
     /** Offers once to keep map data in a folder that survives reinstalling (needs "All files access"). */
@@ -190,6 +213,32 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
                     .onFailure { startActivity(android.content.Intent(android.provider.Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)) }
             }
             .setNegativeButton("Not now", null).show()
+    }
+
+    /** "Key" button: pops a compact legend over the map and closes again; swatches use the renderer's own colours. */
+    private fun setupLegend(v: View) {
+        val panel = v.findViewById<View>(R.id.legendPanel)
+        val scroll = v.findViewById<android.widget.ScrollView>(R.id.legendScroll)
+        val btn = v.findViewById<View>(R.id.btnLegend)
+        fun hide() { panel.visibility = View.GONE; btn.visibility = View.VISIBLE }
+        btn.visibility = View.VISIBLE
+        btn.setOnClickListener {
+            val r = resources; val ctx = requireContext()
+            val lv = MapLegendView(ctx, map.legend(), r.getColor(R.color.ink, null), r.getColor(R.color.muted, null), r.getColor(R.color.rule, null))
+            scroll.removeAllViews(); scroll.addView(lv)
+            val maxH = (v.findViewById<View>(R.id.placesMap).height - 120 * r.displayMetrics.density).toInt().coerceAtLeast(200)
+            scroll.layoutParams = scroll.layoutParams.apply { height = maxH }
+            lv.measure(View.MeasureSpec.makeMeasureSpec((280 * r.displayMetrics.density).toInt(), View.MeasureSpec.EXACTLY), View.MeasureSpec.UNSPECIFIED)
+            if (lv.measuredHeight < maxH) scroll.layoutParams = scroll.layoutParams.apply { height = lv.measuredHeight }
+            panel.visibility = View.VISIBLE; btn.visibility = View.GONE
+        }
+        v.findViewById<View>(R.id.legendClose).setOnClickListener { hide() }
+        v.findViewById<View>(R.id.legendDownload).setOnClickListener {
+            AlertDialog.Builder(requireContext()).setTitle("Download all map data?")
+                .setMessage("Downloads the detailed map for the whole world (roughly 230 MB) so it works offline everywhere. It keeps going in the background, even when the app is closed, and shows its progress in a notification where you can pause or cancel. It waits for Wi-Fi by default; change that in Settings.")
+                .setPositiveButton("Download") { _, _ -> MapDownload.start(requireContext()); hide() }
+                .setNegativeButton("Not now", null).show()
+        }
     }
 
     private fun showLayers() {
@@ -209,7 +258,7 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
             "A number shows how many articles overlap there; tap to zoom in.\n\n" +
             (if (none.isEmpty()) "" else "Not on the map (fictional or not about one place): " + none.joinToString(", ") + ".")
         AlertDialog.Builder(requireContext()).setTitle("About this map").setMessage(msg).setPositiveButton("OK", null)
-            .setNegativeButton("Download all map data") { _, _ -> SettingsActivity.open(requireContext()) }
+            .setNegativeButton("Download all map data") { _, _ -> MapDownloadUi.open(requireActivity()) { updateDownload() } }
             .also { b ->
                 val used = MapTiles.usedBytes(requireContext())
                 if (used > 0) b.setNeutralButton("Delete downloaded map data (" + (used / 1048576) + " MB)") { _, _ -> MapTiles.deleteAll(requireContext()) }
