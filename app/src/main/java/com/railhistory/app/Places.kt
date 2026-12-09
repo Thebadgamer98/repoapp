@@ -18,6 +18,9 @@ fun mercY(lat: Double): Double {
     return 0.5 - ln(tan(PI / 4 + l / 2)) / (2 * PI)
 }
 
+/** Inverse of [mercY]: latitude in degrees. */
+fun unmercY(y: Double): Double = Math.toDegrees(2 * kotlin.math.atan(kotlin.math.exp(PI * (1 - 2 * y))) - PI / 2)
+
 fun distanceKm(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
     val r = 6371.0
     val p1 = lat1 * PI / 180; val p2 = lat2 * PI / 180

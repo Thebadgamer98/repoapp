@@ -58,6 +58,13 @@ for mode in light dark; do
   places --es focus sf-street-railway;                       shot "$mode-15-places-city" 6
   places --ez street true --es focus sf-street-railway;      shot "$mode-16-street-sf" 8
   places --ez street true --es focus sf-street-railway --ef z 15.2; shot "$mode-17-street-sf-close" 8
+  places --es focus great-indian-peninsula --es rl 11110;    shot "$mode-40-gipr-map" 9
+  places --es focus great-indian-peninsula --es rl 11110 --es at 18.80,73.40 --ef z 10.5; shot "$mode-41-gipr-bhor-ghat" 9
+  places --es focus great-indian-peninsula --es rl 11110 --es at 19.05,72.95 --ef z 10.5; shot "$mode-43-gipr-mumbai" 9
+  places --es focus great-indian-peninsula --es rl 11111 --es at 19.05,72.95 --ef z 10.5; shot "$mode-44-gipr-mumbai-popdens" 10
+  places --es focus great-indian-peninsula --es rl 00011 --es at 19.6,75.0 --ef z 6.2;  shot "$mode-45-gipr-popdens-wide" 10
+  places --es focus great-indian-peninsula --es rl 00000 --es at 19.05,72.95 --ef z 9.0; shot "$mode-46-gipr-route-only" 9
+  places --es focus great-indian-peninsula --es rl 11110;    # restore defaults
   adb shell am force-stop $PKG; adb shell am start -W -n $PKG/com.railhistory.app.SettingsActivity >/dev/null; shot "$mode-18-settings" 3
   start --es rh.tab search;                                  shot "$mode-19-search-mic" 3
   start --ez rh.seed true; adb shell input swipe 540 1900 540 500 300; shot "$mode-24-home-did-you-know" 3
@@ -73,6 +80,7 @@ cat "$OUT/visits.txt"
 adb logcat -d -s RHListen:I > "$OUT/listen.txt"; cat "$OUT/listen.txt"
 cat "$OUT/media.txt" 2>/dev/null
 
+if [ "${SMOKE_VOICE:-true}" = true ]; then
 # Kokoro neural voice smoke test: real download (needs network), checksum verify, skip on re-run,
 # load, one synthesis. Emulator speed says little about phone speed. Logged under RHKokoro.
 adb shell svc data enable || true; adb shell svc wifi enable || true; sleep 8
@@ -80,5 +88,27 @@ adb logcat -c
 start --ez rh.kokoroSmoke true
 for _ in $(seq 1 60); do sleep 5; adb logcat -d -s RHKokoro:I | grep -qE "pipeline finished|pipeline error|HANG|smoke failed|download result=(Failed|Cancelled)" && break; done
 adb logcat -d -s RHKokoro:I > "$OUT/kokoro.txt"; cat "$OUT/kokoro.txt"
+# Piper voice smoke test: real download of one British voice, unpack, load, one synthesis.
+adb logcat -c
+start --ez rh.piperSmoke true
+for _ in $(seq 1 120); do sleep 5; adb logcat -d -s RHPiper:I | grep -qE "smoke finished|smoke failed|install result=(Failed|Cancelled)" && break; done
+adb logcat -d -s RHPiper:I > "$OUT/piper.txt"; cat "$OUT/piper.txt"
+fi
+# World map tiles: real download of one tile (France) from the mapdata release, kept in the shared folder
+# (All files access granted via appops, as the in-app prompt would). Needs network, so it runs after the loop.
+adb shell svc data enable || true; adb shell svc wifi enable || true; sleep 8
+adb shell appops set --uid $PKG MANAGE_EXTERNAL_STORAGE allow || true
+adb logcat -c
+places --es focus tacoma-rail --es at 48.85,2.35 --ef z 8.5;  shot "light-50-map-tile-downloading" 6
+sleep 60; shot "light-51-map-tile-france" 2
+{ adb logcat -d -s RHMap:I; echo "== shared folder"; adb shell ls -la /sdcard/RailwayHistory/maps; echo "== app folder"; adb shell run-as $PKG ls -la files/maps; } > "$OUT/maptiles.txt" 2>&1; cat "$OUT/maptiles.txt"
+# Reinstall check: uninstalling and reinstalling must find the tile again without downloading.
+adb uninstall $PKG >/dev/null; adb install -r -g "$APK" >/dev/null
+adb shell appops set --uid $PKG MANAGE_EXTERNAL_STORAGE allow || true
+adb logcat -c
+places --es focus tacoma-rail --es at 48.85,2.35 --ef z 8.5;  shot "light-52-map-tile-after-reinstall" 8
+{ echo "== after reinstall"; adb logcat -d -s RHMap:I; adb shell ls -la /sdcard/RailwayHistory/maps; } >> "$OUT/maptiles.txt" 2>&1; tail -8 "$OUT/maptiles.txt"
+adb shell svc data disable || true; adb shell svc wifi disable || true
+
 adb logcat -d '*:E' | grep -iE "railhistory|AndroidRuntime" > "$OUT/errors.txt" || true
 ls -la "$OUT"

@@ -1,0 +1,226 @@
+{
+ "id": "portugal-railways",
+ "title": "Railways of Portugal",
+ "shortDesc": "National network and Lisbon and Porto local rail",
+ "kicker": "Railway History · Portugal",
+ "blurb": "From the 36.5 km Lisbon–Carregado line of 1856 to the Linha do Norte, the Lisbon and Porto metros and the planned high-speed line: Portuguese rail told through its trunk route, two metropolitan systems and a decade of fare cuts.",
+ "region": "Portugal",
+ "era": "1853–present",
+ "kind": "National network",
+ "tags": [
+  "portugal",
+  "lisbon",
+  "porto",
+  "linha-do-norte",
+  "cp",
+  "metro",
+  "fares",
+  "high-speed"
+ ],
+ "categories": [
+  "Rail transport in Portugal",
+  "Railway lines opened in 1856",
+  "Iberian gauge railways",
+  "Lisbon Metro",
+  "Metro do Porto",
+  "History of rail transport in Portugal"
+ ],
+ "coords": {
+  "lat": 39.46,
+  "lon": -8.47
+ },
+ "places": [
+  {
+   "name": "Lisboa-Santa Apolónia",
+   "lat": 38.7139,
+   "lon": -9.1225,
+   "section": "linha-do-norte"
+  },
+  {
+   "name": "Carregado",
+   "lat": 39.0186,
+   "lon": -8.9669,
+   "section": "history"
+  },
+  {
+   "name": "Entroncamento",
+   "lat": 39.4628,
+   "lon": -8.4728,
+   "section": "linha-do-norte"
+  },
+  {
+   "name": "Albergaria tunnel",
+   "lat": 39.7764,
+   "lon": -8.5442,
+   "section": "construction-and-finance"
+  },
+  {
+   "name": "Coimbra-B",
+   "lat": 40.2244,
+   "lon": -8.4408,
+   "section": "linha-do-norte"
+  },
+  {
+   "name": "Ponte D. Maria Pia and Vila Nova de Gaia",
+   "lat": 41.1328,
+   "lon": -8.6186,
+   "section": "case-study-vila-nova-de-gaia-and-the-douro-crossings"
+  },
+  {
+   "name": "Porto-Campanhã",
+   "lat": 41.1489,
+   "lon": -8.5856,
+   "section": "linha-do-norte"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The Linha do Norte, Portugal's main trunk, joining Lisbon to Porto over 336 km. Station positions are from the dossier; the track between them is drawn straight and is not the real alignment.",
+  "alt": "Schematic map of western Portugal with a black line running north from Lisbon through Carregado, Santarém, Entroncamento, Coimbra and Aveiro to Porto, with the Atlantic Ocean to the west."
+ },
+ "related": [
+  "metropolitan-railway",
+  "canadian-pacific"
+ ],
+ "see_also": [
+  {
+   "id": "metropolitan-railway",
+   "title": "Metropolitan Railway",
+   "note": "another early urban underground and suburban network"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "About the figures",
+   "html": "This article is built from a research dossier. The 1949 peak length of about 3,592 km is inferred (tag I), not found in any source; see the open points. Many series have gaps, shown as NOT FOUND. Money is nominal; 19th-century sums are in réis. The Conflicts section keeps disagreeing figures side by side and does not choose between them."
+  }
+ ],
+ "infobox": {
+  "title": "Railways of Portugal",
+  "sub": "CP, Infraestruturas de Portugal, Lisbon and Porto local rail",
+  "rows": [
+   [
+    "First line",
+    "Lisboa to Carregado, 36.5 km, 28 October 1856 {{R}}"
+   ],
+   [
+    "National network",
+    "2,786 km in 2006: 2,603 km Iberian gauge, 183 km metre {{S}}"
+   ],
+   [
+    "Peak length",
+    "about 3,592 km in 1949 {{I}}"
+   ],
+   [
+    "Gauge",
+    "1,668 mm Iberian; 1,000 mm metre {{R}}"
+   ],
+   [
+    "Main trunk",
+    "Linha do Norte, Lisbon to Porto, 336.079 km {{R}}"
+   ],
+   [
+    "Nationalised",
+    "15 April 1975 {{R}}"
+   ],
+   [
+    "Infrastructure manager",
+    "Infraestruturas de Portugal since 1 June 2015 {{R}}"
+   ],
+   [
+    "CP passengers 2025",
+    "208.8 million {{R}}"
+   ],
+   [
+    "Lisbon Metro",
+    "44.5 km, 56 stations; 176.73 million passengers in 2024 {{S}}"
+   ],
+   [
+    "Metro do Porto",
+    "70 km, 85 stations; 94.54 million passengers in 2025 {{R}}"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "1853-09-17",
+   "text": "Construction begins on Portugal's first railway, from Lisbon to Carregado."
+  },
+  {
+   "date": "1856-10-28",
+   "text": "The first 36.5 km of Portuguese railway opens between Lisbon and Carregado."
+  },
+  {
+   "date": "1860-06-20",
+   "text": "A royal decree constitutes the Companhia Real dos Caminhos de Ferro Portugueses."
+  },
+  {
+   "date": "1863-09-24",
+   "text": "The Linha do Leste reaches Badajoz, Portugal's first international rail link."
+  },
+  {
+   "date": "1864-07-07",
+   "text": "The Linha do Norte reaches Vila Nova de Gaia, opposite Porto."
+  },
+  {
+   "date": "1872-05-15",
+   "text": "The first horse tramway opens in Porto."
+  },
+  {
+   "date": "1873-11-21",
+   "text": "The first horse tramway opens in Lisbon."
+  },
+  {
+   "date": "1877-11-04",
+   "text": "Eiffel's Ponte D. Maria Pia opens, carrying the Linha do Norte into Porto-Campanhã."
+  },
+  {
+   "date": "1895-09-12",
+   "text": "Porto opens the first electric tram line on the Iberian Peninsula."
+  },
+  {
+   "date": "1901-08-31",
+   "text": "Lisbon opens its first electric tram line, Cais do Sodré to Algés."
+  },
+  {
+   "date": "1926-08-15",
+   "text": "The Linha de Cascais completes electrification at 1,500 V DC."
+  },
+  {
+   "date": "1959-12-29",
+   "text": "The Lisbon Metro opens with 11 stations."
+  },
+  {
+   "date": "1975-04-15",
+   "text": "CP and the Lisbon Metro are nationalised."
+  },
+  {
+   "date": "1998-05-19",
+   "text": "The Lisbon Metro Red Line opens for Expo '98."
+  },
+  {
+   "date": "1999-07-29",
+   "text": "Fertagus starts suburban service across the 25 de Abril Bridge."
+  },
+  {
+   "date": "2002-12-07",
+   "text": "Metro do Porto opens Line A."
+  },
+  {
+   "date": "2019-04-01",
+   "text": "The PART programme cuts monthly transit pass prices in Lisbon and Porto."
+  },
+  {
+   "date": "2023-08-01",
+   "text": "The national regional rail pass, Passe Ferroviário Nacional, starts at 49 euros a month."
+  }
+ ],
+ "facts": [
+  "Portugal's first railway, opened on 28 October 1856, was only 36.5 km long, from Lisbon to Carregado?",
+  "Gustave Eiffel's Ponte D. Maria Pia carried the main Lisbon–Porto line into Porto from 1877 until 24 June 1991?",
+  "Porto opened the Iberian Peninsula's first electric tram line on 12 September 1895?",
+  "CP carried 208.8 million passengers in 2025, a record year?",
+  "The Lisbon Metro opened in 1959 with 11 stations, and now has 56 stations on four lines?"
+ ],
+ "footer": "Converted from a research dossier, Dec 2026. Figures are tagged reported, derived, secondary, inferred or estimated; source numbers match the dossier."
+}

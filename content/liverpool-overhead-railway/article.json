@@ -1,0 +1,231 @@
+{
+ "id": "liverpool-overhead-railway",
+ "title": "Liverpool Overhead Railway",
+ "shortDesc": "Elevated electric dock railway, Liverpool, 1893–1956",
+ "kicker": "Railway History · Liverpool docks, Merseyside, England",
+ "blurb": "The “Dockers’ Umbrella”: the first elevated railway worked by electricity from opening, carrying dockers along seven miles of the Mersey until a £2 million repair bill closed it in 1956.",
+ "region": "United Kingdom",
+ "era": "1893–1956",
+ "kind": "Line history",
+ "tags": [
+  "england",
+  "liverpool",
+  "merseyside",
+  "elevated railway",
+  "electric",
+  "docks",
+  "dockers umbrella",
+  "1893",
+  "1956"
+ ],
+ "categories": [
+  "Railway lines in North West England",
+  "Closed railway lines in North West England",
+  "Elevated railways",
+  "Electric railways in the United Kingdom",
+  "Rail transport in Liverpool",
+  "Standard gauge railways in England",
+  "Railway lines opened in 1893"
+ ],
+ "coords": {
+  "lat": 53.4051,
+  "lon": -2.9939
+ },
+ "places": [
+  {
+   "name": "Pier Head",
+   "lat": 53.4051,
+   "lon": -2.9939,
+   "section": "route-and-stations"
+  },
+  {
+   "name": "Seaforth & Litherland",
+   "lat": 53.4675,
+   "lon": -3.0086,
+   "section": "route-and-stations"
+  },
+  {
+   "name": "Alexandra Dock",
+   "lat": 53.4494,
+   "lon": -3.0089,
+   "section": "route-and-stations"
+  },
+  {
+   "name": "Bramley-Moore Dock power station",
+   "lat": 53.4267,
+   "lon": -3.0014,
+   "section": "power-and-rolling-stock"
+  },
+  {
+   "name": "Herculaneum Dock",
+   "lat": 53.3803,
+   "lon": -2.9722,
+   "section": "route-and-stations"
+  },
+  {
+   "name": "Dingle",
+   "lat": 53.3806,
+   "lon": -2.9589,
+   "section": "what-survives"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The Liverpool Overhead Railway from Seaforth & Litherland to Dingle. Schematic: the line is drawn through the dossier’s approximate station coordinates, and stations without a coordinate are omitted.",
+  "alt": "Schematic map of a line running north to south along the Mersey docks, from Seaforth and Litherland through Alexandra Dock, Pier Head and Canning to Herculaneum and an underground Dingle terminus, with four colours marking the 1893, 1894, 1896 and 1905 sections."
+ },
+ "related": [
+  "metropolitan-railway",
+  "light-railways-england",
+  "waverley-route"
+ ],
+ "see_also": [
+  {
+   "id": "metropolitan-railway",
+   "title": "Metropolitan Railway",
+   "note": "another early urban electric railway"
+  },
+  {
+   "id": "liverpool-manchester",
+   "title": "Liverpool and Manchester Railway",
+   "note": "Liverpool’s first main line, six decades earlier"
+  },
+  {
+   "id": "waverley-route",
+   "title": "Waverley Route",
+   "note": "another line closed after a costly repair question"
+  }
+ ],
+ "ambox": [
+  {
+   "title": "About this article",
+   "html": "Built from a pasted research dossier. Figures the dossier did not find are shown as NOT FOUND, derived values are tagged, and coordinates and diagrams are schematic. Sources that disagree are listed under <a href=\"#disputed-or-uncertain\">Disputed or uncertain</a>."
+  }
+ ],
+ "infobox": {
+  "title": "Liverpool Overhead Railway",
+  "sub": "Elevated electric railway along the Mersey docks",
+  "rows": [
+   [
+    "Locale",
+    "Liverpool docks, Merseyside, England"
+   ],
+   [
+    "Termini",
+    "Seaforth &amp; Litherland and Dingle"
+   ],
+   [
+    "Opened",
+    "6 March 1893 (public) {{R}}"
+   ],
+   [
+    "Closed",
+    "30/31 December 1956 {{R}}"
+   ],
+   [
+    "Stations",
+    "20 over its life (dossier list)"
+   ],
+   [
+    "Length",
+    "7 mi 44 ch worked (7 mi 7 ch owned) {{R}}"
+   ],
+   [
+    "Gauge",
+    "4 ft 8½ in (1,435 mm), double track"
+   ],
+   [
+    "Electrification",
+    "500 V DC third rail {{R}}"
+   ],
+   [
+    "Engineers",
+    "Sir Douglas Fox and J. H. Greathead"
+   ],
+   [
+    "Operator",
+    "Liverpool Overhead Railway Company"
+   ],
+   [
+    "#",
+    "Figures"
+   ],
+   [
+    "Cost, 1893",
+    "£510,000 {{R}}"
+   ],
+   [
+    "Share capital",
+    "£658,000 {{R}}"
+   ],
+   [
+    "Passengers, 1919",
+    "18,000,000 {{R}}"
+   ],
+   [
+    "Passengers, 1955–56",
+    "8–9 million {{R}}"
+   ],
+   [
+    "Deck repair estimate",
+    "£2,000,000 {{R}}"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "1878-07-22",
+   "text": "Royal Assent for the Mersey Docks and Harbour Board (Over-Head Railways) Act."
+  },
+  {
+   "date": "1888-07-24",
+   "text": "The Liverpool Overhead Railway Act incorporates the company."
+  },
+  {
+   "date": "1893-02-04",
+   "text": "The Marquess of Salisbury opens the Liverpool Overhead Railway at a ceremony."
+  },
+  {
+   "date": "1893-03-06",
+   "text": "Public passenger service begins on the Liverpool Overhead Railway."
+  },
+  {
+   "date": "1894-04-30",
+   "text": "The Liverpool Overhead Railway is extended to Seaforth Sands."
+  },
+  {
+   "date": "1896-12-21",
+   "text": "The Dingle tunnel and underground station open on the Liverpool Overhead Railway."
+  },
+  {
+   "date": "1905-07-02",
+   "text": "The Liverpool Overhead Railway links to the Lancashire & Yorkshire line at Seaforth & Litherland."
+  },
+  {
+   "date": "1930-06-16",
+   "text": "Gladstone Dock, the last station on the Liverpool Overhead Railway, opens."
+  },
+  {
+   "date": "1941-03-13",
+   "text": "Princes Dock station on the Liverpool Overhead Railway closes after bombing."
+  },
+  {
+   "date": "1956-08-02",
+   "text": "The Liverpool Overhead Railway Act 1956 receives Royal Assent."
+  },
+  {
+   "date": "1956-12-30",
+   "text": "The last public trains run on the Liverpool Overhead Railway."
+  },
+  {
+   "date": "1957-09-23",
+   "text": "Demolition of the Liverpool Overhead Railway viaduct begins."
+  }
+ ],
+ "facts": [
+  "the Liverpool Overhead Railway, nicknamed the Dockers' Umbrella, was the first elevated railway worked by electricity from opening?",
+  "the Liverpool Overhead Railway closed because repairing its corroded deck was estimated at £2,000,000, more than three times its share capital?",
+  "part of the Liverpool Overhead Railway's Dingle tunnel still survives, Grade II listed, and a section collapsed in 2012?"
+ ],
+ "footer": "Converted from a pasted research dossier, Dec 2026. Figures follow the dossier; NOT FOUND cells are gaps in the dossier, not zeros."
+}

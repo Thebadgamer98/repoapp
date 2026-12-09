@@ -1,0 +1,104 @@
+name: Build world map data
+
+# Builds the 10 x 10 degree map tiles the app downloads on demand (tools/region.py, Overture Maps + Meta HRSL)
+# and publishes them, with index.json, as assets of the `mapdata` release. Run by hand; takes a few hours.
+# Optional input "tiles": space-separated "lon,lat" south-west corners (e.g. "0,40 70,10") to rebuild only those.
+on:
+  workflow_dispatch:
+    inputs:
+      tiles:
+        description: 'Only these tiles, e.g. "0,40 70,10" (empty = whole world)'
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      cols: ${{ steps.p.outputs.cols }}
+    steps:
+      - id: p
+        env:
+          ONLY: ${{ inputs.tiles }}
+        run: |
+          if [ -n "$ONLY" ]; then echo 'cols=["custom"]' >> "$GITHUB_OUTPUT"
+          else echo "cols=$(python3 -c 'print(list(range(-180,180,20)))')" >> "$GITHUB_OUTPUT"; fi
+
+  tiles:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        col: ${{ fromJson(needs.plan.outputs.cols) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pyarrow shapely rasterio numpy s3fs
+      - name: Build tiles
+        env:
+          COL: ${{ matrix.col }}
+          ONLY: ${{ inputs.tiles }}
+        run: |
+          mkdir -p out
+          if [ "$COL" = custom ]; then
+            list=""; for t in $ONLY; do list="$list ${t%,*} ${t#*,}"; done
+          else
+            list=""; for lon in $COL $((COL+10)); do for lat in -60 -50 -40 -30 -20 -10 0 10 20 30 40 50 60 70; do list="$list $lon $lat"; done; done
+          fi
+          set -- $list
+          while [ $# -gt 1 ]; do
+            echo "=== tile $1 $2"
+            python3 tools/region.py tile "$1" "$2" out || { echo "tile $1,$2 failed, retrying once"; python3 tools/region.py tile "$1" "$2" out || echo "tile $1,$2 FAILED"; }
+            shift 2
+          done
+          ls -la out || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tiles-${{ matrix.col }}
+          path: out/
+          if-no-files-found: ignore
+
+  publish:
+    needs: tiles
+    if: always() && needs.tiles.result != 'cancelled'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tiles-*
+          path: all
+          merge-multiple: true
+      - name: Publish the mapdata release
+        run: |
+          ls all | wc -l
+          gh release view mapdata --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create mapdata --repo "$GITHUB_REPOSITORY" --latest=false --title "World map data" \
+              --notes "Map tiles downloaded on demand by the app (see docs/CI-GUIDELINES.md). Built from Overture Maps (OpenStreetMap contributors, ODbL) and Meta/CIESIN HRSL (CC BY 4.0)."
+          gh release view mapdata --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[]|[.name,.size]|@tsv' > have.tsv
+          # One file at a time with pauses and retries (GitHub's secondary rate limit rejects bursts); skip files already there.
+          for f in all/t_*.bin; do
+            n=$(basename "$f"); sz=$(stat -c%s "$f")
+            grep -qx "$n	$sz" have.tsv && continue
+            ok=""
+            for a in 1 2 3 4 5 6 7 8; do
+              if gh release upload mapdata "$f" --repo "$GITHUB_REPOSITORY" --clobber; then ok=1; break; fi
+              echo "retry $a for $n"; sleep $((a * 30))
+            done
+            [ -n "$ok" ] || echo "::warning::could not upload $n"
+            sleep 1
+          done
+          # The index lists only tiles that really are in the release, so the app never asks for a missing one.
+          gh release view mapdata --repo "$GITHUB_REPOSITORY" --json assets \
+            --jq '{tiles: (.assets | map(select(.name | test("^t_.*[.]bin$"))) | map({key: (.name | rtrimstr(".bin")), value: .size}) | from_entries)}' > all/index.json
+          python3 -c "import json;d=json.load(open('all/index.json'))['tiles'];print(len(d),'tiles,',sum(d.values())//1048576,'MB')"
+          gh release upload mapdata all/index.json --repo "$GITHUB_REPOSITORY" --clobber

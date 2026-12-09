@@ -21,9 +21,9 @@ object KokoroSmoke {
             val again = System.currentTimeMillis(); val r2 = dl.download { _, _ -> }
             Log.i("RHKokoro", "second run (should skip, no network) result=$r2 in ${System.currentTimeMillis() - again} ms")
             try {
-                val e = KokoroEngine(dir)
+                val e = KokoroEngine(dir, ctx)
                 val t1 = System.currentTimeMillis(); e.load()
-                Log.i("RHKokoro", "engine load ${System.currentTimeMillis() - t1} ms, voices=${e.voiceNames.size}")
+                Log.i("RHKokoro", "engine load ${System.currentTimeMillis() - t1} ms, voices=${e.voiceNames.size}, accel=${e.accel}")
                 val text = "The Stockton and Darlington Railway opened on 27 September 1825, running about 25 miles from Shildon to Stockton."
                 val t2 = System.currentTimeMillis()
                 val pcm = e.synth(text, "af_heart", 1f)
