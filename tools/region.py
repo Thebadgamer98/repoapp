@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zoomable real-map pack for one article region, from Overture Maps (OpenStreetMap-derived) over public S3.
 
-Usage: python3 tools/region.py great-indian-peninsula      (needs: pip install pyarrow shapely rasterio numpy s3fs)
+Usage: python3 tools/region.py great-indian-peninsula      (needs: pip install pyarrow shapely rasterio numpy s3fs scipy)
 Writes app/src/main/assets/region-<id>.bin. Spec per article lives in SPECS below.
 Layers (v2, zlib): magic 'RH2\\n'; int32 west,south,east,north *1e5 (origin = SW corner); layers urban, water(polygons), river, canal, road1, road2, rail,
 route(highlighted historic line, found by routing along the rail network between waypoints; empty in world tiles); then labels:
