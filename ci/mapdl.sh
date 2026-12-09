@@ -30,7 +30,7 @@ adb logcat -c
 
 log "== 1. start (Settings hook), then wait for first tiles"
 for try in 1 2 3; do
-  adb shell am start -W -n $PKG/com.railhistory.app.SettingsActivity --ei rh.mapdlKBps 300 --ez rh.mapdl true 2>&1 | tail -2 | tee -a "$R"
+  adb shell am start -W -n $PKG/com.railhistory.app.SettingsActivity --ei rh.mapdlKBps 400 --ez rh.mapdl true 2>&1 | tail -2 | tee -a "$R"
   sleep 6; adb logcat -d -s RHMapDl:I | grep -q "queued" && break; log "not queued yet (try $try)"; adb wait-for-device; sleep 5
 done
 lg 4

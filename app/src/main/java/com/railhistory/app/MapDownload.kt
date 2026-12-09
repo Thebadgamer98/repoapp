@@ -217,7 +217,7 @@ class MapDownloadWorker(private val ctx: Context, params: WorkerParameters) : Wo
                 val before = MapDownload.doneBytes - (if (part.exists()) part.length() else 0L)
                 MapTiles.downloadResumable(base + "$k.bin", part, { halted }) { n ->
                     MapDownload.doneBytes = before + n
-                    if (testKbps > 0) try { Thread.sleep(maxOf(1L, 64L * 1000 / (testKbps * 1024L))) } catch (e: InterruptedException) { halted = true }
+                    if (testKbps > 0) try { Thread.sleep(maxOf(1L, 64L * 1000 / testKbps)) } catch (e: InterruptedException) { halted = true }
                     note("${MapDownload.mb(MapDownload.doneBytes)} of ${MapDownload.mb(MapDownload.totalBytes)} MB")
                 }
                 if (halted) return Result.retry()
