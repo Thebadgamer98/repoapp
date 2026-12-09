@@ -10,6 +10,7 @@ import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
 import android.os.Bundle
+import android.os.Handler
 import android.os.Looper
 import android.text.Editable
 import android.text.TextWatcher
@@ -84,6 +85,9 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
         v.findViewById<View>(R.id.btnLocate).setOnClickListener { locate() }
         v.findViewById<View>(R.id.btnInfo).setOnClickListener { showInfo() }
         MapTiles.onNeedStorage = { askStorage() }
+        dlBtn = v.findViewById(R.id.btnDownload); dlBanner = v.findViewById(R.id.dlBanner)
+        dlBtn.setOnClickListener { MapDownloadUi.open(requireActivity()) { updateDownload() } }
+        dlBanner.setOnClickListener { MapDownloadUi.open(requireActivity()) { updateDownload() } }
         v.findViewById<View>(R.id.btnLayers).apply { visibility = View.VISIBLE; setOnClickListener { showLayers() } }
         setupLegend(v)
         clear.setOnClickListener { search.setText(""); hideKeyboard() }
@@ -109,6 +113,23 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
         arguments?.getString("q")?.let { search.setText(it) }
         arguments?.getString("sheet")?.let { id -> articles.firstOrNull { it.id == id }?.let { map.focusArticle(it, false); showSheet(it, null, null) } }
     }
+
+    private lateinit var dlBtn: View
+    private lateinit var dlBanner: TextView
+    private val dlHandler = Handler(Looper.getMainLooper())
+    private val dlTick = object : Runnable { override fun run() { updateDownload(); dlHandler.postDelayed(this, 1500) } }
+
+    /** Shows the "Download all map data" button and, while a download is queued, a banner with its progress. */
+    private fun updateDownload() {
+        val a = activity ?: return
+        MapDownload.refresh(a)
+        val txt = MapDownloadUi.summary(a)
+        dlBanner.visibility = if (txt.isEmpty() || listMode) View.GONE else View.VISIBLE
+        dlBanner.text = txt + "  ·  tap for options"
+        dlBtn.visibility = if (listMode) View.GONE else View.VISIBLE
+    }
+
+    override fun onPause() { super.onPause(); dlHandler.removeCallbacks(dlTick) }
 
     private fun setMode(asList: Boolean) {
         listMode = asList
@@ -175,6 +196,7 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
     override fun onResume() {
         super.onResume()
         MapTiles.migrate(requireContext())
+        MapDownload.resumeIfNeeded(requireContext()); dlHandler.post(dlTick)
     }
 
     /** Offers once to keep map data in a folder that survives reinstalling (needs "All files access"). */
@@ -236,7 +258,7 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
             "A number shows how many articles overlap there; tap to zoom in.\n\n" +
             (if (none.isEmpty()) "" else "Not on the map (fictional or not about one place): " + none.joinToString(", ") + ".")
         AlertDialog.Builder(requireContext()).setTitle("About this map").setMessage(msg).setPositiveButton("OK", null)
-            .setNegativeButton("Download all map data") { _, _ -> SettingsActivity.open(requireContext()) }
+            .setNegativeButton("Download all map data") { _, _ -> MapDownloadUi.open(requireActivity()) { updateDownload() } }
             .also { b ->
                 val used = MapTiles.usedBytes(requireContext())
                 if (used > 0) b.setNeutralButton("Delete downloaded map data (" + (used / 1048576) + " MB)") { _, _ -> MapTiles.deleteAll(requireContext()) }

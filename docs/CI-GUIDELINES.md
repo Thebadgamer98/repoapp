@@ -15,6 +15,8 @@ Workflow: `.github/workflows/build.yml`. Keep this page short and update it when
 | Commit message (push) or PR title containing `[skip-screens]` | yes | no | no |
 | Same, containing `[skip-voice]` | yes | per rules above | no |
 
+A separate `mapdl` job (`ci/mapdl.sh`) runs a real map download on an emulator (swipe away, screen off, process kill, offline, notification buttons, force-stop). It runs only when a file whose name contains `MapDownload` or `ci/mapdl.sh` changes (or on a manual run), even with `[skip-screens]`. Results: `mapdl` artifact and run summary.
+
 ## Target times
 
 - Build + publish: under 3 minutes. This is what William waits for; the APK is on the `latest` release as soon as it finishes.

@@ -138,6 +138,10 @@ class SettingsActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         MapDownload.resumeIfNeeded(this)
+        // CI hook: --ei rh.mapdlKBps N slows the download to N kB/s so a test can interrupt it.
+        if (intent.hasExtra("rh.mapdlKBps")) getSharedPreferences("rh", MODE_PRIVATE).edit().putInt("mapdl_test_kbps", intent.getIntExtra("rh.mapdlKBps", 0)).apply()
+        // CI hook: --ez rh.mapdl true starts the download without the dialog.
+        if (intent.getBooleanExtra("rh.mapdl", false) && !MapDownload.wanted(this)) { intent.removeExtra("rh.mapdl"); MapDownload.start(this) }
         if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED)
             requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 5)
         polling = true; ui.postDelayed(poll, 1500)
@@ -145,22 +149,21 @@ class SettingsActivity : AppCompatActivity() {
     override fun onPause() { super.onPause(); polling = false; ui.removeCallbacks(poll) }
 
     private fun mapSection() {
+        MapDownload.restoreProgress(this); MapDownload.refresh(this)
         val used = MapTiles.usedBytes(this) / 1048576
         val wanted = MapDownload.wanted(this)
         val paused = MapDownload.paused(this)
-        val total = MapDownload.totalBytes
         if (wanted && !paused) {
+            val total = MapDownload.totalBytes
             val pct = if (total > 0) (MapDownload.doneBytes * 100 / total).toInt() else 0
-            action("Downloading all map data… $pct%", (MapDownload.waiting ?: "Keeps going in the background. Tap to pause.")) { MapDownload.pause(this); build() }
+            action("Downloading all map data… $pct%", (MapDownload.waiting(this) ?: "${MapDownload.mb(MapDownload.doneBytes)} of ${MapDownload.mb(total)} MB. Keeps going when the app is closed. Tap to pause.")) { MapDownload.pause(this); build() }
             action("Cancel download", "Keeps tiles already downloaded") { MapDownload.cancel(this); build() }
         } else {
-            val sub = if (wanted && paused) "Paused. Tap to resume." else "All 321 world tiles, about 229 MB. Skips tiles you already have. Keeps going in the background."
-            action(if (wanted && paused) "Resume map download" else "Download all map data", sub) {
-                if (wanted && paused) { MapDownload.start(this); build() }
-                else android.app.AlertDialog.Builder(this).setTitle("Download all map data?")
-                    .setMessage("This downloads the detailed railway, road, river and town map for the whole world, about 229 MB (less if you already have some areas). It runs in the background with a notification, and you can pause or cancel it.")
-                    .setPositiveButton("Download") { _, _ -> MapDownload.start(this); build() }.setNegativeButton("Not now", null).show()
+            val sub = if (wanted) "Paused. Tap to resume." else "All world tiles, about ${MapDownload.APPROX_MB} MB. Skips tiles you already have. Keeps going when the app is closed."
+            action(if (wanted) "Resume map download" else "Download all map data", sub) {
+                if (wanted) { MapDownload.start(this); MapDownloadUi.askBattery(this); build() } else MapDownloadUi.confirmStart(this) { build() }
             }
+            if (wanted) action("Cancel download", "Keeps tiles already downloaded") { MapDownload.cancel(this); build() }
         }
         action("Wi-Fi only: " + if (MapDownload.wifiOnly(this)) "on" else "off", "When on, the download waits for Wi-Fi instead of using mobile data") { MapDownload.setWifiOnly(this, !MapDownload.wifiOnly(this)); build() }
         note("Downloaded so far: $used MB. Stored in: " + MapTiles.where() + ".")
