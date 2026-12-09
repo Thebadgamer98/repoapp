@@ -17,7 +17,7 @@ class StreetLayer(val ox: Double, val oy: Double, val layers: List<Layer>, val w
     companion object {
         const val WATER = 0; const val PARK = 1; const val MAJOR = 2; const val MID = 3; const val MINOR = 4; const val RAIL = 5
         // Region-pack layers (v2): same indices as below for water; RIVER/ROAD/RAIL2/ROUTE follow.
-        const val R_WATER = 0; const val R_RIVER = 1; const val R_ROAD = 2; const val R_RAIL = 3; const val R_ROUTE = 4
+        const val R_URBAN = 0; const val R_WATER = 1; const val R_RIVER = 2; const val R_CANAL = 3; const val R_ROAD1 = 4; const val R_ROAD2 = 5; const val R_RAIL = 6; const val R_ROUTE = 7
         private val cache = HashMap<String, StreetLayer>()
         @Volatile var cached: StreetLayer? = null
 
@@ -46,7 +46,7 @@ class StreetLayer(val ox: Double, val oy: Double, val layers: List<Layer>, val w
             fun vi(): Int { var n = 0; var sh = 0; while (true) { val b = raw[i++].toInt() and 0xFF; n = n or ((b and 0x7F) shl sh); sh += 7; if (b < 0x80) return n } }
             fun zi(): Int { val n = vi(); return (n ushr 1) xor -(n and 1) }
             val layers = ArrayList<Layer>()
-            repeat(5) {
+            repeat(8) {
                 val n = vi()
                 val tmp = ArrayList<Float>()
                 val starts = IntArray(n + 1)

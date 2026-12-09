@@ -43,9 +43,11 @@ def main(aid):
                    [list(r.coords) for p in gs if isinstance(p, Polygon) for r in p.interiors]
         gs = g.geoms if isinstance(g, MultiLineString) else [g]
         return [list(l.coords) for l in gs if isinstance(l, LineString)]
-    L = {k: [] for k in ("water","river","road","rail","route")}
+    LAYERS = ("urban","water","river","canal","road1","road2","rail","route")
+    L = {k: [] for k in LAYERS}
+    roads = {"road1": [], "road2": []}
     rail_edges = []
-    for r in rows("transportation","segment",["geometry","subtype","class","connectors"], pc.field("subtype").isin(["rail","road"])):
+    for r in rows("transportation","segment",["geometry","subtype","class","connectors"], (pc.field("subtype") == "rail") | ((pc.field("subtype") == "road") & pc.field("class").isin(["motorway","trunk","primary"]))):
         g = wkb.loads(r["geometry"])
         if r["subtype"] == "rail" and r["class"] in ("standard_gauge","narrow_gauge","unknown","light_rail"):
             cs = sorted(r["connectors"] or [], key=lambda c: c["at"])
@@ -54,12 +56,30 @@ def main(aid):
                     if x["connector_id"] != y["connector_id"] and y["at"] > x["at"]:
                         rail_edges.append((substring(g, x["at"], y["at"], normalized=True), x["connector_id"], y["connector_id"]))
             L["rail"] += parts(g.intersection(CLIP).simplify(2.5e-4), False)
+        elif r["subtype"] == "road" and r["class"] in ("motorway","trunk"):
+            roads["road1"].append(g)
+        elif r["subtype"] == "road" and r["class"] == "primary":
+            roads["road2"].append(g)
+    for k, gl in roads.items():
+        ml = []
+        for g in gl:
+            ml += list(g.geoms) if g.geom_type == "MultiLineString" else [g]
+        m = linemerge(MultiLineString(ml)) if ml else None
+        if m is not None:
+            for l in (m.geoms if m.geom_type == "MultiLineString" else [m]):
+                l = l.intersection(CLIP)
+                if l.length > (0.04 if k == "road2" else 0.02): L[k] += parts(l.simplify(5e-4 if k == "road1" else 7e-4), False)
+    for r in rows("base","land_cover",["geometry","subtype"], pc.field("subtype")=="urban"):
+        g = wkb.loads(r["geometry"])
+        if g.area > 1.5e-4: L["urban"] += parts(g.intersection(CLIP).simplify(8e-4), True)
     for r in rows("base","water",["geometry","class"]):
         g = wkb.loads(r["geometry"]); c = r["class"]
         if g.geom_type in ("Polygon","MultiPolygon"):
             if c == "ocean": L["water"] += parts(g.intersection(CLIP).simplify(2.5e-4), True)
             elif c in ("lake","reservoir","basin") and g.area > 1.2e-4:
                 L["water"] += parts(g.intersection(CLIP).simplify(1.5e-4), True)
+        elif c == "canal" and g.length > 0.12:
+            L["canal"] += parts(g.intersection(CLIP).simplify(6e-4), False)
         elif c == "river" and g.length > 0.1:
             L["river"] += parts(g.intersection(CLIP).simplify(6e-4), False)
     # route: Dijkstra over the rail network between waypoints
@@ -109,7 +129,7 @@ def main(aid):
     zz = lambda n: (n << 1) ^ (n >> 63)
     ox, oy = round(BB[0]*1e5), round(BB[1]*1e5)
     out = bytearray(b"RH2\n" + struct.pack(">iiii", ox, oy, round(BB[2]*1e5), round(BB[3]*1e5)))
-    for k in ("water","river","road","rail","route"):
+    for k in LAYERS:
         fl = [f for f in L[k] if len(f) >= 2]
         vi(len(fl), out)
         for f in fl:
@@ -117,7 +137,7 @@ def main(aid):
             for x, y in f:
                 qx, qy = round(x*1e5), round(y*1e5)
                 vi(zz(qx-px), out); vi(zz(qy-py), out); px, py = qx, qy
-        print(k, len(fl), "features")
+        print(k, len(fl), "features", len(out)//1024, "KB cumulative")
     vi(len(labs), out); px, py = ox, oy
     for rk, _, n, x, y in labs:
         qx, qy = round(x*1e5), round(y*1e5)

@@ -338,11 +338,33 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
         val lx0 = ((st.west - cx) * sc + hw).toFloat(); val lx1 = ((st.east - cx) * sc + hw).toFloat()
         val ly0 = ((st.north - cy) * sc + hh).toFloat(); val ly1 = ((st.south - cy) * sc + hh).toFloat()
         fill.color = cLand; c.drawRect(lx0, ly0, lx1, ly1, fill)
+        // Built-up areas first, then water over them.
+        fill.color = if (night) 0xFF38342C.toInt() else 0xFFE4D9C3.toInt()
+        streetPath(path, st.layers[StreetLayer.R_URBAN], st, cx, cy, sc, hw, hh, true); c.drawPath(path, fill)
         fill.color = cOcean
         streetPath(path, st.layers[StreetLayer.R_WATER], st, cx, cy, sc, hw, hh, true); c.drawPath(path, fill)
+        val zz = (zoom - 5.0).coerceAtLeast(0.0).toFloat()
         if (zoom >= 6.0) {
             line.color = cOcean; line.strokeWidth = (0.6f + 0.12f * (zoom - 6.0).toFloat()) * dp
             streetPath(path, st.layers[StreetLayer.R_RIVER], st, cx, cy, sc, hw, hh, false); c.drawPath(path, line)
+        }
+        if (zoom >= 7.5) {
+            // Canals: slightly darker and thinner than rivers.
+            line.color = if (night) 0xFF2E5A74.toInt() else 0xFF7FAFCB.toInt(); line.strokeWidth = (0.7f + 0.1f * zz) * dp
+            streetPath(path, st.layers[StreetLayer.R_CANAL], st, cx, cy, sc, hw, hh, false); c.drawPath(path, line)
+        }
+        // Roads: motorways and trunk roads from zoom 5.5, primary roads from 8.
+        val cCase = if (night) 0xFF14130F.toInt() else 0xFFC9C1AE.toInt()
+        val cRoadFill = if (night) 0xFF8A6A3A.toInt() else 0xFFF4D58D.toInt()
+        if (zoom >= 8.0) {
+            streetPath(path, st.layers[StreetLayer.R_ROAD2], st, cx, cy, sc, hw, hh, false)
+            line.color = cCase; line.strokeWidth = (0.9f + 0.2f * zz) * dp; c.drawPath(path, line)
+            line.color = if (night) 0xFF5C5646.toInt() else 0xFFFFFFFF.toInt(); line.strokeWidth = (0.5f + 0.15f * zz) * dp; c.drawPath(path, line)
+        }
+        if (zoom >= 5.5) {
+            streetPath(path, st.layers[StreetLayer.R_ROAD1], st, cx, cy, sc, hw, hh, false)
+            line.color = cCase; line.strokeWidth = (1.2f + 0.25f * zz) * dp; c.drawPath(path, line)
+            line.color = cRoadFill; line.strokeWidth = (0.8f + 0.2f * zz) * dp; c.drawPath(path, line)
         }
         // Other railways: thin and quiet so the article's own route stands out.
         line.color = if (night) 0xFF8A8678.toInt() else 0xFF9C9482.toInt(); line.strokeWidth = (0.7f + 0.1f * (zoom - 5.0).coerceAtLeast(0.0).toFloat()) * dp

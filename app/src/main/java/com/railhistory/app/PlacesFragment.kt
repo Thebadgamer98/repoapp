@@ -170,7 +170,7 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
     private fun showInfo() {
         val none = Catalog.load(requireContext()).filter { it.lat == null }.filter { it.companionOf == null }.map { it.title }
         val msg = "Map data: Natural Earth (public domain), bundled in the app, so the map works offline. It shows coasts and borders, not streets.\n\n" +
-            (if (map.hasRegion) "This article has a detailed map you can zoom into: railway lines, rivers, lakes and towns from OpenStreetMap contributors via Overture Maps Foundation (ODbL), simplified and bundled. The red line is the article's historic route traced along today's railway lines, so it is approximate and may differ from the original alignment.\n\n" else "") +
+            (if (map.hasRegion) "This article has a detailed map you can zoom into: railway lines, roads, rivers, canals, built-up areas and towns from OpenStreetMap contributors via Overture Maps Foundation (ODbL), simplified and bundled. The red line is the article's historic route traced along today's railway lines, so it is approximate and may differ from the original alignment.\n\n" else "") +
             "Dashed lines join neighbouring places named in an article. They are schematic, not surveyed routes.\n\n" +
             "Pins are articles; small dots are places named inside them (tap one to jump to that section). " +
             "A number shows how many articles overlap there; tap to zoom in.\n\n" +
