@@ -81,26 +81,33 @@ class KokoroEngine(private val dir: File, private val ctx: android.content.Conte
     }
 
     /**
-     * Once per install: try the phone's neural-network accelerator (NNAPI, which can use the GPU/NPU) and keep it
-     * only if it is clearly faster than the CPU and gives sane audio. Any failure leaves the CPU session in place.
+     * Once per install, in the background so playback never waits on it: try the phone's neural-network accelerator
+     * (NNAPI, which can use the GPU/NPU) on a separate session and switch to it only if it is clearly faster and
+     * gives sane audio. Failures and hangs leave the CPU session in use; a crash is caught on the next launch.
      */
     private fun chooseAccel(e: OrtEnvironment, model: String, voice: String, ap: android.content.SharedPreferences) {
-        if (android.os.Build.VERSION.SDK_INT < 27) { ap.edit().putString("choice", "cpu").apply(); return }
-        val cpu = session ?: return
+        val emulator = android.os.Build.FINGERPRINT.contains("generic") || android.os.Build.HARDWARE.contains("ranchu") || android.os.Build.HARDWARE.contains("goldfish")
+        if (android.os.Build.VERSION.SDK_INT < 27 || emulator) { ap.edit().putString("choice", "cpu").apply(); Log.i("RHKokoro", "accel: skipped (emulator or old Android)"); return }
         val (cpuMs, cpuPcm) = timeSynth(voice)
         ap.edit().putBoolean("trying", true).commit()
-        var pick = "cpu"
-        try {
-            val nn = newSession(e, model, true)
-            session = nn
-            val (nnMs, nnPcm) = timeSynth(voice)
-            val peak = nnPcm?.maxOfOrNull { kotlin.math.abs(it.toInt()) } ?: 0
-            val sane = nnPcm != null && cpuPcm != null && peak > 500 && nnPcm.size in (cpuPcm.size * 8 / 10)..(cpuPcm.size * 12 / 10)
-            Log.i("RHKokoro", "accel trial: cpu $cpuMs ms, nnapi $nnMs ms, sane=$sane")
-            if (sane && nnMs < cpuMs * 0.85) { pick = "nnapi"; accel = "nnapi"; cpu.close() } else { session = cpu; nn.close() }
-        } catch (t: Throwable) { Log.w("RHKokoro", "accel trial failed: ${t.message}"); session = cpu }
-        ap.edit().putString("choice", pick).putBoolean("trying", false).commit()
-        Log.i("RHKokoro", "accelerator choice: $pick")
+        Thread {
+            var pick = "cpu"
+            try {
+                val nn = newSession(e, model, true)
+                val text = "The Stockton and Darlington Railway opened in 1825."
+                synthOn(nn, e, text, voice, 1f)
+                val t = System.currentTimeMillis(); val nnPcm = synthOn(nn, e, text, voice, 1f); val nnMs = System.currentTimeMillis() - t
+                val peak = nnPcm?.maxOfOrNull { kotlin.math.abs(it.toInt()) } ?: 0
+                val sane = nnPcm != null && cpuPcm != null && peak > 500 && nnPcm.size in (cpuPcm.size * 8 / 10)..(cpuPcm.size * 12 / 10)
+                Log.i("RHKokoro", "accel trial: cpu $cpuMs ms, nnapi $nnMs ms, sane=$sane")
+                if (sane && nnMs < cpuMs * 0.85) {
+                    synchronized(runLock) { val old = session; session = nn; accel = "nnapi"; old?.close() }
+                    pick = "nnapi"
+                } else nn.close()
+            } catch (t: Throwable) { Log.w("RHKokoro", "accel trial failed: ${t.message}") }
+            ap.edit().putString("choice", pick).putBoolean("trying", false).commit()
+            Log.i("RHKokoro", "accelerator choice: $pick")
+        }.apply { isDaemon = true; name = "kokoro-accel-trial"; priority = Thread.MIN_PRIORITY }.start()
     }
 
     private val runLock = Any()
@@ -144,6 +151,10 @@ class KokoroEngine(private val dir: File, private val ctx: android.content.Conte
 
     private fun synthLocked(text: String, voice: String, speed: Float): ShortArray? {
         val s = session ?: return null; val e = env ?: return null
+        return synthOn(s, e, text, voice, speed)
+    }
+
+    private fun synthOn(s: OrtSession, e: OrtEnvironment, text: String, voice: String, speed: Float): ShortArray? {
         val ph = g2p?.phonemize(text) ?: return null
         val ids = ph.mapNotNull { KokoroVocab.map[it] }.take(MAX_TOKENS)
         if (ids.isEmpty()) return null
