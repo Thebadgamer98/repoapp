@@ -76,6 +76,7 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
         map.setData(articles)
         map.onArticle = { showSheet(it, null, null) }
         map.onPlace = { a, p -> showSheet(a, p.section, p.name) }
+        map.onSettlement = { n, la, lo -> activity?.let { SettlementSheet.show(it, n, la, lo, articles) } }
 
         if (arguments?.getBoolean("showBack") == true) {
             v.findViewById<View>(R.id.placesBack).apply { visibility = View.VISIBLE; setOnClickListener { requireActivity().finish() } }
@@ -111,6 +112,8 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
         arguments?.getString("at")?.split(",")?.takeIf { it.size == 2 }?.let { map.focusPoint(it[0].toDouble(), it[1].toDouble(), (arguments?.getFloat("z", 9f) ?: 9f).toDouble()) }
         setMode(arguments?.getString("mode") == "list")
         arguments?.getString("q")?.let { search.setText(it) }
+        // Screenshot hook: --es settlement "Name,lat,lon" opens the town popup (the CI emulator cannot tap a map label reliably).
+        arguments?.getString("settlement")?.split(",")?.takeIf { it.size == 3 }?.let { p -> SettlementSheet.show(requireActivity(), p[0], p[1].toDouble(), p[2].toDouble(), articles) }
         arguments?.getString("sheet")?.let { id -> articles.firstOrNull { it.id == id }?.let { map.focusArticle(it, false); showSheet(it, null, null) } }
     }
 

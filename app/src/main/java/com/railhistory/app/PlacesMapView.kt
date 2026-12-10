@@ -36,6 +36,10 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
 
     var onArticle: (Article) -> Unit = {}
     var onPlace: (Article, Place) -> Unit = { _, _ -> }
+    /** A town or city name on the detailed map was tapped: name, latitude, longitude. */
+    var onSettlement: (String, Double, Double) -> Unit = { _, _, _ -> }
+    private class LabelHit(val box: android.graphics.RectF, val name: String, val lat: Double, val lon: Double)
+    private val labelHits = ArrayList<LabelHit>()
     var selectedId: String? = null
         set(v) { field = v; invalidate() }
 
@@ -274,6 +278,10 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
                 return
             }
         }
+        // Town and city names on the detailed map (the dot and the name both count).
+        val tapBox = android.graphics.RectF()
+        labelHits.asReversed().firstOrNull { h -> tapBox.set(h.box); tapBox.inset(-6 * dp, -6 * dp); tapBox.contains(x, y) }
+            ?.let { onSettlement(it.name, it.lat, it.lon); return }
         if (zoom >= DOT_ZOOM) {
             val s = scale(); var best: Dot? = null; var bd = 22 * dp.toDouble()
             for (d in dots) {
@@ -286,6 +294,7 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
     }
 
     override fun onDraw(c: Canvas) {
+        labelHits.clear()
         c.drawColor(cOcean)
         val sc = scale()
         Basemap.land?.let { l ->
@@ -512,6 +521,8 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
             val r = android.graphics.RectF(x + 4 * dp, y - sz, x + 6 * dp + tw, y + 4 * dp)
             if (labelRects.any { android.graphics.RectF.intersects(it, r) }) continue
             labelRects.add(r)
+            labelHits.add(LabelHit(android.graphics.RectF(x - 3 * dp, r.top, r.right, r.bottom), l.name,
+                unmercY(st.oy + l.y), (st.ox + l.x) * 360.0 - 180.0))
             fill.color = cText; c.drawCircle(x, y, 2f * dp, fill)
             c.drawText(l.name, x + 5 * dp, y + 3 * dp, labelHalo); c.drawText(l.name, x + 5 * dp, y + 3 * dp, labelPaint)
         }

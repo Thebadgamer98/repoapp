@@ -1,0 +1,64 @@
+package com.railhistory.app
+
+import org.json.JSONObject
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+import java.time.LocalDate
+
+class SettlementsTest {
+    private fun near(t: String, m: Double) = Wiki.Near(t, 0.0, 0.0, m)
+
+    @Test fun picksNearestPageWithTheSameName() {
+        val l = listOf(near("Arcata Bay", 100.0), near("Arcata, California", 900.0), near("Arcata High School", 50.0), near("Arcata (disambiguation)", 20.0))
+        assertEquals("Arcata, California", Settlements.pick("Arcata", l)?.title)
+        assertNull(Settlements.pick("Samoa", l))   // never guesses: Samoa is not here
+        assertEquals("Zürich", Settlements.pick("Zurich", listOf(near("Zürich", 5.0)))?.title)
+    }
+
+    private val claims = JSONObject("""{
+      "P1082":[
+        {"rank":"normal","mainsnak":{"snaktype":"value","datavalue":{"value":{"amount":"+17231"}}},"qualifiers":{"P585":[{"datavalue":{"value":{"time":"+2010-00-00T00:00:00Z"}}}]}},
+        {"rank":"normal","mainsnak":{"snaktype":"value","datavalue":{"value":{"amount":"+18619"}}},"qualifiers":{"P585":[{"datavalue":{"value":{"time":"+2020-00-00T00:00:00Z"}}}]}},
+        {"rank":"deprecated","mainsnak":{"snaktype":"value","datavalue":{"value":{"amount":"+99999"}}}}],
+      "P2046":[{"rank":"normal","mainsnak":{"snaktype":"value","datavalue":{"value":{"amount":"+4.3","unit":"http://www.wikidata.org/entity/Q232291"}}}}],
+      "P571":[{"rank":"normal","mainsnak":{"snaktype":"value","datavalue":{"value":{"time":"+1858-00-00T00:00:00Z","precision":9}}}}]
+    }""")
+
+    @Test fun readsWikidataClaims() {
+        val f = Settlements.parse(claims)
+        assertEquals(18619L, f.population); assertEquals(2020, f.popYear)
+        assertEquals(11.14, f.areaKm2!!, 0.01)
+        assertEquals("1858", f.founded); assertEquals("Founded", f.foundedLabel)
+        assertEquals("18,619", Settlements.populationText(f))
+        assertEquals("11.1 km² (4.3 sq mi)", Settlements.areaText(f.areaKm2!!))
+    }
+
+    @Test fun emptyClaimsGiveNothing() {
+        val f = Settlements.parse(JSONObject("{}"))
+        assertNull(f.population); assertNull(f.areaKm2); assertNull(f.founded)
+    }
+
+    @Test fun datesUseTheirPrecision() {
+        fun d(t: String, p: Int) = Settlements.dateText(JSONObject("""{"time":"$t","precision":$p}"""))
+        assertEquals("12 March 1858", d("+1858-03-12T00:00:00Z", 11))
+        assertEquals("March 1858", d("+1858-03-00T00:00:00Z", 10))
+        assertEquals("1850s", d("+1850-00-00T00:00:00Z", 8))
+        assertEquals("19th century", d("+1800-00-00T00:00:00Z", 7))
+        assertNull(d("-0500-00-00T00:00:00Z", 9))
+    }
+
+    private fun art(id: String, vararg p: Place) = Article(id, id, "", "R", "1900", "k", emptyList(), 1, places = p.toList())
+
+    @Test fun findsOurArticlesAtAPlace() {
+        val a = art("a", Place("Arcata", 40.867, -124.083, "s1"), Place("Eureka", 40.8, -124.16, null))
+        val b = art("b", Place("Arcata station", 40.868, -124.084, "s2"))
+        val c = art("c", Place("Arcata", 10.0, 10.0, null))   // another Arcata far away
+        val ms = Settlements.mentions(listOf(a, b, c), "Arcata", 40.866, -124.082)
+        assertEquals(listOf("a", "b"), ms.map { it.article.id })
+        assertEquals("s2", ms[1].place.section)
+        val ev = Settlements.events(listOf(HistEvent(LocalDate.of(1901, 5, 2), "Rail reaches Arcata.", "a"), HistEvent(LocalDate.of(1900, 1, 1), "Nothing here.", "a"),
+            HistEvent(LocalDate.of(1902, 1, 1), "Arcata too, other article.", "z")), ms, "Arcata")
+        assertEquals(1, ev.size)
+    }
+}

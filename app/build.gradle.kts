@@ -63,4 +63,5 @@ dependencies {
     implementation(files("libs/sherpa-onnx-1.12.40.aar"))
     implementation("org.apache.commons:commons-compress:1.27.1")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20231013")
 }
