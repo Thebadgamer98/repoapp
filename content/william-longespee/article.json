@@ -1,0 +1,244 @@
+{
+ "id": "william-longespee",
+ "title": "William Longespée, 3rd Earl of Salisbury",
+ "shortDesc": "Earl of Salisbury, half-brother of King John",
+ "kicker": "Medieval England · Salisbury, Wiltshire, Channel and Gascony",
+ "blurb": "Illegitimate son of Henry II and Earl of Salisbury by marriage, seen through the land he held, the offices he farmed, the sums he spent and the roads, bridges and sea lanes he used.",
+ "region": "United Kingdom",
+ "era": "c. 1170–1226",
+ "kind": "Biography",
+ "tags": [
+  "england",
+  "wiltshire",
+  "salisbury",
+  "longespee",
+  "medieval",
+  "earl",
+  "king john",
+  "bouvines",
+  "gascony",
+  "1220s"
+ ],
+ "categories": [
+  "1226 deaths",
+  "12th-century English nobility",
+  "13th-century English nobility",
+  "Earls of Salisbury",
+  "High sheriffs of Wiltshire",
+  "Illegitimate children of Henry II of England",
+  "Burials at Salisbury Cathedral",
+  "People of the Anglo-French War (1213–1214)",
+  "Medieval English landowners"
+ ],
+ "coords": {
+  "lat": 51.0688,
+  "lon": -1.7945
+ },
+ "places": [
+  {
+   "name": "Salisbury",
+   "lat": 51.0688,
+   "lon": -1.7945,
+   "section": "cathedral-foundation-and-the-new-city"
+  },
+  {
+   "name": "Old Sarum",
+   "lat": 51.0928,
+   "lon": -1.8033,
+   "section": "holdings-and-fiefs"
+  },
+  {
+   "name": "Lacock Abbey",
+   "lat": 51.4155,
+   "lon": -2.1185,
+   "section": "family-and-succession"
+  },
+  {
+   "name": "Trowbridge Castle site",
+   "lat": 51.32,
+   "lon": -2.2086,
+   "section": "holdings-and-fiefs"
+  },
+  {
+   "name": "Bradenstoke Priory",
+   "lat": 51.5136,
+   "lon": -1.9856,
+   "section": "holdings-and-fiefs"
+  },
+  {
+   "name": "Chitterne",
+   "lat": 51.202,
+   "lon": -1.989,
+   "section": "holdings-and-fiefs"
+  },
+  {
+   "name": "Amesbury",
+   "lat": 51.1721,
+   "lon": -1.7829,
+   "section": "marriage-and-the-earldom"
+  },
+  {
+   "name": "Southampton",
+   "lat": 50.904,
+   "lon": -1.4043,
+   "section": "economy-and-transport"
+  },
+  {
+   "name": "Portsmouth",
+   "lat": 50.8198,
+   "lon": -1.088,
+   "section": "economy-and-transport"
+  },
+  {
+   "name": "Ayleswade (Harnham) Bridge",
+   "lat": 51.0585,
+   "lon": -1.8,
+   "section": "economy-and-transport"
+  },
+  {
+   "name": "Teffont Evias quarry area",
+   "lat": 51.0864,
+   "lon": -2.0054,
+   "section": "economy-and-transport"
+  },
+  {
+   "name": "Honour of Eye",
+   "lat": 52.3192,
+   "lon": 1.147,
+   "section": "holdings-and-fiefs"
+  },
+  {
+   "name": "Appleby, Lincolnshire",
+   "lat": 53.6226,
+   "lon": -0.546,
+   "section": "holdings-and-fiefs"
+  },
+  {
+   "name": "Lincoln",
+   "lat": 53.2307,
+   "lon": -0.5406,
+   "section": "magna-carta-and-the-civil-war"
+  },
+  {
+   "name": "Damme",
+   "lat": 51.25,
+   "lon": 3.2833,
+   "section": "damme-bouvines-and-captivity"
+  },
+  {
+   "name": "Bouvines",
+   "lat": 50.5767,
+   "lon": 3.1897,
+   "section": "damme-bouvines-and-captivity"
+  },
+  {
+   "name": "Île de Ré",
+   "lat": 46.2,
+   "lon": -1.3667,
+   "section": "shipwreck-and-death"
+  },
+  {
+   "name": "Bordeaux",
+   "lat": 44.8378,
+   "lon": -0.5792,
+   "section": "loyalty-to-henry-iii-and-gascony"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "Longespée’s Wiltshire estates and the road to the Channel ports: the Salisbury–Southampton–Portsmouth route, the route to London by Winchester, and the Wiltshire estates around Lacock, Trowbridge and Chitterne. Schematic: drawn through approximate coordinates.",
+  "alt": "Schematic map of southern England. Salisbury lies at the centre; a heavy line runs south-east through Clarendon to Southampton and Portsmouth, another runs north-east through Winchester to London, and a third links Lacock, Trowbridge and Chitterne in Wiltshire to Salisbury."
+ },
+ "related": [
+  "great-western-railway"
+ ],
+ "see_also": [
+  {
+   "id": "great-western-railway",
+   "title": "Great Western Railway",
+   "note": "the later railway through Wiltshire"
+  }
+ ],
+ "ambox": [],
+ "infobox": {
+  "title": "William Longespée",
+  "sub": "3rd Earl of Salisbury, c. 1170–1226",
+  "rows": [
+   [
+    "Born",
+    "between c. 1167 and the mid-1170s"
+   ],
+   [
+    "Died",
+    "7 March 1226, Salisbury Castle"
+   ],
+   [
+    "Parents",
+    "Henry II; Ida de Tosny (probably)"
+   ],
+   [
+    "Spouse",
+    "Ela of Salisbury (m. 1196 or 1198)"
+   ],
+   [
+    "Earldom",
+    "Salisbury, by right of his wife; 56 knights’ fees"
+   ],
+   [
+    "Burial",
+    "Salisbury Cathedral, nave"
+   ],
+   [
+    "#",
+    "Campaigns"
+   ],
+   [
+    "Damme",
+    "30–31 May 1213"
+   ],
+   [
+    "Bouvines",
+    "27 July 1214; captured"
+   ],
+   [
+    "Lincoln",
+    "20 May 1217"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "1188-01-01",
+   "text": "Henry II acknowledges William Longespée and grants him the honour of Appleby."
+  },
+  {
+   "date": "1196-01-01",
+   "text": "William Longespée marries Ela of Salisbury and becomes Earl of Salisbury."
+  },
+  {
+   "date": "1213-05-30",
+   "text": "An English fleet under Longespée destroys much of the French invasion fleet at Damme."
+  },
+  {
+   "date": "1214-07-27",
+   "text": "Longespée is captured at the Battle of Bouvines."
+  },
+  {
+   "date": "1217-05-20",
+   "text": "Longespée helps relieve Lincoln in the Battle of Lincoln."
+  },
+  {
+   "date": "1220-04-28",
+   "text": "William and Ela, Earl and Countess of Salisbury, lay foundation stones of the new Salisbury Cathedral."
+  },
+  {
+   "date": "1226-03-07",
+   "text": "William Longespée dies at Salisbury Castle."
+  }
+ ],
+ "facts": [
+  "William Longespée, an illegitimate son of Henry II, laid a foundation stone of Salisbury Cathedral in 1220 and was the first person buried in it?",
+  "a rat's remains were found in the tomb of William Longespée when it was opened in 1791?"
+ ],
+ "footer": "Medieval figures are approximate; where accounts differ, ranges are given."
+}
