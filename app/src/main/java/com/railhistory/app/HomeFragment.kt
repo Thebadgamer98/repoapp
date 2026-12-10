@@ -52,7 +52,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
     private fun showMenu(anchor: View) {
         val m = PopupMenu(requireContext(), anchor)
-        listOf("Street map test (San Francisco)", "Settings", "Categories", "Random article", "Timeline", "Check for updates", "Send feedback", "About").forEachIndexed { i, t -> m.menu.add(0, i, i, t) }
+        listOf("Street map test (San Francisco)", "Settings", "Categories", "Random article", "Timeline", "Check for updates", "Send feedback", "Request an article", "About").forEachIndexed { i, t -> m.menu.add(0, i, i, t) }
         m.setOnMenuItemClickListener {
             when (it.itemId) {
                 0 -> startActivity(Intent(requireContext(), PlacesActivity::class.java).putExtra("street", true).putExtra("focus", "sf-street-railway"))
@@ -66,6 +66,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 4 -> act.selectTab(R.id.tab_activity)
                 5 -> act.checkForUpdates()
                 6 -> FeedbackActivity.open(requireContext())
+                7 -> ArticleRequestActivity.open(requireContext())
                 else -> AlertDialog.Builder(requireContext())
                     .setTitle("Railway History")
                     .setMessage("Build ${Updater.installed}.\n\nEvery article is stored on your device and works offline. Your reading history, saved articles and lists never leave it.")
