@@ -80,7 +80,7 @@ object Settlements {
             prec == 10 && mo in 1..12 -> "${months[mo - 1]} $y"
             prec == 9 -> "$y"
             prec == 8 -> "${y / 10 * 10}s"
-            prec == 7 -> "${(y - 1) / 100 + 1}${suffix((y - 1) / 100 + 1)} century"
+            prec == 7 -> "${y / 100 + 1}${suffix(y / 100 + 1)} century"   // Wikidata stores the 19th century as 1800
             else -> null
         }
     }
