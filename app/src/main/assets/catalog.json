@@ -3864,5 +3864,129 @@
    "hero": "lead/great-western-railway-hero.jpg",
    "heroDark": "lead/great-western-railway-hero-dark.jpg"
   }
+ },
+ {
+  "id": "isambard-kingdom-brunel",
+  "title": "Isambard Kingdom Brunel",
+  "shortDesc": "Engineer of the Great Western Railway and broad gauge",
+  "blurb": "The engineer of the Great Western Railway: broad gauge, Box Tunnel, Maidenhead and Saltash bridges, Paddington and Temple Meads, and the atmospheric railway that failed.",
+  "region": "United Kingdom",
+  "era": "1806–1859",
+  "kind": "Biography",
+  "tags": [
+   "england",
+   "wales",
+   "brunel",
+   "great western",
+   "broad gauge",
+   "box tunnel",
+   "engineer",
+   "1830s",
+   "1850s"
+  ],
+  "coords": {
+   "lat": 51.449,
+   "lon": -2.58
+  },
+  "places": [
+   {
+    "name": "Paddington station",
+    "lat": 51.5167,
+    "lon": -0.1772,
+    "section": "termini-and-stations"
+   },
+   {
+    "name": "Wharncliffe Viaduct",
+    "lat": 51.5082,
+    "lon": -0.3458,
+    "section": "wharncliffe-viaduct"
+   },
+   {
+    "name": "Maidenhead Railway Bridge",
+    "lat": 51.5211,
+    "lon": -0.7017,
+    "section": "maidenhead-railway-bridge"
+   },
+   {
+    "name": "Didcot Railway Centre",
+    "lat": 51.6122,
+    "lon": -1.2458,
+    "section": "the-broad-gauge"
+   },
+   {
+    "name": "Swindon Works",
+    "lat": 51.5632,
+    "lon": -1.7955,
+    "section": "locomotives-swindon-and-speed"
+   },
+   {
+    "name": "Box Tunnel",
+    "lat": 51.4213,
+    "lon": -2.226,
+    "section": "box-tunnel"
+   },
+   {
+    "name": "Bristol Temple Meads",
+    "lat": 51.449,
+    "lon": -2.58,
+    "section": "termini-and-stations"
+   },
+   {
+    "name": "Clifton Suspension Bridge",
+    "lat": 51.4549,
+    "lon": -2.6278,
+    "section": "ships-the-thames-tunnel-and-last-years"
+   },
+   {
+    "name": "Chepstow Railway Bridge",
+    "lat": 51.6414,
+    "lon": -2.6672,
+    "section": "south-wales-railway-and-chepstow-bridge"
+   },
+   {
+    "name": "Starcross pumping house",
+    "lat": 50.6278,
+    "lon": -3.4485,
+    "section": "south-devon-railway-and-the-atmospheric-system"
+   },
+   {
+    "name": "Royal Albert Bridge",
+    "lat": 50.4076,
+    "lon": -4.2033,
+    "section": "cornwall-railway-and-the-royal-albert-bridge"
+   },
+   {
+    "name": "Thames Tunnel (Brunel Museum)",
+    "lat": 51.5015,
+    "lon": -0.0528,
+    "section": "ships-the-thames-tunnel-and-last-years"
+   }
+  ],
+  "related": [
+   "great-western-railway",
+   "robert-stephenson",
+   "george-stephenson",
+   "metropolitan-railway"
+  ],
+  "categories": [
+   "1806 births",
+   "1859 deaths",
+   "English railway civil engineers",
+   "People of the Victorian era",
+   "Great Western Railway people",
+   "Burials at Kensal Green Cemetery",
+   "Fellows of the Royal Society"
+  ],
+  "sizeKb": 73,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/isambard-kingdom-brunel.svg",
+   "caption": "The broad-gauge lines engineered by Brunel in England and Wales: the Great Western main line from London to Bristol, the Bristol and Exeter, South Devon and Cornwall railways to the west, and the South Wales Railway. Schematic: drawn through approximate station coordinates.",
+   "alt": "Schematic map of southern England and South Wales. A heavy line runs west from London through Reading, Swindon and Bath to Bristol, a second line continues through Exeter and Plymouth to Truro and Penzance, a third runs from Gloucester through Cardiff and Swansea to Neyland, and a short branch joins Swindon to Gloucester.",
+   "thumb": "lead/isambard-kingdom-brunel.png",
+   "thumbDark": "lead/isambard-kingdom-brunel-dark.png",
+   "hero": "lead/isambard-kingdom-brunel-hero.jpg",
+   "heroDark": "lead/isambard-kingdom-brunel-hero-dark.jpg"
+  }
  }
 ]

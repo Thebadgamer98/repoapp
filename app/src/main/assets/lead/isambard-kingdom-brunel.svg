@@ -1,0 +1,32 @@
+<svg class="lead-svg" viewBox="0 0 330 330" role="img" aria-label="Schematic map of southern England and South Wales. A heavy line runs west from London through Reading, Swindon and Bath to Bristol, a second line continues through Exeter and Plymouth to Truro and Penzance, a third runs from Gloucester through Cardiff and Swansea to Neyland, and a short branch joins Swindon to Gloucester." xmlns="http://www.w3.org/2000/svg"><style>:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1c1b19; --ink2:#46433d; --muted:#6b675f; --rule:#dcd8cf; --wiki:#f3f1ea;
+  --accent:#8a3b12; --hot:#b3261e; --link:#1d4f91;
+  --s1:#2f5f8a; --s2:#b5651d; --s3:#4d7c4f; --s4:#7a4f8a; --s5:#8c8c3a;
+  --land:#ece6d3; --water:#cfe0e6; --river:#7fa8bd;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --serif:Georgia,"Times New Roman","DejaVu Serif",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#161614; --panel:#1f1e1b; --ink:#f0ede6; --ink2:#c9c5bb; --muted:#9c978c; --rule:#3a3832; --wiki:#23221e;
+  --accent:#e0905a; --hot:#ff8a80; --link:#8fb8ee;
+  --s1:#6ea3d1; --s2:#e0a15a; --s3:#86b988; --s4:#b98fcb; --s5:#c2c26a;
+  --land:#2a2820; --water:#1b2a30; --river:#4f7a90;}}
+svg text{font-family:var(--sans);fill:var(--ink2);font-size:12px}
+svg .lbl{fill:var(--ink)} svg .val,svg .axis{font-family:var(--mono);font-size:11px}
+svg .t-disp{font:700 15px var(--serif);fill:var(--ink)} svg .t-soft{fill:var(--muted);font-size:12px}
+svg .t-acc{fill:var(--accent);font-weight:700;font-size:12px;letter-spacing:.04em}
+.sm-water{fill:var(--water)} .sm-land{fill:var(--land);stroke:var(--rule);stroke-width:.6}
+.sm-lake{fill:var(--water);stroke:var(--river);stroke-width:.5} .sm-river{fill:none;stroke:var(--river);stroke-width:1}
+.sm-built{fill:none;stroke:var(--ink2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sm-new{fill:none;stroke:var(--hot);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.sm-closed{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:5 4;stroke-linecap:round}
+.sm-town{fill:var(--panel);stroke:var(--ink);stroke-width:1.6} .sm-name{font-size:11px;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.sm-title{font:700 14px var(--serif);fill:var(--ink)} .sm-sub{font-size:11px;fill:var(--muted)}
+.sm-edge{font-size:10px;fill:var(--muted);font-style:italic}
+.m-canal.sm-built,.m-canal.sm-new{stroke:var(--s1);stroke-dasharray:1 5;stroke-width:3}
+svg .lead-thick{stroke-width:2.6}
+svg .sm-key{font-size:11px;fill:var(--ink)}
+.sm-failed{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:1 5;stroke-linecap:round;opacity:.7}
+.sm-prop{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-dasharray:1 5;stroke-linecap:round}
+.sm-built.m-tram,.sm-new.m-tram{stroke-width:2.3;stroke-dasharray:2 4}
+svg text{font-family:sans-serif}</style><rect width="330" height="330" fill="var(--land)" stroke="var(--rule)"/><polyline points="206.2,124.5 189.6,109.6 188.7,99.8" class="sm-prop"><title>Cheltenham and Great Western Union, Swindon–Gloucester</title></polyline><polyline points="188.7,99.8 171.9,118.2 159.7,122.5 152.5,131.8 123.2,119.5 108.8,100.4 84.4,112.8" class="sm-closed"><title>South Wales Railway, Gloucester–Neyland</title></polyline><polyline points="175.6,134.0 159.3,160.5 155.6,169.1 138.5,193.4 141.5,205.7 136.1,209.8 133.0,217.7 115.4,222.4 113.1,220.0 103.0,216.2 93.9,224.3 80.0,231.7 62.0,243.5" class="sm-new"><title>Bristol and Exeter, South Devon and Cornwall railways</title></polyline><polyline points="268.0,128.4 261.5,129.1 247.8,128.1 237.4,133.2 227.0,120.7 206.2,124.5 193.2,132.9 188.4,136.5 184.2,139.9 175.6,134.0" class="sm-built lead-thick"><title>Great Western main line, London–Bristol, 1838–41</title></polyline><circle cx="268.0" cy="128.4" r="4" class="sm-town"/><text x="275.0" y="128.4" text-anchor="start" class="sm-name" style="font-weight:700">London</text><circle cx="206.2" cy="124.5" r="4" class="sm-town"/><text x="213.2" y="116.5" text-anchor="start" class="sm-name">Swindon</text><circle cx="175.6" cy="134.0" r="4" class="sm-town"/><text x="182.6" y="150.0" text-anchor="start" class="sm-name" style="font-weight:700">Bristol</text><circle cx="138.5" cy="193.4" r="4" class="sm-town"/><text x="145.5" y="197.4" text-anchor="start" class="sm-name" style="font-weight:700">Exeter</text><circle cx="115.4" cy="222.4" r="4" class="sm-town"/><text x="122.4" y="234.4" text-anchor="start" class="sm-name" style="font-weight:700">Plymouth</text><circle cx="80.0" cy="231.7" r="4" class="sm-town"/><text x="73.0" y="227.7" text-anchor="end" class="sm-name">Truro</text><circle cx="62.0" cy="243.5" r="4" class="sm-town"/><text x="55.0" y="259.5" text-anchor="end" class="sm-name" style="font-weight:700">Penzance</text><circle cx="188.7" cy="99.8" r="4" class="sm-town"/><text x="195.7" y="103.8" text-anchor="start" class="sm-name">Gloucester</text><circle cx="123.2" cy="119.5" r="4" class="sm-town"/><text x="130.2" y="111.5" text-anchor="start" class="sm-name">Swansea</text><circle cx="84.4" cy="112.8" r="4" class="sm-town"/><text x="77.4" y="110.8" text-anchor="end" class="sm-name">Neyland</text><circle cx="152.5" cy="131.8" r="4" class="sm-town"/><text x="145.5" y="149.8" text-anchor="end" class="sm-name">Cardiff</text><g transform="translate(10,10)"><rect x="-4" y="-4" width="190" height="86" fill="var(--panel)" stroke="var(--rule)" opacity=".92"/><line x1="0" x2="22" y1="8" y2="8" class="sm-built lead-thick"/><text x="28" y="12" class="sm-key">Main line, 1838–41</text><line x1="0" x2="22" y1="28" y2="28" class="sm-new"/><text x="28" y="32" class="sm-key">Bristol–Plymouth–Truro, 1844–59</text><line x1="0" x2="22" y1="48" y2="48" class="sm-closed"/><text x="28" y="52" class="sm-key">South Wales Railway, 1850–56</text><line x1="0" x2="22" y1="68" y2="68" class="sm-prop"/><text x="28" y="72" class="sm-key">Swindon–Gloucester, 1841–45</text></g><text x="322" y="325" text-anchor="end" class="sm-sub">Schematic · Brunel’s broad-gauge lines</text></svg>

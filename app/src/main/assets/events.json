@@ -60,6 +60,11 @@
 "article": "pre-steam-railways"
 },
 {
+"date": "1806-04-09",
+"text": "Isambard Kingdom Brunel is born at Portsea, Portsmouth.",
+"article": "isambard-kingdom-brunel"
+},
+{
 "date": "1807-03-25",
 "text": "Fare-paying passengers begin on the Oystermouth Railway at Swansea.",
 "article": "pre-steam-railways"
@@ -205,6 +210,11 @@
 "article": "great-western-railway"
 },
 {
+"date": "1833-03-07",
+"text": "Brunel is appointed engineer of the Great Western Railway.",
+"article": "isambard-kingdom-brunel"
+},
+{
 "date": "1833-09-07",
 "text": "The company buys out private coach operators and runs all passenger trains itself.",
 "article": "stockton-darlington"
@@ -218,6 +228,11 @@
 "date": "1835-08-31",
 "text": "The Great Western Railway Act receives Royal Assent.",
 "article": "great-western-railway"
+},
+{
+"date": "1835-08-31",
+"text": "The Great Western Railway Act receives Royal Assent.",
+"article": "isambard-kingdom-brunel"
 },
 {
 "date": "1836-08-15",
@@ -240,14 +255,34 @@
 "article": "great-western-railway"
 },
 {
+"date": "1838-06-04",
+"text": "The Great Western Railway opens from Paddington to Maidenhead.",
+"article": "isambard-kingdom-brunel"
+},
+{
 "date": "1838-09-17",
 "text": "The London and Birmingham Railway opens throughout.",
 "article": "robert-stephenson"
 },
 {
+"date": "1839-07-01",
+"text": "Maidenhead Railway Bridge opens to traffic.",
+"article": "isambard-kingdom-brunel"
+},
+{
+"date": "1840-08-31",
+"text": "Bristol Temple Meads and the Bristol–Bath section of the GWR open.",
+"article": "isambard-kingdom-brunel"
+},
+{
 "date": "1841-06-30",
 "text": "Box Tunnel opens, completing the Great Western Railway from London to Bristol.",
 "article": "great-western-railway"
+},
+{
+"date": "1841-06-30",
+"text": "Box Tunnel opens, completing the Great Western Railway from London to Bristol.",
+"article": "isambard-kingdom-brunel"
 },
 {
 "date": "1842-01-10",
@@ -263,6 +298,11 @@
 "date": "1843-05-22",
 "text": "Passenger trains begin on the Hayle Railway.",
 "article": "cornwall-first-railways"
+},
+{
+"date": "1844-05-01",
+"text": "The Bristol and Exeter Railway opens throughout to Exeter.",
+"article": "isambard-kingdom-brunel"
 },
 {
 "date": "1844-05-04",
@@ -285,6 +325,11 @@
 "article": "great-western-railway"
 },
 {
+"date": "1846-08-18",
+"text": "The Regulating the Gauge of Railways Act sets 4 ft 8½ in as the standard for new railways.",
+"article": "isambard-kingdom-brunel"
+},
+{
 "date": "1846-08-31",
 "text": "The Surrey Iron Railway closes.",
 "article": "pre-steam-railways"
@@ -298,6 +343,11 @@
 "date": "1847-05-24",
 "text": "The Dee Bridge at Chester collapses under a train, killing five.",
 "article": "robert-stephenson"
+},
+{
+"date": "1847-09-08",
+"text": "The first public atmospheric trains run on the South Devon Railway.",
+"article": "isambard-kingdom-brunel"
 },
 {
 "date": "1847-09-13",
@@ -350,6 +400,11 @@
 "article": "panama-railroad"
 },
 {
+"date": "1850-06-18",
+"text": "The South Wales Railway opens from Chepstow to Swansea.",
+"article": "isambard-kingdom-brunel"
+},
+{
 "date": "1850-07-04",
 "text": "Lord Dalhousie's Minute sets 5 ft 6 in as India's standard gauge.",
 "article": "great-indian-peninsula"
@@ -370,6 +425,11 @@
 "article": "cornwall-first-railways"
 },
 {
+"date": "1852-07-19",
+"text": "Chepstow Railway Bridge opens, linking the South Wales Railway with England.",
+"article": "isambard-kingdom-brunel"
+},
+{
 "date": "1852-10-10",
 "text": "Company president John Lloyd Stephens dies in New York.",
 "article": "panama-railroad"
@@ -383,6 +443,11 @@
 "date": "1853-09-17",
 "text": "Construction begins on Portugal's first railway, from Lisbon to Carregado.",
 "article": "portugal-railways"
+},
+{
+"date": "1854-01-16",
+"text": "The new Paddington station opens.",
+"article": "isambard-kingdom-brunel"
 },
 {
 "date": "1855-01-27",
@@ -425,6 +490,11 @@
 "article": "great-western-railway"
 },
 {
+"date": "1859-05-02",
+"text": "Prince Albert opens the Royal Albert Bridge at Saltash.",
+"article": "isambard-kingdom-brunel"
+},
+{
 "date": "1859-05-04",
 "text": "Trains run from Plymouth to Truro.",
 "article": "cornwall-first-railways"
@@ -438,6 +508,11 @@
 "date": "1859-09-07",
 "text": "The first sod is cut at Hawick.",
 "article": "waverley-route"
+},
+{
+"date": "1859-09-15",
+"text": "Isambard Kingdom Brunel dies at his home in Westminster.",
+"article": "isambard-kingdom-brunel"
 },
 {
 "date": "1859-10-12",
@@ -878,6 +953,11 @@
 "date": "1891-07-01",
 "text": "The Met buys the Aylesbury and Buckingham company.",
 "article": "metropolitan-railway"
+},
+{
+"date": "1892-05-20",
+"text": "The last broad-gauge trains run on the Great Western Railway.",
+"article": "isambard-kingdom-brunel"
 },
 {
 "date": "1892-05-20",
