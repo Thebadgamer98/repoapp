@@ -32,3 +32,7 @@ but only once the three secrets below exist. Without them the app uses the GitHu
 ## When the token expires
 Make a new one (step 1), update `FEEDBACK_ISSUES_TOKEN`, and re-run the build. Until then, sends fail
 and the app tells people to post on GitHub or share instead.
+
+## Article requests
+The same Worker also accepts `type: "article"` (topic in `summary`, notes in `description`) and files an issue
+labelled `article-request`, `via-app`. No extra setup. See `docs/ARTICLE-REQUESTS.md`.

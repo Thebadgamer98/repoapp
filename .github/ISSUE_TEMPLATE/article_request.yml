@@ -1,0 +1,31 @@
+name: Article request
+description: Ask for a new railway history article to be researched and written.
+title: "[Article request] "
+labels: ["article-request", "via-app"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a queue, not a live chat. Requests are picked up in order, researched, and written as articles
+        with maps, figures and a Commons gallery. This issue is public, so please don't include anything private.
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      description: The railway, line, person, company or event you want an article about.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes and sources
+      description: Angle, period, things to cover, or sources you already know of.
+    validations:
+      required: false
+  - type: input
+    id: contact
+    attributes:
+      label: Contact (optional)
+      description: Visible to everyone.
+    validations:
+      required: false

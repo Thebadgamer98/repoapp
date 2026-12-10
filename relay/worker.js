@@ -26,14 +26,29 @@ export default {
     // Honeypot: the app always sends this empty.
     if (d.website) return json({ ok: true, number: 0 });
 
-    const type = d.type === "feature" ? "feature" : d.type === "bug" ? "bug" : null;
-    if (!type) return json({ error: "type must be bug or feature" }, 400);
+    const type = d.type === "feature" ? "feature" : d.type === "bug" ? "bug" : d.type === "article" ? "article" : null;
+    if (!type) return json({ error: "type must be bug, feature or article" }, 400);
 
     const f = {};
     for (const [k, max] of Object.entries(LIMITS)) {
       const v = typeof d[k] === "string" ? d[k].trim() : "";
       if (v.length > max) return json({ error: `${k} is too long (max ${max})` }, 400);
       f[k] = v;
+    }
+    if (type === "article") {
+      // Article request: the topic is required, notes are optional.
+      if (f.summary.length < 3) return json({ error: "Please give a topic" }, 400);
+      const aBody = [
+        "### Topic",
+        clean(f.summary),
+        "### Notes and sources",
+        clean(f.description) || "_No response_",
+        "### Contact (optional)",
+        clean(f.contact) || "_No response_",
+        "---",
+        "_Sent from the in-app Article request screen. Picked up from the queue by Claude; status shows in the app via labels `status:researching`, `status:review`, and closing the issue means published._",
+      ].join("\n\n");
+      return file(env, "[Article request] " + clean(f.summary), aBody, ["article-request", "via-app"]);
     }
     if (f.description.length < 3) return json({ error: "Please write a few words" }, 400);
 
@@ -52,29 +67,29 @@ export default {
       "_Sent from the in-app Feedback screen without a GitHub account._",
     ].join("\n\n");
 
-    const res = await fetch(`https://api.github.com/repos/${env.REPO}/issues`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${env.ISSUES_TOKEN}`,
-        Accept: "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-        "User-Agent": "railhistory-feedback-relay",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        title,
-        body,
-        labels: [type === "bug" ? "bug" : "enhancement", "feedback", "via-app"],
-      }),
-    });
-    if (!res.ok) {
-      console.log("GitHub error", res.status, await res.text());
-      return json({ error: "Could not file the issue right now" }, 502);
-    }
-    const issue = await res.json();
-    return json({ ok: true, number: issue.number, url: issue.html_url });
+    return file(env, title, body, [type === "bug" ? "bug" : "enhancement", "feedback", "via-app"]);
   },
 };
+
+async function file(env, title, body, labels) {
+  const res = await fetch(`https://api.github.com/repos/${env.REPO}/issues`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env.ISSUES_TOKEN}`,
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "User-Agent": "railhistory-feedback-relay",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ title, body, labels }),
+  });
+  if (!res.ok) {
+    console.log("GitHub error", res.status, await res.text());
+    return json({ error: "Could not file the issue right now" }, 502);
+  }
+  const issue = await res.json();
+  return json({ ok: true, number: issue.number, url: issue.html_url });
+}
 
 // Stop @mentions and #refs in user text from pinging people or linking other issues.
 function clean(s) {
