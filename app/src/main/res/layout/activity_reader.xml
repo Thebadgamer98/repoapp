@@ -90,13 +90,14 @@
                 android:textSize="24sp" />
 
             <TextView
-                android:id="@+id/btnFeedback"
+                android:id="@+id/btnMore"
                 android:layout_width="44dp"
                 android:layout_height="48dp"
-                android:contentDescription="Send feedback"
+                android:contentDescription="More options"
                 android:gravity="center"
-                android:text="💬"
-                android:textSize="19sp" />
+                android:text="⋮"
+                android:textColor="@color/ink"
+                android:textSize="24sp" />
         </LinearLayout>
 
         <ProgressBar
