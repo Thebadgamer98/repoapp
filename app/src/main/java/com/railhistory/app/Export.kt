@@ -31,6 +31,25 @@ object Export {
         }
     }
 
+    const val HTML_MIME = "text/html"
+
+    /** Self-contained HTML: the article DOM with its stylesheets inlined and scripts removed. */
+    fun html(web: WebView, done: (String?) -> Unit) {
+        val css = runCatching { web.context.assets.open("wiki/wiki.css").bufferedReader().use { it.readText() } }.getOrDefault("")
+        web.evaluateJavascript("(function(){try{return JSON.stringify({h:($HTML_JS)(document,${JSONObject.quote(css)})})}catch(e){return JSON.stringify({err:String(e)})}})()") { res ->
+            val h = runCatching {
+                JSONObject(JSONTokener(res).nextValue() as String).optString("h").ifEmpty { null }
+            }.getOrNull()
+            done(h)
+        }
+    }
+
+    /** Opens the system print dialog, whose "Save as PDF" destination writes the PDF. */
+    fun printPdf(act: Activity, web: WebView, title: String) {
+        val pm = act.getSystemService(android.content.Context.PRINT_SERVICE) as android.print.PrintManager
+        pm.print(title, web.createPrintDocumentAdapter(title), android.print.PrintAttributes.Builder().build())
+    }
+
     fun share(act: Activity, title: String, md: String) {
         val send = Intent(Intent.ACTION_SEND).setType("text/plain")
             .putExtra(Intent.EXTRA_SUBJECT, title).putExtra(Intent.EXTRA_TEXT, md)
@@ -40,6 +59,25 @@ object Export {
     fun createDocument(name: String, mime: String): Intent =
         Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(mime)
             .putExtra(Intent.EXTRA_TITLE, name)
+
+    val HTML_JS = """function(doc,css){
+  css=css||'';
+  var root=doc.documentElement.cloneNode(true);
+  root.querySelectorAll('script,link[rel=stylesheet],style').forEach(function(n){n.remove();});
+  root.querySelectorAll('a[href]').forEach(function(a){
+    var h=a.getAttribute('href')||'';
+    if(!/^(https?:|#)/i.test(h)){a.removeAttribute('href');}
+  });
+  var head=root.querySelector('head');
+  var st=doc.createElement('style');st.textContent=css+'\nbody{max-width:860px;margin:0 auto;padding:12px}';
+  head.appendChild(st);
+  var m=doc.createElement('meta');m.name='generator';m.content='Railway History app';head.appendChild(m);
+  var b=root.querySelector('body');
+  var f=doc.createElement('p');f.style.cssText='font-size:12px;opacity:.7';
+  f.textContent='Exported from the Railway History app. Text and figures belong to their credited sources; check the references and image credits before reuse.';
+  b.appendChild(f);
+  return '<!doctype html>\n'+root.outerHTML;
+}"""
 
     // DOM -> Markdown. Pure function of the document, no app hooks, so it also runs in the Node test.
     val MD_JS = """function(doc){
@@ -58,6 +96,7 @@ object Export {
       if(c.classList.contains('tag')){var k=txt(c);if(k)s+=' ['+k+']';return;}
       if(t==='sup'){s+=c.classList.contains('ref')?txt(c).replace(/\]\[/g,'], ['):'^'+txt(c)+'^';return;}
       var inner=inline(c);
+      if(c.classList.contains('credit'))inner=' '+inner;
       if(t==='b'||t==='strong'){var nx=c.nextSibling;s+=inner.trim()?'**'+inner.trim()+'**'+(nx&&nx.nodeType===3&&/^[A-Za-z0-9]/.test(nx.nodeValue)?' ':''):'';}
       else if(t==='i'||t==='em'){s+=inner.trim()?'*'+inner.trim()+'*':'';}
       else if(t==='code'){s+='`'+inner+'`';}
