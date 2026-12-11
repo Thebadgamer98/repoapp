@@ -39,6 +39,7 @@ object Wiki {
     data class Summary(
         val title: String, val description: String?, val extract: String,
         val thumb: String?, val original: String?, val pageUrl: String, val historyUrl: String, val lang: String,
+        val qid: String? = null,
     )
     data class Credit(val file: String, val artist: String, val license: String, val url: String)
 
@@ -68,7 +69,25 @@ object Wiki {
             Summary(t, o.optString("description").ifBlank { null }, o.optString("extract"),
                 o.optJSONObject("thumbnail")?.optString("source"), o.optJSONObject("originalimage")?.optString("source"),
                 o.optJSONObject("content_urls")?.optJSONObject("desktop")?.optString("page") ?: pageUrl(t), historyUrl(t),
-                o.optString("lang", "en"))
+                o.optString("lang", "en"), o.optString("wikibase_item").ifBlank { null })
+        }
+    }
+
+    /** Wikipedia pages with coordinates near a point (title, lat, lon, metres away), nearest first. */
+    data class Near(val title: String, val lat: Double, val lon: Double, val metres: Double)
+    fun near(ctx: Context, lat: Double, lon: Double, radiusM: Int, cb: (Res<List<Near>>) -> Unit) = async(cb) {
+        val u = "$HOST/w/api.php?action=query&list=geosearch&format=json&gslimit=30&gsradius=$radiusM&gscoord=" +
+            String.format(java.util.Locale.US, "%.4f", lat) + "%7C" + String.format(java.util.Locale.US, "%.4f", lon)
+        get(ctx, u).map { j ->
+            val a = JSONObject(j).getJSONObject("query").getJSONArray("geosearch")
+            (0 until a.length()).map { a.getJSONObject(it) }.map { Near(it.getString("title"), it.optDouble("lat"), it.optDouble("lon"), it.optDouble("dist")) }
+        }
+    }
+
+    /** Raw Wikidata claims for one item (population, area, inception...), parsed by [Settlements]. */
+    fun wikidataClaims(ctx: Context, qid: String, cb: (Res<JSONObject>) -> Unit) = async(cb) {
+        get(ctx, "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=claims&ids=" + Uri.encode(qid)).map { j ->
+            JSONObject(j).getJSONObject("entities").getJSONObject(qid).getJSONObject("claims")
         }
     }
 
