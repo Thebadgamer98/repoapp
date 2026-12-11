@@ -107,3 +107,26 @@ class SettlementsHistoryTest {
         assertEquals(18857L, m.population); assertEquals(30.0, m.areaKm2!!, 0.01); assertEquals("1850", m.founded)
     }
 }
+
+class SettlementsFoundedTest {
+    @Test fun foundedFromTheLead() {
+        val f = Settlements.foundedFromText("Arcata was first founded in 1850 as Union, was officially established in 1858.")!!
+        assertEquals("1850", f.founded); assertEquals("Founded", f.foundedLabel)
+        assertNull(Settlements.foundedFromText("A city in Texas."))
+    }
+
+    @Test fun incorporationIsTheLastResort() {
+        val f = Settlements.infobox("{{Infobox settlement\n| established_title2 = [[Municipal corporation|Incorporated]]\n| established_date2 = February 2, 1858<ref>{{Cite web\n |url=x\n}}</ref>\n}}")
+        assertEquals("February 2, 1858", f.founded); assertEquals("Incorporated", f.foundedLabel)
+    }
+}
+
+class SettlementsCombineTest {
+    @Test fun leadBeatsIncorporation() {
+        val ib = Settlements.Facts(18857, 2020, 29.6, "February 2, 1858", "Incorporated")
+        val lead = Settlements.Facts(null, null, null, "1850", "Founded")
+        val c = Settlements.combine(null, ib, lead)
+        assertEquals("1850", c.founded); assertEquals(18857L, c.population)
+        assertEquals("February 2, 1858", Settlements.combine(null, ib, null).founded)
+    }
+}

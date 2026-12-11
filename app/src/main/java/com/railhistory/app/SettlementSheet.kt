@@ -176,7 +176,7 @@ object SettlementSheet {
                     // Wikidata (with census history) and the infobox (fills gaps) are asked together; the sheet fills when both answer.
                     var wd: Settlements.Facts? = null; var ib: Settlements.Facts? = null
                     var pending = if (s.qid != null) 2 else 1
-                    fun one() { if (--pending == 0 && dlg.isShowing) fillFacts(act, facts, Settlements.merge(wd, ib), range) }
+                    fun one() { if (--pending == 0 && dlg.isShowing) fillFacts(act, facts, Settlements.combine(wd, ib, Settlements.foundedFromText(s.extract)), range) }
                     s.qid?.let { q -> Wiki.wikidataClaims(act, q) { cr -> (cr as? Wiki.Res.Ok)?.let { wd = runCatching { Settlements.parse(it.v) }.getOrNull() }; one() } }
                     Wiki.leadWikitext(act, s.title) { wr -> (wr as? Wiki.Res.Ok)?.let { ib = runCatching { Settlements.infobox(it.v) }.getOrNull() }; one() }
                 }

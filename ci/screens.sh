@@ -102,7 +102,7 @@ for mode in light dark; do
   start --es rh.wikiOpen "Caltrain";                         shot "$mode-31-wiki-article" 16
   adb shell input swipe 540 1700 540 600 300;               shot "$mode-32-wiki-article-scrolled" 2
   start --es rh.wikiOpen "Caltrain" --ez rh.wikiContents true; shot "$mode-33-wiki-contents" 16
-  places --es focus humboldt-bay-rails --es at 40.867,-124.083 --ef z 10 --es settlement "Arcata,40.867,-124.083"; shot "$mode-34-settlement-arcata" 18
+  places --es focus humboldt-bay-rails --es at 40.867,-124.083 --ef z 10 --es settlement "Arcata,40.867,-124.083"; sleep 14; adb shell input tap 522 1597; shot "$mode-34-settlement-arcata" 3
   adb shell input swipe 950 2000 150 2000 250;              shot "$mode-35-settlement-swiped" 3
 done
 adb shell cmd uimode night no

@@ -134,7 +134,29 @@ object Settlements {
             label = if (title.contains("settl")) "Settled" else "Founded"
             break
         }
+        if (founded == null) for (suffix in listOf("", "1", "2", "3", "4")) {     // last resort: the incorporation date
+            val title = field(wt, "established_title$suffix")?.lowercase() ?: continue
+            val txt = field(wt, "established_date$suffix") ?: continue
+            if (!title.contains("incorporat")) continue
+            val y = Regex("(1[0-9]{3}|20[0-9]{2})").find(txt)?.value ?: continue
+            founded = Regex("\\d{1,2} [A-Z][a-z]+ $y|[A-Z][a-z]+ \\d{1,2}, $y|[A-Z][a-z]+ $y").find(txt)?.value ?: y
+            label = "Incorporated"; break
+        }
         return Facts(pop, popYear, area, founded, label)
+    }
+
+    /** "was first founded in 1850 as Union" in the Wikipedia lead; null when the lead says nothing like it. */
+    fun foundedFromText(extract: String): Facts? {
+        val m = Regex("\\b(founded|settled|established|laid out)\\b[^.]{0,40}?\\b(?:in|by|around|about) (?:c\\. )?(1[0-9]{3}|20[0-9]{2})").find(extract) ?: return null
+        return Facts(null, null, null, m.groupValues[2], if (m.groupValues[1] == "settled") "Settled" else "Founded")
+    }
+
+    /** Wikidata, then the infobox, then the lead sentence; an incorporation date is used only when nothing says when the place was founded. */
+    fun combine(wd: Facts?, ib: Facts?, lead: Facts?): Facts {
+        val b = merge(wd, ib)
+        if (lead?.founded != null && (b.founded == null || b.foundedLabel == "Incorporated"))
+            return Facts(b.population, b.popYear, b.areaKm2, lead.founded, lead.foundedLabel, b.history)
+        return b
     }
 
     /** Wikidata first; the infobox only fills what it left empty. */
