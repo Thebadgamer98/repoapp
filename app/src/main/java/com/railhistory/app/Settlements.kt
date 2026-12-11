@@ -23,7 +23,8 @@ object Settlements {
         return sorted.firstOrNull { baseName(it.title) == n && !it.title.contains("disambiguation", true) }
     }
 
-    class Facts(val population: Long?, val popYear: Int?, val areaKm2: Double?, val founded: String?, val foundedLabel: String)
+    class Facts(val population: Long?, val popYear: Int?, val areaKm2: Double?, val founded: String?, val foundedLabel: String,
+                val history: List<Pair<Int, Long>> = emptyList())
 
     private const val KM2 = "Q712226"; private const val SQMI = "Q232291"; private const val HA = "Q35852"
     private const val M2 = "Q25343"; private const val ACRE = "Q81292"
@@ -65,7 +66,83 @@ object Settlements {
             val f = runCatching { dateText(value(st)) }.getOrNull() ?: continue
             founded = f; label = lab; break
         }
-        return Facts(population, popYear, area, founded, label)
+        return Facts(population, popYear, area, founded, label, historyOf(claims))
+    }
+
+    /** Every dated population statement (census series etc.), one value per year, oldest first. */
+    fun historyOf(claims: JSONObject): List<Pair<Int, Long>> {
+        val m = java.util.TreeMap<Int, Long>()
+        for (st in statements(claims, "P1082")) {
+            if (st.optString("rank") == "deprecated") continue
+            runCatching {
+                val y = st.getJSONObject("qualifiers").getJSONArray("P585").getJSONObject(0).getJSONObject("datavalue").getJSONObject("value").getString("time").let { yearOf(it) } ?: return@runCatching
+                m[y] = value(st).getString("amount").toDouble().toLong()
+            }
+        }
+        return m.map { it.key to it.value }
+    }
+
+    /** First and last year mentioned in era strings such as "1855–1998", "1890s–present", "c. 1860"; null when there are none. */
+    fun eraRange(eras: List<String>, nowYear: Int = java.time.Year.now().value): Pair<Int, Int>? {
+        var lo = Int.MAX_VALUE; var hi = Int.MIN_VALUE
+        for (e in eras) {
+            if (e.contains("BC")) continue
+            val ys = Regex("\\b(1[0-9]{3}|20[0-9]{2})\\b").findAll(e).map { it.value.toInt() }.toList()
+            if (ys.isEmpty()) continue
+            lo = minOf(lo, ys.min()); hi = maxOf(hi, if (e.contains("present") || e.trimEnd().endsWith("–")) nowYear else ys.max())
+        }
+        return if (lo > hi) null else lo to hi
+    }
+
+    /** Up to [max] population points that bracket the years an article covers: those inside the range (padded by a census gap), else the nearest either side. */
+    fun relevantHistory(h: List<Pair<Int, Long>>, range: Pair<Int, Int>, max: Int = 6): List<Pair<Int, Long>> {
+        if (h.isEmpty()) return h
+        val (lo, hi) = range
+        var pts = h.filter { it.first in (lo - 5)..(hi + 10) }
+        if (pts.isEmpty()) pts = listOfNotNull(h.lastOrNull { it.first < lo }, h.firstOrNull { it.first > hi })
+        if (pts.size > max) pts = (0 until max).map { pts[Math.round(it * (pts.size - 1) / (max - 1).toDouble()).toInt()] }.distinct()
+        return pts
+    }
+
+    // ---- Wikipedia infobox fallback (when Wikidata lacks a value) ----
+
+    private fun field(wt: String, name: String): String? {
+        val m = Regex("(?m)^\\s*\\|\\s*" + Regex.escape(name) + "\\s*=([^\\n]*)").find(wt) ?: return null
+        return m.groupValues[1].replace(Regex("<ref[^>]*/>|<ref[^>]*>.*?</ref>|<!--.*?-->"), "").trim().ifBlank { null }
+    }
+
+    private fun firstNumber(s: String): Double? =
+        Regex("(\\d[\\d,]*\\.?\\d*)").find(s.replace(Regex("\\{\\{[Cc]onvert\\|"), ""))?.value?.replace(",", "")?.toDoubleOrNull()
+
+    /** Population, area and founding from an infobox settlement; any field it lacks stays null. */
+    fun infobox(wt: String): Facts {
+        val pop = field(wt, "population_total")?.let { firstNumber(it) }?.toLong()?.takeIf { it > 0 }
+        val popYear = field(wt, "population_as_of")?.let { Regex("(1[0-9]{3}|20[0-9]{2})").find(it)?.value?.toInt() }
+        var area: Double? = null
+        for ((f, k) in listOf("area_total_km2" to 1.0, "area_total_sq_mi" to 2.589988, "area_km2" to 1.0, "area_total_ha" to 0.01, "area_total_acre" to 0.00404686)) {
+            val n = field(wt, f)?.let { firstNumber(it) }
+            if (n != null && n > 0) { area = n * k; break }
+        }
+        var founded: String? = null; var label = "Founded"
+        for (suffix in listOf("", "1", "2", "3", "4")) {
+            val title = field(wt, "established_title$suffix")?.lowercase() ?: continue
+            val date = field(wt, "established_date$suffix") ?: continue
+            if (!Regex("found|settl|establish|laid out|platted").containsMatchIn(title) || title.contains("incorporat")) continue
+            val txt = date.replace(Regex("\\{\\{[^|}]*\\|([^}]*)}}"), "$1").replace(Regex("\\[\\[(?:[^|\\]]*\\|)?([^\\]]*)]]"), "$1").replace(Regex("[|]"), " ").trim()
+            val y = Regex("(1[0-9]{3}|20[0-9]{2})").find(txt)?.value ?: continue
+            founded = Regex("\\d{1,2} [A-Z][a-z]+ $y|[A-Z][a-z]+ \\d{1,2}, $y|[A-Z][a-z]+ $y").find(txt)?.value ?: y
+            label = if (title.contains("settl")) "Settled" else "Founded"
+            break
+        }
+        return Facts(pop, popYear, area, founded, label)
+    }
+
+    /** Wikidata first; the infobox only fills what it left empty. */
+    fun merge(primary: Facts?, fallback: Facts?): Facts {
+        if (primary == null) return fallback ?: Facts(null, null, null, null, "Founded")
+        if (fallback == null) return primary
+        return Facts(primary.population ?: fallback.population, if (primary.population != null) primary.popYear else fallback.popYear,
+            primary.areaKm2 ?: fallback.areaKm2, primary.founded ?: fallback.founded, if (primary.founded != null) primary.foundedLabel else fallback.foundedLabel, primary.history)
     }
 
     private val months = listOf("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")

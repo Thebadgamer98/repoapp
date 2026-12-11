@@ -103,6 +103,7 @@ for mode in light dark; do
   adb shell input swipe 540 1700 540 600 300;               shot "$mode-32-wiki-article-scrolled" 2
   start --es rh.wikiOpen "Caltrain" --ez rh.wikiContents true; shot "$mode-33-wiki-contents" 16
   places --es focus humboldt-bay-rails --es at 40.867,-124.083 --ef z 10 --es settlement "Arcata,40.867,-124.083"; shot "$mode-34-settlement-arcata" 18
+  adb shell input swipe 950 2000 150 2000 250;              shot "$mode-35-settlement-swiped" 3
 done
 adb shell cmd uimode night no
 # Reader: Contents jumps (real row tap) on short, long and gallery articles, and the photo viewer (network is on).

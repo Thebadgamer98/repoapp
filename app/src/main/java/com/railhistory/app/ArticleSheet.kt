@@ -27,7 +27,6 @@ object ArticleSheet {
     private const val COLLAPSED_LINES = 6
 
     fun show(act: Activity, a: Article, via: String, detail: String?, anchor: String? = null, onChange: () -> Unit = {}): BottomSheetDialog {
-        val store = Store(act)
         val dlg = BottomSheetDialog(act)
         val v = LayoutInflater.from(act).inflate(R.layout.sheet_article, null)
         val scroll = NestedScrollView(act)
@@ -36,7 +35,21 @@ object ArticleSheet {
         // Our layout draws its own rounded panel.
         dlg.findViewById<FrameLayout>(com.google.android.material.R.id.design_bottom_sheet)
             ?.setBackgroundColor(Color.TRANSPARENT)
+        val expand = bind(act, dlg, v, a, via, detail, anchor, onChange)
+        dlg.behavior.peekHeight = (act.resources.displayMetrics.heightPixels * 0.55).toInt()
+        dlg.behavior.addBottomSheetCallback(object : BottomSheetBehavior.BottomSheetCallback() {
+            override fun onStateChanged(sheet: View, state: Int) {
+                if (state == BottomSheetBehavior.STATE_EXPANDED) expand()
+            }
+            override fun onSlide(sheet: View, offset: Float) {}
+        })
+        dlg.show()
+        return dlg
+    }
 
+    /** Fills an inflated sheet_article view for [a]; returns the function that expands the lead. Shared with the swipeable town pager. */
+    fun bind(act: Activity, dlg: BottomSheetDialog, v: View, a: Article, via: String, detail: String?, anchor: String?, onChange: () -> Unit): () -> Unit {
+        val store = Store(act)
         val dp = act.resources.displayMetrics.density
         val tile = v.findViewById<TextView>(R.id.sheetTile)
         val thumb = v.findViewById<ImageView>(R.id.sheetThumb)
@@ -80,15 +93,7 @@ object ArticleSheet {
         v.findViewById<TextView>(R.id.sheetList).setOnClickListener { pickLists(act, a.id) { onChange() } }
         v.findViewById<TextView>(R.id.sheetShare).setOnClickListener { shareArticle(act, a) }
 
-        dlg.behavior.peekHeight = (act.resources.displayMetrics.heightPixels * 0.55).toInt()
-        dlg.behavior.addBottomSheetCallback(object : BottomSheetBehavior.BottomSheetCallback() {
-            override fun onStateChanged(sheet: View, state: Int) {
-                if (state == BottomSheetBehavior.STATE_EXPANDED) expand()
-            }
-            override fun onSlide(sheet: View, offset: Float) {}
-        })
-        dlg.show()
-        return dlg
+        return expand
     }
 
     private fun lineOverflow(tv: TextView): Boolean {
