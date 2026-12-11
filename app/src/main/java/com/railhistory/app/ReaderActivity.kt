@@ -68,9 +68,16 @@ class ReaderActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.btnMore).setOnClickListener { v ->
             android.widget.PopupMenu(this, v).apply {
                 menu.add(0, 1, 0, "Export as Markdown")
-                menu.add(0, 2, 1, "Send feedback")
+                menu.add(0, 3, 1, "Export as HTML")
+                menu.add(0, 4, 2, "Export as PDF")
+                menu.add(0, 2, 3, "Send feedback")
                 setOnMenuItemClickListener {
-                    if (it.itemId == 1) exportMarkdown() else FeedbackActivity.open(this@ReaderActivity, article.id)
+                    when (it.itemId) {
+                        1 -> exportMarkdown()
+                        3 -> exportHtml()
+                        4 -> Export.printPdf(this@ReaderActivity, web, article.title)
+                        else -> FeedbackActivity.open(this@ReaderActivity, article.id)
+                    }
                     true
                 }
             }.show()
@@ -217,6 +224,31 @@ class ReaderActivity : AppCompatActivity() {
         if (r.resultCode == RESULT_OK && uri != null && md != null) {
             val ok = runCatching { contentResolver.openOutputStream(uri, "wt")!!.use { it.write(md.toByteArray()) } }.isSuccess
             android.widget.Toast.makeText(this, if (ok) "Saved Markdown" else "Could not save the file", android.widget.Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private var pendingHtml: String? = null
+    private val saveHtml = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()) { r ->
+        val uri = r.data?.data
+        val h = pendingHtml
+        if (r.resultCode == RESULT_OK && uri != null && h != null) {
+            val ok = runCatching { contentResolver.openOutputStream(uri, "wt")!!.use { it.write(h.toByteArray()) } }.isSuccess
+            android.widget.Toast.makeText(this, if (ok) "Saved HTML" else "Could not save the file", android.widget.Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun exportHtml() {
+        Export.html(web) { h ->
+            if (h == null) { android.widget.Toast.makeText(this, "Could not export this article", android.widget.Toast.LENGTH_SHORT).show(); return@html }
+            pendingHtml = h
+            androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("Export as HTML")
+                .setMessage("${article.title}\n${h.length / 1024 + 1} KB, single file")
+                .setPositiveButton("Save to device") { _, _ ->
+                    saveHtml.launch(Export.createDocument(Export.fileName(article.title, "html"), Export.HTML_MIME))
+                }
+                .setNeutralButton("Share") { _, _ -> Export.share(this, article.title, h) }
+                .setNegativeButton("Cancel", null).show()
         }
     }
 
