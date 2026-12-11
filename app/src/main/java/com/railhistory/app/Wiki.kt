@@ -84,6 +84,13 @@ object Wiki {
         }
     }
 
+    /** Wikitext of the lead section (the infobox lives there), for the population/area fallback when Wikidata has no value. */
+    fun leadWikitext(ctx: Context, title: String, cb: (Res<String>) -> Unit) = async(cb) {
+        get(ctx, "$HOST/w/api.php?action=parse&format=json&formatversion=2&prop=wikitext&section=0&redirects=1&page=" + Uri.encode(slug(title), "(),:'")).map { j ->
+            JSONObject(j).getJSONObject("parse").getString("wikitext")
+        }
+    }
+
     /** Raw Wikidata claims for one item (population, area, inception...), parsed by [Settlements]. */
     fun wikidataClaims(ctx: Context, qid: String, cb: (Res<JSONObject>) -> Unit) = async(cb) {
         get(ctx, "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=claims&ids=" + Uri.encode(qid)).map { j ->

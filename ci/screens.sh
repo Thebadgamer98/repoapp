@@ -19,6 +19,14 @@ adb shell svc data disable || true
 
 shot() { sleep "${2:-3}"; adb exec-out screencap -p > "$OUT/$1.png"; echo "shot $1"; }
 places() { adb shell am force-stop $PKG; adb shell am start -W -n $PKG/com.railhistory.app.PlacesActivity "$@" >/dev/null; }
+# Taps a dialog button by its text (finds it with uiautomator); does nothing when there is no such dialog.
+dismiss_dialog() {
+  adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1 || return 0
+  local n; n=$(adb shell cat /sdcard/u.xml | tr '>' '\n' | grep -i "text=\"$1\"" | grep -o 'bounds="[^"]*"' | head -1 | grep -o '[0-9]*' | tr '\n' ' ')
+  set -- $n
+  [ $# -eq 4 ] && adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
+  return 0
+}
 start() { adb shell am force-stop $PKG; adb shell am start -W -n $MAIN "$@" >/dev/null; }
 
 for mode in light dark; do
@@ -102,7 +110,9 @@ for mode in light dark; do
   start --es rh.wikiOpen "Caltrain";                         shot "$mode-31-wiki-article" 16
   adb shell input swipe 540 1700 540 600 300;               shot "$mode-32-wiki-article-scrolled" 2
   start --es rh.wikiOpen "Caltrain" --ez rh.wikiContents true; shot "$mode-33-wiki-contents" 16
-  places --es focus humboldt-bay-rails --es at 40.867,-124.083 --ef z 10 --es settlement "Arcata,40.867,-124.083"; shot "$mode-34-settlement-arcata" 18
+  places --es focus humboldt-bay-rails --es at 40.867,-124.083 --ef z 10 --es settlement "Arcata,40.867,-124.083"; sleep 14; dismiss_dialog "NOT NOW"; shot "$mode-34-settlement-arcata" 3
+  adb shell input swipe 950 2000 150 2000 250;              shot "$mode-35-settlement-swiped" 3
+  places --es focus humboldt-bay-rails --es at 40.867,-124.083 --ef z 10 --es settlement "Arcata,40.867,-124.083" --ei settlementPage 1; sleep 14; dismiss_dialog "NOT NOW"; shot "$mode-36-settlement-article-page" 3
 done
 adb shell cmd uimode night no
 # Reader: Contents jumps (real row tap) on short, long and gallery articles, and the photo viewer (network is on).

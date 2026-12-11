@@ -31,7 +31,10 @@ import kotlin.math.sqrt
  */
 class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet? = null) : View(ctx, attrs) {
     class Pin(val a: Article, val wx: Double, val wy: Double)
-    class Dot(val a: Article, val p: Place, val wx: Double, val wy: Double)
+    class Dot(val a: Article, val p: Place, val wx: Double, val wy: Double) { val key = Settlements.norm(p.name) }
+    /** Article place dots that a town label already stands for this frame (one node per settlement). */
+    private val mergedDots = HashSet<Dot>()
+    private val normCache = HashMap<String, String>()
     private class Item(val x: Float, val y: Float, val r: Float, val pins: List<Pin>)
 
     var onArticle: (Article) -> Unit = {}
@@ -285,6 +288,7 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
         if (zoom >= DOT_ZOOM) {
             val s = scale(); var best: Dot? = null; var bd = 22 * dp.toDouble()
             for (d in dots) {
+                if (d in mergedDots) continue
                 val px = (d.wx - cx) * s + width / 2.0; val py = (d.wy - cy) * s + height / 2.0
                 val dist = sqrt((px - x) * (px - x) + (py - y) * (py - y))
                 if (dist < bd) { bd = dist; best = d }
@@ -294,7 +298,7 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
     }
 
     override fun onDraw(c: Canvas) {
-        labelHits.clear()
+        labelHits.clear(); mergedDots.clear()
         c.drawColor(cOcean)
         val sc = scale()
         Basemap.land?.let { l ->
@@ -523,7 +527,12 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
             labelRects.add(r)
             labelHits.add(LabelHit(android.graphics.RectF(x - 3 * dp, r.top, r.right, r.bottom), l.name,
                 unmercY(st.oy + l.y), (st.ox + l.x) * 360.0 - 180.0))
-            fill.color = cText; c.drawCircle(x, y, 2f * dp, fill)
+            val lat = unmercY(st.oy + l.y); val lon = (st.ox + l.x) * 360.0 - 180.0
+            val key = normCache.getOrPut(l.name) { Settlements.norm(l.name) }
+            var ours = false
+            if (zoom >= DOT_ZOOM) for (d in dots) if (d.key == key && distanceKm(lat, lon, d.p.lat, d.p.lon) <= 8.0) { mergedDots.add(d); ours = true }
+            if (ours) { fill.color = cRing; c.drawCircle(x, y, 4.6f * dp, fill); fill.color = cRail; c.drawCircle(x, y, 3.2f * dp, fill) }
+            else { fill.color = cText; c.drawCircle(x, y, 2f * dp, fill) }
             c.drawText(l.name, x + 5 * dp, y + 3 * dp, labelHalo); c.drawText(l.name, x + 5 * dp, y + 3 * dp, labelPaint)
         }
     }
@@ -586,6 +595,7 @@ class PlacesMapView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet?
         text.textSize = 11.5f * dp; text.typeface = android.graphics.Typeface.DEFAULT
         val taken = ArrayList<android.graphics.RectF>()
         for (d in dots) {
+            if (d in mergedDots) continue
             val x = ((d.wx - cx) * sc + width / 2.0).toFloat(); val y = ((d.wy - cy) * sc + height / 2.0).toFloat()
             if (x < -40 * dp || x > width + 40 * dp || y < -20 * dp || y > height + 20 * dp) continue
             fill.color = cRing; c.drawCircle(x, y, 6 * dp, fill)

@@ -62,3 +62,71 @@ class SettlementsTest {
         assertEquals(1, ev.size)
     }
 }
+
+class SettlementsHistoryTest {
+    @Test fun eraRanges() {
+        assertEquals(1855 to 1998, Settlements.eraRange(listOf("1855–1998")))
+        assertEquals(1860 to 1998, Settlements.eraRange(listOf("c. 1860", "1900–1998")))
+        assertEquals(1890 to 2030, Settlements.eraRange(listOf("1890s–present"), 2030))
+        assertNull(Settlements.eraRange(listOf("c. 3800 BC–1825")))
+    }
+
+    @Test fun picksHistoryInsideTheArticleYears() {
+        val h = (1850..2020 step 10).map { it to (it * 10L) }
+        val r = Settlements.relevantHistory(h, 1890 to 1930)
+        assertEquals(listOf(1890, 1900, 1910, 1920, 1930, 1940), r.map { it.first })
+        assertEquals(listOf(1900 to 19000L, 1910 to 19100L), Settlements.relevantHistory(listOf(1900 to 19000L, 1910 to 19100L, 2000 to 1L), 1903 to 1905))
+        assertEquals(6, Settlements.relevantHistory(h, 1850 to 2020).size)
+    }
+
+    @Test fun readsAllCensusYearsFromWikidata() {
+        val c = org.json.JSONObject("""{"P1082":[
+          {"rank":"normal","mainsnak":{"snaktype":"value","datavalue":{"value":{"amount":"+1200"}}},"qualifiers":{"P585":[{"datavalue":{"value":{"time":"+1900-00-00T00:00:00Z"}}}]}},
+          {"rank":"normal","mainsnak":{"snaktype":"value","datavalue":{"value":{"amount":"+900"}}},"qualifiers":{"P585":[{"datavalue":{"value":{"time":"+1890-00-00T00:00:00Z"}}}]}},
+          {"rank":"normal","mainsnak":{"snaktype":"value","datavalue":{"value":{"amount":"+5"}}}}]}""")
+        assertEquals(listOf(1890 to 900L, 1900 to 1200L), Settlements.historyOf(c))
+    }
+
+    @Test fun infoboxFallback() {
+        val wt = """{{Infobox settlement
+| name = Arcata
+| established_title = Founded
+| established_date = {{start date|1850}}
+| established_title1 = [[Municipal corporation|Incorporated]]
+| established_date1 = 1903
+| area_total_sq_mi = 11.0<ref name="a">x</ref>
+| area_total_km2 = 28.5
+| population_total = 18,857
+| population_as_of = [[2020 United States census|2020]]
+}}"""
+        val f = Settlements.infobox(wt)
+        assertEquals(18857L, f.population); assertEquals(2020, f.popYear)
+        assertEquals(28.5, f.areaKm2!!, 0.01)
+        assertEquals("1850", f.founded)
+        val m = Settlements.merge(Settlements.Facts(null, null, 30.0, null, "Founded"), f)
+        assertEquals(18857L, m.population); assertEquals(30.0, m.areaKm2!!, 0.01); assertEquals("1850", m.founded)
+    }
+}
+
+class SettlementsFoundedTest {
+    @Test fun foundedFromTheLead() {
+        val f = Settlements.foundedFromText("Arcata was first founded in 1850 as Union, was officially established in 1858.")!!
+        assertEquals("1850", f.founded); assertEquals("Founded", f.foundedLabel)
+        assertNull(Settlements.foundedFromText("A city in Texas."))
+    }
+
+    @Test fun incorporationIsTheLastResort() {
+        val f = Settlements.infobox("{{Infobox settlement\n| established_title2 = [[Municipal corporation|Incorporated]]\n| established_date2 = February 2, 1858<ref>{{Cite web\n |url=x\n}}</ref>\n}}")
+        assertEquals("February 2, 1858", f.founded); assertEquals("Incorporated", f.foundedLabel)
+    }
+}
+
+class SettlementsCombineTest {
+    @Test fun leadBeatsIncorporation() {
+        val ib = Settlements.Facts(18857, 2020, 29.6, "February 2, 1858", "Incorporated")
+        val lead = Settlements.Facts(null, null, null, "1850", "Founded")
+        val c = Settlements.combine(null, ib, lead)
+        assertEquals("1850", c.founded); assertEquals(18857L, c.population)
+        assertEquals("February 2, 1858", Settlements.combine(null, ib, null).founded)
+    }
+}

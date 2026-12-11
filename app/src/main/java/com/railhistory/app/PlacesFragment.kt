@@ -113,7 +113,7 @@ class PlacesFragment : Fragment(R.layout.fragment_places) {
         setMode(arguments?.getString("mode") == "list")
         arguments?.getString("q")?.let { search.setText(it) }
         // Screenshot hook: --es settlement "Name,lat,lon" opens the town popup (the CI emulator cannot tap a map label reliably).
-        arguments?.getString("settlement")?.split(",")?.takeIf { it.size == 3 }?.let { p -> SettlementSheet.show(requireActivity(), p[0], p[1].toDouble(), p[2].toDouble(), articles) }
+        arguments?.getString("settlement")?.split(",")?.takeIf { it.size == 3 }?.let { p -> SettlementSheet.show(requireActivity(), p[0], p[1].toDouble(), p[2].toDouble(), articles, arguments?.getInt("settlementPage", 0) ?: 0) }
         arguments?.getString("sheet")?.let { id -> articles.firstOrNull { it.id == id }?.let { map.focusArticle(it, false); showSheet(it, null, null) } }
     }
 
