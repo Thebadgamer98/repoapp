@@ -64,7 +64,16 @@ class ReaderActivity : AppCompatActivity() {
             visibility = View.VISIBLE
             setOnClickListener { PlacesActivity.open(this@ReaderActivity, article.id) }
         }
-        findViewById<TextView>(R.id.btnFeedback).setOnClickListener { FeedbackActivity.open(this, article.id) }
+        findViewById<TextView>(R.id.btnMore).setOnClickListener { v ->
+            android.widget.PopupMenu(this, v).apply {
+                menu.add(0, 1, 0, "Export as Markdown")
+                menu.add(0, 2, 1, "Send feedback")
+                setOnMenuItemClickListener {
+                    if (it.itemId == 1) exportMarkdown() else FeedbackActivity.open(this@ReaderActivity, article.id)
+                    true
+                }
+            }.show()
+        }
 
         drawer = findViewById(R.id.drawer)
         tocList = findViewById(R.id.tocList)
@@ -191,6 +200,31 @@ class ReaderActivity : AppCompatActivity() {
         if (query != null) input.setText(query)
         input.requestFocus()
         (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).showSoftInput(input, 0)
+    }
+
+    private var pendingMd: String? = null
+    private val saveMd = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()) { r ->
+        val uri = r.data?.data
+        val md = pendingMd
+        if (r.resultCode == RESULT_OK && uri != null && md != null) {
+            val ok = runCatching { contentResolver.openOutputStream(uri, "wt")!!.use { it.write(md.toByteArray()) } }.isSuccess
+            android.widget.Toast.makeText(this, if (ok) "Saved Markdown" else "Could not save the file", android.widget.Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun exportMarkdown() {
+        Export.markdown(web) { md ->
+            if (md == null) { android.widget.Toast.makeText(this, "Could not export this article", android.widget.Toast.LENGTH_SHORT).show(); return@markdown }
+            pendingMd = md
+            androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("Export as Markdown")
+                .setMessage("${article.title}\n${md.length / 1024 + 1} KB")
+                .setPositiveButton("Save to device") { _, _ ->
+                    saveMd.launch(Export.createDocument(Export.fileName(article.title, "md"), Export.MD_MIME))
+                }
+                .setNeutralButton("Share") { _, _ -> Export.share(this, article.title, md) }
+                .setNegativeButton("Cancel", null).show()
+        }
     }
 
     private fun closeFind() {
