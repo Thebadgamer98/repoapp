@@ -87,7 +87,7 @@ object Settlements {
         var lo = Int.MAX_VALUE; var hi = Int.MIN_VALUE
         for (e in eras) {
             if (e.contains("BC")) continue
-            val ys = Regex("\\b(1[0-9]{3}|20[0-9]{2})\\b").findAll(e).map { it.value.toInt() }.toList()
+            val ys = Regex("(?<![0-9])(1[0-9]{3}|20[0-9]{2})(?![0-9])").findAll(e).map { it.value.toInt() }.toList()
             if (ys.isEmpty()) continue
             lo = minOf(lo, ys.min()); hi = maxOf(hi, if (e.contains("present") || e.trimEnd().endsWith("–")) nowYear else ys.max())
         }
