@@ -53,8 +53,29 @@ class SwipePages(ctx: Context) : FrameLayout(ctx) {
         return false
     }
 
+    private var sawDrag = false
+    private var wx = 0f; private var wy = 0f; private var wOn = false
+
+    /**
+     * Safety net fed with every touch of the dialog window: a clear horizontal flick over the sheet that the
+     * drag above did not take (some child ate it) still moves to the neighbouring page.
+     */
+    fun windowTouch(e: MotionEvent) {
+        when (e.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                val loc = IntArray(2); getLocationOnScreen(loc)
+                wOn = e.rawY >= loc[1]; wx = e.rawX; wy = e.rawY; sawDrag = false
+            }
+            MotionEvent.ACTION_UP -> if (wOn && !sawDrag && pages.size > 1) {
+                val dx = e.rawX - wx; val dy = e.rawY - wy
+                if (abs(dx) > slop * 5 && abs(dx) > abs(dy) * 2f) goTo(if (dx < 0) index + 1 else index - 1)
+                wOn = false
+            }
+        }
+    }
+
     private fun startDrag(dx: Float) {
-        dragging = true
+        dragging = true; sawDrag = true
         parent?.requestDisallowInterceptTouchEvent(true)
         neighbour = pages[if (dx < 0) index + 1 else index - 1].also { it.visibility = VISIBLE }
     }

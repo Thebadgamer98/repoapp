@@ -55,6 +55,12 @@ object SettlementSheet {
             override fun onStateChanged(sheet: View, state: Int) { if (state == BottomSheetBehavior.STATE_EXPANDED) expands.forEach { it() } }
             override fun onSlide(sheet: View, offset: Float) {}
         })
+        dlg.window?.let { w ->
+            val orig = w.callback
+            w.callback = object : android.view.Window.Callback by orig {
+                override fun dispatchTouchEvent(event: android.view.MotionEvent): Boolean { pager.windowTouch(event); return orig.dispatchTouchEvent(event) }
+            }
+        }
         dlg.show()
         if (startPage in 1 until pager.count) pager.goTo(startPage, false)
         return dlg
