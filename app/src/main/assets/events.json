@@ -485,6 +485,11 @@
 "article": "isambard-kingdom-brunel"
 },
 {
+"date": "1854-08-08",
+"text": "Queen Victoria and Prince Albert ride the Alderney Railway on a royal visit.",
+"article": "channel-islands-railways"
+},
+{
 "date": "1855-01-27",
 "text": "The last rail is laid near Culebra summit.",
 "article": "panama-railroad"
@@ -775,6 +780,11 @@
 "article": "great-indian-peninsula"
 },
 {
+"date": "1870-10-25",
+"text": "The Jersey Railway opens between St Helier and St Aubin.",
+"article": "channel-islands-railways"
+},
+{
 "date": "1871-04-01",
 "text": "Quainton Road to Wotton and the Kingswood spur open for horse-drawn goods.",
 "article": "brill-tramway"
@@ -810,6 +820,16 @@
 "article": "gotthardbahn"
 },
 {
+"date": "1873-08-06",
+"text": "The Jersey Eastern Railway opens its line from St Helier towards Gorey.",
+"article": "channel-islands-railways"
+},
+{
+"date": "1873-08-11",
+"text": "Work begins on the St Aubin and La Moye Railway near General Don’s Farm, Jersey.",
+"article": "channel-islands-railways"
+},
+{
 "date": "1873-11-21",
 "text": "The first horse tramway opens in Lisbon.",
 "article": "portugal-railways"
@@ -823,6 +843,11 @@
 "date": "1875-07-27",
 "text": "Italian tunnel miners strike at Göschenen; four workers are killed when the militia intervenes.",
 "article": "gotthardbahn"
+},
+{
+"date": "1877-05-02",
+"text": "The States of Guernsey grant the concession for the Guernsey Steam Tramway.",
+"article": "channel-islands-railways"
 },
 {
 "date": "1877-11-04",
@@ -843,6 +868,11 @@
 "date": "1878-07-22",
 "text": "Royal Assent for the Mersey Docks and Harbour Board (Over-Head Railways) Act.",
 "article": "liverpool-overhead-railway"
+},
+{
+"date": "1879-06-06",
+"text": "The Guernsey Steam Tramway opens between St Peter Port and St Sampson’s.",
+"article": "channel-islands-railways"
 },
 {
 "date": "1879-07-19",
@@ -915,6 +945,11 @@
 "article": "canadian-pacific"
 },
 {
+"date": "1884-03-15",
+"text": "The Jersey Railway reopens to passengers as a 3 ft 6 in gauge line.",
+"article": "channel-islands-railways"
+},
+{
 "date": "1884-09-08",
 "text": "The Wisbech & Upwell Tramway opens to Upwell.",
 "article": "british-ra-matrix"
@@ -985,9 +1020,24 @@
 "article": "brill-tramway"
 },
 {
+"date": "1889-12-02",
+"text": "Guernsey’s trams run again after the company is reorganised as the Guernsey Railway Company.",
+"article": "channel-islands-railways"
+},
+{
+"date": "1891-05-25",
+"text": "The Jersey Eastern Railway’s line to Gorey Pier is officially opened.",
+"article": "channel-islands-railways"
+},
+{
 "date": "1891-07-01",
 "text": "The Met buys the Aylesbury and Buckingham company.",
 "article": "metropolitan-railway"
+},
+{
+"date": "1892-02-20",
+"text": "Guernsey’s tramway begins electric working, among the first street lines in the British Isles to use overhead wire.",
+"article": "channel-islands-railways"
 },
 {
 "date": "1892-05-20",
@@ -1395,6 +1445,11 @@
 "article": "sf-street-railway"
 },
 {
+"date": "1929-06-21",
+"text": "The Jersey Eastern Railway closes its rail and bus services.",
+"article": "channel-islands-railways"
+},
+{
 "date": "1929-09-20",
 "text": "Market Street franchises expire.",
 "article": "sf-street-railway"
@@ -1450,6 +1505,11 @@
 "article": "passenger-train-motor-age"
 },
 {
+"date": "1934-06-09",
+"text": "The last tram runs in Guernsey.",
+"article": "channel-islands-railways"
+},
+{
 "date": "1934-09-30",
 "text": "The last interurban leaves Los Gatos for San Jose.",
 "article": "san-jose-streetcars"
@@ -1473,6 +1533,11 @@
 "date": "1936-08-30",
 "text": "The Mason City trolley charter expires.",
 "article": "iowa-traction"
+},
+{
+"date": "1937-04-01",
+"text": "The States of Jersey buy the route of the Jersey Railway for £25,000.",
+"article": "channel-islands-railways"
 },
 {
 "date": "1938-04-10",

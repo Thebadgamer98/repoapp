@@ -1,0 +1,32 @@
+<svg class="lead-svg" viewBox="0 0 330 330" role="img" aria-label="Schematic map of the Channel Islands. Short heavy lines mark the Jersey Railway and Jersey Eastern Railway on the south coast of Jersey, the Guernsey tramway on the east coast of Guernsey, the Alderney Railway on the north coast of Alderney and a mine railway on Little Sark." xmlns="http://www.w3.org/2000/svg"><style>:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1c1b19; --ink2:#46433d; --muted:#6b675f; --rule:#dcd8cf; --wiki:#f3f1ea;
+  --accent:#8a3b12; --hot:#b3261e; --link:#1d4f91;
+  --s1:#2f5f8a; --s2:#b5651d; --s3:#4d7c4f; --s4:#7a4f8a; --s5:#8c8c3a;
+  --land:#ece6d3; --water:#cfe0e6; --river:#7fa8bd;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --serif:Georgia,"Times New Roman","DejaVu Serif",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#161614; --panel:#1f1e1b; --ink:#f0ede6; --ink2:#c9c5bb; --muted:#9c978c; --rule:#3a3832; --wiki:#23221e;
+  --accent:#e0905a; --hot:#ff8a80; --link:#8fb8ee;
+  --s1:#6ea3d1; --s2:#e0a15a; --s3:#86b988; --s4:#b98fcb; --s5:#c2c26a;
+  --land:#2a2820; --water:#1b2a30; --river:#4f7a90;}}
+svg text{font-family:var(--sans);fill:var(--ink2);font-size:12px}
+svg .lbl{fill:var(--ink)} svg .val,svg .axis{font-family:var(--mono);font-size:11px}
+svg .t-disp{font:700 15px var(--serif);fill:var(--ink)} svg .t-soft{fill:var(--muted);font-size:12px}
+svg .t-acc{fill:var(--accent);font-weight:700;font-size:12px;letter-spacing:.04em}
+.sm-water{fill:var(--water)} .sm-land{fill:var(--land);stroke:var(--rule);stroke-width:.6}
+.sm-lake{fill:var(--water);stroke:var(--river);stroke-width:.5} .sm-river{fill:none;stroke:var(--river);stroke-width:1}
+.sm-built{fill:none;stroke:var(--ink2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sm-new{fill:none;stroke:var(--hot);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.sm-closed{fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:5 4;stroke-linecap:round}
+.sm-town{fill:var(--panel);stroke:var(--ink);stroke-width:1.6} .sm-name{font-size:11px;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.sm-title{font:700 14px var(--serif);fill:var(--ink)} .sm-sub{font-size:11px;fill:var(--muted)}
+.sm-edge{font-size:10px;fill:var(--muted);font-style:italic}
+.m-canal.sm-built,.m-canal.sm-new{stroke:var(--s1);stroke-dasharray:1 5;stroke-width:3}
+svg .lead-thick{stroke-width:2.6}
+svg .sm-key{font-size:11px;fill:var(--ink)}
+.sm-failed{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:1 5;stroke-linecap:round;opacity:.7}
+.sm-prop{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-dasharray:1 5;stroke-linecap:round}
+.sm-built.m-tram,.sm-new.m-tram{stroke-width:2.3;stroke-dasharray:2 4}
+svg text{font-family:sans-serif}</style><rect width="330" height="330" fill="var(--land)" stroke="var(--rule)"/><polyline points="215.5,374.9 199.3,372.1 182.4,376.1 177.8,376.8" class="sm-closed lead-thick"><title>Jersey Railway, 1870-1936</title></polyline><polyline points="217.4,374.9 230.2,385.1 236.0,387.0 233.4,371.7 241.3,364.5" class="sm-closed lead-thick"><title>Jersey Eastern Railway, 1873-1929</title></polyline><polyline points="101.1,203.9 102.8,194.2 104.9,189.9" class="sm-closed lead-thick"><title>Guernsey tramway, 1879-1934</title></polyline><polyline points="191.3,39.1 200.2,36.0" class="sm-built lead-thick"><title>Alderney Railway, open since 1847</title></polyline><polyline points="148.1,227.5 146.0,226.3" class="sm-prop lead-thick"><title>Little Sark mine railway, 1835-47</title></polyline><circle cx="210.2" cy="354.9" r="4" class="sm-town"/><text x="217.2" y="322.9" text-anchor="start" class="sm-name" style="font-weight:700">Jersey</text><circle cx="88.7" cy="196.1" r="4" class="sm-town"/><text x="81.7" y="174.1" text-anchor="end" class="sm-name" style="font-weight:700">Guernsey</text><circle cx="191.3" cy="40.4" r="4" class="sm-town"/><text x="198.3" y="30.4" text-anchor="start" class="sm-name" style="font-weight:700">Alderney</text><circle cx="148.1" cy="219.1" r="4" class="sm-town"/><text x="155.1" y="233.1" text-anchor="start" class="sm-name">Sark</text><circle cx="123.7" cy="196.4" r="4" class="sm-town"/><text x="130.7" y="192.4" text-anchor="start" class="sm-name">Herm</text><g transform="translate(10,250)"><rect x="-4" y="-4" width="200" height="66" fill="var(--panel)" stroke="var(--rule)" opacity=".92"/><line x1="0" x2="22" y1="8" y2="8" class="sm-closed lead-thick"/><text x="28" y="12" class="sm-key">Closed passenger line</text><line x1="0" x2="22" y1="28" y2="28" class="sm-built lead-thick"/><text x="28" y="32" class="sm-key">Alderney Railway (open)</text><line x1="0" x2="22" y1="48" y2="48" class="sm-prop lead-thick"/><text x="28" y="52" class="sm-key">Mine railway, Sark</text></g><text x="322" y="325" text-anchor="end" class="sm-sub">Schematic · Channel Islands lines</text></svg>

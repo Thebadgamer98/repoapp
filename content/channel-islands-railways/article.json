@@ -1,0 +1,271 @@
+{
+ "id": "channel-islands-railways",
+ "title": "Railways of the Channel Islands",
+ "shortDesc": "Jersey, Guernsey and Alderney lines since 1847",
+ "kicker": "Channel Islands · Jersey, Guernsey and Alderney, 1847–present",
+ "blurb": "Four public lines and a scatter of quarry, mine and military railways on islands of a few tens of thousands of people: how they were financed, how they paid, and why only Alderney’s survives.",
+ "region": "Channel Islands",
+ "era": "1847–present",
+ "kind": "Regional history",
+ "tags": [
+  "channel islands",
+  "jersey",
+  "guernsey",
+  "alderney",
+  "sark",
+  "herm",
+  "narrow gauge",
+  "tramway",
+  "occupation",
+  "granite",
+  "breakwater"
+ ],
+ "categories": [
+  "Rail transport in the Channel Islands",
+  "Railway lines in the Channel Islands",
+  "Transport in Jersey",
+  "Transport in Guernsey",
+  "Transport in Alderney",
+  "Heritage railways in the Channel Islands",
+  "Railway lines opened in 1847",
+  "Railway lines opened in 1870",
+  "Railway lines closed in 1929",
+  "Railway lines closed in 1936",
+  "Tram transport in the Channel Islands"
+ ],
+ "coords": {
+  "lat": 49.183,
+  "lon": -2.1105
+ },
+ "places": [
+  {
+   "name": "St Helier (Weighbridge terminus)",
+   "lat": 49.183,
+   "lon": -2.1105,
+   "section": "jersey-railway"
+  },
+  {
+   "name": "Millbrook station",
+   "lat": 49.1935,
+   "lon": -2.14,
+   "section": "jersey-railway"
+  },
+  {
+   "name": "St Aubin station",
+   "lat": 49.1874,
+   "lon": -2.1704,
+   "section": "jersey-railway"
+  },
+  {
+   "name": "La Corbière station",
+   "lat": 49.1799,
+   "lon": -2.2501,
+   "section": "jersey-railway"
+  },
+  {
+   "name": "Snow Hill terminus",
+   "lat": 49.183,
+   "lon": -2.1036,
+   "section": "jersey-eastern-railway"
+  },
+  {
+   "name": "Gorey Pier",
+   "lat": 49.1996,
+   "lon": -2.015,
+   "section": "jersey-eastern-railway"
+  },
+  {
+   "name": "St Catherine’s Bay",
+   "lat": 49.216,
+   "lon": -2.009,
+   "section": "unbuilt-and-proposed-schemes"
+  },
+  {
+   "name": "St Peter Port",
+   "lat": 49.4555,
+   "lon": -2.5368,
+   "section": "guernsey-steam-tramway-and-guernsey-railway"
+  },
+  {
+   "name": "St Sampson’s",
+   "lat": 49.48,
+   "lon": -2.52,
+   "section": "guernsey-steam-tramway-and-guernsey-railway"
+  },
+  {
+   "name": "Braye Road station",
+   "lat": 49.722,
+   "lon": -2.2,
+   "section": "alderney-railway"
+  },
+  {
+   "name": "Mannez Quarry station",
+   "lat": 49.727,
+   "lon": -2.167,
+   "section": "alderney-railway"
+  },
+  {
+   "name": "Herm Harbour",
+   "lat": 49.4695,
+   "lon": -2.4505,
+   "section": "herm-sark-and-minor-lines"
+  },
+  {
+   "name": "Port Gorey, Little Sark",
+   "lat": 49.4195,
+   "lon": -2.36,
+   "section": "herm-sark-and-minor-lines"
+  },
+  {
+   "name": "Sausmarez Manor",
+   "lat": 49.4356,
+   "lon": -2.5472,
+   "section": "herm-sark-and-minor-lines"
+  },
+  {
+   "name": "Ronez Quarry",
+   "lat": 49.25,
+   "lon": -2.165,
+   "section": "german-occupation-lines"
+  },
+  {
+   "name": "L’Erée",
+   "lat": 49.473,
+   "lon": -2.619,
+   "section": "german-occupation-lines"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The Channel Islands’ historic lines drawn on a schematic map: the two closed Jersey lines, the closed Guernsey tramway, the Alderney Railway (still running) and the Little Sark mine railway. Schematic: drawn through approximate coordinates.",
+  "alt": "Schematic map of the Channel Islands. Short heavy lines mark the Jersey Railway and Jersey Eastern Railway on the south coast of Jersey, the Guernsey tramway on the east coast of Guernsey, the Alderney Railway on the north coast of Alderney and a mine railway on Little Sark."
+ },
+ "related": [
+  "light-railways-england",
+  "great-western-railway"
+ ],
+ "see_also": [
+  {
+   "id": "light-railways-england",
+   "title": "Light railways in England",
+   "note": "the mainland idea of the cheap local railway"
+  },
+  {
+   "id": "great-western-railway",
+   "title": "Great Western Railway",
+   "note": "whose steamers served the islands"
+  }
+ ],
+ "ambox": [],
+ "infobox": {
+  "title": "Railways of the Channel Islands",
+  "sub": "Jersey, Guernsey, Alderney, 1847–present",
+  "rows": [
+   [
+    "Public lines",
+    "Jersey Railway, Jersey Eastern Railway, Guernsey tramway, Alderney Railway"
+   ],
+   [
+    "Still running",
+    "Alderney Railway (volunteer-run, since 1980)"
+   ],
+   [
+    "Oldest",
+    "Alderney Railway, 1847"
+   ],
+   [
+    "Longest",
+    "Jersey Railway, 7¾ mi"
+   ],
+   [
+    "Busiest",
+    "Guernsey tramway, 1.28 million passengers (1922)"
+   ],
+   [
+    "Gauges",
+    "1,435 mm, 1,067 mm, 1,000, 900, 600 and 184 mm"
+   ],
+   [
+    "Closure period",
+    "1929–1936"
+   ],
+   [
+    "#",
+    "Peak figures"
+   ],
+   [
+    "Jersey Railway",
+    "1.1 million passengers, 1925"
+   ],
+   [
+    "Guernsey",
+    "1,276,913 passengers, 1922"
+   ],
+   [
+    "Route sold",
+    "£25,000, 1 Apr 1937"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "1854-08-08",
+   "text": "Queen Victoria and Prince Albert ride the Alderney Railway on a royal visit."
+  },
+  {
+   "date": "1870-10-25",
+   "text": "The Jersey Railway opens between St Helier and St Aubin."
+  },
+  {
+   "date": "1873-08-06",
+   "text": "The Jersey Eastern Railway opens its line from St Helier towards Gorey."
+  },
+  {
+   "date": "1873-08-11",
+   "text": "Work begins on the St Aubin and La Moye Railway near General Don’s Farm, Jersey."
+  },
+  {
+   "date": "1877-05-02",
+   "text": "The States of Guernsey grant the concession for the Guernsey Steam Tramway."
+  },
+  {
+   "date": "1879-06-06",
+   "text": "The Guernsey Steam Tramway opens between St Peter Port and St Sampson’s."
+  },
+  {
+   "date": "1884-03-15",
+   "text": "The Jersey Railway reopens to passengers as a 3 ft 6 in gauge line."
+  },
+  {
+   "date": "1889-12-02",
+   "text": "Guernsey’s trams run again after the company is reorganised as the Guernsey Railway Company."
+  },
+  {
+   "date": "1891-05-25",
+   "text": "The Jersey Eastern Railway’s line to Gorey Pier is officially opened."
+  },
+  {
+   "date": "1892-02-20",
+   "text": "Guernsey’s tramway begins electric working, among the first street lines in the British Isles to use overhead wire."
+  },
+  {
+   "date": "1929-06-21",
+   "text": "The Jersey Eastern Railway closes its rail and bus services."
+  },
+  {
+   "date": "1934-06-09",
+   "text": "The last tram runs in Guernsey."
+  },
+  {
+   "date": "1937-04-01",
+   "text": "The States of Jersey buy the route of the Jersey Railway for £25,000."
+  }
+ ],
+ "facts": [
+  "the Alderney Railway, opened in 1847 to carry stone for a breakwater, is the only railway still running in the Channel Islands?",
+  "Guernsey’s tramway, electrified in 1892, was among the first street lines in the British Isles to take current from an overhead wire?",
+  "a fire at St Aubin station in October 1936 destroyed 16 carriages and ended the Jersey Railway?",
+  "the cry of the <i>clameur de haro</i> was used to halt the building of Jersey’s first railway?"
+ ],
+ "footer": "Figures are as recorded in the cited accounts; where sources differ, ranges are given."
+}
