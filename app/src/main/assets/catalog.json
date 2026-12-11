@@ -4148,5 +4148,157 @@
    "hero": "lead/william-longespee-hero.jpg",
    "heroDark": "lead/william-longespee-hero-dark.jpg"
   }
+ },
+ {
+  "id": "channel-islands-railways",
+  "title": "Railways of the Channel Islands",
+  "shortDesc": "Jersey, Guernsey and Alderney lines since 1847",
+  "blurb": "Four public lines and a scatter of quarry, mine and military railways on islands of a few tens of thousands of people: how they were financed, how they paid, and why only Alderney’s survives.",
+  "region": "Channel Islands",
+  "era": "1847–present",
+  "kind": "Regional history",
+  "tags": [
+   "channel islands",
+   "jersey",
+   "guernsey",
+   "alderney",
+   "sark",
+   "herm",
+   "narrow gauge",
+   "tramway",
+   "occupation",
+   "granite",
+   "breakwater"
+  ],
+  "coords": {
+   "lat": 49.183,
+   "lon": -2.1105
+  },
+  "places": [
+   {
+    "name": "St Helier (Weighbridge terminus)",
+    "lat": 49.183,
+    "lon": -2.1105,
+    "section": "jersey-railway"
+   },
+   {
+    "name": "Millbrook station",
+    "lat": 49.1935,
+    "lon": -2.14,
+    "section": "jersey-railway"
+   },
+   {
+    "name": "St Aubin station",
+    "lat": 49.1874,
+    "lon": -2.1704,
+    "section": "jersey-railway"
+   },
+   {
+    "name": "La Corbière station",
+    "lat": 49.1799,
+    "lon": -2.2501,
+    "section": "jersey-railway"
+   },
+   {
+    "name": "Snow Hill terminus",
+    "lat": 49.183,
+    "lon": -2.1036,
+    "section": "jersey-eastern-railway"
+   },
+   {
+    "name": "Gorey Pier",
+    "lat": 49.1996,
+    "lon": -2.015,
+    "section": "jersey-eastern-railway"
+   },
+   {
+    "name": "St Catherine’s Bay",
+    "lat": 49.216,
+    "lon": -2.009,
+    "section": "unbuilt-and-proposed-schemes"
+   },
+   {
+    "name": "St Peter Port",
+    "lat": 49.4555,
+    "lon": -2.5368,
+    "section": "guernsey-steam-tramway-and-guernsey-railway"
+   },
+   {
+    "name": "St Sampson’s",
+    "lat": 49.48,
+    "lon": -2.52,
+    "section": "guernsey-steam-tramway-and-guernsey-railway"
+   },
+   {
+    "name": "Braye Road station",
+    "lat": 49.722,
+    "lon": -2.2,
+    "section": "alderney-railway"
+   },
+   {
+    "name": "Mannez Quarry station",
+    "lat": 49.727,
+    "lon": -2.167,
+    "section": "alderney-railway"
+   },
+   {
+    "name": "Herm Harbour",
+    "lat": 49.4695,
+    "lon": -2.4505,
+    "section": "herm-sark-and-minor-lines"
+   },
+   {
+    "name": "Port Gorey, Little Sark",
+    "lat": 49.4195,
+    "lon": -2.36,
+    "section": "herm-sark-and-minor-lines"
+   },
+   {
+    "name": "Sausmarez Manor",
+    "lat": 49.4356,
+    "lon": -2.5472,
+    "section": "herm-sark-and-minor-lines"
+   },
+   {
+    "name": "Ronez Quarry",
+    "lat": 49.25,
+    "lon": -2.165,
+    "section": "german-occupation-lines"
+   },
+   {
+    "name": "L’Erée",
+    "lat": 49.473,
+    "lon": -2.619,
+    "section": "german-occupation-lines"
+   }
+  ],
+  "related": [
+   "light-railways-england",
+   "great-western-railway"
+  ],
+  "categories": [
+   "Rail transport in the Channel Islands",
+   "Railway lines in the Channel Islands",
+   "Transport in Jersey",
+   "Transport in Guernsey",
+   "Transport in Alderney",
+   "Heritage railways in the Channel Islands",
+   "Railway lines opened in 1847",
+   "Railway lines opened in 1870",
+   "Railway lines closed in 1929",
+   "Railway lines closed in 1936",
+   "Tram transport in the Channel Islands"
+  ],
+  "sizeKb": 87,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/channel-islands-railways.svg",
+   "caption": "The Channel Islands’ historic lines drawn on a schematic map: the two closed Jersey lines, the closed Guernsey tramway, the Alderney Railway (still running) and the Little Sark mine railway. Schematic: drawn through approximate coordinates.",
+   "alt": "Schematic map of the Channel Islands. Short heavy lines mark the Jersey Railway and Jersey Eastern Railway on the south coast of Jersey, the Guernsey tramway on the east coast of Guernsey, the Alderney Railway on the north coast of Alderney and a mine railway on Little Sark.",
+   "thumb": "lead/channel-islands-railways.png",
+   "thumbDark": "lead/channel-islands-railways-dark.png",
+   "hero": "lead/channel-islands-railways-hero.jpg",
+   "heroDark": "lead/channel-islands-railways-hero-dark.jpg"
+  }
  }
 ]
