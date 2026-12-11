@@ -27,7 +27,7 @@ object SettlementSheet {
      * Opens the town popup. When our own articles pin the same place the sheet becomes a small pager:
      * the town page first, then one page per article, swiped left and right (or picked from the chips on top).
      */
-    fun show(act: Activity, name: String, lat: Double, lon: Double, articles: List<Article>): BottomSheetDialog {
+    fun show(act: Activity, name: String, lat: Double, lon: Double, articles: List<Article>, startPage: Int = 0): BottomSheetDialog {
         val dlg = BottomSheetDialog(act)
         val ms = Settlements.mentions(articles, name, lat, lon)
         val pager = SwipePages(act)
@@ -56,6 +56,7 @@ object SettlementSheet {
             override fun onSlide(sheet: View, offset: Float) {}
         })
         dlg.show()
+        if (startPage in 1 until pager.count) pager.goTo(startPage, false)
         return dlg
     }
 
