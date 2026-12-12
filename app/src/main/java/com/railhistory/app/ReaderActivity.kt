@@ -95,6 +95,8 @@ class ReaderActivity : AppCompatActivity() {
         web.addJavascriptInterface(object {
             @android.webkit.JavascriptInterface
             fun open(json: String, index: Int) { runOnUiThread { PhotoViewerActivity.open(this@ReaderActivity, json, index) } }
+            @android.webkit.JavascriptInterface
+            fun zoomState(open: Boolean) { zoomOpen = open }
         }, "RHPhotos")
         setupFind()
         val s = web.settings
@@ -156,6 +158,7 @@ class ReaderActivity : AppCompatActivity() {
                 loaded = true
                 loadSections()
                 installPhotoTap()
+                installZoomMaps()
                 if (!url.contains("#")) {
                     val y = store.scrollY(article.id)
                     if (y > 0) view.postDelayed({ view.scrollTo(0, y) }, 350)
@@ -168,6 +171,7 @@ class ReaderActivity : AppCompatActivity() {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 when {
+                    zoomOpen -> web.evaluateJavascript("window.__rhZoomClose&&window.__rhZoomClose()", null)
                     findViewById<View>(R.id.findBar).visibility == View.VISIBLE -> closeFind()
                     drawer.isDrawerOpen(GravityCompat.END) -> drawer.closeDrawer(GravityCompat.END)
                     web.canGoBack() -> web.goBack()
@@ -273,6 +277,24 @@ class ReaderActivity : AppCompatActivity() {
         input.setText("")
         web.clearMatches()
         findViewById<View>(R.id.findBar).visibility = View.GONE
+    }
+
+    // ---- Zoomable schematic maps ----
+
+    @Volatile private var zoomOpen = false
+
+    /** Tap a map in an article to open it full screen with pinch / double-tap / pan (assets/wiki/zoommap.js). */
+    private fun installZoomMaps() {
+        val js = runCatching { assets.open("wiki/zoommap.js").bufferedReader().use { it.readText() } }.getOrNull() ?: return
+        web.evaluateJavascript(js, null)
+        // Screenshot hook: open the Nth map as a reader would.
+        intent.getIntExtra("rh.map", -1).takeIf { it >= 0 }?.let { n ->
+            val z = intent.getIntExtra("rh.mapZoom", 0)
+            web.postDelayed({ web.evaluateJavascript("window.__rhZoomOpen&&window.__rhZoomOpen($n)", null) }, 1500)
+            if (z > 0) web.postDelayed({
+                web.evaluateJavascript("(function(){var b=document.querySelector('#rh-zm [data-z=in]');for(var i=0;i<$z;i++)b&&b.click();})()", null)
+            }, 2500)
+        }
     }
 
     // ---- Photo viewer ----
