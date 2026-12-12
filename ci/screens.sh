@@ -129,6 +129,11 @@ for mode in light dark; do
   adb shell input swipe 900 900 150 900 250;                                  shot "$mode-65-photo-viewer-next" 5
   adb shell input tap 540 700; shot "$mode-66-photo-viewer-zoomtap" 2
   adb shell input keyevent KEYCODE_BACK
+  # Zoomable schematic maps: Jersey map full screen, then zoomed in with +, then dragged
+  start --es rh.open channel-islands-railways --ei rh.map 1;                  shot "$mode-67-map-viewer" 8
+  start --es rh.open channel-islands-railways --ei rh.map 1 --ei rh.mapZoom 3; shot "$mode-68-map-zoomed" 9
+  adb shell input swipe 700 1100 400 900 300;                                 shot "$mode-69-map-panned" 2
+  adb shell input keyevent KEYCODE_BACK
 done
 adb shell cmd uimode night no
 adb logcat -d -s RHReader:I > "$OUT/reader.txt"; cat "$OUT/reader.txt"

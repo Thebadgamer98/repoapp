@@ -156,6 +156,8 @@ class MainActivity : AppCompatActivity() {
             b.putBoolean("rh.tapWiki", i.getBooleanExtra("rh.tapWiki", false))
             b.putInt("rh.tocJump", i.getIntExtra("rh.tocJump", -1))
             b.putInt("rh.photo", i.getIntExtra("rh.photo", -1))
+            b.putInt("rh.map", i.getIntExtra("rh.map", -1))
+            b.putInt("rh.mapZoom", i.getIntExtra("rh.mapZoom", 0))
             ReaderActivity.open(this, id, i.getStringExtra("rh.via") ?: "feed", null, null, b)
         }
         i.getStringExtra("rh.sheet")?.let { id -> Catalog.byId(this, id)?.let { ArticleSheet.show(this, it, "feed", null) } }
