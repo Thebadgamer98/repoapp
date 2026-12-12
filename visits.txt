@@ -1,0 +1,22 @@
+--------- beginning of main
+12-12 07:03:08.929  9485  9485 I RHVisits: seconds this week: 2877
+12-12 07:03:08.929  9485  9485 I RHVisits: 1797058818437 tacoma-rail 0s via=feed detail=
+12-12 07:03:08.929  9485  9485 I RHVisits: 1797058801397 tacoma-rail 0s via=feed detail=
+12-12 07:03:08.929  9485  9485 I RHVisits: 1797058793890 tacoma-rail 0s via=feed detail=
+12-12 07:03:08.929  9485  9485 I RHVisits: 1797058785447 plymouth-railways 0s via=feed detail=
+12-12 07:03:08.929  9485  9485 I RHVisits: 1797058776578 waverley-route 0s via=search detail=
+12-12 07:03:08.929  9485  9485 I RHVisits: 1797058557909 tacoma-rail 0s via=feed detail=
+12-12 07:03:08.929  9485  9485 I RHVisits: 1797058541009 tacoma-rail 0s via=feed detail=
+12-12 07:03:08.929  9485  9485 I RHVisits: 1797058533439 tacoma-rail 0s via=feed detail=
+12-12 07:03:08.929  9485  9485 I RHVisits: 1797058524397 plymouth-railways 0s via=feed detail=
+12-12 07:03:08.929  9485  9485 I RHVisits: 1797058515104 waverley-route 0s via=search detail=
+12-12 07:03:08.929  9485  9485 I RHVisits: 1797058463657 plymouth-railways 120s via=feed detail=
+12-12 07:03:08.929  9485  9485 I RHVisits: 1796925263657 cornwall-first-railways 217s via=search detail=tramway
+12-12 07:03:08.929  9485  9485 I RHVisits: 1796792063657 tacoma-rail 314s via=link detail=
+12-12 07:03:08.929  9485  9485 I RHVisits: 1796788463657 loco-stat-blocks 411s via=saved detail=
+12-12 07:03:08.929  9485  9485 I RHVisits: 1796655263657 astoria-oregon 508s via=random detail=
+12-12 07:03:08.929  9485  9485 I RHVisits: 1796522063657 bay-area-peak 605s via=feed detail=
+12-12 07:03:08.929  9485  9485 I RHVisits: 1796518463657 bay-area-freight 702s via=search detail=tramway
+12-12 07:03:08.929  9485  9485 I RHVisits: 1796385263657 san-jose-streetcars 799s via=link detail=
+12-12 07:03:08.929  9485  9485 I RHVisits: 1796252063657 tirisfal-glades 896s via=saved detail=
+12-12 07:03:08.929  9485  9485 I RHVisits: 1796248463657 petaluma-santa-rosa 993s via=random detail=

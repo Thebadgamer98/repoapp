@@ -1,0 +1,42 @@
+== light: after start
+    RailwayHistoryReadAloud com.thebadgamer.railhistory/RailwayHistoryReadAloud (userId=0)
+      active=true
+      state=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=146142, actions=567, custom actions=[], active item id=-1, error=null}
+      metadata: size=3, description=Tacoma Rail, Paragraph 2 of 39, Railway History
+== light: after KEY pause
+      state=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=146142, actions=567, custom actions=[], active item id=-1, error=null}
+== light: after KEY play
+      state=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=146142, actions=567, custom actions=[], active item id=-1, error=null}
+== light: after KEY next
+    metadata: null
+      metadata: size=3, description=Tacoma Rail, Paragraph 2 of 39, Railway History
+      metadata: null
+      metadata: size=0, description=null, null, null
+== notifications
+    NotificationRecord(0x0462a6cf: pkg=com.google.android.googlequicksearchbox user=UserHandle{0} id=-307962363 tag=null importance=3 key=0|com.google.android.googlequicksearchbox|-307962363|null|10132: Notification(channel=download-notification-channel-id shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x6a color=0x00000000 category=status actions=1 vis=PRIVATE))
+            actions={
+    NotificationRecord(0x06571c3a: pkg=com.thebadgamer.railhistory user=UserHandle{0} id=4107 tag=null importance=2 key=0|com.thebadgamer.railhistory|4107|null|10192: Notification(channel=readaloud shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x206a color=0x00000000 category=transport actions=3 vis=PUBLIC))
+      icon=Icon(typ=RESOURCE pkg=com.thebadgamer.railhistory id=0x7f0700b7)
+            actions={
+    NotificationRecord(0x0400f892: pkg=android user=UserHandle{0} id=43 tag=com.android.wifi importance=2 key=0|android|43|com.android.wifi|1000: Notification(channel=NETWORK_STATUS shortcut=null contentView=null vibrate=null sound=null tick defaults=0x0 flags=0x900 color=0x00000000 actions=1 vis=PRIVATE))
+== dark: after start
+    RailwayHistoryReadAloud com.thebadgamer.railhistory/RailwayHistoryReadAloud (userId=0)
+      active=true
+      state=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=406505, actions=567, custom actions=[], active item id=-1, error=null}
+      metadata: size=3, description=Tacoma Rail, Paragraph 2 of 39, Railway History
+== dark: after KEY pause
+      state=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=406505, actions=567, custom actions=[], active item id=-1, error=null}
+== dark: after KEY play
+      state=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=406505, actions=567, custom actions=[], active item id=-1, error=null}
+== dark: after KEY next
+    metadata: null
+      metadata: size=3, description=Tacoma Rail, Paragraph 2 of 39, Railway History
+      metadata: null
+      metadata: size=0, description=null, null, null
+== notifications
+    NotificationRecord(0x0462a6cf: pkg=com.google.android.googlequicksearchbox user=UserHandle{0} id=-307962363 tag=null importance=3 key=0|com.google.android.googlequicksearchbox|-307962363|null|10132: Notification(channel=download-notification-channel-id shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x6a color=0x00000000 category=status actions=1 vis=PRIVATE))
+            actions={
+    NotificationRecord(0x00042b81: pkg=com.thebadgamer.railhistory user=UserHandle{0} id=4107 tag=null importance=2 key=0|com.thebadgamer.railhistory|4107|null|10192: Notification(channel=readaloud shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x206a color=0x00000000 category=transport actions=3 vis=PUBLIC))
+      icon=Icon(typ=RESOURCE pkg=com.thebadgamer.railhistory id=0x7f0700b7)
+            actions={
+    NotificationRecord(0x0400f892: pkg=android user=UserHandle{0} id=43 tag=com.android.wifi importance=2 key=0|android|43|com.android.wifi|1000: Notification(channel=NETWORK_STATUS shortcut=null contentView=null vibrate=null sound=null tick defaults=0x0 flags=0x900 color=0x00000000 actions=1 vis=PRIVATE))

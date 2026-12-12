@@ -1,0 +1,65 @@
+--------- beginning of main
+12-12 07:09:50.995 15461 15483 I RHMap   : migrated map data to /storage/emulated/0/RailwayHistory/maps
+12-12 07:09:51.542 15461 15492 I RHMap   : Can't download map data: no internet connection?
+12-12 07:09:52.843 15461 15483 I RHMap   : Downloading map data… 0% (4.6 MB)
+12-12 07:09:53.021 15461 15483 I RHMap   : Downloading map data… 0% (4.6 MB)
+12-12 07:09:53.041 15461 15483 I RHMap   : Downloading map data… 5% (4.6 MB)
+12-12 07:09:53.059 15461 15483 I RHMap   : Downloading map data… 10% (4.6 MB)
+12-12 07:09:53.127 15461 15483 I RHMap   : Downloading map data… 15% (4.6 MB)
+12-12 07:09:53.154 15461 15483 I RHMap   : Downloading map data… 20% (4.6 MB)
+12-12 07:09:53.176 15461 15483 I RHMap   : Downloading map data… 25% (4.6 MB)
+12-12 07:09:53.187 15461 15483 I RHMap   : Downloading map data… 30% (4.6 MB)
+12-12 07:09:53.271 15461 15483 I RHMap   : Downloading map data… 35% (4.6 MB)
+12-12 07:09:53.297 15461 15483 I RHMap   : Downloading map data… 40% (4.6 MB)
+12-12 07:09:53.330 15461 15483 I RHMap   : Downloading map data… 45% (4.6 MB)
+12-12 07:09:53.372 15461 15483 I RHMap   : Downloading map data… 50% (4.6 MB)
+12-12 07:09:53.500 15461 15483 I RHMap   : Downloading map data… 55% (4.6 MB)
+12-12 07:09:53.516 15461 15483 I RHMap   : Downloading map data… 60% (4.6 MB)
+12-12 07:09:53.522 15461 15483 I RHMap   : Downloading map data… 65% (4.6 MB)
+12-12 07:09:53.545 15461 15483 I RHMap   : Downloading map data… 70% (4.6 MB)
+12-12 07:09:53.589 15461 15483 I RHMap   : Downloading map data… 75% (4.6 MB)
+12-12 07:09:53.643 15461 15483 I RHMap   : Downloading map data… 80% (4.6 MB)
+12-12 07:09:53.672 15461 15483 I RHMap   : Downloading map data… 85% (4.6 MB)
+12-12 07:09:53.760 15461 15483 I RHMap   : Downloading map data… 90% (4.6 MB)
+12-12 07:09:53.816 15461 15483 I RHMap   : Downloading map data… 95% (4.6 MB)
+12-12 07:09:53.840 15461 15483 I RHMap   : Downloading map data… 100% (4.6 MB)
+12-12 07:09:54.636 15461 15483 I RHMap   : Map data loaded
+12-12 07:10:22.548 15461 15492 I RHMap   : Downloading map data… 0% (5.3 MB)
+12-12 07:10:22.708 15461 15492 I RHMap   : Downloading map data… 0% (5.3 MB)
+12-12 07:10:22.722 15461 15492 I RHMap   : Downloading map data… 5% (5.3 MB)
+12-12 07:10:22.745 15461 15492 I RHMap   : Downloading map data… 10% (5.3 MB)
+12-12 07:10:22.811 15461 15492 I RHMap   : Downloading map data… 15% (5.3 MB)
+12-12 07:10:22.928 15461 15492 I RHMap   : Downloading map data… 20% (5.3 MB)
+12-12 07:10:22.948 15461 15492 I RHMap   : Downloading map data… 25% (5.3 MB)
+12-12 07:10:23.001 15461 15492 I RHMap   : Downloading map data… 30% (5.3 MB)
+12-12 07:10:23.044 15461 15492 I RHMap   : Downloading map data… 35% (5.3 MB)
+12-12 07:10:23.149 15461 15492 I RHMap   : Downloading map data… 40% (5.3 MB)
+12-12 07:10:23.182 15461 15492 I RHMap   : Downloading map data… 45% (5.3 MB)
+12-12 07:10:23.263 15461 15492 I RHMap   : Downloading map data… 50% (5.3 MB)
+12-12 07:10:23.333 15461 15492 I RHMap   : Downloading map data… 55% (5.3 MB)
+12-12 07:10:23.364 15461 15492 I RHMap   : Downloading map data… 60% (5.3 MB)
+12-12 07:10:23.429 15461 15492 I RHMap   : Downloading map data… 65% (5.3 MB)
+12-12 07:10:23.453 15461 15492 I RHMap   : Downloading map data… 70% (5.3 MB)
+12-12 07:10:23.521 15461 15492 I RHMap   : Downloading map data… 75% (5.3 MB)
+12-12 07:10:23.571 15461 15492 I RHMap   : Downloading map data… 80% (5.3 MB)
+12-12 07:10:23.598 15461 15492 I RHMap   : Downloading map data… 85% (5.3 MB)
+12-12 07:10:23.683 15461 15492 I RHMap   : Downloading map data… 90% (5.3 MB)
+12-12 07:10:23.735 15461 15492 I RHMap   : Downloading map data… 95% (5.3 MB)
+12-12 07:10:23.753 15461 15492 I RHMap   : Downloading map data… 100% (5.3 MB)
+12-12 07:10:25.936 15461 15492 I RHMap   : Map data loaded
+== shared folder
+total 10152
+-rw-rw---- 1 u0_a170 media_rw    5923 2026-12-12 07:09 index.json
+-rw-rw---- 1 u0_a170 media_rw 5579300 2026-12-12 07:10 t_0_40.bin
+-rw-rw---- 1 u0_a170 media_rw 4788236 2026-12-12 07:09 t_0_50.bin
+== app folder
+run-as: package not debuggable: com.thebadgamer.railhistory
+== after reinstall
+--------- beginning of main
+12-12 07:11:02.434 15741 15764 I RHMap   : migrated map data to /storage/emulated/0/RailwayHistory/maps
+12-12 07:11:04.447 15741 15764 I RHMap   : Map data loaded
+12-12 07:11:04.907 15741 15794 I RHMap   : Map data loaded
+total 10152
+-rw-rw---- 1 u0_a170 media_rw    5923 2026-12-12 07:09 index.json
+-rw-rw---- 1 u0_a170 media_rw 5579300 2026-12-12 07:10 t_0_40.bin
+-rw-rw---- 1 u0_a170 media_rw 4788236 2026-12-12 07:09 t_0_50.bin
