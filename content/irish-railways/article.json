@@ -1,0 +1,398 @@
+{
+ "id": "irish-railways",
+ "title": "Railway history of Ireland",
+ "shortDesc": "Irish railways from 1834 to the present",
+ "kicker": "Ireland · 1834–present",
+ "blurb": "From a six-mile Dublin commuter line to 3,400 route miles in 1920, then partition, road competition and closure: an executive summary of what the Irish network was, why it peaked, why it declined and what survives, followed by the case studies.",
+ "region": "Ireland",
+ "era": "1834–present",
+ "kind": "Regional history",
+ "tags": [
+  "ireland",
+  "irish gauge",
+  "narrow gauge",
+  "gs&wr",
+  "gnr(i)",
+  "cié",
+  "uta",
+  "closures",
+  "partition",
+  "intermodal",
+  "buses",
+  "west clare",
+  "lough swilly",
+  "donegal",
+  "heyday",
+  "greenways"
+ ],
+ "categories": [
+  "Rail transport in Ireland",
+  "History of rail transport in Ireland",
+  "Railway lines in Ireland",
+  "Irish-gauge railways",
+  "Narrow gauge railways in Ireland",
+  "Defunct railway companies of Ireland",
+  "Railway lines opened in 1834",
+  "Córas Iompair Éireann",
+  "Ulster Transport Authority",
+  "Heritage railways in Ireland"
+ ],
+ "coords": {
+  "lat": 53.4,
+  "lon": -8.0
+ },
+ "places": [
+  {
+   "name": "Pearse station (Westland Row)",
+   "lat": 53.3433,
+   "lon": -6.249,
+   "section": "origins-1834-1850"
+  },
+  {
+   "name": "Dún Laoghaire (Kingstown)",
+   "lat": 53.2943,
+   "lon": -6.1356,
+   "section": "origins-1834-1850"
+  },
+  {
+   "name": "Boyne Viaduct, Drogheda",
+   "lat": 53.7185,
+   "lon": -6.356,
+   "section": "the-main-line-companies"
+  },
+  {
+   "name": "Heuston station (Kingsbridge)",
+   "lat": 53.3464,
+   "lon": -6.2926,
+   "section": "great-southern-and-western-railway-and-inchicore"
+  },
+  {
+   "name": "Inchicore Works",
+   "lat": 53.338,
+   "lon": -6.333,
+   "section": "great-southern-and-western-railway-and-inchicore"
+  },
+  {
+   "name": "Cork Kent station",
+   "lat": 51.902,
+   "lon": -8.458,
+   "section": "great-southern-and-western-railway-and-inchicore"
+  },
+  {
+   "name": "Killarney station and hotel",
+   "lat": 52.0592,
+   "lon": -9.5026,
+   "section": "hotels-and-the-railway-workforce"
+  },
+  {
+   "name": "Cobh (Queenstown)",
+   "lat": 51.85,
+   "lon": -8.295,
+   "section": "tourists-mail-and-ports"
+  },
+  {
+   "name": "Rosslare Europort",
+   "lat": 52.2528,
+   "lon": -6.3358,
+   "section": "tourists-mail-and-ports"
+  },
+  {
+   "name": "Greenore",
+   "lat": 54.035,
+   "lon": -6.13,
+   "section": "tourists-mail-and-ports"
+  },
+  {
+   "name": "Larne Harbour",
+   "lat": 54.853,
+   "lon": -5.804,
+   "section": "tourists-mail-and-ports"
+  },
+  {
+   "name": "Mallow viaduct",
+   "lat": 52.137,
+   "lon": -8.639,
+   "section": "war-partition-and-civil-war"
+  },
+  {
+   "name": "Connolly station (Amiens Street)",
+   "lat": 53.351,
+   "lon": -6.2503,
+   "section": "great-northern-railway-ireland-and-the-border"
+  },
+  {
+   "name": "Dundalk works",
+   "lat": 54.004,
+   "lon": -6.4035,
+   "section": "great-northern-railway-ireland-and-the-border"
+  },
+  {
+   "name": "Derry Road, Strabane",
+   "lat": 54.8266,
+   "lon": -7.4665,
+   "section": "great-northern-railway-ireland-and-the-border"
+  },
+  {
+   "name": "Ennis (West Clare Railway)",
+   "lat": 52.8441,
+   "lon": -8.983,
+   "section": "west-clare-railway"
+  },
+  {
+   "name": "Moyasta Junction",
+   "lat": 52.68,
+   "lon": -9.47,
+   "section": "west-clare-railway"
+  },
+  {
+   "name": "Letterkenny",
+   "lat": 54.95,
+   "lon": -7.7333,
+   "section": "londonderry-and-lough-swilly"
+  },
+  {
+   "name": "Owencarrow Viaduct",
+   "lat": 55.12,
+   "lon": -7.9,
+   "section": "londonderry-and-lough-swilly"
+  },
+  {
+   "name": "Stranorlar (County Donegal)",
+   "lat": 54.8,
+   "lon": -7.7667,
+   "section": "county-donegal-railways"
+  },
+  {
+   "name": "Dromod (Cavan and Leitrim)",
+   "lat": 53.87,
+   "lon": -7.88,
+   "section": "cavan-and-leitrim-and-tralee-and-dingle"
+  },
+  {
+   "name": "Tralee",
+   "lat": 52.2703,
+   "lon": -9.7043,
+   "section": "cavan-and-leitrim-and-tralee-and-dingle"
+  },
+  {
+   "name": "Lispole Viaduct",
+   "lat": 52.1397,
+   "lon": -10.1075,
+   "section": "cavan-and-leitrim-and-tralee-and-dingle"
+  },
+  {
+   "name": "Harcourt Street",
+   "lat": 53.3338,
+   "lon": -6.2625,
+   "section": "dublin-and-south-eastern-and-the-harcourt-street-line"
+  },
+  {
+   "name": "Limerick Junction",
+   "lat": 52.4986,
+   "lon": -8.2007,
+   "section": "waterford-limerick-and-western"
+  },
+  {
+   "name": "Listowel",
+   "lat": 52.4467,
+   "lon": -9.4856,
+   "section": "listowel-and-ballybunion-monorail"
+  },
+  {
+   "name": "Ballybunion",
+   "lat": 52.5122,
+   "lon": -9.67,
+   "section": "listowel-and-ballybunion-monorail"
+  },
+  {
+   "name": "Belfast Great Victoria Street",
+   "lat": 54.5943,
+   "lon": -5.9347,
+   "section": "belfast-and-county-down-and-the-uta"
+  },
+  {
+   "name": "Bangor",
+   "lat": 54.659,
+   "lon": -5.668,
+   "section": "belfast-and-county-down-and-the-uta"
+  },
+  {
+   "name": "Clifden station",
+   "lat": 53.4887,
+   "lon": -10.0185,
+   "section": "midland-great-western-and-the-connemara-line"
+  },
+  {
+   "name": "Mulranny (Achill line)",
+   "lat": 53.905,
+   "lon": -9.77,
+   "section": "midland-great-western-and-the-connemara-line"
+  },
+  {
+   "name": "Giant’s Causeway tramway",
+   "lat": 55.205,
+   "lon": -6.52,
+   "section": "light-railways-and-narrow-gauge"
+  },
+  {
+   "name": "Hill of Howth tramway",
+   "lat": 53.3883,
+   "lon": -6.075,
+   "section": "light-railways-and-narrow-gauge"
+  },
+  {
+   "name": "Armagh (disaster site)",
+   "lat": 54.3503,
+   "lon": -6.6528,
+   "section": "accidents"
+  },
+  {
+   "name": "Ballydehob Viaduct",
+   "lat": 51.56,
+   "lon": -9.47,
+   "section": "greenways-and-ruins"
+  },
+  {
+   "name": "Kilmacthomas Viaduct",
+   "lat": 52.2036,
+   "lon": -7.4194,
+   "section": "greenways-and-ruins"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "Ireland’s railways drawn on a schematic map: the main lines still open (solid), the broad-gauge routes closed since the 1930s (dashed) and the closed 3 ft narrow-gauge systems (dotted). Schematic: drawn through approximate coordinates.",
+  "alt": "Schematic map of Ireland. Solid lines mark the main lines still open: Dublin to Cork, Belfast, Galway, Sligo, Westport and Rosslare, with Cork to Tralee and Belfast to Derry. Dashed lines mark broad-gauge lines closed since 1935, notably the Derry Road, the Sligo–Enniskillen route and the West Cork lines, and dotted lines mark closed 3 ft narrow-gauge systems in Donegal, Clare, Kerry and Leitrim."
+ },
+ "related": [
+  "light-railways-england",
+  "great-western-railway",
+  "channel-islands-railways"
+ ],
+ "see_also": [
+  {
+   "id": "light-railways-england",
+   "title": "Light railways in England",
+   "note": "the same Acts, the same hopes, across the Irish Sea"
+  },
+  {
+   "id": "great-western-railway",
+   "title": "Great Western Railway",
+   "note": "half-owner of the Rosslare–Fishguard route"
+  },
+  {
+   "id": "channel-islands-railways",
+   "title": "Railways of the Channel Islands",
+   "note": "another small-island network undone by the bus"
+  }
+ ],
+ "ambox": [],
+ "infobox": {
+  "title": "Railway history of Ireland",
+  "sub": "The island of Ireland, 1834–present",
+  "rows": [
+   [
+    "First line",
+    "Dublin and Kingstown, 17 December 1834"
+   ],
+   [
+    "Gauges",
+    "5 ft 3 in (1,600 mm); 3 ft (914 mm)"
+   ],
+   [
+    "Peak extent",
+    "About 3,420–3,500 route miles, 1920"
+   ],
+   [
+    "Largest company",
+    "Great Southern and Western, 1,148 route miles"
+   ],
+   [
+    "Operators today",
+    "Iarnród Éireann; NI Railways (Translink)"
+   ],
+   [
+    "Extent today",
+    "About 1,400 route miles"
+   ],
+   [
+    "#",
+    "Decline"
+   ],
+   [
+    "Free State and Republic",
+    "2,668 mi (1920) to 2,221 mi (1957)"
+   ],
+   [
+    "Northern Ireland",
+    "754 mi (1920) to 336 mi (1957)"
+   ],
+   [
+    "Last narrow-gauge passenger line",
+    "West Clare, January 1961"
+   ],
+   [
+    "Worst accident",
+    "Armagh, 12 June 1889: 80 killed"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "1834-12-17",
+   "text": "The Dublin and Kingstown Railway opens to the public, Ireland’s first railway."
+  },
+  {
+   "date": "1846-08-04",
+   "text": "The Great Southern and Western Railway opens from Dublin to Carlow."
+  },
+  {
+   "date": "1887-07-02",
+   "text": "The West Clare Railway opens between Ennis and Milltown Malbay."
+  },
+  {
+   "date": "1888-02-29",
+   "text": "The Listowel and Ballybunion Lartigue monorail opens."
+  },
+  {
+   "date": "1889-06-12",
+   "text": "Armagh rail disaster: 80 die when runaway carriages hit a following train."
+  },
+  {
+   "date": "1925-01-01",
+   "text": "Great Southern Railways formed from the railways inside the Irish Free State."
+  },
+  {
+   "date": "1945-01-01",
+   "text": "Córas Iompair Éireann formed to run road and rail together."
+  },
+  {
+   "date": "1953-08-08",
+   "text": "The last Lough Swilly train runs from Letterkenny to Derry."
+  },
+  {
+   "date": "1958-12-31",
+   "text": "The last train leaves Harcourt Street, Dublin."
+  },
+  {
+   "date": "1959-03-31",
+   "text": "The Cavan and Leitrim Railway closes, the last all-steam narrow-gauge line."
+  },
+  {
+   "date": "1965-02-13",
+   "text": "The Derry Road, Portadown to Derry, closes."
+  },
+  {
+   "date": "2004-06-30",
+   "text": "The Luas opens in Dublin, partly on the old Harcourt Street trackbed."
+  }
+ ],
+ "facts": [
+  "the Lough Swilly Railway Company, which closed its last train in 1953, kept running buses until 2014 and was for a time the oldest railway company in the world still trading?",
+  "the 5 ft 3 in Irish gauge was a Board of Trade compromise between the three different gauges of Ireland’s first three railways?",
+  "Percy French’s song “Are Ye Right There Michael” was written after a late West Clare train made him four and a half hours late for a concert?",
+  "the Listowel and Ballybunion line, opened in 1888, was the first commercial monorail?",
+  "the Luas Green Line in Dublin runs on the trackbed of a railway closed in 1958?"
+ ],
+ "footer": "Figures are as recorded in the cited accounts; where sources differ, ranges are given."
+}
