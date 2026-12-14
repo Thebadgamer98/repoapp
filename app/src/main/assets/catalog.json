@@ -4705,5 +4705,137 @@
    "hero": "lead/irish-railways-hero.jpg",
    "heroDark": "lead/irish-railways-hero-dark.jpg"
   }
+ },
+ {
+  "id": "connemara-galway-transport",
+  "title": "Railways and transport of Connemara and Galway",
+  "shortDesc": "Galway, Clifden and the west, 1822–today",
+  "blurb": "How a bog-and-lake district was reached by coach road, canal, a Treasury-funded broad-gauge branch and the motor bus, and why the Clifden line closed in 1935.",
+  "region": "Ireland",
+  "era": "1822–present",
+  "kind": "Regional history",
+  "tags": [
+   "ireland",
+   "connemara",
+   "galway",
+   "clifden",
+   "midland great western",
+   "light railways",
+   "marconi",
+   "greenway",
+   "tramway",
+   "closure"
+  ],
+  "coords": {
+   "lat": 53.4885,
+   "lon": -10.0177
+  },
+  "places": [
+   {
+    "name": "Ceannt Station, Galway",
+    "lat": 53.2736,
+    "lon": -9.0469,
+    "section": "building-the-clifden-line"
+   },
+   {
+    "name": "Corrib viaduct piers",
+    "lat": 53.2812,
+    "lon": -9.0615,
+    "section": "what-survives"
+   },
+   {
+    "name": "Eglinton Canal, Claddagh Basin",
+    "lat": 53.2693,
+    "lon": -9.059,
+    "section": "water-routes-and-the-mainline"
+   },
+   {
+    "name": "Salthill terminus of the tramway",
+    "lat": 53.2605,
+    "lon": -9.076,
+    "section": "heyday-tourists-hotels-and-marconi"
+   },
+   {
+    "name": "Moycullen station",
+    "lat": 53.339,
+    "lon": -9.173,
+    "section": "the-line-and-its-stations"
+   },
+   {
+    "name": "Oughterard station",
+    "lat": 53.4245,
+    "lon": -9.3185,
+    "section": "the-line-and-its-stations"
+   },
+   {
+    "name": "Maam Cross (Connemara Railway)",
+    "lat": 53.458,
+    "lon": -9.539,
+    "section": "what-survives"
+   },
+   {
+    "name": "Recess station and hotel site",
+    "lat": 53.4659,
+    "lon": -9.7538,
+    "section": "war-and-revolution"
+   },
+   {
+    "name": "Ballynahinch station",
+    "lat": 53.4553,
+    "lon": -9.8669,
+    "section": "what-survives"
+   },
+   {
+    "name": "Clifden station",
+    "lat": 53.4885,
+    "lon": -10.0177,
+    "section": "road-competition-and-closure"
+   },
+   {
+    "name": "Marconi station and Alcock and Brown landing",
+    "lat": 53.4462,
+    "lon": -10.0249,
+    "section": "heyday-tourists-hotels-and-marconi"
+   },
+   {
+    "name": "Ballyglunin station",
+    "lat": 53.4425,
+    "lon": -8.8315,
+    "section": "myths-and-the-verified-account"
+   },
+   {
+    "name": "Rossaveel ferry port",
+    "lat": 53.2665,
+    "lon": -9.5585,
+    "section": "the-sea-and-the-road-since-1935"
+   }
+  ],
+  "related": [
+   "light-railways-england",
+   "channel-islands-railways",
+   "irish-railways"
+  ],
+  "categories": [
+   "Rail transport in County Galway",
+   "Closed railways in Ireland",
+   "Transport in Connemara",
+   "Midland Great Western Railway",
+   "Railway lines opened in 1895",
+   "Railway lines closed in 1935",
+   "Tram transport in Ireland",
+   "Canals in Ireland",
+   "History of Galway"
+  ],
+  "sizeKb": 74,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/connemara-galway-transport.svg",
+   "caption": "The Galway to Clifden Railway (closed 1935), the Galway mainline and the Salthill tramway drawn on a schematic map, with the greenway sections on the old trackbed. Schematic: drawn through approximate coordinates.",
+   "alt": "Schematic map of Galway and Connemara. A heavy line runs west from Galway through Oughterard, Maam Cross and Recess to Clifden; the open mainline runs east from Galway to Athenry; a short line runs south-west from Galway to Salthill.",
+   "thumb": "lead/connemara-galway-transport.png",
+   "thumbDark": "lead/connemara-galway-transport-dark.png",
+   "hero": "lead/connemara-galway-transport-hero.jpg",
+   "heroDark": "lead/connemara-galway-transport-hero-dark.jpg"
+  }
  }
 ]
