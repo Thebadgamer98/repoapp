@@ -1,0 +1,215 @@
+{
+ "id": "roman-railways",
+ "title": "Railways of Imperial Rome (alternate history)",
+ "shortDesc": "Imagined Roman railway from Portus, AD 52–568",
+ "kicker": "Railway History · Alternate history · Rome, AD 42–568",
+ "blurb": "What if Claudius had answered the famine of AD 41–42 with a railway? An imagined Roman wagonway from Portus to Rome and four more lines, set against the real economy, law and army of the early empire.",
+ "region": "Fictional / what-if",
+ "era": "AD 42–568",
+ "kind": "What-if",
+ "tags": [
+  "fictional",
+  "what-if",
+  "rome",
+  "ancient",
+  "portus",
+  "diolkos",
+  "wagonway",
+  "animal power",
+  "counterfactual"
+ ],
+ "categories": [
+  "Fictional / what-if",
+  "Alternate history",
+  "Fictional railways",
+  "Rail transport in ancient Rome",
+  "Ancient Roman engineering",
+  "Railway economics"
+ ],
+ "spatial": true,
+ "coords": {
+  "lat": 41.7789,
+  "lon": 12.2661
+ },
+ "places": [
+  {
+   "name": "Portus, Trajan’s hexagonal basin",
+   "lat": 41.7789,
+   "lon": 12.2661,
+   "section": "portuensis-line"
+  },
+  {
+   "name": "Portus, Claudian basin",
+   "lat": 41.7825,
+   "lon": 12.255,
+   "section": "portus"
+  },
+  {
+   "name": "Ostia Antica",
+   "lat": 41.7558,
+   "lon": 12.2917,
+   "section": "ostiensis-and-tiburtina-lines"
+  },
+  {
+   "name": "Transtiberim, Rome",
+   "lat": 41.883,
+   "lon": 12.47,
+   "section": "portuensis-line"
+  },
+  {
+   "name": "Emporium and Monte Testaccio",
+   "lat": 41.8783,
+   "lon": 12.475,
+   "section": "economy"
+  },
+  {
+   "name": "Colosseum",
+   "lat": 41.8902,
+   "lon": 12.4922,
+   "section": "the-colosseum"
+  },
+  {
+   "name": "Porta Maggiore",
+   "lat": 41.8914,
+   "lon": 12.5153,
+   "section": "ostiensis-and-tiburtina-lines"
+  },
+  {
+   "name": "Tivoli travertine quarries (Aquae Albulae)",
+   "lat": 41.9514,
+   "lon": 12.7319,
+   "section": "ostiensis-and-tiburtina-lines"
+  },
+  {
+   "name": "Porta Capena, Rome",
+   "lat": 41.8842,
+   "lon": 12.4908,
+   "section": "appia-pomptina-and-tiberina-lines"
+  },
+  {
+   "name": "Tarracina (Terracina)",
+   "lat": 41.2903,
+   "lon": 13.2489,
+   "section": "appia-pomptina-and-tiberina-lines"
+  },
+  {
+   "name": "Capua (Santa Maria Capua Vetere)",
+   "lat": 41.0844,
+   "lon": 14.25,
+   "section": "appia-pomptina-and-tiberina-lines"
+  },
+  {
+   "name": "Narnia (Narni)",
+   "lat": 42.5183,
+   "lon": 12.515,
+   "section": "appia-pomptina-and-tiberina-lines"
+  },
+  {
+   "name": "Centumcellae (Civitavecchia)",
+   "lat": 42.0928,
+   "lon": 11.7897,
+   "section": "real-places"
+  }
+ ],
+ "leadImage": {
+  "file": "lead.svg",
+  "caption": "The imagined Roman railways of Latium and Campania, AD 52–145, drawn over the real coast and rivers. Schematic; every line is invented.",
+  "alt": "Schematic map of central Italy from Narnia to Capua. A red line runs from Portus on the coast to Rome. A second line runs from Ostia to Rome, a third from the Tivoli quarries to Rome, a long line runs from Rome round the Alban Hills and the Pontine Marshes to Tarracina and Capua, and a fifth runs north along the Tiber to Narnia."
+ },
+ "related": [
+  "pre-steam-railways",
+  "cornwall-first-railways",
+  "tirisfal-glades"
+ ],
+ "see_also": [
+  {
+   "id": "pre-steam-railways",
+   "title": "Pre-steam railways",
+   "note": "the real wooden and stone wagonways before the locomotive"
+  },
+  {
+   "id": "cornwall-first-railways",
+   "title": "Early railways of Cornwall",
+   "note": "a real county’s tramroads and early lines"
+  },
+  {
+   "id": "tirisfal-glades",
+   "title": "Railways of Tirisfal Glades",
+   "note": "another invented network, calibrated against real figures"
+  }
+ ],
+ "hatnote": "This article describes an invented railway. For the real history of rails before steam, see [[pre-steam-railways|Pre-steam railways]].",
+ "ambox": [
+  {
+   "class": "fiction",
+   "title": "Alternate history",
+   "html": "This article describes an imagined railway in Rome, from the point of divergence of AD 42. Every date, length, cost and effect of the railway is invented {{F}}; the Roman economy, places and sources it is built on are real {{R}}. See <a href='#conflicts-and-open-points'>What is real and what is not</a>."
+  }
+ ],
+ "infobox": {
+  "title": "Railways of Imperial Rome",
+  "sub": "Imagined · alternate history, AD 42–568",
+  "rows": [
+   [
+    "Divergence",
+    "Famine of AD 41–42; Claudius’s harbour at Portus"
+   ],
+   [
+    "First line",
+    "Via Ferrea Portuensis, AD 52 {{F}}"
+   ],
+   [
+    "Track",
+    "Grooved stone, then oak rail with iron strap {{F}}"
+   ],
+   [
+    "Gauge",
+    "5 Roman feet, 1.48 m {{F}}"
+   ],
+   [
+    "Motive power",
+    "Mules, horses, oxen and gravity {{F}}"
+   ],
+   [
+    "Lines",
+    "Five in Italy: Portuensis, Ostiensis, Tiburtina, Appia-Pomptina, Tiberina-Flaminia"
+   ],
+   [
+    "#",
+    "Network by AD 145"
+   ],
+   [
+    "Route length",
+    "About 390 km in Italy {{F}}"
+   ],
+   [
+    "Portus to Rome",
+    "8 hours, against 2–3 days by barge {{F}}"
+   ],
+   [
+    "Net load",
+    "About 3.7 t per two-wagon train {{D}}"
+   ],
+   [
+    "Freight cost",
+    "9.1 denarii per t-km; road wagon 34 {{F}}"
+   ],
+   [
+    "Toll income",
+    "15–25 million sestertii a year {{F}}"
+   ],
+   [
+    "Ends",
+    "Western lines abandoned after AD 568 {{F}}"
+   ]
+  ]
+ },
+ "events": [],
+ "facts": [
+  "the Diolkos, a grooved stone trackway across the Isthmus of Corinth, hauled ships overland for about six centuries?",
+  "the emperor Vespasian turned down an engineer’s offer to haul columns cheaply, saying he must feed his poor commoners?",
+  "the mound of Monte Testaccio in Rome is made of about 53 million broken olive-oil amphorae?",
+  "in an imagined Rome, a railway from Portus lets a Praetorian cohort reach Capua in 18 hours instead of a week?"
+ ],
+ "footer": "Imagined railway; real Roman baseline footnoted. Where sources differ, ranges are given."
+}
