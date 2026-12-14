@@ -4300,5 +4300,133 @@
    "hero": "lead/channel-islands-railways-hero.jpg",
    "heroDark": "lead/channel-islands-railways-hero-dark.jpg"
   }
+ },
+ {
+  "id": "roman-railways",
+  "title": "Railways of Imperial Rome (alternate history)",
+  "shortDesc": "Imagined Roman railway from Portus, AD 52–568",
+  "blurb": "What if Claudius had answered the famine of AD 41–42 with a railway? An imagined Roman wagonway from Portus to Rome and four more lines, set against the real economy, law and army of the early empire.",
+  "region": "Fictional / what-if",
+  "era": "AD 42–568",
+  "kind": "What-if",
+  "tags": [
+   "fictional",
+   "what-if",
+   "rome",
+   "ancient",
+   "portus",
+   "diolkos",
+   "wagonway",
+   "animal power",
+   "counterfactual"
+  ],
+  "coords": {
+   "lat": 41.7789,
+   "lon": 12.2661
+  },
+  "places": [
+   {
+    "name": "Portus, Trajan’s hexagonal basin",
+    "lat": 41.7789,
+    "lon": 12.2661,
+    "section": "portuensis-line"
+   },
+   {
+    "name": "Portus, Claudian basin",
+    "lat": 41.7825,
+    "lon": 12.255,
+    "section": "portus"
+   },
+   {
+    "name": "Ostia Antica",
+    "lat": 41.7558,
+    "lon": 12.2917,
+    "section": "ostiensis-and-tiburtina-lines"
+   },
+   {
+    "name": "Transtiberim, Rome",
+    "lat": 41.883,
+    "lon": 12.47,
+    "section": "portuensis-line"
+   },
+   {
+    "name": "Emporium and Monte Testaccio",
+    "lat": 41.8783,
+    "lon": 12.475,
+    "section": "economy"
+   },
+   {
+    "name": "Colosseum",
+    "lat": 41.8902,
+    "lon": 12.4922,
+    "section": "the-colosseum"
+   },
+   {
+    "name": "Porta Maggiore",
+    "lat": 41.8914,
+    "lon": 12.5153,
+    "section": "ostiensis-and-tiburtina-lines"
+   },
+   {
+    "name": "Tivoli travertine quarries (Aquae Albulae)",
+    "lat": 41.9514,
+    "lon": 12.7319,
+    "section": "ostiensis-and-tiburtina-lines"
+   },
+   {
+    "name": "Porta Capena, Rome",
+    "lat": 41.8842,
+    "lon": 12.4908,
+    "section": "appia-pomptina-and-tiberina-lines"
+   },
+   {
+    "name": "Tarracina (Terracina)",
+    "lat": 41.2903,
+    "lon": 13.2489,
+    "section": "appia-pomptina-and-tiberina-lines"
+   },
+   {
+    "name": "Capua (Santa Maria Capua Vetere)",
+    "lat": 41.0844,
+    "lon": 14.25,
+    "section": "appia-pomptina-and-tiberina-lines"
+   },
+   {
+    "name": "Narnia (Narni)",
+    "lat": 42.5183,
+    "lon": 12.515,
+    "section": "appia-pomptina-and-tiberina-lines"
+   },
+   {
+    "name": "Centumcellae (Civitavecchia)",
+    "lat": 42.0928,
+    "lon": 11.7897,
+    "section": "real-places"
+   }
+  ],
+  "related": [
+   "pre-steam-railways",
+   "cornwall-first-railways",
+   "tirisfal-glades"
+  ],
+  "categories": [
+   "Fictional / what-if",
+   "Alternate history",
+   "Fictional railways",
+   "Rail transport in ancient Rome",
+   "Ancient Roman engineering",
+   "Railway economics"
+  ],
+  "sizeKb": 118,
+  "converted": true,
+  "leadImage": {
+   "file": "lead/roman-railways.svg",
+   "caption": "The imagined Roman railways of Latium and Campania, AD 52–145, drawn over the real coast and rivers. Schematic; every line is invented.",
+   "alt": "Schematic map of central Italy from Narnia to Capua. A red line runs from Portus on the coast to Rome. A second line runs from Ostia to Rome, a third from the Tivoli quarries to Rome, a long line runs from Rome round the Alban Hills and the Pontine Marshes to Tarracina and Capua, and a fifth runs north along the Tiber to Narnia.",
+   "thumb": "lead/roman-railways.png",
+   "thumbDark": "lead/roman-railways-dark.png",
+   "hero": "lead/roman-railways-hero.jpg",
+   "heroDark": "lead/roman-railways-hero-dark.jpg"
+  }
  }
 ]
