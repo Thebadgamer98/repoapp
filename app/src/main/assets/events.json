@@ -460,6 +460,11 @@
 "article": "robert-stephenson"
 },
 {
+"date": "1851-08-01",
+"text": "The Midland Great Western Railway reaches Galway.",
+"article": "connemara-galway-transport"
+},
+{
 "date": "1851-10-01",
 "text": "The first 7 miles open from Aspinwall to Gatun.",
 "article": "panama-railroad"
@@ -473,6 +478,11 @@
 "date": "1852-07-19",
 "text": "Chepstow Railway Bridge opens, linking the South Wales Railway with England.",
 "article": "isambard-kingdom-brunel"
+},
+{
+"date": "1852-08-28",
+"text": "The Earl of Eglinton opens the Eglinton Canal in Galway.",
+"article": "connemara-galway-transport"
 },
 {
 "date": "1852-10-10",
@@ -890,6 +900,11 @@
 "article": "gotthardbahn"
 },
 {
+"date": "1879-10-01",
+"text": "The Galway and Salthill Tramway opens.",
+"article": "connemara-galway-transport"
+},
+{
 "date": "1880-02-29",
 "text": "The Gotthard Tunnel breakthrough is achieved at 11:15.",
 "article": "gotthardbahn"
@@ -1045,6 +1060,11 @@
 "article": "irish-railways"
 },
 {
+"date": "1889-08-30",
+"text": "The Light Railways (Ireland) Act receives Royal Assent.",
+"article": "connemara-galway-transport"
+},
+{
 "date": "1889-12-02",
 "text": "Guernsey’s trams run again after the company is reorganised as the Guernsey Railway Company.",
 "article": "channel-islands-railways"
@@ -1108,6 +1128,16 @@
 "date": "1894-04-30",
 "text": "The Liverpool Overhead Railway is extended to Seaforth Sands.",
 "article": "liverpool-overhead-railway"
+},
+{
+"date": "1895-01-01",
+"text": "The Galway to Clifden Railway opens as far as Oughterard.",
+"article": "connemara-galway-transport"
+},
+{
+"date": "1895-07-01",
+"text": "The Galway to Clifden Railway opens throughout to Clifden.",
+"article": "connemara-galway-transport"
 },
 {
 "date": "1895-09-12",
@@ -1250,6 +1280,11 @@
 "article": "humboldt-bay-rails"
 },
 {
+"date": "1903-08-01",
+"text": "King Edward VII lunches at the MGWR hotel at Recess.",
+"article": "connemara-galway-transport"
+},
+{
 "date": "1903-08-21",
 "text": "The Northwestern Pacific starts third-rail electric trains out of Sausalito.",
 "article": "bay-area-peak"
@@ -1335,6 +1370,11 @@
 "article": "plymouth-railways"
 },
 {
+"date": "1907-10-17",
+"text": "The Marconi station railway near Clifden carries its first passengers.",
+"article": "connemara-galway-transport"
+},
+{
 "date": "1907-12-08",
 "text": "The Bayshore Cutoff opens.",
 "article": "bay-area-peak"
@@ -1405,9 +1445,19 @@
 "article": "tacoma-rail"
 },
 {
+"date": "1919-06-15",
+"text": "Alcock and Brown land in Derrygimlagh Bog near Clifden.",
+"article": "connemara-galway-transport"
+},
+{
 "date": "1920-03-01",
 "text": "US railroads return to private control after federal operation.",
 "article": "passenger-train-motor-age"
+},
+{
+"date": "1922-10-13",
+"text": "Republican forces burn the railway hotel at Recess.",
+"article": "connemara-galway-transport"
 },
 {
 "date": "1922-12-08",
@@ -1543,6 +1593,11 @@
 "date": "1934-09-30",
 "text": "The last interurban leaves Los Gatos for San Jose.",
 "article": "san-jose-streetcars"
+},
+{
+"date": "1935-04-27",
+"text": "The last train leaves Clifden.",
+"article": "connemara-galway-transport"
 },
 {
 "date": "1935-11-30",
