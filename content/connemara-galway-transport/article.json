@@ -120,11 +120,17 @@
   "alt": "Schematic map of Galway and Connemara. A heavy line runs west from Galway through Oughterard, Maam Cross and Recess to Clifden; the open mainline runs east from Galway to Athenry; a short line runs south-west from Galway to Salthill."
  },
  "related": [
+  "irish-railways",
   "light-railways-england",
   "channel-islands-railways",
   "irish-railways"
  ],
  "see_also": [
+  {
+   "id": "irish-railways",
+   "title": "Railway history of Ireland",
+   "note": "the national story this region illustrates"
+  },
   {
    "id": "light-railways-england",
    "title": "Light railways in England",

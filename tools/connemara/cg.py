@@ -283,8 +283,9 @@ meta = {
   {"name":"Rossaveel ferry port","lat":53.2665,"lon":-9.5585,"section":"the-sea-and-the-road-since-1935"}],
  "leadImage": {"file":"lead.svg","caption":"The Galway to Clifden Railway (closed 1935), the Galway mainline and the Salthill tramway drawn on a schematic map, with the greenway sections on the old trackbed. Schematic: drawn through approximate coordinates.",
   "alt":"Schematic map of Galway and Connemara. A heavy line runs west from Galway through Oughterard, Maam Cross and Recess to Clifden; the open mainline runs east from Galway to Athenry; a short line runs south-west from Galway to Salthill."},
- "related": ["light-railways-england","channel-islands-railways"],
+ "related": ["irish-railways","light-railways-england","channel-islands-railways"],
  "see_also": [
+  {"id":"irish-railways","title":"Railway history of Ireland","note":"the national story this region illustrates"},
   {"id":"light-railways-england","title":"Light railways in England","note":"the mainland idea of the cheap local railway"},
   {"id":"channel-islands-railways","title":"Railways of the Channel Islands","note":"another small-island case of buses ending the railway"}],
  "ambox": [],
