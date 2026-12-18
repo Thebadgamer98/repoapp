@@ -1,21 +1,24 @@
 {
  "id": "light-railways-england",
- "title": "Light railways in England and Cornwall",
+ "title": "Light railways in England, Cornwall and Scotland",
  "shortDesc": "Cheap rural railways under the Light Railways Act 1896",
- "kicker": "Railway History · England and Cornwall",
- "blurb": "Late-Victorian rural depression and the 1896 Light Railways Act: what cheap lines cost, how the Mid-Suffolk and Kent & East Sussex fared, and why buses won.",
+ "kicker": "Railway History · Great Britain",
+ "blurb": "The 1896 Light Railways Act in seven case studies, from Suffolk and Kent to Cornwall and Caithness: what each line cost, carried and earned, and why buses won.",
  "region": "United Kingdom",
- "era": "1896–1961",
+ "era": "1879–1965",
  "kind": "Line history",
  "tags": [
   "light railways",
   "cornwall",
+  "scotland",
   "stephens",
-  "1896 act"
+  "1896 act",
+  "highland railway"
  ],
  "categories": [
   "Light railways",
   "Rail transport in England",
+  "Rail transport in Scotland",
   "Railway legislation"
  ],
  "coords": {
@@ -26,61 +29,91 @@
   {
    "name": "Tenterden (Kent and East Sussex Railway)",
    "lat": 51.07,
-   "lon": 0.69,
-   "section": "case-study-kent-and-east-sussex"
+   "lon": 0.6849,
+   "section": "the-kent-and-east-sussex-railway"
+  },
+  {
+   "name": "Robertsbridge",
+   "lat": 50.985,
+   "lon": 0.469,
+   "section": "the-kent-and-east-sussex-railway"
+  },
+  {
+   "name": "Headcorn",
+   "lat": 51.169,
+   "lon": 0.6292,
+   "section": "the-southern-railway-and-the-headcorn-extension"
   },
   {
    "name": "Laxfield (Mid-Suffolk Light Railway)",
-   "lat": 52.3,
-   "lon": 1.36,
-   "section": "case-study-the-mid-suffolk-middy"
+   "lat": 52.3024,
+   "lon": 1.3566,
+   "section": "the-mid-suffolk-middy"
   },
   {
    "name": "Haughley",
-   "lat": 52.22,
-   "lon": 0.97,
-   "section": "case-study-the-mid-suffolk-middy"
+   "lat": 52.2216,
+   "lon": 0.9874,
+   "section": "the-mid-suffolk-middy"
+  },
+  {
+   "name": "Halesworth",
+   "lat": 52.347,
+   "lon": 1.506,
+   "section": "why-the-link-to-the-southwold-railway-was-refused"
   },
   {
    "name": "Southwold",
-   "lat": 52.33,
-   "lon": 1.68,
-   "section": "case-study-southwold-and-buntingford"
+   "lat": 52.3314,
+   "lon": 1.6745,
+   "section": "the-southwold-railway"
   },
   {
    "name": "Buntingford",
-   "lat": 51.95,
-   "lon": -0.02,
-   "section": "case-study-southwold-and-buntingford"
+   "lat": 51.9418,
+   "lon": -0.0163,
+   "section": "the-buntingford-branch"
   },
   {
    "name": "Helston",
-   "lat": 50.1,
-   "lon": -5.27,
-   "section": "cornwall"
+   "lat": 50.107,
+   "lon": -5.2713,
+   "section": "the-helston-branch"
   },
   {
    "name": "The Lizard",
-   "lat": 49.96,
-   "lon": -5.2,
-   "section": "cornwall"
+   "lat": 49.9585,
+   "lon": -5.2075,
+   "section": "the-lizard-that-never-was"
+  },
+  {
+   "name": "Wick",
+   "lat": 58.4416,
+   "lon": -3.0975,
+   "section": "the-wick-and-lybster-light-railway"
+  },
+  {
+   "name": "Lybster",
+   "lat": 58.3045,
+   "lon": -3.2841,
+   "section": "the-wick-and-lybster-light-railway"
+  },
+  {
+   "name": "Dornoch",
+   "lat": 57.8825,
+   "lon": -4.028,
+   "section": "the-dornoch-light-railway"
+  },
+  {
+   "name": "The Mound",
+   "lat": 57.9577,
+   "lon": -4.0712,
+   "section": "the-dornoch-light-railway"
   },
   {
    "name": "Tonbridge (Stephens' office)",
    "lat": 51.195,
-   "lon": 0.27,
-   "section": "colonel-holman-f-stephens-1868-1931"
-  },
-  {
-   "name": "Selsey",
-   "lat": 50.73,
-   "lon": -0.79,
-   "section": "colonel-holman-f-stephens-1868-1931"
-  },
-  {
-   "name": "Ashover",
-   "lat": 53.16,
-   "lon": -1.48,
+   "lon": 0.2735,
    "section": "colonel-holman-f-stephens-1868-1931"
   }
  ],
@@ -96,8 +129,8 @@
  "hatnote": "This article includes the former <i>Light Railways: Cost, Stories, Impact</i> page; its animated version is kept as a companion. For the first Cornish lines, see [[cornwall-first-railways|Cornwall's First Railways]].",
  "leadImage": {
   "file": "lead.svg",
-  "caption": "Light railways and branches discussed in this article: the Kent &amp; East Sussex, Mid-Suffolk and Southwold case studies, Helston and the Lizard in Cornwall, and other lines named, with Colonel Stephens' office at Tonbridge. Coastline generalised.",
-  "alt": "Generalised map of England and Wales. Red dots mark Kent and East Sussex in the south-east, Mid-Suffolk and Southwold in East Anglia, and Helston and the Lizard at the tip of Cornwall. Blue dots mark Selsey, Ashover, Shropshire and Montgomeryshire, and Wisbech and Upwell. A black square marks Tonbridge."
+  "caption": "The case studies in this article: Wick and Lybster and Dornoch in the Highlands, the Mid-Suffolk and Southwold lines in East Anglia, Buntingford in Hertfordshire, the Kent and East Sussex, and Helston and the Lizard in Cornwall, with other Stephens lines and Wisbech for reference.",
+  "alt": "Outline map of Great Britain with markers at Wick and Lybster and Dornoch in northern Scotland, the Suffolk lines in East Anglia, Buntingford, the Kent and East Sussex, and Helston and the Lizard in Cornwall; smaller markers at Tonbridge, Selsey, Ashover, Wisbech and the Shropshire and Montgomeryshire."
  },
  "related": [
   "cornwall-first-railways",
@@ -121,15 +154,10 @@
    "note": "includes the Wisbech and Upwell Tramway, whose success helped bring about the Act"
   }
  ],
- "ambox": [
-  {
-   "title": "Source quality",
-   "html": "Built from a compilation whose citations are mostly Wikipedia and hobby sites, plus web searches for Cornwall. See <a href='#conflicts-and-open-points'>Conflicts and open points</a>."
-  }
- ],
+ "ambox": [],
  "infobox": {
   "title": "Light railways",
-  "sub": "England and Cornwall, under the Light Railways Act 1896",
+  "sub": "Great Britain, under the Light Railways Act 1896",
   "rows": [
    [
     "Legislation",
@@ -141,23 +169,23 @@
    ],
    [
     "Speed cap",
-    "about 25 mph"
+    "25 mph (from the 1868 Act), often lower"
    ],
    [
     "State aid",
-    "up to £1,000,000 in loans or grants"
+    "Treasury grants and loans"
    ],
    [
     "#",
     "Cost per mile"
    ],
    [
-    "Thrifty light line",
-    "about £4,500 (Mid-Suffolk, planned)"
-   ],
-   [
     "Kent &amp; East Sussex",
     "£4,651"
+   ],
+   [
+    "Dornoch",
+    "about £4,000"
    ],
    [
     "Southwold (3 ft)",
@@ -169,39 +197,70 @@
    ],
    [
     "#",
+    "Case studies"
+   ],
+   [
+    "England",
+    "Mid-Suffolk, Southwold, Kent &amp; East Sussex, Buntingford"
+   ],
+   [
+    "Cornwall",
+    "Helston; the unbuilt Lizard line"
+   ],
+   [
+    "Scotland",
+    "Wick &amp; Lybster; Dornoch"
+   ],
+   [
+    "#",
     "Decline"
    ],
    [
     "Cause",
-    "Motor buses and lorries, 1920s–30s"
+    "Motor buses, lorries and new roads, 1920s–30s"
    ],
    [
-    "Working agreements",
-    "main line kept 75% of gross receipts"
+    "Last closures",
+    "Dornoch 1960; K&amp;ESR 1961; Helston 1964"
    ]
   ]
  },
- "footer": "Originally prepared as two pages (a report and an animated explainer); merged and converted to encyclopedia format Dec 5, 2026.",
+ "footer": "Figures are as recorded in the cited line histories; derived arithmetic is marked. Maps: Overture Maps Foundation (OpenStreetMap contributors, ODbL); station positions from Wikipedia.",
  "drop_ok": [
-  "7",
-  "8",
-  "9",
+  "1000000",
   "11",
   "13",
   "14",
   "16",
   "17",
+  "1750",
   "18",
+  "2024",
+  "218",
   "22",
   "23",
   "27",
-  "218",
-  "2024"
+  "7",
+  "75",
+  "8",
+  "9"
  ],
  "events": [
   {
    "date": "1900-03-26",
    "text": "Freight begins on the Rother Valley line."
+  },
+  {
+   "date": "1903-07-01",
+   "text": "The Wick and Lybster Light Railway opens in Caithness."
+  },
+  {
+   "date": "1902-06-02",
+   "text": "The Dornoch Light Railway opens, the first light railway in the Highlands."
+  },
+  {
+   "date": "1929-04-11",
+   "text": "The 3 ft gauge Southwold Railway closes."
   }
  ]
 }
