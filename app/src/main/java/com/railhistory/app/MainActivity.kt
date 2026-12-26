@@ -147,6 +147,25 @@ class MainActivity : AppCompatActivity() {
                 "activity" -> R.id.tab_activity; else -> R.id.tab_home
             }
         }
+        // CI hook: "id1,id2,..." starts the background player on the first article and queues the rest.
+        i.getStringExtra("rh.bgListen")?.let { csv ->
+            val ids = csv.split(",").filter { it.isNotBlank() }
+            ListenQueue.clear(this); ids.drop(1).forEach { ListenQueue.add(this, it) }
+            ids.firstOrNull()?.let { BackgroundListen.start(this, it) }
+        }
+        // CI hook: makes a 20-second tone episode with the real encoder, then plays it through the background player.
+        if (i.getBooleanExtra("rh.podcastTest", false)) Thread {
+            runCatching {
+                val pcm = java.io.File(cacheDir, "tone.pcm")
+                java.io.FileOutputStream(pcm).use { o ->
+                    val b = java.nio.ByteBuffer.allocate(2).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+                    for (n in 0 until Podcast.RATE * 20) { b.clear(); b.putShort((Math.sin(n * 2 * Math.PI * 330 / Podcast.RATE) * 6000).toInt().toShort()); o.write(b.array()) }
+                }
+                val out = Podcast.audio(this, "podcast-test"); PodcastRender.encodeAac(pcm, out)
+                java.io.File(Podcast.dir(this), "podcast-test.json").writeText(org.json.JSONObject().put("title", "Test tone").put("secs", 20).put("created", "2026-01-01").put("voices", "none").toString())
+                runOnUiThread { ListenQueue.clear(this); ListenQueue.add(this, "tacoma-rail"); BackgroundListen.startEpisode(this, "podcast-test") }
+            }.onFailure { android.util.Log.e("RHListen", "podcast test failed", it) }
+        }.start()
         i.getStringExtra("rh.open")?.let { id ->
             val b = Bundle()
             b.putBoolean("rh.contents", i.getBooleanExtra("rh.contents", false))
@@ -171,6 +190,6 @@ class MainActivity : AppCompatActivity() {
         }
         if (i.getBooleanExtra("rh.kokoroSmoke", false)) KokoroSmoke.run(this)
         if (i.getBooleanExtra("rh.piperSmoke", false)) PiperSmoke.run(this)
-        for (k in listOf("rh.open", "rh.sheet", "rh.logVisits", "rh.tab", "rh.seed", "rh.kokoroSmoke", "rh.piperSmoke", "rh.wikiSheet", "rh.wikiOpen", "rh.wikiContents")) i.removeExtra(k)
+        for (k in listOf("rh.open", "rh.bgListen", "rh.podcastTest", "rh.sheet", "rh.logVisits", "rh.tab", "rh.seed", "rh.kokoroSmoke", "rh.piperSmoke", "rh.wikiSheet", "rh.wikiOpen", "rh.wikiContents")) i.removeExtra(k)
     }
 }

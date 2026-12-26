@@ -3,12 +3,19 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+// Beta build (CI sets BETA=1): installs beside the real app with its own ID, name and data, and updates from the "beta" release.
+val beta = System.getenv("BETA") == "1"
+
 android {
     namespace = "com.railhistory.app"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.thebadgamer.railhistory"
+        applicationId = if (beta) "com.thebadgamer.railhistory.beta" else "com.thebadgamer.railhistory"
+        manifestPlaceholders["appLabel"] = if (beta) "Railway History BETA" else "Railway History"
+        buildConfigField("String", "RELEASE_TAG", if (beta) "\"beta\"" else "\"latest\"")
+        buildConfigField("String", "APK_NAME", if (beta) "\"RailwayHistoryBeta.apk\"" else "\"RailwayHistory.apk\"")
+        buildConfigField("boolean", "IS_BETA", beta.toString())
         minSdk = 26
         targetSdk = 34
         // 64-bit phones and the x86_64 CI emulator only; drops the 32-bit libraries to keep the APK smaller.

@@ -46,6 +46,18 @@ class ReadAloud(
     /** Shown on the lock screen / shade media card. Set by the reader. */
     var articleId: String = ""
     var articleTitle: String = "Railway History"
+    /** Paragraph to start from the next time the text is loaded (used when the background player takes over). */
+    var startIndex = 0
+    /** Called (on the main thread) when the last paragraph has been read. */
+    var onArticleFinished: (() -> Unit)? = null
+    /** Called when this player starts while another one owns the media card. */
+    var onTakeOver: (() -> Unit)? = null
+    /** Called after close(). */
+    var onClosed: (() -> Unit)? = null
+    /** Hand-over to the next player: leave the media card and service running when closing. */
+    var keepCardOnClose = false
+    val currentIndex get() = index
+    val isPlaying get() = playing
 
     private val audio = ctx.getSystemService(Context.AUDIO_SERVICE) as AudioManager
     private var focusReq: AudioFocusRequest? = null
@@ -152,9 +164,11 @@ class ReadAloud(
 
     fun close() {
         stopSpeaking(); playing = false; resumeOnGain = false; updatePlay()
-        PlaybackService.quit(ctx)
+        // Only the player that owns the media card may remove it (a podcast episode may have taken over).
+        if (!keepCardOnClose && PlaybackBridge.controls === controls) PlaybackService.quit(ctx)
         if (PlaybackBridge.controls === controls) PlaybackBridge.controls = null
         bar.visibility = View.GONE
+        onClosed?.invoke()
         web.evaluateJavascript("(function(){var e=document.querySelector('.rh-speaking');if(e)e.classList.remove('rh-speaking');if(window.CSS&&CSS.highlights)CSS.highlights.clear();})()", null)
     }
 
@@ -226,7 +240,7 @@ class ReadAloud(
         web.evaluateJavascript(js) { res ->
             val arr = runCatching { JSONArray(JSONTokener(res).nextValue() as String) }.getOrNull()
             paras = if (arr == null) emptyList() else (0 until arr.length()).map { arr.getString(it) }
-            index = 0
+            index = startIndex.coerceIn(0, maxOf(0, paras.size - 1)); startIndex = 0
             Log.i("RHListen", "paragraphs=${paras.size} first=${paras.firstOrNull()?.take(60)} voices=${englishVoices().size} engine=${tts?.defaultEngine}")
             if (paras.isEmpty()) { status.text = "Nothing to read here" } else then()
         }
@@ -234,6 +248,7 @@ class ReadAloud(
 
     private fun play() {
         if (paras.isEmpty() || (!kMode && !ready)) return
+        if (PlaybackBridge.controls !== controls) { onTakeOver?.invoke(); PlaybackBridge.controls = controls }
         playing = true; updatePlay(); speakCurrent()
     }
 
@@ -267,14 +282,14 @@ class ReadAloud(
     }
 
     private fun publish() {
-        if (!isOpen || paras.isEmpty()) return
+        if (!isOpen || paras.isEmpty() || PlaybackBridge.controls !== controls) return
         PlaybackService.publish(ctx, PlaybackBridge.State(articleId, articleTitle, "Paragraph ${index + 1} of ${paras.size}", playing))
     }
 
     private fun speakCurrent() {
         if (kMode) { speakKokoro(0); return }
         val t = tts ?: return
-        if (index >= paras.size) { playing = false; index = paras.size - 1; updatePlay(); status.text = "Finished"; return }
+        if (index >= paras.size) { playing = false; index = paras.size - 1; updatePlay(); status.text = "Finished"; onArticleFinished?.invoke(); return }
         highlight()
         Log.i("RHListen", "speak #$index: ${paras[index].take(50)}")
         val chunks = split(paras[index])
@@ -439,7 +454,7 @@ class ReadAloud(
     private fun speakKokoro(fromChar: Int) {
         val pl = kplayer ?: return
         val vid = if (engineName == "piper") piperVoice().id else (kokoro ?: return).let { kokoroVoice(it) }
-        if (index >= paras.size) { playing = false; updatePlay(); status.text = "Finished"; return }
+        if (index >= paras.size) { playing = false; updatePlay(); status.text = "Finished"; onArticleFinished?.invoke(); return }
         if (fromChar == 0) highlight(false)
         status.text = "Paragraph ${index + 1} of ${paras.size} · neural voice · preparing…"
         pl.start(paras, index, fromChar, vid, speeds[speedIx],
@@ -447,7 +462,7 @@ class ReadAloud(
                 if (p != index || status.text.endsWith("preparing…")) { index = p; highlight(); status.text = "Paragraph ${index + 1} of ${paras.size} · neural voice" }
                 markWord(p, s, en) // Kokoro gives no word timings, so this marks the whole sentence
             },
-            onFinished = { playing = false; updatePlay(); status.text = "Finished" },
+            onFinished = { playing = false; updatePlay(); status.text = "Finished"; onArticleFinished?.invoke() },
             onError = { m -> Log.e("RHKokoro", "playback error: $m"); playing = false; updatePlay(); status.text = "Neural voice error: $m" })
     }
 
