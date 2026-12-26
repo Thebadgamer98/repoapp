@@ -3,7 +3,7 @@
 # Usage: ci/screens.sh RailwayHistory.apk out-dir
 set -u
 APK="$1"; OUT="$2"
-PKG=com.thebadgamer.railhistory
+PKG=${PKG:-com.thebadgamer.railhistory}
 MAIN="$PKG/com.railhistory.app.MainActivity"
 mkdir -p "$OUT"
 

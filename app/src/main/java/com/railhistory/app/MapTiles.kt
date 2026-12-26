@@ -56,14 +56,14 @@ object MapTiles {
 
     fun dir(ctx: Context): File {
         if (persistent()) {
-            val d = File(Environment.getExternalStorageDirectory(), "RailwayHistory/maps")
+            val d = File(Environment.getExternalStorageDirectory(), (if (BuildConfig.IS_BETA) "RailwayHistoryBeta/maps" else "RailwayHistory/maps"))
             if (d.isDirectory || d.mkdirs()) return d
         }
         return File(ctx.applicationContext.filesDir, "maps").apply { mkdirs() }
     }
 
     /** Where map data is kept, for the info dialog. */
-    fun where(): String = if (persistent()) "Internal storage > RailwayHistory > maps (kept if the app is uninstalled)" else "app storage (deleted if the app is uninstalled)"
+    fun where(): String = if (persistent()) "Internal storage > "+(if (BuildConfig.IS_BETA) "RailwayHistoryBeta" else "RailwayHistory")+" > maps (kept if the app is uninstalled)" else "app storage (deleted if the app is uninstalled)"
 
     /** After "All files access" is granted: moves tiles downloaded so far into the shared folder. */
     fun migrate(ctx: Context) {

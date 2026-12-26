@@ -26,8 +26,8 @@ import java.net.URL
  */
 object Updater {
     private const val REPO = "Thebadgamer98/repoapp"
-    private const val API = "https://api.github.com/repos/$REPO/releases/tags/latest"
-    const val APK_URL = "https://github.com/$REPO/releases/download/latest/RailwayHistory.apk"
+    private const val API = "https://api.github.com/repos/$REPO/releases/tags/${BuildConfig.RELEASE_TAG}"
+    const val APK_URL = "https://github.com/$REPO/releases/download/${BuildConfig.RELEASE_TAG}/${BuildConfig.APK_NAME}"
     private const val PREFS = "updater"
     private const val CHECK_EVERY_MS = 15 * 60 * 1000L
     private val BUILD = Regex("""build\s+(\d+)""", RegexOption.IGNORE_CASE)
@@ -63,7 +63,7 @@ object Updater {
             if (c.responseCode != 200) return null
             val json = JSONObject(c.inputStream.bufferedReader().use { it.readText() })
             val hasApk = (0 until json.getJSONArray("assets").length()).any {
-                json.getJSONArray("assets").getJSONObject(it).optString("name") == "RailwayHistory.apk"
+                json.getJSONArray("assets").getJSONObject(it).optString("name") == BuildConfig.APK_NAME
             }
             if (!hasApk) return null
             return BUILD.find(json.optString("name"))?.groupValues?.get(1)?.toIntOrNull()

@@ -21,6 +21,7 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
@@ -70,12 +71,16 @@ class ReaderActivity : AppCompatActivity() {
                 menu.add(0, 1, 0, "Export as Markdown")
                 menu.add(0, 3, 1, "Export as HTML")
                 menu.add(0, 4, 2, "Export as PDF")
-                menu.add(0, 2, 3, "Send feedback")
+                menu.add(0, 5, 3, "Add to listen queue")
+                menu.add(0, 6, 4, "Listen queue (${ListenQueue.ids(this@ReaderActivity).size})…")
+                menu.add(0, 2, 5, "Send feedback")
                 setOnMenuItemClickListener {
                     when (it.itemId) {
                         1 -> exportMarkdown()
                         3 -> exportHtml()
                         4 -> Export.printPdf(this@ReaderActivity, web, article.title)
+                        5 -> Toast.makeText(this@ReaderActivity, if (ListenQueue.add(this@ReaderActivity, article.id)) "Added. It plays after the current article." else "Already in the listen queue.", Toast.LENGTH_SHORT).show()
+                        6 -> showListenQueue()
                         else -> FeedbackActivity.open(this@ReaderActivity, article.id)
                     }
                     true
@@ -120,11 +125,16 @@ class ReaderActivity : AppCompatActivity() {
             findViewById(R.id.listenPrev), findViewById(R.id.listenNext), findViewById(R.id.listenSpeed),
             findViewById(R.id.listenVoice), findViewById(R.id.listenStatus)) { runOnUiThread(it) }
         listen.articleId = article.id; listen.articleTitle = article.title
+        // When this article ends, carry on with the next queued one in the background player.
+        listen.onArticleFinished = {
+            if (ListenQueue.ids(this).isNotEmpty()) { listen.keepCardOnClose = true; listen.close(); BackgroundListen.playNext(this) }
+        }
         findViewById<TextView>(R.id.btnListen).setOnClickListener {
             // Android 13+: the lock-screen / shade media card needs notification permission; playback works without it.
             if (Build.VERSION.SDK_INT >= 33 && !listen.isOpen &&
                 checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED)
                 requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 77)
+            if (!listen.isOpen) BackgroundListen.stop() // only one thing speaks at a time
             listen.toggle()
         }
         findViewById<TextView>(R.id.listenClose).setOnClickListener { listen.close() }
@@ -476,9 +486,33 @@ class ReaderActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
-        if (::listen.isInitialized) listen.shutdown()
+        if (::listen.isInitialized) {
+            // Leaving the article while it is being read: keep it playing in the background player.
+            val carryOn = listen.isOpen && listen.isPlaying && !isChangingConfigurations
+            val at = listen.currentIndex
+            if (carryOn) listen.keepCardOnClose = true
+            listen.shutdown()
+            if (carryOn) BackgroundListen.start(this, article.id, at)
+        }
         if (::web.isInitialized) web.destroy()
         super.onDestroy()
+    }
+
+    private fun showListenQueue() {
+        val ids = ListenQueue.ids(this)
+        val b = android.app.AlertDialog.Builder(this).setTitle("Listen queue")
+        if (ids.isEmpty()) {
+            b.setMessage("Empty. Use \"Add to listen queue\" in an article's menu. Queued articles play one after another, even with the screen off.")
+                .setPositiveButton("OK", null)
+        } else {
+            val titles = ids.map { Catalog.byId(this, it)?.title ?: it }.toTypedArray()
+            b.setItems(titles) { _, i -> ListenQueue.remove(this, ids[i]); Toast.makeText(this, "Removed", Toast.LENGTH_SHORT).show() }
+                .setPositiveButton("Play now") { _, _ -> listen.close(); BackgroundListen.playNext(this) }
+                .setNeutralButton("Clear all") { _, _ -> ListenQueue.clear(this) }
+                .setNegativeButton("Close", null)
+            b.setTitle("Listen queue · tap one to remove")
+        }
+        b.show()
     }
 
     companion object {

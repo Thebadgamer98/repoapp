@@ -147,6 +147,12 @@ class MainActivity : AppCompatActivity() {
                 "activity" -> R.id.tab_activity; else -> R.id.tab_home
             }
         }
+        // CI hook: "id1,id2,..." starts the background player on the first article and queues the rest.
+        i.getStringExtra("rh.bgListen")?.let { csv ->
+            val ids = csv.split(",").filter { it.isNotBlank() }
+            ListenQueue.clear(this); ids.drop(1).forEach { ListenQueue.add(this, it) }
+            ids.firstOrNull()?.let { BackgroundListen.start(this, it) }
+        }
         i.getStringExtra("rh.open")?.let { id ->
             val b = Bundle()
             b.putBoolean("rh.contents", i.getBooleanExtra("rh.contents", false))
@@ -171,6 +177,6 @@ class MainActivity : AppCompatActivity() {
         }
         if (i.getBooleanExtra("rh.kokoroSmoke", false)) KokoroSmoke.run(this)
         if (i.getBooleanExtra("rh.piperSmoke", false)) PiperSmoke.run(this)
-        for (k in listOf("rh.open", "rh.sheet", "rh.logVisits", "rh.tab", "rh.seed", "rh.kokoroSmoke", "rh.piperSmoke", "rh.wikiSheet", "rh.wikiOpen", "rh.wikiContents")) i.removeExtra(k)
+        for (k in listOf("rh.open", "rh.bgListen", "rh.sheet", "rh.logVisits", "rh.tab", "rh.seed", "rh.kokoroSmoke", "rh.piperSmoke", "rh.wikiSheet", "rh.wikiOpen", "rh.wikiContents")) i.removeExtra(k)
     }
 }
