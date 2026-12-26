@@ -73,7 +73,8 @@ class ReaderActivity : AppCompatActivity() {
                 menu.add(0, 4, 2, "Export as PDF")
                 menu.add(0, 5, 3, "Add to listen queue")
                 menu.add(0, 6, 4, "Listen queue (${ListenQueue.ids(this@ReaderActivity).size})…")
-                menu.add(0, 2, 5, "Send feedback")
+                menu.add(0, 7, 5, if (Podcast.exists(this@ReaderActivity, article.id)) "Podcast episode (ready)…" else "Make podcast episode…")
+                menu.add(0, 2, 6, "Send feedback")
                 setOnMenuItemClickListener {
                     when (it.itemId) {
                         1 -> exportMarkdown()
@@ -81,6 +82,7 @@ class ReaderActivity : AppCompatActivity() {
                         4 -> Export.printPdf(this@ReaderActivity, web, article.title)
                         5 -> Toast.makeText(this@ReaderActivity, if (ListenQueue.add(this@ReaderActivity, article.id)) "Added. It plays after the current article." else "Already in the listen queue.", Toast.LENGTH_SHORT).show()
                         6 -> showListenQueue()
+                        7 -> PodcastActivity.open(this@ReaderActivity, article.id)
                         else -> FeedbackActivity.open(this@ReaderActivity, article.id)
                     }
                     true

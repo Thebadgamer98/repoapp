@@ -4,6 +4,11 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
+import android.media.MediaPlayer
+import android.os.PowerManager
 import android.view.View
 import android.webkit.WebView
 import android.widget.TextView
@@ -40,8 +45,21 @@ object BackgroundListen {
     private var web: WebView? = null
     private var player: ReadAloud? = null
     private var app: Context? = null
+    // Finished podcast episodes play in a MediaPlayer instead of the speech engine.
+    private var mp: MediaPlayer? = null
+    private var epId: String? = null
+    private var epFocus: AudioFocusRequest? = null
+    private var epResume = false
+    private val epTick = object : Runnable { override fun run() { if (mp != null) { publishEpisode(); main.postDelayed(this, 5000) } } }
+    private val epControls = object : PlaybackBridge.Controls {
+        override fun onPlay() { mp?.let { if (!it.isPlaying) { it.start(); publishEpisode() } } }
+        override fun onPause() { mp?.let { if (it.isPlaying) { it.pause(); savePos(); publishEpisode() } } }
+        override fun onNext() { mp?.let { it.seekTo(minOf(it.currentPosition + 30000, it.duration)); publishEpisode() } }
+        override fun onPrev() { mp?.let { it.seekTo(maxOf(it.currentPosition - 15000, 0)); publishEpisode() } }
+        override fun onStop() { stop() }
+    }
 
-    val active get() = player != null
+    val active get() = player != null || mp != null
     var currentId: String? = null; private set
 
     /** Starts reading [id] from paragraph [startIndex]. Replaces anything already playing in the background. */
@@ -73,19 +91,79 @@ object BackgroundListen {
         w.loadUrl("file:///android_asset/articles/$id.html")
     }
 
-    /** Moves on to the next queued article. False when the queue is empty. */
+    /** Moves on to the next queued article (its podcast episode if it has one, else read aloud). False when the queue is empty. */
     fun playNext(ctx: Context): Boolean {
         val a = ctx.applicationContext
         while (true) {
             val id = ListenQueue.pop(a) ?: return false
+            if (Podcast.exists(a, id)) { startEpisode(a, id); return true }
             if (Catalog.byId(a, id) != null) { start(a, id); return true }
         }
+    }
+
+    private fun savePos() {
+        val p = mp ?: return; val id = epId ?: return; val a = app ?: return
+        a.getSharedPreferences("podcastpos", Context.MODE_PRIVATE).edit().putInt(id, if (p.currentPosition > p.duration - 5000) 0 else p.currentPosition).apply()
+    }
+
+    private fun publishEpisode() {
+        val p = mp ?: return; val id = epId ?: return; val a = app ?: return
+        val title = Podcast.title(a, id) ?: Catalog.byId(a, id)?.title ?: "Podcast episode"
+        PlaybackService.publish(a, PlaybackBridge.State(id, title, "Podcast · ${Podcast.fmtTime(p.currentPosition / 1000)} of ${Podcast.fmtTime(p.duration / 1000)}", p.isPlaying))
+    }
+
+    /** Plays the saved podcast episode for [id], resuming where it was left. Replaces anything already playing. */
+    fun startEpisode(ctx: Context, id: String) {
+        val a = ctx.applicationContext; app = a
+        val f = Podcast.audio(a, id)
+        if (!f.exists()) return
+        teardown(keepCard = true)
+        val p = MediaPlayer()
+        try {
+            p.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+            p.setWakeMode(a, PowerManager.PARTIAL_WAKE_LOCK)
+            p.setDataSource(f.path); p.prepare()
+        } catch (e: Exception) { Log.e("RHListen", "episode failed", e); p.release(); return }
+        val resume = a.getSharedPreferences("podcastpos", Context.MODE_PRIVATE).getInt(id, 0)
+        if (resume in 1 until p.duration - 5000) p.seekTo(resume)
+        p.setOnCompletionListener {
+            a.getSharedPreferences("podcastpos", Context.MODE_PRIVATE).edit().remove(id).apply()
+            main.post { if (mp === p && !playNext(a)) stop() }
+        }
+        mp = p; epId = id; currentId = id
+        val am = a.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        val req = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+            .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+            .setOnAudioFocusChangeListener { change ->
+                main.post {
+                    val m = mp ?: return@post
+                    when (change) {
+                        AudioManager.AUDIOFOCUS_GAIN -> if (epResume) { epResume = false; m.start(); publishEpisode() }
+                        AudioManager.AUDIOFOCUS_LOSS -> { epResume = false; if (m.isPlaying) { m.pause(); savePos(); publishEpisode() } }
+                        else -> if (m.isPlaying) { epResume = true; m.pause(); publishEpisode() }
+                    }
+                }
+            }.build()
+        epFocus = req; am.requestAudioFocus(req)
+        PlaybackBridge.controls = epControls
+        p.start(); publishEpisode()
+        main.postDelayed(epTick, 5000)
     }
 
     /** Stops everything and removes the media card. */
     fun stop() = teardown(keepCard = false)
 
     private fun teardown(keepCard: Boolean) {
+        val m = mp
+        if (m != null) {
+            savePos(); main.removeCallbacks(epTick)
+            mp = null; epId = null; epResume = false
+            runCatching { m.stop() }; m.release()
+            epFocus?.let { f -> app?.let { (it.getSystemService(Context.AUDIO_SERVICE) as AudioManager).abandonAudioFocusRequest(f) } }; epFocus = null
+            if (PlaybackBridge.controls === epControls) PlaybackBridge.controls = null
+            currentId = null
+            if (!keepCard) app?.let { PlaybackService.quit(it) }
+        }
         val r = player; val w = web
         player = null; web = null; currentId = null
         if (r != null) { r.onClosed = null; r.onArticleFinished = null; r.keepCardOnClose = keepCard; r.shutdown() }
