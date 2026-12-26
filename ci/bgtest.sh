@@ -45,5 +45,5 @@ cat "$OUT/bg.txt" "$OUT/listen.txt"
 adb shell am force-stop $PKG
 adb shell am start -W -n $PKG/com.railhistory.app.PodcastActivity >/dev/null; sleep 4; adb exec-out screencap -p > "$OUT/podcast-new.png"
 adb shell input swipe 540 1900 540 500 400; sleep 2; adb exec-out screencap -p > "$OUT/podcast-new-2.png"
-adb shell am start -W -n $PKG/com.railhistory.app.PodcastActivity --es id tacoma-rail >/dev/null; sleep 4; adb exec-out screencap -p > "$OUT/podcast-article.png"
+adb shell am start -W -f 0x30000000 -n $PKG/com.railhistory.app.PodcastActivity --es id tacoma-rail >/dev/null; sleep 4; adb exec-out screencap -p > "$OUT/podcast-article.png"
 echo "== crashes"; adb logcat -d -s AndroidRuntime:E | tail -30

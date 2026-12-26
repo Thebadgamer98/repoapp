@@ -68,6 +68,10 @@ class PodcastActivity : AppCompatActivity() {
         rebuild()
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent); setIntent(intent)
+        id = intent.getStringExtra("id")?.takeIf { it.matches(Regex("[\\w-]+")) }; rebuild()
+    }
     override fun onSaveInstanceState(out: Bundle) { super.onSaveInstanceState(out); out.putString("id", id); out.putString("subject", subjectText); out.putString("focus", focusText) }
     override fun onResume() { super.onResume(); lastKick = 0; main.post(ticker) }
     override fun onPause() { super.onPause(); main.removeCallbacks(ticker) }
@@ -245,15 +249,16 @@ class PodcastActivity : AppCompatActivity() {
         }
         button("Open my Google keys", false) { web(GOOGLE_KEYS) }
         note("2. Claude routine (the script writer): " + if (haveRoutine()) "saved ✓" else "not set yet", 15f)
-        button("Copy the routine prompt", false) {
+        note("Copy the prompt, open Claude, tap New task and paste it. Set the trigger to API and the repository to repoapp, then Create. Copy the token and the Fire URL into the boxes below. Claude calls these scheduled tasks or routines.", 13f)
+        button("Copy the prompt", false) {
             val t = assets.open("podcast-routine.txt").bufferedReader().use { it.readText() }
-            (getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Routine prompt", t)); toast("Copied. Paste it into the new routine.")
+            (getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Routine prompt", t)); toast("Copied. Paste it into the new task.")
         }
-        button("Open Claude routines", false) { web(ROUTINES) }
-        val u = field("Paste the routine's address (it contains trig_)"); val t = field("Paste the routine's token", secret = true)
+        button("Open Claude scheduled tasks", false) { web(ROUTINES) }
+        val u = field("Paste the Fire URL (it contains trig_)"); val t = field("Paste the token (starts with sk-ant-)", secret = true)
         button("Save routine", !haveRoutine()) {
             val rid = Regex("trig_[A-Za-z0-9_-]+").find(u.text)?.value; val tok = Regex("sk-ant-[A-Za-z0-9_-]+").find(t.text)?.value
-            if (rid == null) toast("The address should contain trig_.") else if (tok == null) toast("The token should start with sk-ant-.")
+            if (rid == null) toast("The Fire URL should contain trig_.") else if (tok == null) toast("The token should start with sk-ant-.")
             else { Secrets.put(this, "routineId", rid); Secrets.put(this, "routineToken", tok); showSetup = false; toast("Routine saved."); rebuild() }
         }
     }
