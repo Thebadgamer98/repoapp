@@ -55,7 +55,7 @@ object BackgroundListen {
         val w = WebView(a)
         w.settings.javaScriptEnabled = true
         w.settings.allowFileAccess = true
-        val bar = View(a).apply { visibility = View.VISIBLE }
+        val bar = View(a).apply { visibility = View.GONE } // ReadAloud.toggle() opens when this is hidden
         fun tv() = TextView(a)
         val r = ReadAloud(a, w, bar, tv(), tv(), tv(), tv(), tv(), tv()) { main.post(it) }
         r.articleId = id; r.articleTitle = article.title; r.startIndex = startIndex
