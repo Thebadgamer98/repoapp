@@ -127,6 +127,7 @@ class ReaderActivity : AppCompatActivity() {
             findViewById(R.id.listenPrev), findViewById(R.id.listenNext), findViewById(R.id.listenSpeed),
             findViewById(R.id.listenVoice), findViewById(R.id.listenStatus)) { runOnUiThread(it) }
         listen.articleId = article.id; listen.articleTitle = article.title
+        listen.onTakeOver = { BackgroundListen.stop() }
         // When this article ends, carry on with the next queued one in the background player.
         listen.onArticleFinished = {
             if (ListenQueue.ids(this).isNotEmpty()) { listen.keepCardOnClose = true; listen.close(); BackgroundListen.playNext(this) }
@@ -507,7 +508,7 @@ class ReaderActivity : AppCompatActivity() {
             b.setMessage("Empty. Use \"Add to listen queue\" in an article's menu. Queued articles play one after another, even with the screen off.")
                 .setPositiveButton("OK", null)
         } else {
-            val titles = ids.map { Catalog.byId(this, it)?.title ?: it }.toTypedArray()
+            val titles = ids.map { PodcastJobs.title(this, it) }.toTypedArray()
             b.setItems(titles) { _, i -> ListenQueue.remove(this, ids[i]); Toast.makeText(this, "Removed", Toast.LENGTH_SHORT).show() }
                 .setPositiveButton("Play now") { _, _ -> listen.close(); BackgroundListen.playNext(this) }
                 .setNeutralButton("Clear all") { _, _ -> ListenQueue.clear(this) }

@@ -33,7 +33,17 @@ sleep 10; adb shell input keyevent KEYCODE_HOME; sleep 3
 {
   echo "== podcast episode after leaving the app"
   adb shell dumpsys media_session | grep -A12 "RailwayHistoryReadAloud" | grep -E "state=|metadata:" | head -3
-  adb shell ls -l /data/data/$PKG/files/podcasts 2>&1 | head -3
+  adb shell cmd media_session dispatch pause; sleep 2
+  echo "== podcast after pause key (want state=2)"; adb shell dumpsys media_session | grep -A12 "RailwayHistoryReadAloud" | grep -E "state=" | head -1
+  adb shell cmd media_session dispatch play; sleep 25
+  echo "== after the 20 s episode ended, the queued article should be reading"; adb shell dumpsys media_session | grep -A12 "RailwayHistoryReadAloud" | grep -E "state=|metadata:" | head -2
 } >> "$OUT/bg.txt" 2>&1
 adb logcat -d -s RHListen:I AndroidRuntime:E >> "$OUT/listen.txt"
 cat "$OUT/bg.txt" "$OUT/listen.txt"
+
+# The podcast screen itself: new subject, then an article.
+adb shell am force-stop $PKG
+adb shell am start -W -n $PKG/com.railhistory.app.PodcastActivity >/dev/null; sleep 4; adb exec-out screencap -p > "$OUT/podcast-new.png"
+adb shell input swipe 540 1900 540 500 400; sleep 2; adb exec-out screencap -p > "$OUT/podcast-new-2.png"
+adb shell am start -W -n $PKG/com.railhistory.app.PodcastActivity --es id tacoma-rail >/dev/null; sleep 4; adb exec-out screencap -p > "$OUT/podcast-article.png"
+echo "== crashes"; adb logcat -d -s AndroidRuntime:E | tail -30

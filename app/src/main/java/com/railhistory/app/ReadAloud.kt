@@ -50,6 +50,8 @@ class ReadAloud(
     var startIndex = 0
     /** Called (on the main thread) when the last paragraph has been read. */
     var onArticleFinished: (() -> Unit)? = null
+    /** Called when this player starts while another one owns the media card. */
+    var onTakeOver: (() -> Unit)? = null
     /** Called after close(). */
     var onClosed: (() -> Unit)? = null
     /** Hand-over to the next player: leave the media card and service running when closing. */
@@ -162,7 +164,8 @@ class ReadAloud(
 
     fun close() {
         stopSpeaking(); playing = false; resumeOnGain = false; updatePlay()
-        if (!keepCardOnClose) PlaybackService.quit(ctx)
+        // Only the player that owns the media card may remove it (a podcast episode may have taken over).
+        if (!keepCardOnClose && PlaybackBridge.controls === controls) PlaybackService.quit(ctx)
         if (PlaybackBridge.controls === controls) PlaybackBridge.controls = null
         bar.visibility = View.GONE
         onClosed?.invoke()
@@ -245,6 +248,7 @@ class ReadAloud(
 
     private fun play() {
         if (paras.isEmpty() || (!kMode && !ready)) return
+        if (PlaybackBridge.controls !== controls) { onTakeOver?.invoke(); PlaybackBridge.controls = controls }
         playing = true; updatePlay(); speakCurrent()
     }
 
@@ -278,7 +282,7 @@ class ReadAloud(
     }
 
     private fun publish() {
-        if (!isOpen || paras.isEmpty()) return
+        if (!isOpen || paras.isEmpty() || PlaybackBridge.controls !== controls) return
         PlaybackService.publish(ctx, PlaybackBridge.State(articleId, articleTitle, "Paragraph ${index + 1} of ${paras.size}", playing))
     }
 

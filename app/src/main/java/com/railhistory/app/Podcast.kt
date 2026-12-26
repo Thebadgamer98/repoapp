@@ -69,7 +69,6 @@ object Podcast {
     val MALE = listOf("Achird", "Algenib", "Algieba", "Alnilam", "Charon", "Enceladus", "Fenrir", "Iapetus", "Orus", "Puck", "Rasalgethi", "Sadachbia", "Sadaltager", "Schedar", "Umbriel", "Zubenelgenubi")
     val VOICES: List<String> = FEMALE.map { "$it (woman)" } + MALE.map { "$it (man)" }
     const val DEFAULT_E = "Leda"; const val DEFAULT_G = "Enceladus"
-    fun voiceName(label: String) = PREFIX + label.substringBefore(" (")
 
     fun dir(ctx: Context) = File(ctx.applicationContext.filesDir, "podcasts").apply { mkdirs() }
     fun audio(ctx: Context, id: String) = File(dir(ctx), "$id.m4a")
@@ -78,7 +77,7 @@ object Podcast {
     fun exists(ctx: Context, id: String) = audio(ctx, id).length() > 0 && metaFile(ctx, id).exists()
     fun meta(ctx: Context, id: String): JSONObject? = runCatching { JSONObject(metaFile(ctx, id).readText()) }.getOrNull()
     fun title(ctx: Context, id: String): String? = meta(ctx, id)?.optString("title")?.takeIf { it.isNotBlank() }
-    fun delete(ctx: Context, id: String) { audio(ctx, id).delete(); metaFile(ctx, id).delete() }
+    fun delete(ctx: Context, id: String) { audio(ctx, id).delete(); metaFile(ctx, id).delete(); scriptFile(ctx, id).delete(); ListenQueue.remove(ctx, id) }
     /** Ids of finished episodes, newest first. */
     fun episodes(ctx: Context): List<String> =
         (dir(ctx).listFiles { f -> f.name.endsWith(".m4a") } ?: emptyArray()).map { it.name.removeSuffix(".m4a") }.filter { exists(ctx, it) }
@@ -127,7 +126,8 @@ object PodcastRender {
     private const val ENDPOINT = "https://texttospeech.googleapis.com/v1"
 
     class Cancelled : Exception("Cancelled")
-    private class Fatal(m: String) : IOException(m)
+    /** Trying again will not help (bad key, API switched off, script too long). */
+    class Fatal(m: String) : IOException(m)
 
     /** Checks the key and returns how many British Chirp 3 HD voices it can use. */
     fun testKey(key: String): Int {
@@ -206,13 +206,14 @@ object PodcastRender {
     /** Makes the episode for [id]. [onProgress] gets (done, total, stage text). Returns the finished file. */
     fun render(ctx: Context, id: String, title: String, script: PScript, voiceE: String, voiceG: String,
                onProgress: (Int, Int, String) -> Unit, cancelled: () -> Boolean): File {
-        val key = Secrets.get(ctx, "google") ?: throw IOException("Add your Google key in Setup first.")
+        val key = Secrets.get(ctx, "google") ?: throw Fatal("Add your Google key under Setup first.")
+        if (script.lines.sumOf { it.text.length } > 60_000) throw Fatal("This script is over 60,000 characters. Shorten it first.")
         val lines = script.lines
         val pool = Executors.newFixedThreadPool(3)
         val mix = File(ctx.cacheDir, "mix-$id.pcm")
         try {
             val futures = lines.map { l -> pool.submit(Callable { if (cancelled()) throw Cancelled(); lineFile(ctx, key, if (l.spk == 'E') voiceE else voiceG, l.text, 1.0) }) }
-            val spans = JSONArray(); var at = 0L
+            val spans = JSONArray(); var at = 0L; val used = ArrayList<File>()
             FileOutputStream(mix).use { out ->
                 fun silence(sec: Double) { out.write(ByteArray(((sec * Podcast.RATE).toInt()) * 2)); at += (sec * Podcast.RATE).toLong() * 2 }
                 silence(0.8)
@@ -222,6 +223,7 @@ object PodcastRender {
                     if (cancelled()) throw Cancelled()
                     if (prev != null) silence(if (prev == lines[i].spk) 0.28 else 0.42)
                     val start = at.toDouble() / 2 / Podcast.RATE
+                    used.add(pcm)
                     pcm.inputStream().use { it.copyTo(out) }; at += pcm.length()
                     spans.put(JSONArray().put(start).put(at.toDouble() / 2 / Podcast.RATE).put(lines[i].spk.toString()))
                     prev = lines[i].spk
@@ -237,6 +239,7 @@ object PodcastRender {
             File(Podcast.dir(ctx), "$id.json").writeText(JSONObject().put("id", id).put("title", title).put("secs", secs.toInt())
                 .put("created", java.time.Instant.now().toString()).put("voices", voiceE.removePrefix(Podcast.PREFIX) + " & " + voiceG.removePrefix(Podcast.PREFIX))
                 .put("lines", lines.size).put("spans", spans).toString())
+            used.forEach { it.delete() } // about 3 MB a minute, only needed until the episode exists
             return dest
         } finally { pool.shutdownNow(); mix.delete() }
     }

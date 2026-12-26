@@ -1,15 +1,22 @@
 package com.railhistory.app
 
 import android.app.AlertDialog
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.text.InputType
 import android.view.Gravity
-import android.view.WindowManager
+import android.view.View
+import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.EditText
+import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.ScrollView
@@ -17,262 +24,287 @@ import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import org.json.JSONObject
-import java.net.HttpURLConnection
-import java.net.URL
 import java.util.UUID
 
 /**
- * Podcast episodes. For an article: ask a Claude routine to write a two-host script (it saves it to the repo, the app
- * fetches it), voice it with Google Chirp 3 HD, and play it in the background player. Also lists every episode.
+ * Makes and plays podcast episodes. One tap asks a Claude routine for a two-host script; [PodcastWorker] waits for it,
+ * voices it with Google Chirp 3 HD and saves the episode. Opened for an article, or without one for any subject.
  */
 class PodcastActivity : AppCompatActivity() {
     private lateinit var body: LinearLayout
     private val dp get() = resources.displayMetrics.density
     private var id: String? = null
-    private var title: String = ""
-    private var statusView: TextView? = null
-    private var progress: ProgressBar? = null
-    @Volatile private var polling = false
-    @Volatile private var rendering = false
-    @Volatile private var cancelRender = false
-    private val prefs get() = getSharedPreferences("podcast", Context.MODE_PRIVATE)
+    private var status: TextView? = null
+    private var bar: ProgressBar? = null
+    private var shown = ""
+    private var sending = false
+    private var showSetup = false
+    private var subjectText = ""; private var focusText = ""
+    private val main = Handler(Looper.getMainLooper())
+    private var lastKick = 0L
+    private val prefs get() = PodcastJobs.prefs(this)
 
     companion object {
-        private const val REPO = "Thebadgamer98/repoapp"
-        private const val BRANCH = "claude/podcast-scripts"
-        fun open(ctx: Context, articleId: String?) = ctx.startActivity(Intent(ctx, PodcastActivity::class.java).apply { if (articleId != null) putExtra("id", articleId) })
+        private const val ROUTINES = "https://claude.ai/code/routines"
+        private const val GOOGLE_KEYS = "https://console.cloud.google.com/apis/credentials"
+        private val MINUTES = listOf(5, 10, 15, 20)
+        private val STYLES = listOf("briefing", "deep dive", "quick")
+        fun intent(ctx: Context, id: String?): Intent = Intent(ctx, PodcastActivity::class.java).apply { if (id != null) putExtra("id", id) }
+        fun open(ctx: Context, id: String?) = ctx.startActivity(intent(ctx, id))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        id = intent.getStringExtra("id")
-        title = id?.let { Catalog.byId(this, it)?.title } ?: ""
+        id = (savedInstanceState?.getString("id") ?: intent.getStringExtra("id"))?.takeIf { it.matches(Regex("[\\w-]+")) } // used in file names
+        subjectText = savedInstanceState?.getString("subject") ?: ""; focusText = savedInstanceState?.getString("focus") ?: ""
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(getColor(R.color.bg)) }
         root.addView(TextView(this).apply {
-            text = "‹  Podcast episodes"; textSize = 20f; typeface = android.graphics.Typeface.SERIF
-            setTextColor(getColor(R.color.ink)); setPadding((16 * dp).toInt(), (18 * dp).toInt(), (16 * dp).toInt(), (12 * dp).toInt())
-            setOnClickListener { finish() }
+            text = "‹  Podcasts"; textSize = 20f; typeface = android.graphics.Typeface.SERIF
+            setTextColor(getColor(R.color.ink)); setPadding(px(16), px(18), px(16), px(12)); setOnClickListener { finish() }
         })
-        body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding((16 * dp).toInt(), 0, (16 * dp).toInt(), (32 * dp).toInt()) }
+        body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(px(16), 0, px(16), px(32)) }
         root.addView(ScrollView(this).apply { addView(body) }, LinearLayout.LayoutParams(-1, 0, 1f))
         setContentView(root)
         rebuild()
-        id?.let { resumePolling(it) }
     }
 
-    override fun onDestroy() { polling = false; window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); super.onDestroy() }
+    override fun onSaveInstanceState(out: Bundle) { super.onSaveInstanceState(out); out.putString("id", id); out.putString("subject", subjectText); out.putString("focus", focusText) }
+    override fun onResume() { super.onResume(); lastKick = 0; main.post(ticker) }
+    override fun onPause() { super.onPause(); main.removeCallbacks(ticker) }
 
-    // ---- small view helpers ----
+    /** While the screen is open: refresh progress every second and look for a waiting script every 30 seconds. */
+    private val ticker = object : Runnable {
+        override fun run() {
+            if (key() != shown) rebuild() else updateStatus()
+            val now = System.currentTimeMillis()
+            if (now - lastKick > 30_000) {
+                lastKick = now
+                PodcastJobs.open(this@PodcastActivity).filter { PodcastJobs.state(this@PodcastActivity, it) == PodcastJobs.WRITING }.forEach { PodcastJobs.enqueue(this@PodcastActivity, it) }
+            }
+            main.postDelayed(this, 1000)
+        }
+    }
+    private fun key() = PodcastJobs.open(this).joinToString { it + PodcastJobs.state(this, it) } + "|" + Podcast.episodes(this).size + "|" + (id?.let { Podcast.scriptFile(this, it).lastModified() } ?: 0)
+
+    private fun updateStatus() {
+        val i = id ?: return; val l = PodcastJobs.live[i]
+        when (PodcastJobs.state(this, i)) {
+            PodcastJobs.WRITING -> {
+                val mins = (System.currentTimeMillis() - prefs.getLong("sent_$i", System.currentTimeMillis())) / 60_000
+                status?.text = "Step 1 of 2: Claude is researching and writing the script ($mins min so far). You can leave this screen; a notification tells you when the episode is ready."
+                bar?.isIndeterminate = true
+            }
+            PodcastJobs.VOICING -> { status?.text = "Step 2 of 2: " + (l?.second ?: "Starting the voices…"); bar?.isIndeterminate = l == null; l?.let { bar?.progress = it.first } }
+        }
+    }
+
+    // ---- view helpers ----
+    private fun px(n: Int) = (n * dp).toInt()
+    private fun toast(t: String) = Toast.makeText(this, t, Toast.LENGTH_LONG).show()
+    private fun ui(f: () -> Unit) = runOnUiThread { if (!isDestroyed) f() }
+    private fun web(url: String) { try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } catch (_: Exception) { toast("No browser found") } }
+
     private fun header(t: String) = body.addView(TextView(this).apply {
         text = t.uppercase(); textSize = 12f; letterSpacing = 0.08f; setTextColor(getColor(R.color.accent))
-        typeface = android.graphics.Typeface.DEFAULT_BOLD; setPadding(0, (22 * dp).toInt(), 0, (8 * dp).toInt())
+        typeface = android.graphics.Typeface.DEFAULT_BOLD; setPadding(0, px(24), 0, px(6))
     })
-    private fun note(t: String, onTap: (() -> Unit)? = null): TextView = TextView(this).apply {
-        text = t; textSize = 13.5f; setTextColor(getColor(R.color.ink)); setPadding(0, (6 * dp).toInt(), 0, (6 * dp).toInt())
-        if (onTap != null) setOnClickListener { onTap() }
+    private fun note(t: String, size: Float = 14f): TextView = TextView(this).apply {
+        text = t; textSize = size; setTextColor(getColor(R.color.ink)); setPadding(0, px(5), 0, px(5))
     }.also { body.addView(it) }
-    private fun button(label: String, enabled: Boolean = true, onTap: () -> Unit): TextView = TextView(this).apply {
-        text = label; textSize = 15f; gravity = Gravity.CENTER; isEnabled = enabled; alpha = if (enabled) 1f else 0.4f
-        setBackgroundResource(R.drawable.bg_chip_on); setTextColor(0xFFFFFFFF.toInt())
-        setPadding((16 * dp).toInt(), (12 * dp).toInt(), (16 * dp).toInt(), (12 * dp).toInt())
-        setOnClickListener { if (isEnabled) onTap() }
-    }.also { body.addView(it, LinearLayout.LayoutParams(-1, -2).apply { topMargin = (8 * dp).toInt() }) }
-    private fun field(hint: String, value: String = "", secret: Boolean = false, lines: Int = 1): EditText = EditText(this).apply {
-        this.hint = hint; setText(value); textSize = 14f; setTextColor(getColor(R.color.ink)); setHintTextColor(getColor(R.color.muted))
-        inputType = if (secret) InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD else if (lines > 1) InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE else InputType.TYPE_CLASS_TEXT
-        if (lines > 1) { minLines = lines; gravity = Gravity.TOP }
-        setSingleLine(lines == 1)
-    }.also { body.addView(it) }
-    private fun ui(f: () -> Unit) = runOnUiThread { if (!isDestroyed) f() }
-    private fun say(t: String) = ui { statusView?.text = t }
+    private fun button(label: String, primary: Boolean = true, onTap: () -> Unit) {
+        body.addView(TextView(this).apply {
+            text = label; textSize = 15f; gravity = Gravity.CENTER
+            setBackgroundResource(if (primary) R.drawable.bg_chip_on else R.drawable.bg_chip)
+            setTextColor(if (primary) 0xFFFFFFFF.toInt() else getColor(R.color.ink))
+            setPadding(px(16), px(12), px(16), px(12)); setOnClickListener { onTap() }
+        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = px(8) })
+    }
+    private fun field(hintText: String, value: String = "", secret: Boolean = false, onChange: (String) -> Unit = {}): EditText = EditText(this).apply {
+        hint = hintText; textSize = 15f; setTextColor(getColor(R.color.ink)); setHintTextColor(getColor(R.color.muted))
+        inputType = InputType.TYPE_CLASS_TEXT or if (secret) InputType.TYPE_TEXT_VARIATION_PASSWORD else InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+        setText(value)
+        addTextChangedListener(object : android.text.TextWatcher {
+            override fun afterTextChanged(s: android.text.Editable?) { onChange(s?.toString() ?: "") }
+            override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+        })
+    }.also { body.addView(it, LinearLayout.LayoutParams(-1, -2)) }
+    private fun chips(labels: List<String>, selected: Int, onPick: (Int) -> Unit) {
+        val row = LinearLayout(this)
+        labels.forEachIndexed { i, l ->
+            row.addView(TextView(this).apply {
+                text = l; textSize = 14f
+                setBackgroundResource(if (i == selected) R.drawable.bg_chip_on else R.drawable.bg_chip)
+                setTextColor(if (i == selected) 0xFFFFFFFF.toInt() else getColor(R.color.ink))
+                setPadding(px(14), px(9), px(14), px(9)); setOnClickListener { onPick(i); rebuild() }
+            }, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = px(8); topMargin = px(6) })
+        }
+        body.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(row) })
+    }
 
     // ---- screen ----
+    private fun haveKey() = Secrets.get(this, "google") != null
+    private fun haveRoutine() = Secrets.get(this, "routineId") != null && Secrets.get(this, "routineToken") != null
+
     private fun rebuild() {
-        body.removeAllViews(); statusView = null; progress = null
-        val haveKey = Secrets.get(this, "google") != null
-        val haveRoutine = Secrets.get(this, "routineId") != null && Secrets.get(this, "routineToken") != null
-        id?.let { articleSection(it, haveKey, haveRoutine) }
+        shown = key(); body.removeAllViews(); status = null; bar = null
+        val ready = haveKey() && haveRoutine()
+        if (!ready) setupSection()
+        currentSection()
         episodesSection()
-        setupSection(haveKey, haveRoutine)
+        if (ready) { if (showSetup) setupSection() else { header("Setup"); button("Change keys", false) { showSetup = true; rebuild() } } }
+        updateStatus()
     }
 
-    private fun articleSection(aid: String, haveKey: Boolean, haveRoutine: Boolean) {
-        header("This article")
-        note(title.ifEmpty { aid }).textSize = 17f
-        val script = Podcast.loadScript(this, aid)
-        note(if (script != null) "Script ready: ${script.lines.size} spoken lines." else "No script yet.")
-        if (!haveKey) note("Add your Google key under Setup (below) before making audio.")
-        val focus = field("Optional: what should the episode focus on?", prefs.getString("focus_$aid", "") ?: "")
-        button("Ask Claude to write the script", haveRoutine && !rendering) {
-            prefs.edit().putString("focus_$aid", focus.text.toString()).apply()
-            fireRoutine(aid, focus.text.toString().trim())
+    private fun currentSection() {
+        val i = id
+        header(if (i == null) "New podcast" else "This podcast")
+        if (i != null) note(PodcastJobs.title(this, i), 18f)
+        if (i != null && PodcastJobs.busy(this, i)) {
+            status = note("")
+            bar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply { max = 100 }.also { body.addView(it, LinearLayout.LayoutParams(-1, -2)) }
+            if (PodcastJobs.state(this, i) == PodcastJobs.WRITING) PodcastJobs.session(this, i)?.takeIf { it.startsWith("https://claude.ai/") }?.let { u -> button("Watch Claude write it", false) { web(u) } }
+            button("Cancel", false) { PodcastJobs.cancel(this, i); rebuild() }
+            return
         }
-        if (!haveRoutine) note("To use this, add the routine details under Setup. Or paste a script yourself:")
-        button("Paste a script instead") { pasteScript(aid) }
-        header("Voices")
-        val e = spinner("Emma", prefs.getString("voiceE", Podcast.DEFAULT_E)!!) { prefs.edit().putString("voiceE", it).apply() }
-        val g = spinner("George", prefs.getString("voiceG", Podcast.DEFAULT_G)!!) { prefs.edit().putString("voiceG", it).apply() }
-        if (e == null || g == null) return
-        button(if (Podcast.exists(this, aid)) "Make the audio again" else "Make the audio", script != null && haveKey && !rendering) { startRender(aid, script!!) }
-        progress = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply { max = 100; visibility = if (rendering) android.view.View.VISIBLE else android.view.View.GONE }
-        body.addView(progress)
-        statusView = note(if (rendering) "Working…" else "")
-        if (rendering) button("Cancel") { cancelRender = true }
-        if (Podcast.exists(this, aid)) {
-            header("Episode")
-            val m = Podcast.meta(this, aid)
-            note("${m?.optString("title").orEmpty()}  ·  ${Podcast.fmtTime(m?.optInt("secs") ?: 0)}  ·  ${m?.optString("voices").orEmpty()}")
-            button("Play now") { BackgroundListen.startEpisode(this, aid); Toast.makeText(this, "Playing. It keeps going with the screen off.", Toast.LENGTH_SHORT).show() }
-            button("Add to listen queue") { Toast.makeText(this, if (ListenQueue.add(this, aid)) "Added to the listen queue." else "Already queued.", Toast.LENGTH_SHORT).show() }
+        if (i != null && PodcastJobs.state(this, i) == PodcastJobs.FAILED) {
+            note("It stopped: " + PodcastJobs.error(this, i))
+            PodcastJobs.session(this, i)?.takeIf { it.startsWith("https://claude.ai/") }?.let { u -> button("Open the Claude session", false) { web(u) } }
         }
+        if (i != null && Podcast.exists(this, i)) {
+            button("▶  Play episode (${Podcast.fmtTime(Podcast.meta(this, i)?.optInt("secs") ?: 0)})") { play(i) }
+            button("Add to listen queue", false) { queue(i) }
+        }
+        if (i == null) field("What should it be about?", subjectText) { subjectText = it }
+        field("Focus on anything in particular? (optional)", focusText) { focusText = it }
+        note("Length")
+        chips(MINUTES.map { "$it min" }, MINUTES.indexOf(prefs.getInt("minutes", 10))) { prefs.edit().putInt("minutes", MINUTES[it]).apply() }
+        note("Style")
+        chips(STYLES.map { it.replaceFirstChar(Char::uppercase) }, STYLES.indexOf(prefs.getString("style", STYLES[0]))) { prefs.edit().putString("style", STYLES[it]).apply() }
+        voice("Emma's voice", "voiceE", Podcast.DEFAULT_E); voice("George's voice", "voiceG", Podcast.DEFAULT_G)
+        button(if (sending) "Asking Claude…" else if (i != null && Podcast.exists(this, i)) "Make a new version" else "Make podcast") { if (!sending) make() }
+        if (i != null && Podcast.loadScript(this, i) != null) {
+            button("Read the script", false) { readScript(i) }
+            button(if (Podcast.exists(this, i)) "Voice this script again" else "Voice this script", false) { voiceNow(i) }
+        }
+        button("Paste my own script", false) { pasteScript() }
     }
 
-    private fun spinner(who: String, saved: String, onPick: (String) -> Unit): Spinner? {
-        body.addView(TextView(this).apply { text = who; textSize = 13f; setTextColor(getColor(R.color.muted)); setPadding(0, (8 * dp).toInt(), 0, 0) })
-        val s = Spinner(this)
-        val ad = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, Podcast.VOICES); s.adapter = ad
-        s.setSelection(Podcast.VOICES.indexOfFirst { it.startsWith(saved) }.coerceAtLeast(0))
-        s.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(p: android.widget.AdapterView<*>?, v: android.view.View?, pos: Int, i: Long) { onPick(Podcast.VOICES[pos].substringBefore(" (")) }
-            override fun onNothingSelected(p: android.widget.AdapterView<*>?) {}
+    private fun voice(label: String, pref: String, def: String) {
+        note(label)
+        val s = Spinner(this); s.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, Podcast.VOICES)
+        s.setSelection(Podcast.VOICES.indexOfFirst { it.substringBefore(" (") == prefs.getString(pref, def) }.coerceAtLeast(0), false)
+        s.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(p: AdapterView<*>?, v: View?, pos: Int, i: Long) { prefs.edit().putString(pref, Podcast.VOICES[pos].substringBefore(" (")).apply() }
+            override fun onNothingSelected(p: AdapterView<*>?) {}
         }
-        body.addView(s); return s
+        body.addView(s)
     }
 
     private fun episodesSection() {
+        val jobs = PodcastJobs.open(this).filter { it != id }
         val eps = Podcast.episodes(this)
-        header("All episodes (${eps.size})")
-        if (eps.isEmpty()) { note("None yet. Open an article's menu and choose Podcast episode."); return }
-        eps.forEach { eid ->
-            val m = Podcast.meta(this, eid)
-            val row = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, (8 * dp).toInt(), 0, (8 * dp).toInt()) }
-            row.addView(TextView(this).apply { text = m?.optString("title") ?: eid; textSize = 15f; setTextColor(getColor(R.color.ink)) })
-            row.addView(TextView(this).apply { text = Podcast.fmtTime(m?.optInt("secs") ?: 0) + "  ·  " + (m?.optString("voices") ?: ""); textSize = 12f; setTextColor(getColor(R.color.muted)) })
-            val acts = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-            fun act(l: String, f: () -> Unit) = acts.addView(TextView(this).apply {
-                text = l; textSize = 14f; setTextColor(getColor(R.color.accent)); setPadding(0, (8 * dp).toInt(), (22 * dp).toInt(), (4 * dp).toInt()); setOnClickListener { f() }
-            })
-            act("Play") { BackgroundListen.startEpisode(this, eid) }
-            act("Queue") { Toast.makeText(this, if (ListenQueue.add(this, eid)) "Added to the listen queue." else "Already queued.", Toast.LENGTH_SHORT).show() }
+        header("My episodes (${eps.size})")
+        if (eps.isEmpty() && jobs.isEmpty()) note("None yet.")
+        jobs.forEach { j ->
+            note(PodcastJobs.title(this, j) + "\n" + when (PodcastJobs.state(this, j)) { PodcastJobs.WRITING -> "Claude is writing it…"; PodcastJobs.VOICING -> "Voicing…"; else -> "Stopped. Tap to see why." })
+                .setOnClickListener { id = j; rebuild() }
+        }
+        eps.forEach { e ->
+            val m = Podcast.meta(this, e)
+            note((m?.optString("title") ?: e) + "\n" + Podcast.fmtTime(m?.optInt("secs") ?: 0) + "  ·  " + m?.optString("voices").orEmpty(), 15f)
+            val row = LinearLayout(this)
+            fun act(l: String, f: () -> Unit) = row.addView(TextView(this).apply { text = l; textSize = 15f; setTextColor(getColor(R.color.accent)); setPadding(0, px(6), px(26), px(12)); setOnClickListener { f() } })
+            act("▶ Play") { play(e) }; act("Queue") { queue(e) }; act("Open") { id = e; rebuild() }
             act("Delete") {
-                AlertDialog.Builder(this).setTitle("Delete this episode?").setMessage("The audio file is removed from this phone. The script stays.")
-                    .setPositiveButton("Delete") { _, _ -> Podcast.delete(this, eid); rebuild() }.setNegativeButton("Cancel", null).show()
+                AlertDialog.Builder(this).setTitle("Delete this episode?").setMessage("Removes its audio and script from this phone.")
+                    .setPositiveButton("Delete") { _, _ -> if (BackgroundListen.currentId == e) BackgroundListen.stop(); Podcast.delete(this, e); rebuild() }.setNegativeButton("Cancel", null).show()
             }
-            row.addView(acts); body.addView(row)
+            body.addView(row)
+        }
+        if (id != null) button("New podcast on any subject", false) { id = null; subjectText = ""; focusText = ""; rebuild() }
+    }
+
+    private fun setupSection() {
+        header("Setup")
+        note("1. Google key (the voices): " + if (haveKey()) "saved ✓" else "not set yet", 15f)
+        val k = field("Paste the Google key from Voice Studio", secret = true)
+        button("Save and test key", !haveKey()) {
+            val v = k.text.toString().trim()
+            if (v.isEmpty()) toast("Paste the key first.") else {
+                toast("Testing the key…")
+                Thread {
+                    val r = runCatching { PodcastRender.testKey(v) }
+                    ui {
+                        val n = r.getOrDefault(0)
+                        if (n > 0) { Secrets.put(this, "google", v); toast("The key works. Saved."); rebuild() }
+                        else toast(r.exceptionOrNull()?.message ?: "The key works, but it has no Chirp 3 HD voices.")
+                    }
+                }.start()
+            }
+        }
+        button("Open my Google keys", false) { web(GOOGLE_KEYS) }
+        note("2. Claude routine (the script writer): " + if (haveRoutine()) "saved ✓" else "not set yet", 15f)
+        button("Copy the routine prompt", false) {
+            val t = assets.open("podcast-routine.txt").bufferedReader().use { it.readText() }
+            (getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Routine prompt", t)); toast("Copied. Paste it into the new routine.")
+        }
+        button("Open Claude routines", false) { web(ROUTINES) }
+        val u = field("Paste the routine's address (it contains trig_)"); val t = field("Paste the routine's token", secret = true)
+        button("Save routine", !haveRoutine()) {
+            val rid = Regex("trig_[A-Za-z0-9_-]+").find(u.text)?.value; val tok = Regex("sk-ant-[A-Za-z0-9_-]+").find(t.text)?.value
+            if (rid == null) toast("The address should contain trig_.") else if (tok == null) toast("The token should start with sk-ant-.")
+            else { Secrets.put(this, "routineId", rid); Secrets.put(this, "routineToken", tok); showSetup = false; toast("Routine saved."); rebuild() }
         }
     }
 
-    private fun setupSection(haveKey: Boolean, haveRoutine: Boolean) {
-        header("Setup" + if (haveKey && haveRoutine) " (done)" else "")
-        note("Google key: " + if (haveKey) "saved (encrypted on this phone, never backed up)" else "not set")
-        val key = field("Paste your Google API key", secret = true)
-        button("Save and test the key") {
-            val k = key.text.toString().trim(); if (k.isEmpty()) { Toast.makeText(this, "Paste the key first.", Toast.LENGTH_SHORT).show(); return@button }
-            Toast.makeText(this, "Testing…", Toast.LENGTH_SHORT).show()
-            Thread {
-                val r = runCatching { PodcastRender.testKey(k) }
-                ui {
-                    r.onSuccess { n -> if (n > 0) { Secrets.put(this, "google", k); Toast.makeText(this, "Key works: $n British voices. Saved.", Toast.LENGTH_LONG).show(); rebuild() }
-                        else Toast.makeText(this, "The key answered but no Chirp 3 HD voices came back. Is Cloud Text-to-Speech enabled?", Toast.LENGTH_LONG).show() }
-                    r.onFailure { Toast.makeText(this, "Key failed: ${it.message}", Toast.LENGTH_LONG).show() }
-                }
-            }.start()
-        }
-        note("Script writer (Claude routine): " + if (haveRoutine) "saved" else "not set")
-        val rid = field("Routine ID (starts with trig_)", secret = true)
-        val tok = field("Routine token (starts with sk-ant-oat01-)", secret = true)
-        button("Save routine details") {
-            val a = rid.text.toString().trim().substringAfterLast('/'); val b = tok.text.toString().trim()
-            if (!a.startsWith("trig_") || !b.startsWith("sk-ant-")) { Toast.makeText(this, "The ID should start with trig_ and the token with sk-ant-.", Toast.LENGTH_LONG).show(); return@button }
-            Secrets.put(this, "routineId", a); Secrets.put(this, "routineToken", b); rebuild()
-        }
+    // ---- actions ----
+    private fun play(e: String) { if (BackgroundListen.startEpisode(this, e)) toast("Playing. It carries on with the screen off.") else toast("This episode could not be played.") }
+    private fun queue(e: String) = toast(if (ListenQueue.add(this, e)) "Added to the listen queue." else "Already in the queue.")
+    private fun askNotifications() {
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED)
+            requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 78)
     }
 
-    // ---- script from the Claude routine ----
-    private fun fireRoutine(aid: String, focus: String) {
-        val rid = Secrets.get(this, "routineId") ?: return; val tok = Secrets.get(this, "routineToken") ?: return
-        val nonce = UUID.randomUUID().toString().take(8)
-        val text = "PODCAST REQUEST\nrequest: $nonce\narticle_id: $aid\ntitle: $title\nfocus: ${focus.ifEmpty { "none, cover the whole article" }}\n"
-        say("Asking Claude…")
+    /** The open podcast, or a new id for a typed subject (null when nothing is typed). */
+    private fun target(fallback: String? = null): Pair<String, String>? {
+        id?.let { return it to PodcastJobs.title(this, it) }
+        val s = subjectText.trim().ifEmpty { fallback ?: return null }
+        val slug = s.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-').take(40).trim('-')
+        return "topic-" + (if (slug.isEmpty()) "" else "$slug-") + UUID.randomUUID().toString().take(6) to s
+    }
+
+    private fun make() {
+        if (!haveKey() || !haveRoutine()) { toast("Finish Setup at the top of this screen first."); return }
+        val (i, title) = target() ?: run { toast("Type what it should be about."); return }
+        askNotifications()
+        val mins = prefs.getInt("minutes", 10); val style = prefs.getString("style", STYLES[0])!!; val focus = focusText
+        sending = true; rebuild()
         Thread {
-            val r = runCatching {
-                val c = URL("https://api.anthropic.com/v1/claude_code/routines/$rid/fire").openConnection() as HttpURLConnection
+            val r = runCatching { PodcastJobs.request(applicationContext, i, title, mins, style, focus) }
+            ui { sending = false; r.onSuccess { id = i }.onFailure { toast(it.message ?: "Could not reach Claude.") }; rebuild() }
+        }.start()
+    }
+
+    private fun voiceNow(i: String) {
+        if (!haveKey()) { toast("Add your Google key under Setup first."); return }
+        askNotifications(); PodcastJobs.voice(this, i, PodcastJobs.title(this, i)); rebuild()
+    }
+
+    private fun readScript(i: String) {
+        val s = Podcast.loadScript(this, i) ?: return
+        AlertDialog.Builder(this).setTitle(s.title ?: "Script").setMessage(s.lines.joinToString("\n\n") { (if (it.spk == 'E') "Emma: " else "George: ") + it.text }).setPositiveButton("Close", null).show()
+    }
+
+    private fun pasteScript() {
+        val et = EditText(this).apply { hint = "Emma: Welcome…\nGeorge: Today…"; minLines = 6; maxLines = 12; gravity = Gravity.TOP; inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE }
+        AlertDialog.Builder(this).setTitle("Paste a script").setMessage("Start each line with Emma: or George:. Voice Studio scripts work too.").setView(et)
+            .setPositiveButton("Save") { _, _ ->
                 try {
-                    c.requestMethod = "POST"; c.doOutput = true; c.connectTimeout = 15000; c.readTimeout = 30000
-                    c.setRequestProperty("Authorization", "Bearer $tok"); c.setRequestProperty("anthropic-version", "2023-06-01")
-                    c.setRequestProperty("anthropic-beta", "experimental-cc-routine-2026-04-01"); c.setRequestProperty("Content-Type", "application/json")
-                    c.outputStream.use { it.write(JSONObject().put("text", text).toString().toByteArray()) }
-                    val code = c.responseCode
-                    val b = (if (code in 200..299) c.inputStream else c.errorStream)?.bufferedReader()?.use { it.readText() } ?: ""
-                    if (code !in 200..299) error(when (code) { 401 -> "the routine token was refused (HTTP 401)"; 429 -> "too many requests this hour (HTTP 429)"; else -> "HTTP $code ${b.take(200)}" })
-                    JSONObject(b).optString("claude_code_session_url")
-                } finally { c.disconnect() }
-            }
-            ui {
-                r.onSuccess { url ->
-                    prefs.edit().putString("req_$aid", "$nonce|${System.currentTimeMillis()}|$url").apply()
-                    Toast.makeText(this, "Sent. Claude is writing it; this takes several minutes.", Toast.LENGTH_LONG).show()
-                    resumePolling(aid)
-                }
-                r.onFailure { say("Could not start the routine: ${it.message}") }
-            }
-        }.start()
-    }
-
-    /** While a request is outstanding, checks GitHub every 20 seconds for the script the routine commits. */
-    private fun resumePolling(aid: String) {
-        val req = prefs.getString("req_$aid", null)?.split("|") ?: return
-        val nonce = req[0]; val sent = req.getOrNull(1)?.toLongOrNull() ?: return; val url = req.getOrNull(2).orEmpty()
-        if (System.currentTimeMillis() - sent > 45 * 60_000L || polling) return
-        polling = true
-        ui { statusView?.text = "Claude is writing the script… (checking every 20 seconds)"; if (url.isNotEmpty()) note("Watch it work: tap here to open the Claude session.") { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } }
-        Thread {
-            while (polling && System.currentTimeMillis() - sent < 45 * 60_000L) {
-                val s = runCatching {
-                    val c = URL("https://raw.githubusercontent.com/$REPO/$BRANCH/podcasts/$aid.json?t=${System.currentTimeMillis()}").openConnection() as HttpURLConnection
-                    try { if (c.responseCode == 200) Podcast.parseScript(c.inputStream.bufferedReader().use { it.readText() }) else null } finally { c.disconnect() }
-                }.getOrNull()
-                if (s != null && s.request == nonce) {
-                    Podcast.saveScript(this, aid, s); prefs.edit().remove("req_$aid").apply(); polling = false
-                    ui { Toast.makeText(this, "The script is ready.", Toast.LENGTH_LONG).show(); rebuild() }
-                    return@Thread
-                }
-                try { Thread.sleep(20_000) } catch (_: InterruptedException) { return@Thread }
-            }
-            polling = false
-        }.start()
-    }
-
-    private fun pasteScript(aid: String) {
-        val et = EditText(this).apply { hint = "Emma: …\nGeorge: …"; minLines = 8; gravity = Gravity.TOP; inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE }
-        AlertDialog.Builder(this).setTitle("Paste the script").setView(et)
-            .setPositiveButton("Use it") { _, _ ->
-                runCatching { Podcast.parseScript(et.text.toString()) }
-                    .onSuccess { Podcast.saveScript(this, aid, it); rebuild() }
-                    .onFailure { Toast.makeText(this, it.message, Toast.LENGTH_LONG).show() }
+                    val s = Podcast.parseScript(et.text.toString())
+                    val (i, title) = target(s.title ?: "My script")!!
+                    prefs.edit().putString("title_$i", title).apply(); Podcast.saveScript(this, i, s); id = i; rebuild(); toast("Saved: ${s.lines.size} lines. Tap Voice this script.")
+                } catch (e: Exception) { toast(e.message ?: "That script could not be read.") }
             }.setNegativeButton("Cancel", null).show()
-    }
-
-    // ---- voicing ----
-    private fun startRender(aid: String, script: PScript) {
-        if (rendering) return
-        rendering = true; cancelRender = false
-        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        val vE = Podcast.voiceName(prefs.getString("voiceE", Podcast.DEFAULT_E)!!); val vG = Podcast.voiceName(prefs.getString("voiceG", Podcast.DEFAULT_G)!!)
-        val t = script.title?.takeIf { it.isNotBlank() } ?: title.ifEmpty { aid }
-        rebuild()
-        Thread {
-            val r = runCatching {
-                PodcastRender.render(this, aid, t, script, vE, vG, { done, total, msg -> ui { progress?.progress = done * 100 / maxOf(total, 1); statusView?.text = msg } }, { cancelRender })
-            }
-            rendering = false
-            ui {
-                window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-                r.onSuccess { Toast.makeText(this, "Episode ready.", Toast.LENGTH_LONG).show() }
-                r.onFailure { if (it is PodcastRender.Cancelled) Toast.makeText(this, "Cancelled.", Toast.LENGTH_SHORT).show() else Toast.makeText(this, "Failed: ${it.message}", Toast.LENGTH_LONG).show() }
-                rebuild()
-            }
-        }.start()
     }
 }

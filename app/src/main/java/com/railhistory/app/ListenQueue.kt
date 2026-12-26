@@ -1,6 +1,10 @@
 package com.railhistory.app
 
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import androidx.core.content.ContextCompat
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
@@ -50,13 +54,15 @@ object BackgroundListen {
     private var epId: String? = null
     private var epFocus: AudioFocusRequest? = null
     private var epResume = false
-    private val epTick = object : Runnable { override fun run() { if (mp != null) { publishEpisode(); main.postDelayed(this, 5000) } } }
+    private val epTick = object : Runnable { override fun run() { savePos(); if (mp != null) main.postDelayed(this, 10_000) } } // remembers the place even if the app is killed
+    private val noisy = object : BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { epControls.onPause() } } // headphones unplugged
     private val epControls = object : PlaybackBridge.Controls {
-        override fun onPlay() { mp?.let { if (!it.isPlaying) { it.start(); publishEpisode() } } }
-        override fun onPause() { mp?.let { if (it.isPlaying) { it.pause(); savePos(); publishEpisode() } } }
+        override fun onPlay() { mp?.let { if (!it.isPlaying) { takeFocus(); it.start(); publishEpisode() } } }
+        override fun onPause() { epResume = false; mp?.let { if (it.isPlaying) { it.pause(); savePos(); publishEpisode() } } }
         override fun onNext() { mp?.let { it.seekTo(minOf(it.currentPosition + 30000, it.duration)); publishEpisode() } }
         override fun onPrev() { mp?.let { it.seekTo(maxOf(it.currentPosition - 15000, 0)); publishEpisode() } }
         override fun onStop() { stop() }
+        override fun onSeek(ms: Long) { mp?.let { it.seekTo(ms.toInt().coerceIn(0, it.duration)); publishEpisode() } }
     }
 
     val active get() = player != null || mp != null
@@ -96,10 +102,12 @@ object BackgroundListen {
         val a = ctx.applicationContext
         while (true) {
             val id = ListenQueue.pop(a) ?: return false
-            if (Podcast.exists(a, id)) { startEpisode(a, id); return true }
+            if (Podcast.exists(a, id) && startEpisode(a, id)) return true
             if (Catalog.byId(a, id) != null) { start(a, id); return true }
         }
     }
+
+    private fun takeFocus() { val f = epFocus ?: return; (app?.getSystemService(Context.AUDIO_SERVICE) as? AudioManager)?.requestAudioFocus(f) }
 
     private fun savePos() {
         val p = mp ?: return; val id = epId ?: return; val a = app ?: return
@@ -109,21 +117,21 @@ object BackgroundListen {
     private fun publishEpisode() {
         val p = mp ?: return; val id = epId ?: return; val a = app ?: return
         val title = Podcast.title(a, id) ?: Catalog.byId(a, id)?.title ?: "Podcast episode"
-        PlaybackService.publish(a, PlaybackBridge.State(id, title, "Podcast · ${Podcast.fmtTime(p.currentPosition / 1000)} of ${Podcast.fmtTime(p.duration / 1000)}", p.isPlaying))
+        PlaybackService.publish(a, PlaybackBridge.State(id, title, "Podcast · ${Podcast.fmtTime(p.duration / 1000)}", p.isPlaying, p.currentPosition.toLong(), p.duration.toLong()))
     }
 
     /** Plays the saved podcast episode for [id], resuming where it was left. Replaces anything already playing. */
-    fun startEpisode(ctx: Context, id: String) {
+    fun startEpisode(ctx: Context, id: String): Boolean {
         val a = ctx.applicationContext; app = a
         val f = Podcast.audio(a, id)
-        if (!f.exists()) return
+        if (!f.exists()) return false
         teardown(keepCard = true)
         val p = MediaPlayer()
         try {
             p.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
             p.setWakeMode(a, PowerManager.PARTIAL_WAKE_LOCK)
             p.setDataSource(f.path); p.prepare()
-        } catch (e: Exception) { Log.e("RHListen", "episode failed", e); p.release(); return }
+        } catch (e: Exception) { Log.e("RHListen", "episode failed", e); p.release(); PlaybackService.quit(a); return false }
         val resume = a.getSharedPreferences("podcastpos", Context.MODE_PRIVATE).getInt(id, 0)
         if (resume in 1 until p.duration - 5000) p.seekTo(resume)
         p.setOnCompletionListener {
@@ -131,7 +139,6 @@ object BackgroundListen {
             main.post { if (mp === p && !playNext(a)) stop() }
         }
         mp = p; epId = id; currentId = id
-        val am = a.getSystemService(Context.AUDIO_SERVICE) as AudioManager
         val req = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
             .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
             .setOnAudioFocusChangeListener { change ->
@@ -144,10 +151,12 @@ object BackgroundListen {
                     }
                 }
             }.build()
-        epFocus = req; am.requestAudioFocus(req)
+        epFocus = req; takeFocus()
         PlaybackBridge.controls = epControls
         p.start(); publishEpisode()
-        main.postDelayed(epTick, 5000)
+        main.postDelayed(epTick, 10_000)
+        ContextCompat.registerReceiver(a, noisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), ContextCompat.RECEIVER_NOT_EXPORTED)
+        return true
     }
 
     /** Stops everything and removes the media card. */
@@ -156,7 +165,7 @@ object BackgroundListen {
     private fun teardown(keepCard: Boolean) {
         val m = mp
         if (m != null) {
-            savePos(); main.removeCallbacks(epTick)
+            savePos(); main.removeCallbacks(epTick); app?.let { runCatching { it.unregisterReceiver(noisy) } }
             mp = null; epId = null; epResume = false
             runCatching { m.stop() }; m.release()
             epFocus?.let { f -> app?.let { (it.getSystemService(Context.AUDIO_SERVICE) as AudioManager).abandonAudioFocusRequest(f) } }; epFocus = null

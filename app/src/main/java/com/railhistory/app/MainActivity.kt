@@ -163,7 +163,7 @@ class MainActivity : AppCompatActivity() {
                 }
                 val out = Podcast.audio(this, "podcast-test"); PodcastRender.encodeAac(pcm, out)
                 java.io.File(Podcast.dir(this), "podcast-test.json").writeText(org.json.JSONObject().put("title", "Test tone").put("secs", 20).put("created", "2026-01-01").put("voices", "none").toString())
-                runOnUiThread { BackgroundListen.startEpisode(this, "podcast-test") }
+                runOnUiThread { ListenQueue.clear(this); ListenQueue.add(this, "tacoma-rail"); BackgroundListen.startEpisode(this, "podcast-test") }
             }.onFailure { android.util.Log.e("RHListen", "podcast test failed", it) }
         }.start()
         i.getStringExtra("rh.open")?.let { id ->
