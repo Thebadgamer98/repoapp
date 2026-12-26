@@ -1,0 +1,22 @@
+== after leaving the app (session should be active, state=3 playing)
+    RailwayHistoryReadAloud com.thebadgamer.railhistory.beta/RailwayHistoryReadAloud (userId=0)
+      active=true
+      state=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=48852, actions=567, custom actions=[], active item id=-1, error=null}
+      metadata: size=3, description=Tacoma Rail, Paragraph 2 of 39, Railway History
+== screen off
+      state=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=48852, actions=567, custom actions=[], active item id=-1, error=null}
+== after pause key
+      state=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=48852, actions=567, custom actions=[], active item id=-1, error=null}
+== foreground service
+  * ServiceRecord{78a5e7f u0 com.thebadgamer.railhistory.beta/com.railhistory.app.PlaybackService}
+    intent={cmp=com.thebadgamer.railhistory.beta/com.railhistory.app.PlaybackService}
+    infoAllowStartForeground=[callingPackage: com.thebadgamer.railhistory.beta; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=com.thebadgamer.railhistory.beta/com.railhistory.app.PlaybackService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+    isForeground=true foregroundId=4107 types=00000002 foregroundNoti=Notification(channel=readaloud shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x206a color=0x00000000 category=transport actions=3 vis=PUBLIC)
+== podcast episode after leaving the app
+      state=PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=75058, actions=823, custom actions=[], active item id=-1, error=null}
+      metadata: size=4, description=Test tone, Podcast · 0:19, Railway History
+== podcast after pause key (want state=2)
+      state=PlaybackState {state=PAUSED(2), position=11598, buffered position=0, speed=0.0, updated=86815, actions=823, custom actions=[], active item id=-1, error=null}
+== after the 20 s episode ended, the queued article should be reading
+      state=PlaybackState {state=PLAYING(3), position=-1, buffered position=0, speed=1.0, updated=99115, actions=567, custom actions=[], active item id=-1, error=null}
+      metadata: size=3, description=Tacoma Rail, Paragraph 2 of 39, Railway History

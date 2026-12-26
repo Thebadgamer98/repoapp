@@ -1,0 +1,13 @@
+--------- beginning of main
+12-26 10:49:50.083  3022  3022 I RHListen: background start tacoma-rail from 0 found=true
+12-26 10:49:53.277  3022  3022 I RHListen: background page loaded file:///android_asset/articles/tacoma-rail.html
+12-26 10:49:53.562  3022  3022 I RHListen: paragraphs=39 first=Tacoma Rail voices=0 engine=com.google.android.tts
+12-26 10:49:53.651  3022  3022 I RHListen: speak #0: Tacoma Rail
+12-26 10:49:56.280  3022  3022 I RHListen: speak #1: Tacoma Rail is a city-owned railroad inside a city
+3022
+--------- beginning of main
+12-26 10:50:44.641  4700  4700 I RHListen: background start tacoma-rail from 0 found=true
+12-26 10:50:44.928  4700  4700 I RHListen: background page loaded file:///android_asset/articles/tacoma-rail.html
+12-26 10:50:45.013  4700  4700 I RHListen: paragraphs=39 first=Tacoma Rail voices=17 engine=com.google.android.tts
+12-26 10:50:45.017  4700  4700 I RHListen: speak #0: Tacoma Rail
+12-26 10:50:46.551  4700  4700 I RHListen: speak #1: Tacoma Rail is a city-owned railroad inside a city
