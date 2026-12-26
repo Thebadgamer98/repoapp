@@ -3,6 +3,7 @@ package com.railhistory.app
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.View
 import android.webkit.WebView
 import android.widget.TextView
@@ -46,7 +47,9 @@ object BackgroundListen {
     /** Starts reading [id] from paragraph [startIndex]. Replaces anything already playing in the background. */
     fun start(ctx: Context, id: String, startIndex: Int = 0) {
         val a = ctx.applicationContext; app = a
-        val article = Catalog.byId(a, id) ?: return
+        val article = Catalog.byId(a, id)
+        Log.i("RHListen", "background start $id from $startIndex found=${article != null}")
+        if (article == null) return
         teardown(keepCard = true)
         currentId = id
         val w = WebView(a)
@@ -62,6 +65,7 @@ object BackgroundListen {
         w.webViewClient = object : android.webkit.WebViewClient() {
             override fun onPageFinished(view: WebView, url: String?) {
                 if (started || player !== r) return
+                Log.i("RHListen", "background page loaded $url")
                 started = true; r.toggle()
             }
         }

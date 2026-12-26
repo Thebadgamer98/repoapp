@@ -23,5 +23,5 @@ adb exec-out screencap -p > "$OUT/home-while-playing.png"
   echo "== after pause key"; adb shell dumpsys media_session | grep -A12 "RailwayHistoryReadAloud" | grep -E "state=" | head -2
   echo "== foreground service"; adb shell dumpsys activity services $PKG | grep -E "PlaybackService|isForeground" | head -4
 } > "$OUT/bg.txt" 2>&1
-adb logcat -d -s RHListen:I > "$OUT/listen.txt"
+adb logcat -d -s RHListen:I AndroidRuntime:E chromium:E TextToSpeech:W > "$OUT/listen.txt"; adb shell pidof $PKG >> "$OUT/listen.txt" 2>&1
 cat "$OUT/bg.txt" "$OUT/listen.txt"
