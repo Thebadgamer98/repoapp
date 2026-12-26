@@ -1,0 +1,12 @@
+--------- beginning of main
+12-26 11:00:07.142 10150 10184 I RHKokoro: download 0%
+12-26 11:00:09.156 10150 10184 I RHKokoro: download 10%
+12-26 11:00:11.039 10150 10184 I RHKokoro: download 20%
+12-26 11:00:12.992 10150 10184 I RHKokoro: download 30%
+12-26 11:00:14.672 10150 10184 I RHKokoro: download 40%
+12-26 11:00:15.824 10150 10184 I RHKokoro: download 50%
+12-26 11:00:17.049 10150 10184 I RHKokoro: download 60%
+12-26 11:00:18.378 10150 10184 I RHKokoro: download 70%
+12-26 11:00:20.085 10150 10184 I RHKokoro: download 80%
+12-26 11:00:21.620 10150 10184 I RHKokoro: download 90%
+12-26 11:00:23.027 10150 10184 I RHKokoro: download result=Failed(message=Server said HTTP 503 for us_gold.json, canRetry=true) in 16713 ms; ready=false

@@ -1,0 +1,7 @@
+--------- beginning of main
+12-26 11:04:45.808 13884 13884 I RHReader: tocJump n=4 id=case-study-2-war-buses-and-getting-out-of-passengers [scrollY,headingTop,height]="[4741.33349609375,8,12145]"
+12-26 11:04:57.141 14001 14001 I RHReader: tocJump n=9 id=operations-and-finances [scrollY,headingTop,height]="[19464.76171875,8,29172]"
+12-26 11:05:07.676 14120 14120 I RHReader: tocJump n=12 id=case-study-uganda-cotton-and-the-lake-steamers [scrollY,headingTop,height]="[8674.2861328125,8,12008]"
+12-26 11:06:19.840 14861 14861 I RHReader: tocJump n=4 id=case-study-2-war-buses-and-getting-out-of-passengers [scrollY,headingTop,height]="[4741.33349609375,8,12145]"
+12-26 11:06:31.591 14975 14975 I RHReader: tocJump n=9 id=operations-and-finances [scrollY,headingTop,height]="[19464.76171875,8,29172]"
+12-26 11:06:41.966 15093 15093 I RHReader: tocJump n=12 id=case-study-uganda-cotton-and-the-lake-steamers [scrollY,headingTop,height]="[8913.904296875,8,12248]"

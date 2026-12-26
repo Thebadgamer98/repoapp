@@ -1,0 +1,9 @@
+--------- beginning of main
+12-26 11:00:24.358 10578 10610 I RHPiper : smoke start
+12-26 11:00:32.054 10578 10610 I RHPiper : downloaded alba-medium, unpacking
+12-26 11:00:48.838 10578 10610 I RHPiper : unpacked in 16784 ms
+12-26 11:00:48.838 10578 10610 I RHPiper : install result=com.railhistory.app.DownloadResult$Ready@5ba3951 in 24480 ms; installed=true
+12-26 11:00:50.606 10578 10610 I RHPiper : loaded alba-medium, sampleRate=22050, warm-up 155 ms
+12-26 11:00:50.606 10578 10610 I RHPiper : engine load 1768 ms
+12-26 11:00:52.054 10578 10610 I RHPiper : synth 1432 ms for 8.7 s of audio (rtf 0.16), peak=10803, rate=22050
+12-26 11:00:52.054 10578 10610 I RHPiper : smoke finished
